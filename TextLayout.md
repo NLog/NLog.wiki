@@ -1,6 +1,8 @@
 The default layout is a (plain) text layout.
 
-The default has four layout renderers and is separated by a `|`:
+The default has four layout renderers and is separated by a `|`
+
+Default:
 
     ${longdate}|${level:uppercase=true}|${logger}|${message}
 
