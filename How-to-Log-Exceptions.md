@@ -1,6 +1,8 @@
 Exceptions require special treatment in NLog. You need to call the method on the `Logger` class which takes an `Exception` as its first argument. The method name matches the log level. For instance, to log an exception using the `Error` loglevel, do:
 
-    logger.Error(ex, "Oops, an exception occured");
+```c#
+logger.Error(ex, "Oops, an exception occured");
+```
 
 **_Please note_:** the methods have been changed in NLog 4.0. Previous versions expected the exception after the message.
 
