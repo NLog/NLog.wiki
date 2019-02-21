@@ -33,11 +33,11 @@ Configuration Syntax
 * **header** - Header layout. Layout
 
 ### CSV Options
-* **quoting** - Quoting mode. Default: Auto  
+* **quoting** - Default Quoting mode for columns. Default: Auto  
 Possible values:  
-  * All - Quote all column.
-  * Auto - Quote only whose values contain the quote symbol or the separator.
-  * Nothing - Quote nothing.
+  * Auto - Quote only whose values contain the quote symbol, the separator or newlines (Slow)
+  * All - Quote all column. Useful for data known to be multiline such as Exception-ToString (Fast)
+  * Nothing - Quote nothing (Very Fast)
 
 **Hint:** To write logs which has multiline data, such as Exception message, you will need to use quotation mark `(")`.
 
@@ -61,6 +61,8 @@ Possible values:
 Each collection item is represented by `<column />` element with the following attributes:  
   * _layout_ - Layout of the column.Layout Required.
   * _name_ - Name of the column.
+  * _quoting_ - Column specific override of the default column quoting (Ex. for column with multiline exception-outpu)
+    > Introduced with NLog 4.6
 
 ## Example
 
@@ -74,7 +76,21 @@ Each collection item is represented by `<column />` element with the following a
         <column name="stacktrace" layout="${stacktrace:topFrames=10}" />
         <column name="exception" layout="${exception:format=ToString}"/>
         <column name="property1" layout="${event-properties:property1}"/>
-
     </layout>
 </target>
+```
+
+## Performance
+NLog 4.6 introduces some performance optimizations for the CsvLayout. Reducing memory allocation by better buffer reuse. It is also possible to reduce the overhead of the automatic quoting logic for individual columns:
+
+This is example will greatly reduce the overhead of default Auto-quoting, because of the override for the individual columns:
+
+```xml
+    <layout xsi:type="CsvLayout" delimiter="Tab" withHeader="false">
+        <column name="time" layout="${longdate}" quoting="None" />
+        <column name="level" layout="${level:upperCase=true}" quoting="None"/>
+        <column name="message" layout="${message}" quoting="All" />
+        <column name="exception" layout="${exception:format=ToString}" quoting="All"/>
+        <column name="property1" layout="${event-properties:property1}"/>
+    </layout>
 ```
