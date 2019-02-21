@@ -7,11 +7,13 @@ With the use of `<filters>` you may ignore (blacklist) and/or allow (whitelist) 
 e.g.
 ```xml
 <logger name="*" writeTo="file">
-  <filters>
+  <filters defaultAction='Log'>
     <when condition="length('${message}') > 100" action="Ignore" />
   </filters>
 </logger> 
 ```
+
+Note: defaultAction is introduced in NLog 4.6
 
 ## Routing
 [Logging Rules](https://github.com/nlog/NLog/wiki/Configuration-file#rules) is the most efficient way to perform filtering using the name of the Logger.

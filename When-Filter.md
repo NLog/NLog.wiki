@@ -6,7 +6,7 @@ Supported in .NET, Silverlight, Compact Framework and Mono.
 ```xml
 <rules>
   <logger ... >
-    <filters>
+    <filters defaultAction="Neutral | Ignore | Log | LogFinal | IgnoreFinal">
       <when condition="Condition" action="Enum"/>
     </filters>
   </logger>
@@ -14,6 +14,15 @@ Supported in .NET, Silverlight, Compact Framework and Mono.
 ```
 
 ## Parameters
+* **defaultAction** - default action when no match. Introduced in NLog 4.6. Default `Neutral`.
+   Options:
+
+   * Ignore: don't log
+   * Log: log
+   * IgnoreFinal: ignore and don't go to next rule
+   * LogFinal: log and don't go to next rule
+   * Neutral: no decision
+
 ### Filtering Options
 * **condition** - Condition expression. Condition Required. See section Conditions below.
 * **action** - Action to be taken when filter matches. Required.  
