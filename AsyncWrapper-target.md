@@ -37,7 +37,11 @@ Possible values:
   * Discard - Discard the overflowing item.
   * Grow - Grow the queue.
 
-* **optimizeBufferReuse** - Instead of allocating new buffers for every _batchSize_ write, then it reuse the same buffer. This means that the wrapped target no longer can take ownership of the buffers. All targets in the NLog package supports this mode. It is enabled automatically if the wrapped target has enabled _optimizeBufferReuse_. Introduced in NLog 4.4.2
+* **optimizeBufferReuse** - Instead of allocating new buffers for every _batchSize_ write, then it reuse the same buffer. This means that the wrapped target no longer can take ownership of the buffers. All targets in the NLog package supports this mode. It is enabled automatically if the wrapped target has enabled _optimizeBufferReuse_.
+  > Introduced in NLog 4.4.2
+
+* **ForceLockingQueue** - Force thread synchronization with monitor-lock, instead of using .NET ConcurrentQueue. Legacy NetFramework application will by default use monitor-lock (Default=true). NetCore2 will by default use of the .NET lock-free ConcurrentQueue for improved concurrency (Default=false).
+  > Introduced in NLog 4.6
 
 ## Remarks
 
