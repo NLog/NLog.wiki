@@ -4,7 +4,7 @@ Supported in .NET, Silverlight, Compact Framework and Mono. Introduced for ASP.N
 
 ## Configuration Syntax
 ```
-${assembly-version:name=string:type=Enum}
+${assembly-version:name=string:type=Enum:format=string}
 ```
 ## Parameters
 
@@ -29,6 +29,15 @@ ${assembly-version:name=string:type=Enum}
     - UWP earlier than .NET Standard 1.5 uses Assembly instead unless a value is given for the `name` parameter
     - Silverlight always uses Assembly
 
+### Rendering Options
+* _format_ - Custom format of the assembly version output. Default: `major.minor.build.revision`
+       Supported placeholders are 'major', 'minor', 'build' and 'revision'. The default .NET template for version numbers is 'major.minor.build.revision'. 
+       See https://docs.microsoft.com/en-gb/dotnet/api/system.version?view=netframework-4.7.2#remarks for details. 
+       Introducted in NLog 4.6
+
+
+## Remarks
+ As this layout renderer uses reflection and version information is unlikely to change during application execution, it is recommended to use it in conjunction with the CachedLayoutRendererWrapper.  The entry assembly can't be found in some cases e.g. ASP.NET, unit tests, etc. 
 
 ## Examples
 
