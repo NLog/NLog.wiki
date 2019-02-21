@@ -1,5 +1,5 @@
-Sends log messages over the network. 
-
+Sends log messages over the network.
+   
 
 For SOAP-based webservice support over HTTP use [WebService target](https://github.com/NLog/NLog/wiki/WebService-target).
 
@@ -21,7 +21,8 @@ Supported in .NET, Silverlight, Compact Framework and Mono.
           maxQueueSize="Integer"
           keepConnection="Boolean"
           onConnectionOverflow="Enum"
-          address="Layout" 
+          address="Layout"
+          sslProtocols="Enum" 
 />
 </targets>
 ```
@@ -67,6 +68,16 @@ Possible values:
   * _DiscardMessage_ - Discard the connection item.
 
 * **maxQueueSize** - Maximum queue size. Only used for TCP (not http/https/udp). Will removes messages when if too many. 0 is no max. `Integer`. Default: 0
+* **sslProtocols** - Get or set the SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
+
+  Possible values (combination allowed, comma separated):
+  * *Default* - 
+  * *None* - (default in NLog) 
+  * *Ssl2* - really not recommend
+  * *Ssl3* - not recommend
+  * *Tls* -  TLS 1.0
+  * *Tls11* -  TLS 1.1
+  * *Tls12* -  TLS 1.2
 
 * **address** - Network address. [Layout](Data-types)  
 The network address can be:
@@ -78,3 +89,5 @@ The network address can be:
   * udp6://host:port - force UDP/IPv6 (not supported on Silverlight and on Windows Phone 7.0)
   * http://host:port/pageName - HTTP using POST verb
   * https://host:port/pageName - HTTPS using POST verb
+### Performance Tuning Options
+* _optimizeBufferReuse_ - Target supports reuse of internal buffers, and doesn't have to constantly allocate new buffers Required for legacy NLog-targets, that expects buffers to remain stable after Write-method exit [`Boolean`](Data-types)
