@@ -84,7 +84,7 @@ Typically this is a SQL INSERT statement or a stored procedure call. It should u
 
 * **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a database named or positional parameter. [Collection](Data types)  
 Each collection item is represented by \<parameter /> element with the following attributes:
-  * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Data types) Required.  
+  * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Data types) Required.  Note: there is also [${db-null}](DB-null-layout-renderer)
   * _name_ - Database parameter name. Required.
   * _precision_ - Database parameter precision. [Byte](Data types) Default: 0
   * _scale_ - Database parameter scale. [Byte](Data types) Default: 0
