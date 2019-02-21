@@ -5,7 +5,7 @@ Introduced in NLog 4.6
 Related:
 
 - [${substring}](substring-layout-renderer)
-- [${right}](substring-layout-renderer)
+- [${right}](right-layout-renderer)
 
 ## Configuration Syntax
 
