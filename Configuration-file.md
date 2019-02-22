@@ -335,8 +335,8 @@ NLog is designed to swallow run-time exceptions that may result from logging. Th
 * `<nlog throwConfigExceptions="true" />`  - the same as `throwExceptions` but for configuration exceptions. If not set (or `null`), this is the same value as `throwExceptions`. Introduced in NLog 4.3. Default `null` (so same value as `throwExceptions`)
 * `<nlog internalLogFile="file.txt" />` - adding `internalLogFile` causes NLog to write its internal debugging messages to the specified file. This includes any exceptions that may be thrown during logging.
     *  Note: only a few layouts are supported, as the internal log needs to be as stable as possible.
-    *  Supported renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}``
-    *  Environment Variables are also supported: e.g. `%myPath%``
+    *  NLog 4.6+: Supported renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}``
+    *  NLog 4.6+: Environment Variables are also supported: e.g. `%myPath%``
 * `<nlog internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal" />` – determines the internal log level. The higher the level, the less verbose the internal log output.
 * `<nlog internalLogToConsole="false|true" />` – determines whether internal logging messages are sent to the console.
 * `<nlog internalLogToConsoleError="false|true" />` – determines whether internal logging messages are sent to the console error output (stderr).
