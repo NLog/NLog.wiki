@@ -169,8 +169,8 @@ The level-declaring attributes are processed in the following order:
 1. `minlevel` and `maxlevel` (these have the same priority)
 1. _none_ (all levels are logged)
 
-[Need clarification: Is the _sequentially_ first level-related attribute used? Or is the first _processed_ used? For example, given "minLevel=Warn level=Info", which is used?]
-
+For example: if `minLevel="Warn" level="Info"` is used, the rule will only use `Info`
+               
 In case a rule is marked as `final` and contains any level-declaring attributes, the `final` attribute applies only to the specified levels.
 
 <a name="example-rules" />
