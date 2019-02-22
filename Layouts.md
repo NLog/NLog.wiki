@@ -12,7 +12,7 @@ ${longdate}|${level:uppercase=true}|${logger}|${message}
 Several pre-defined layouts exist:
 
 
-All layouts could be found here: http://nlog-project.org/config/?tab=layouts
+All layouts could be found here: https://nlog-project.org/config/?tab=layouts
 
 ## Example
 

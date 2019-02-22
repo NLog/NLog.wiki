@@ -23,7 +23,7 @@
   - NLog not working as expected? Check the [troubleshooting guide](https://github.com/NLog/NLog/wiki/Logging-troubleshooting). If you think it's a bug, please check [contributing.md](https://github.com/NLog/NLog/blob/master/CONTRIBUTING.md#bug-reports]) and [create a GitHub issue](https://github.com/NLog/NLog/issues/new)!
 
 * **I'm missing important stuff!**
-  - You can send a feature request, but do you know you can [extend NLog with a few lines of code](http://nlog-project.org/2015/06/30/extending-nlog-is-easy.html)?
+  - You can send a feature request, but do you know you can [extend NLog with a few lines of code](https://nlog-project.org/2015/06/30/extending-nlog-is-easy.html)?
 
 * **I'm missing the trace and debug logs in ASP.NET Core 2**
 
@@ -31,7 +31,7 @@
 
 
 * **How do I upgrade to NLog 4.x?** 
-  - Check the [4.0 release post](http://nlog-project.org/2015/06/09/nlog-4-has-been-released.html), there are some breaking changes.
+  - Check the [4.0 release post](https://nlog-project.org/2015/06/09/nlog-4-has-been-released.html), there are some breaking changes.
   - Update all the NLog packages. The latest stable version is recommend. 
   - When upgrading from NLog 4.1.0, please the next question.
 
@@ -41,7 +41,7 @@
    
   > Could not load file or assembly 'NLog' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)
 
-  If you upgrade, remove or alter the `<assemblybinding>`, as explained at the [4.1.1 news post](http://nlog-project.org/2015/09/12/nlog-4-1-1-has-been-released.html).    
+  If you upgrade, remove or alter the `<assemblybinding>`, as explained at the [4.1.1 news post](https://nlog-project.org/2015/09/12/nlog-4-1-1-has-been-released.html).    
   
 * **Should I use Common Logging?**
    - That's up to you. It has it pros and cons. The greatest advantage is that you can easily switch between logging implementations (NLog, Log4Net, EntLib). This can be very important if you’re writing a library yourself, then the user who's using your library can choose which implementation to use.

@@ -8,16 +8,16 @@ Note that the time source is used mostly for accuracy, so there might be some
 quirks if using different time zones.
 
 The following sections were based and/or provided by [Robert Važan’s
-blog](<http://blog.angeloflogic.com/>):
+blog](<https://blog.angeloflogic.com/>):
 
 -   [NLog timestamps with millisecond
-    accuracy](<http://blog.angeloflogic.com/2013/10/nlog-timestamps-with-millisecond.html>)
+    accuracy](<https://blog.angeloflogic.com/2013/10/nlog-timestamps-with-millisecond.html>)
 
 -   [How to configure NLog time
-    source](<http://blog.angeloflogic.com/2013/10/how-to-configure-nlog-time-source.html>)
+    source](<https://blog.angeloflogic.com/2013/10/how-to-configure-nlog-time-source.html>)
 
 -   [How to write custom NLog time
-    source](<http://blog.angeloflogic.com/2013/10/how-to-write-custom-nlog-time-source.html>)
+    source](<https://blog.angeloflogic.com/2013/10/how-to-write-custom-nlog-time-source.html>)
 
 ### Configure Via XML
 

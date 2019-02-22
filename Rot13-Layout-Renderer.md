@@ -22,4 +22,4 @@ ${rot13:inner=Layout:text=Layout}
 This variable is for backwards compatibility
 
 ## Remarks
-See http://en.wikipedia.org/wiki/ROT13.
+See https://en.wikipedia.org/wiki/ROT13.

@@ -2,7 +2,7 @@ ASP.NET Application variable.
 
 Supported in .NET and Mono. 
 
-Not supported in ASP.NET Core - [ServerVariables are non-existing in ASP.NET Core. ](http://stackoverflow.com/questions/25849217/vnext-server-variables-missing)
+Not supported in ASP.NET Core - [ServerVariables are non-existing in ASP.NET Core. ](https://stackoverflow.com/questions/25849217/vnext-server-variables-missing)
 
 ## Configuration Syntax
 ```

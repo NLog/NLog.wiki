@@ -34,7 +34,7 @@
 		var wgScript = "/wiki/index.php";
 		var wgVariantArticlePath = false;
 		var wgActionPaths = {};
-		var wgServer = "http://nlog-project.org";
+		var wgServer = "https://nlog-project.org";
 		var wgCanonicalNamespace = "File";
 		var wgCanonicalSpecialPageName = false;
 		var wgNamespaceNumber = 6;
@@ -240,7 +240,7 @@ Expensive parser function count: 0/100
 <li><a href="/wiki/Visual_Studio_support" title="Visual Studio support">Visual Studio support</a></li>
 </ul></div>
 <div class="printfooter">
-Retrieved from "<a href="http://nlog-project.org/wiki/File:AddReference.png">http://nlog-project.org/wiki/File:AddReference.png</a>"</div>
+Retrieved from "<a href="https://nlog-project.org/wiki/File:AddReference.png">https://nlog-project.org/wiki/File:AddReference.png</a>"</div>
 						<!-- end content -->
 			
                         <div style="margin-left: auto; margin-right: auto; width: 728px; margin-top: 10px; margin-bottom: 10px">

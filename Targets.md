@@ -5,7 +5,7 @@ NLog supports creating custom targets. For more information, see: [[Extending NL
 
 ## Available Targets
 
-List of NLog targets can found here: http://nlog-project.org/config/?tab=targets
+List of NLog targets can found here: https://nlog-project.org/config/?tab=targets
 
 ## Writing your own target
 NLog supports custom target. For more information, see: [[Extending NLog|Extending-NLog]]
