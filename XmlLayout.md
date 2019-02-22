@@ -4,7 +4,7 @@ Added in NLog 4.6
 
 ```xml
 <target name="xmlFile" xsi:type="File" fileName="${logFileNamePrefix}.xml" >
-      <layout xsi:type="XmlLayout" includeAllProperties="Boolean" elementName='logevent'>
+      <layout xsi:type="XmlLayout" includeAllProperties="`Boolean`" elementName='logevent'>
               <attribute name="time" layout="${longdate}" />
               <attribute name="level" layout="${level:upperCase=true}"/>
               <element elementName="message" elementValue="${message}" />
@@ -21,26 +21,28 @@ This would write:
 ```
 
 ## Parameters
-* **ElementName**
-* **ElementValue**
-* **ElementEncode**
+* **ElementName** -  Name of the top level XML element Default: `logevent`
+* **ElementValue** -  Value inside the top level XML element [`Layout`](Data-types)
+* **ElementEncode** - Xml Encode the value for the top level XML element [`Boolean`](Data-types) Default: `True`
+    >   Ensures always valid XML, but gives a performance hit
 * **Element**
   * **ElementName**
-  * **ElementValue**
+  * **ElementValue** - 
   * **etc.**
 * **ElementValue**
 * **Attribute**
-  * **Name**
-  * **Layout**
-  * **Encode**
-  * **IncludeEmptyValue**
-* **IndentXml** - Insert newlines and simplistic indention of output. Boolean
-* **IncludeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. Boolean
-* **IncludeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. Boolean
+  * **Name**  - Name of the attribute. Required.
+  * **Layout** - Layout that will be rendered as the attribute's value. [`Layout`](Data-types) Required.
+  * **Encode**  - Determines wether or not this attribute will be Xml encoded. [`Boolean`](Data-types)
+  * **IncludeEmptyValue** - - Whether an attribute with empty value should be included in the output [`Boolean`](Data-types)
+* **IndentXml** - Insert newlines and simplistic indention of output. `Boolean`. Default: `False` 
+* **IncludeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. `Boolean`
+* **IncludeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. `Boolean`
 * **IncludeAllProperties** - Include all events properties of a logevent? default: `false`.
 * **IncludeEmptyValue**
-* **PropertiesElementName**
-* **PropertiesElementKeyAttribute**
-* **PropertiesElementValueAttribute**
-* **PropertiesCollectionItemName**
+* **PropertiesElementName** -  XML tag name to use when rendering properties Support string-format where {0} means property-key-name Skips closing element tag when having configured PropertiesElementValueAttribute
+* **PropertiesElementKeyAttribute** - XML attribute name to use when rendering property-key When null (or empty) then key-attribute is not included Will replace newlines in attribute-value with  
+ 
+* **PropertiesElementValueAttribute** - XML attribute name to use when rendering property-value When null (or empty) then value-attribute is not included and value is formatted as XML-element-value Skips closing element tag when using attribute for value Will replace newlines in attribute-value with 
+* **PropertiesCollectionItemName** - XML elment name to use for rendering `IList`-collections items
 * **MaxRecursionLimit** - How far should the XML serializer follow object references before backing off. Integer. Default `1` (0 = No object reflection)
