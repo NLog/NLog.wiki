@@ -40,21 +40,21 @@ This would write:
 
 * **IncludeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. `Boolean`
 * **IncludeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. `Boolean`
-* **IncludeAllProperties** - Include all events properties of a logevent? default: `false`.
+* **IncludeAllProperties** - Include all events properties of a logevent? Default: `false`.
 
-* **PropertiesElementName** -  XML tag name to use when rendering properties Support string-format where {0} means property-key-name Skips closing element tag when having configured PropertiesElementValueAttribute
-* **PropertiesElementKeyAttribute** - XML attribute name to use when rendering property-key When null (or empty) then key-attribute is not included Will replace newlines in attribute-value with  
+* **PropertiesElementName** -  Element name to use when rendering properties. Support string-format where {0} means property-key-name.  Skips closing element tag when having configured PropertiesElementValueAttribute
+* **PropertiesElementKeyAttribute** - Attribute name to use when rendering property-key. When `null` (or empty) then key-attribute is not included. Will replace newlines in attribute-value with  `&#13;&#10;`
  
-* **PropertiesElementValueAttribute** - XML attribute name to use when rendering property-value When null (or empty) then value-attribute is not included and value is formatted as XML-element-value Skips closing element tag when using attribute for value Will replace newlines in attribute-value with 
-* **PropertiesCollectionItemName** - XML elment name to use for rendering `IList`-collections items
+* **PropertiesElementValueAttribute** - Attribute name to use when rendering property-value. When null (or empty) then value-attribute is not included and value is formatted as XML-element-value. Skips closing element tag when using attribute for value Will replace newlines in attribute-value with `&#13;&#10;` 
+* **PropertiesCollectionItemName** - Element name to use for rendering `IList`-collections items
 
 ### `<element>` 
 For each `<element>`
 
-  * **ElementName**
-  * **ElementValue** - 
+  * **ElementName** - Name of the element
+  * **ElementValue** -  Value inside the element [`Layout`](Data-types)
 
-### `<attribute>
+### `<attribute>`
 Renders an attribute
 
   * **Name**  - Name of the attribute. Required.
