@@ -173,6 +173,24 @@ For example: if `minLevel="Warn" level="Info"` is used, the rule will only use `
                
 In case a rule is marked as `final` and contains any level-declaring attributes, the `final` attribute applies only to the specified levels.
 
+
+### Variables for level attributes
+
+It's not possible to use layout-renderers in the level attributes (`level`, `minlevel` etc), but since NLog 4.6 you can use variables.
+
+e.g.
+
+```xml
+<variable name='test' value='debug'/>
+
+<rules>
+  <logger minLevel='${test}'/>
+</rules>
+```
+
+So you can't use `${gdc:myLevel}`. If you need to change the rules dynamically, use the [API](Configuration-API).
+
+
 <a name="example-rules" />
 
 ## Example rules
