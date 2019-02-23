@@ -8,7 +8,7 @@ Added in NLog 4.6
               <attribute name="time" layout="${longdate}" />
               <attribute name="level" layout="${level:upperCase=true}"/>
               <element elementName="message" elementValue="${message}" />
-       </layout>
+      </layout>
 </target>
 ```
 
@@ -62,4 +62,95 @@ Renders an attribute
   * **Encode**  - Determines wether or not this attribute will be Xml encoded. [`Boolean`](Data-types)
   * **IncludeEmptyValue** - - Whether an attribute with empty value should be included in the output [`Boolean`](Data-types)
 
+## Examples
 
+### LogEventInfo Properties Default Output
+**XmlLayout**
+```xml
+<layout xsi:type="XmlLayout" includeAllProperties="true">
+</layout>
+```
+**Xml Output**
+```xml
+<logevent>
+  <property key="PropertyName">PropertyValue</property>
+</logevent>
+```
+
+### LogEventInfo Properties with node-name override
+**XmlLayout**
+```xml
+<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementName="myparm">
+</layout>
+```
+**Xml Output**
+```xml
+<logevent>
+  <myparm key="PropertyName">PropertyValue</myparm>
+</logevent>
+```
+
+### LogEventInfo Properties with node-name as property-name
+**XmlLayout**
+```xml
+<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementKeyAttribute="" propertiesElementName="{0}">
+</layout>
+```
+**Xml Output**
+```xml
+<logevent>
+  <PropertyName>PropertyValue</PropertyName>
+</logevent>
+```
+
+### LogEventInfo Properties Value as attribute:
+**XmlLayout**
+```xml
+<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementValueAttribute="value">
+</layout>
+```
+**Xml Output**
+```xml
+<logevent>
+  <property key="PropertyName" value="PropertyValue"/>
+</logevent>
+```
+
+### LogEventInfo Properties Dictionary-object Default Output
+**XmlLayout**
+```xml
+<layout xsi:type="XmlLayout" includeAllProperties="true">
+</layout>
+```
+**Xml Output**
+```xml
+<logevent>
+  <property key="PropertyName"><property key="DictionaryKey">DictionaryValue</property></property>
+</logevent>
+```
+
+### LogEventInfo Properties List-object Default Output
+**XmlLayout**
+```xml
+<layout xsi:type="XmlLayout" includeAllProperties="true">
+</layout>
+```
+**Xml Output**
+```xml
+<logevent>
+  <property key="PropertyName"><item>ListValue1</item><item>ListValue2</item></property>
+</logevent>
+```
+
+### LogEventInfo Properties List-object with node-name override
+**XmlLayout**
+```xml
+<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesCollectionItemName="element">
+</layout>
+```
+**Xml Output**
+```xml
+<logevent>
+  <property key="PropertyName"><element>ListValue1</element><element>ListValue2</element></property>
+</logevent>
+```
