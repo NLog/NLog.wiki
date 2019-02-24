@@ -28,4 +28,4 @@ The "ugly" work-around to this catch22 is to have two constructors for your cust
 
 Alternative override the `CreateInstance`-method as first thing (Before creating first Logger-object or loading NLog config). Where it calls the specialized constructor with parameters that signals that it should be in disabled state.
 
-Then one can "just" perform a reload of the NLog config, after the dependency injection provider has been fully loaded and injected into `NLog.Config.ConfigurationItemFactory.Default.CreateInstance`. This will make NLog recreate all configuration items once again, and now with a working dependency injection provider that it will call the specialized constructor.
+Then one can "just" perform a reload of the NLog config, after the dependency injection provider has been fully loaded and overrided `CreateInstance`. This will make NLog recreate all configuration items once again, and now with a working dependency injection provider that it will call the specialized constructor.
