@@ -130,7 +130,6 @@ NLog 4.5 adds support for rendering the raw message-template, instead of just th
 NLog 4.5 extends the following NLog LayoutRenderers with support for serializing with property reflection into JSON when `format="@"`
 
 * [${event-properties}](EventProperties-Layout-Renderer)
-* [${all-event-properties}](All-Event-Properties-Layout-Renderer)
 * [${exception}](Exception-Layout-Renderer)
 * [${gdc}](Gdc-Layout-Renderer) - Global Context
 * [${mdc}](Mdc-Layout-Renderer) - Thread Context
