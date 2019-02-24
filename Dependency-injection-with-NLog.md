@@ -23,7 +23,9 @@ NLog.Config.ConfigurationItemFactory.Default.CreateInstance.CreateInstance = typ
 The combination of dynamic logging configuration and dependency injection can give a catch22. You want to have logging up and running early, but this will fail if dependent on custom objects that requires a dependency injection provider is fully loaded.
 
 The "ugly" work-around to this catch22 is to have two constructors for your custom-objects:
-- Default Constructor that initializes a disabled object
-- Specialized Constructor that initializes a working object
+- Default Constructor that initializes an object in disabled state
+- Specialized Constructor that initializes an object in working state.
 
-Then one can "just" perform a reload of the NLog config, after the the dependency injection provider has been fully loaded and injected into `NLog.Config.ConfigurationItemFactory.Default.CreateInstance`. This will make NLog recreate all configuration items once again, and now with a working dependency injection provider that it will call the specialized constructor.
+Alternative override the `CreateInstance`-method as first thing (Before creating first Logger-object or loading NLog config). Where it calls the specialized constructor with parameters that signals that it should be in disabled state.
+
+Then one can "just" perform a reload of the NLog config, after the dependency injection provider has been fully loaded and injected into `NLog.Config.ConfigurationItemFactory.Default.CreateInstance`. This will make NLog recreate all configuration items once again, and now with a working dependency injection provider that it will call the specialized constructor.
