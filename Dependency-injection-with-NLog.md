@@ -1,0 +1,29 @@
+NLog allows one to override the default method for creating new objects when loading configuration from `NLog.config`.
+
+```C#
+NLog.Config.ConfigurationItemFactory.Default.CreateInstance
+```
+
+NLog will only be able to create objects of known types. To support custom objects one must also register the config-item-type before it will be recognized. See also [[Register your custom component]]
+
+NLog will by default use the default constructor for creating new objects. But one can override the creation like this:
+
+```C#
+var defaultConstructor = NLog.Config.ConfigurationItemFactory.Default.CreateInstance;
+NLog.Config.ConfigurationItemFactory.Default.CreateInstance.CreateInstance = type =>
+{
+   if (type == typeof(MyCustomTarget))
+       return new MyCustomTarget(myCustomParameter);
+   
+   return defaultConstructor(type);
+};
+```
+
+## Initialize NLog configuration with Dependency Injection Provider
+The combination of dynamic logging configuration and dependency injection can give a catch22. You want to have logging up and running early, but this will fail if dependent on custom objects that requires a dependency injection provider is fully loaded.
+
+The "ugly" work-around to this catch22 is to have two constructors for your custom-objects:
+- Default Constructor that initializes a disabled object
+- Specialized Constructor that initializes a working object
+
+Then one can "just" perform a reload of the NLog config, after the the dependency injection provider has been fully loaded and injected into `NLog.Config.ConfigurationItemFactory.Default.CreateInstance`. This will make NLog recreate all configuration items once again, and now with a working dependency injection provider that it will call the specialized constructor.
