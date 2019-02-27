@@ -158,7 +158,7 @@ Since NLog 4.6, wildcards (* and ?) are allowed in any position.
 
 Rules are processed in sequential order. Multiple rules may apply to a logger. Use `final` to stop processing rules after a match is found.
 
-A rule defines which log entry level(s) are logged. Entries with other levels are ignored. A commonly used specifier is `minLevel`. The other specifiers allow for more advanced configuration.
+A rule defines which log entry level(s) are matched. Entries with other levels will not match this rule. A commonly used specifier is `minLevel`. The other specifiers allow for more advanced configuration.
 
 If a rule contains more than one level-declaring attribute (`level`, `levels`, `minLevel` and `maxLevel`) only the first level-declaring attribute or set is used and the rest are ignored.
 
