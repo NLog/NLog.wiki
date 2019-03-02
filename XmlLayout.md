@@ -64,6 +64,29 @@ Options for rendering context values and (logevent) properties
 
 ## Examples
 
+
+### XML with attributes and elements
+
+**XmlLayout**
+<layout type='XmlLayout' >
+     <attribute name='logger' layout='${logger}' includeEmptyValue='true' />
+     <attribute name='level' layout='${uppercase:${level}}' includeEmptyValue='true' />
+     <element name='message' value='${message}' />
+     <element name='exception' value='${exception:format=message}' />
+     <element name='location'>
+         <attribute name='class-name' layout='${callsite:methodName=false}' includeEmptyValue='true' />
+     </element>
+</layout>
+
+**Xml Output**
+```xml
+<logevent logger="logger1" level="INFO">
+  <message>My log message</message>
+  <exception>My exception message</exception>
+  <location class-name="MyNamepsace.MyClass"></location>
+</logevent>
+```
+
 ### LogEventInfo Properties Default Output
 **XmlLayout**
 ```xml
