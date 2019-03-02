@@ -7,7 +7,7 @@ Added in NLog 4.6
       <layout xsi:type="XmlLayout" includeAllProperties="`Boolean`" elementName='logevent'>
               <attribute name="time" layout="${longdate}" />
               <attribute name="level" layout="${level:upperCase=true}"/>
-              <element elementName="message" elementValue="${message}" />
+              <element name="message" value="${message}" />
       </layout>
 </target>
 ```
@@ -34,9 +34,23 @@ This would write:
 
 * **MaxRecursionLimit** - How far should the XML serializer follow object references before backing off. Integer. Default `1` (`0` = No object reflection)
 
+### Elements
+For each `<element>`
+
+  * **Name** - Name of the element. Default 'item'
+  * **Value** -  Value inside the element [`Layout`](Data-types)
+
+### Attributes
+Renders an attribute
+
+  * **Name**  - Name of the attribute. Required.
+  * **Layout** - Layout that will be rendered as the attribute's value. [`Layout`](Data-types) Required.
+  * **Encode**  - Determines wether or not this attribute will be Xml encoded. [`Boolean`](Data-types)
+  * **IncludeEmptyValue** - - Whether an attribute with empty value should be included in the output [`Boolean`](Data-types)
+
 
 #### Context and properties rendering
-
+Options for rendering context values and (logevent) properties
 
 * **IncludeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. `Boolean`
 * **IncludeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. `Boolean`
@@ -47,20 +61,6 @@ This would write:
  
 * **PropertiesElementValueAttribute** - Attribute name to use when rendering property-value. When null (or empty) then value-attribute is not included and value is formatted as XML-element-value. Skips closing element tag when using attribute for value Will replace newlines in attribute-value with `&#13;&#10;` 
 * **PropertiesCollectionItemName** - Element name to use for rendering `IList`-collections items
-
-### `<element>` 
-For each `<element>`
-
-  * **ElementName** - Name of the element
-  * **ElementValue** -  Value inside the element [`Layout`](Data-types)
-
-### `<attribute>`
-Renders an attribute
-
-  * **Name**  - Name of the attribute. Required.
-  * **Layout** - Layout that will be rendered as the attribute's value. [`Layout`](Data-types) Required.
-  * **Encode**  - Determines wether or not this attribute will be Xml encoded. [`Boolean`](Data-types)
-  * **IncludeEmptyValue** - - Whether an attribute with empty value should be included in the output [`Boolean`](Data-types)
 
 ## Examples
 
