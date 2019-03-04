@@ -68,6 +68,7 @@ Options for rendering context values and (logevent) properties
 ### XML with attributes and elements
 
 **XmlLayout**
+```xml
 <layout type='XmlLayout' >
      <attribute name='logger' layout='${logger}' includeEmptyValue='true' />
      <attribute name='level' layout='${uppercase:${level}}' includeEmptyValue='true' />
@@ -77,13 +78,14 @@ Options for rendering context values and (logevent) properties
          <attribute name='class-name' layout='${callsite:methodName=false}' includeEmptyValue='true' />
      </element>
 </layout>
+```
 
 **Xml Output**
 ```xml
 <logevent logger="logger1" level="INFO">
   <message>My log message</message>
   <exception>My exception message</exception>
-  <location class-name="MyNamepsace.MyClass"></location>
+  <location class-name="MyNamespace.MyClass"></location>
 </logevent>
 ```
 
