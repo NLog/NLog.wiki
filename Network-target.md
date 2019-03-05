@@ -63,8 +63,9 @@ Possible values:
 * **maxConnections** - Maximum current connections. 0 = no maximum. `Integer` Default: `0`. Not used if _keepConnection_ is `true`. Introduced in NLog 4.2.1
 
 * **onConnectionOverflow** - Action that should be taken if the will be more connections than _maxConnections_ .
-  > Introduced in NLog 4.2.1. 
-Possible values:
+  > Introduced in NLog 4.2.1.
+
+  Possible values:
   * _AllowNewConnnection_ - Just allow it. (default)
   * _Block_ - Block until there's more room in the queue.
   * _DiscardMessage_ - Discard the connection item.
