@@ -4,7 +4,7 @@ Added in NLog 4.6
 
 ```xml
 <target name="xmlFile" xsi:type="File" fileName="${logFileNamePrefix}.xml" >
-      <layout xsi:type="XmlLayout" includeAllProperties="`Boolean`" elementName='logevent'>
+      <layout xsi:type="XmlLayout" includeAllProperties="false" elementName='logevent'>
               <attribute name="time" layout="${longdate}" />
               <attribute name="level" layout="${level:upperCase=true}"/>
               <element name="message" value="${message}" />
