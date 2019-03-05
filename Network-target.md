@@ -22,6 +22,7 @@ Supported in .NET, Silverlight, Compact Framework and Mono.
           keepConnection="Boolean"
           onConnectionOverflow="Enum"
           address="Layout"
+          keepAliveTimeSeconds="Integer"
           sslProtocols="Enum" 
 />
 </targets>
@@ -61,14 +62,19 @@ Possible values:
 
 * **maxConnections** - Maximum current connections. 0 = no maximum. `Integer` Default: `0`. Not used if _keepConnection_ is `true`. Introduced in NLog 4.2.1
 
-* **onConnectionOverflow** - Action that should be taken if the will be more connections than _maxConnections_ . Introduced in NLog 4.2.1. 
+* **onConnectionOverflow** - Action that should be taken if the will be more connections than _maxConnections_ .
+  > Introduced in NLog 4.2.1. 
 Possible values:
   * _AllowNewConnnection_ - Just allow it. (default)
   * _Block_ - Block until there's more room in the queue.
   * _DiscardMessage_ - Discard the connection item.
 
 * **maxQueueSize** - Maximum queue size. Only used for TCP (not http/https/udp). Will removes messages when if too many. 0 is no max. `Integer`. Default: 0
+
+* **KeepAliveTimeSeconds** - Idle time before first TCP keep-alive probe is sent. Faster detection of stale TCP connections. Currently only implemented for TCP. `Integer`. Default: 0 (Disabled)
+
 * **sslProtocols** - Get or set the SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
+  > Introduced in NLog 4.6
 
   Possible values (combination allowed, comma separated):
   * *Default* - 
