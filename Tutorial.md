@@ -193,7 +193,7 @@ catch (Exception ex)
 #### 4. Validate XML configuration from `NLog.config`
 NLog swallows by default all exceptions, so problems with logging will not cause the application to break. But for many application the logging is very critical, so if the initial NLog configuration fails, then it is fatal.
 
-Adding `throwConfigExceptions="true"` will make NLog complain, when something is wrong with the configuration:
+Adding `throwConfigExceptions="true"` will make NLog complain when something is wrong with the configuration:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -203,7 +203,7 @@ Adding `throwConfigExceptions="true"` will make NLog complain, when something is
 </nlog>
 ```
 
-There is also a setting called `throwExceptions="true"`, which should never be used in production as it can cause havoc for your application. It is intended for unit testing, and local troubleshooting. See also [Troubleshooting Configuration](Configuration-file#troubleshooting-logging)
+There is also a setting called `throwExceptions="true"`, which should never be used in production as it can cause havoc for your application. It is intended for unit testing and local troubleshooting. See also [Troubleshooting Configuration](Configuration-file#troubleshooting-logging)
 
 #### 5. Remember to Flush
 NLog will by default attempt to flush automatically at application shutdown. Microsoft Windows give .NET applications a limited amount of time to perform shutdown (usually 2 sec) before being terminated. If having a NLog configuration with NLog Targets that requires network-traffic (Http, Mail, Tcp), then it is a really good idea to perform a manual Flush/Shutdown independent on running on Linux/Windows.
