@@ -1,17 +1,19 @@
-Value from the App Settings configuration 
+Value from the App Settings configuration (app.config / web.config)
 
-From NLog 3.0+, in NLog.Extended
+> NLog 4.6 has this included in the core NLog.dll for NetFramework (Not NetCore)
+
+> NLog 3.0+ requires additional dependency on [NLog.Extended](https://www.nuget.org/packages/NLog.Extended/)
 
 ## Configuration Syntax
 ```
-${appsetting:name=String:default=String}
+${appsetting:item=String:default=String}
 ```
 
 ## Parameters
 
 ### Rendering Options
 
-* **name** - Key in the apps setting. Required.
+* **item** - Key in the apps setting. Required (NLog 4.5 and older used **name**)
 * **Default** - Default value if not present. Optional.
 
 ## Example
@@ -28,10 +30,10 @@ Example .config
 
 Example renderer: produces `MyApplication` is this case.
 ```
-${appsetting:name=MyKey:default=mydefault}
+${appsetting:item=MyKey:default=mydefault}
 ```
 
 Example#2 renderer: produces `mydefault` is this case.
 ```
-${appsetting:name=MyKey2:default=mydefault}
+${appsetting:item=MyKey2:default=mydefault}
 ```
