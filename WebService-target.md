@@ -59,8 +59,8 @@ Possible values:
   * XmlPost - XML POST - introduced in NLog 4.4 -  ContentType "application/xml"
   * HttpGet - Use HTTP GET Protocol.
   * HttpPost - Use HTTP POST Protocol.  ContentType "application/x-www-form-urlencoded"
-  * Soap11 - Use SOAP 1.1 Protocol. Http-Header SoapAction = Namespace + MethodName (**Headers** can override)
-  * Soap12 - Use SOAP 1.2 Protocol.
+  * Soap11 - Use SOAP 1.1 Protocol. Remember to configure **Namespace** + **MethodName**
+  * Soap12 - Use SOAP 1.2 Protocol. Remember to configure **Namespace** + **MethodName**
 
 * **Namespace** - Web service namespace.
 
