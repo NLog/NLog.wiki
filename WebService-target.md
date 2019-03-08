@@ -24,19 +24,20 @@ Supported in .NET, Silverlight, Compact Framework and Mono.
 ### General Options
 * **name** - Name of the target.
 
-### HttpRequest Parameter Options
-* **parameters** - The array of parameters to be passed in the Http request. Collection  
-Each collection item is represented by `<parameter />` element with the following attributes:  
+### HttpRequest Parameters Options
+`<parameter>` defines a single parameter to be passed in the Http Request:
   * **name** - Name of the parameter.
   * **layout** - Layout that should be use to calculate the value for the parameter. Layout Required.
-  * **type** - Type of the parameter. System.Type
+  * **parametertype** - Type of the parameter. System.Type
 
-### HttpRequest Header Options
-* **headers** - The array of Http-headers to be passed. Collection (Introduced with NLog 4.5)    
-Each collection item is represented by `<header />` element with the following attributes:  
+### HttpRequest Headers Options
+`<header>` defines a single Http-header to be included in Http Request:
+
   * **name** - Name of the header parameter.
   * **layout** - Layout that should be use to calculate the value for the parameter. Layout Required.
 
+  > NLog 4.6 allows override of Http-header `SoapAction` for Protocol `Soap11 `
+ 
 ### Web Service Options
 * **url** - Web service URL. System.Uri
 
@@ -52,18 +53,18 @@ Possible options:
 
 * **escapeDataNLogLegacy** - NLog will by default encode parameters as UTF8 and escape special characters according to Rfc2396. To escape data according to the old non-standard NLog style, set this option to 'true' (Available from NLog 4.4)
 
-* **protocol** - Protocol to be used when calling web service. Default: Soap11  
+* **Protocol** - Protocol to be used when calling web service. Default: Soap11  
 Possible values:  
   * JsonPost - JSON POST  - introduced in NLog 4.4 - ContentType "application/json"
   * XmlPost - XML POST - introduced in NLog 4.4 -  ContentType "application/xml"
   * HttpGet - Use HTTP GET Protocol.
   * HttpPost - Use HTTP POST Protocol.  ContentType "application/x-www-form-urlencoded"
-  * Soap11 - Use SOAP 1.1 Protocol.
+  * Soap11 - Use SOAP 1.1 Protocol. Http-Header SoapAction = Namespace + MethodName (**Headers** can override)
   * Soap12 - Use SOAP 1.2 Protocol.
 
-* **namespace** - Web service namespace.
+* **Namespace** - Web service namespace.
 
-* **methodName** - Web service method name.
+* **MethodName** - Web service method name.
 
 * **PreAuthenticate** - Indicates whether to pre-authenticate the HttpWebRequest (Requires 'Authorization' in **Headers** parameters)
 
