@@ -45,7 +45,7 @@ This would write:
 * **PropertiesCollectionItemName** - Element name to use for rendering `IList`-collections items
 
 ### Elements
-`<element>` defines child Xml-Element-Node
+`<element>` defines child Xml-Element-Node:
 
   * **Name** - Name of the element. Default 'item'
   * **Value** -  Value inside the element [`Layout`](Data-types)
@@ -53,7 +53,7 @@ This would write:
 > Configuration parameters for **Root** also be used for each `<element>`-node.
 
 ### Attributes
-Renders an attribute
+`<attribute>` defines Xml-Attribute-Node:
 
   * **Name**  - Name of the attribute. Required.
   * **Layout** - Layout that will be rendered as the attribute's value. [`Layout`](Data-types) Required.
