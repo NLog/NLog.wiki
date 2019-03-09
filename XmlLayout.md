@@ -45,15 +45,15 @@ This would write:
 * **PropertiesCollectionItemName** - Element name to use for rendering `IList`-collections items
 
 ### Elements
-`<element>` defines child Xml-Element-Node:
+`<element>` defines childs elements to render:
 
   * **Name** - Name of the element. Default 'item'
   * **Value** -  Value inside the element [`Layout`](Data-types)
 
-> Configuration parameters for **Root** also be used for each `<element>`-node.
+> Configuration parameters for **Root** also be used for each `<element>`-element.
 
 ### Attributes
-`<attribute>` defines Xml-Attribute-Node:
+`<attribute>` defines the attributes to render:
 
   * **Name**  - Name of the attribute. Required.
   * **Layout** - Layout that will be rendered as the attribute's value. [`Layout`](Data-types) Required.
@@ -99,7 +99,7 @@ This would write:
 </logevent>
 ```
 
-### LogEventInfo Properties with node-name override
+### LogEventInfo Properties with element-name override
 **XmlLayout**
 ```xml
 <layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementName="myparm">
@@ -112,7 +112,7 @@ This would write:
 </logevent>
 ```
 
-### LogEventInfo Properties with node-name as property-name
+### LogEventInfo Properties with element-name as property-name
 **XmlLayout**
 ```xml
 <layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementKeyAttribute="" propertiesElementName="{0}">
@@ -164,7 +164,7 @@ This would write:
 </logevent>
 ```
 
-### LogEventInfo Properties List-object with node-name override
+### LogEventInfo Properties List-object with element-name override
 **XmlLayout**
 ```xml
 <layout xsi:type="XmlLayout" includeAllProperties="true" propertiesCollectionItemName="element">
