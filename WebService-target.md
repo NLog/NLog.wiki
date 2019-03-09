@@ -62,9 +62,9 @@ Possible values:
   * Soap11 - Use SOAP 1.1 Protocol. Remember to configure **Namespace** + **MethodName**
   * Soap12 - Use SOAP 1.2 Protocol. Remember to configure **Namespace** + **MethodName**
 
-* **Namespace** - Web service namespace.
+* **Namespace** - Web service namespace for soap:Envelope (Soap11 + Soap12)
 
-* **MethodName** - Web service method name.
+* **MethodName** - Web service method name for soap:Envelope (Soap11 + Soap12)
 
 * **PreAuthenticate** - Indicates whether to pre-authenticate the HttpWebRequest (Requires 'Authorization' in **Headers** parameters)
 
