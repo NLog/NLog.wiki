@@ -32,6 +32,13 @@ Read more about using the [[Configuration File]].
 * **header** - Header. [Layout](Layout)  
 * **footer** - Footer. [Layout](Layout)
 
+### Output Options
+* **errorStream** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data types) Default: False
+
+* **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. Boolean Default: `false` (introduced in 4.3.10 with default: `true`. Since NLog 4.4 default `false`)
+
+* **enableAnsiOutput** - Enables output using ANSI Color Codes. Needed for e.g. Visual Studio Code. Introduced in NLog 4.6
+
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
@@ -144,14 +151,6 @@ Each collection item is represented by \<highlight-word /> element with the foll
   * **text** - Text to be matched. You must specify either text or regex.  
   * **wholeWords** - Indicates whether to match whole words only. [Boolean](Data types) Default: `false`  
   * **compileRegex** - Introduced in NLog 4.3. Compiles the Regex. If `false`, the regex cache is used. Setting this to `true` can improve performance, but costs memory. Default: `false` 
-
-### Output Options
-* **errorStream** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data types) Default: False
-
-* **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. Boolean Default: `false` (introduced in 4.3.10 with default: `true`. Since NLog 4.4 default `false`)
-
-* **enableAnsiOutput** - Enables output using ANSI Color Codes. Needed for e.g. Visual Studio Code. Introduced in NLog 4.6
-
 
 ### Programmatic example
 
