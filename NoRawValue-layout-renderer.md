@@ -1,3 +1,5 @@
+Introduced in NLog 4.6
+
 Prevents the output of another layout renderer to be treated as raw value.
 
 Some NLog targets are able to extract the raw value directly from the layout renderer without first rendering as string.
