@@ -6,7 +6,7 @@ Supported in .NET and Mono
 
 ## Configuration Syntax
 ```
-${aspnet-item:variable=String;evaluateAsNestedProperties:boolean}
+${aspnet-item:variable=String:evaluateAsNestedProperties=boolean}
 ```
 
 ## Parameters
