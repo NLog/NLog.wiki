@@ -93,7 +93,6 @@ Each collection item is represented by \<parameter /> element with the following
   or a value of DBType like prefixed with the property name, e.g. "SqlDbType.NChar" will set the property "SqlDbType" on "NChar".
   Another example: `"NpgsqlDbType.Json"` with NpgsqlParameter. 
    Introduced in NLog 4.6
-  * _useRawValue_ - nullable boolean. Use the rawValue (from the IRawValue interface) for the value. `null` means yes for non-string-type, this is the default. Introduced in NLog 4.6
   * _format_ - format for parsing the value when not using the rawValue, of if the rawValue conversion to has been failed. Introduced in NLog 4.6
   * _culture_ - culture for parsing the value, analogous as "format". Introduced in NLog 4.6
 
@@ -148,7 +147,7 @@ Each collection item is represented by \<parameter /> element with the following
 The DbType works as follows
 - NLog tries first if the Layout Renderer support IRawValue to get the non-string type. Then it will use the `IPropertyTypeConverter ` for converting to the desired dbType.
 - If that fails, NLog will render the layout render to string and then parse it (with usage of the optional format option).   Then it will also use the `IPropertyTypeConverter ` for converting to the desired dbType.
-
+- [[NoRawValue layout renderer]] could be use for forcing to use the string value.
 
 ## Example Configurations
 
