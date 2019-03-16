@@ -11,7 +11,7 @@ ${pad:padCharacter=Char:padding=Integer:fixedLength=Boolean
 or by using ambient property to modify output of other layout renderer:
 
 ```
-${other:padCharacter=Char}
+${other:padding=5}
 ```
 
 ## Parameters
