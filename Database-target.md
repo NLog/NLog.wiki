@@ -25,7 +25,10 @@ Supported in .NET, Compact Framework and Mono
     <uninstall-command commandType="Enum" connectionString="Layout" ignoreFailures="Boolean"
                    text="Layout"/><!-- repeated -->
     <parameter name="String" layout="Layout"
-         precision="Byte" scale="Byte" size="Integer" dbType="DbType" format="string" parameterType="Type" /><!-- repeated -->
+         precision="Byte" scale="Byte" size="Integer"
+         dbType="DbType" format="string" 
+         parameterType="Type" />
+             <!-- repeated -->
   </target>
 </targets>
 ```
