@@ -20,15 +20,22 @@ Supported in .NET, Compact Framework and Mono
           commandType="Enum"
           commandText="Layout"
           installConnectionString="Layout">
-    <install-command commandType="Enum" connectionString="Layout" ignoreFailures="Boolean"
-                 text="Layout"/><!-- repeated -->
-    <uninstall-command commandType="Enum" connectionString="Layout" ignoreFailures="Boolean"
-                   text="Layout"/><!-- repeated -->
-    <parameter name="String" layout="Layout"
-         precision="Byte" scale="Byte" size="Integer"
-         dbType="DbType" format="string" 
-         parameterType="Type" />
-             <!-- repeated -->
+    <install-command commandType="Enum" 
+                     connectionString="Layout" 
+                     ignoreFailures="Boolean"
+                     text="Layout"/><!-- repeated -->
+    <uninstall-command commandType="Enum" 
+                       connectionString="Layout" 
+                       ignoreFailures="Boolean"
+                       text="Layout"/><!-- repeated -->
+    <parameter name="String" 
+              layout="Layout"
+              precision="Byte" 
+              scale="Byte" 
+              size="Integer"
+              dbType="DbType" 
+              format="string" 
+              parameterType="Type" /> <!-- repeated -->
   </target>
 </targets>
 ```
