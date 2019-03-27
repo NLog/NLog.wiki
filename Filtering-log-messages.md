@@ -31,6 +31,41 @@ By not specifying `writeTo=` then it act like a blackhole with almost no overhea
 
 Compared to the `<filters>` this is more efficient and could be easier to write. 
 
+
+## Example in C#
+
+```xml
+<logger name="*" writeTo="file">
+  <filters defaultAction='Log'>
+    <when condition="length('${message}') > 100" action="Ignore" />
+  </filters>
+</logger> 
+```
+
+could be written in C# like this: 
+
+
+```C#
+var config = LogManager.Configuration;
+
+// some target
+var fileTarget = new FileTarget();
+
+// set-up rule with filter
+var loggingRule = new LoggingRule("*", fileTarget);
+loggingRule.DefaultFilterResult = FilterResult.Log;
+loggingRule.Filters.Add(new ConditionBasedFilter()
+{
+    Condition = "length('${message}') > 100",
+    Action = FilterResult.Ignore
+});
+
+config.LoggingRules.Add(loggingRule);
+
+// apply config
+LogManager.Configuration = config;
+```
+
 ### Deprecated filters
 
 These filters are deprecated. They have been replace by the `<when>` filter, which exposes uses modifiable conditions for filtering log events.
