@@ -49,6 +49,7 @@ This would write:
 
   * **Name** - Name of the element. Default 'item'
   * **Value** -  Value inside the element [`Layout`](Data-types)
+  * **Encode** - Xml Encode the value [`Boolean`](Data-types) Default: `True`
 
 > Configuration parameters for **Root** also be used for each `<element>`-element.
 
@@ -57,7 +58,7 @@ This would write:
 
   * **Name**  - Name of the attribute. Required.
   * **Layout** - Layout that will be rendered as the attribute's value. [`Layout`](Data-types) Required.
-  * **Encode**  - Determines wether or not this attribute will be Xml encoded. [`Boolean`](Data-types)
+  * **Encode**  - Xml Encode the attribute value. [`Boolean`](Data-types) Default: `True`
   * **IncludeEmptyValue** - - Whether an attribute with empty value should be included in the output [`Boolean`](Data-types)
 
 ## Examples
