@@ -51,7 +51,7 @@ This would write:
   * **Value** -  Value inside the element [`Layout`](Data-types)
   * **Encode** - Xml Encode the value [`Boolean`](Data-types) Default: `True`
 
-> Configuration parameters for **Root** also be used for each `<element>`-element.
+> Configuration parameters for **Root** can also be used for each `<element>`-element.
 
 ### Attributes
 `<attribute>` defines the attributes to render:
