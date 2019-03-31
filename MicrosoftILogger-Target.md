@@ -2,7 +2,7 @@ Forwards messages to Microsoft Extensions Logging (MEL) ILogger-interface.
 
 > Introduced with NLog.Extensions.Logging ver. 1.5.0
 
-Target can be used in Azure functions for capturing output from components using NLog Loggers.
+Target can be used in Azure functions for capturing output from existing components that already uses NLog Loggers.
 
 Target can also be used for transforming standard log-messages into Json-output.
 
