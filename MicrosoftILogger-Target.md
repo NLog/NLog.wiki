@@ -4,6 +4,14 @@ Target can be used in Azure functions for capturing output from components using
 
 Target can also be used for transforming standard log-messages into Json-output.
 
+## Configuration Parameters
+* **EventId** - Layout for rendering ILogger EventId [`Layout`](Data-types)
+* **EventName** - Layout for rendering ILogger EventName [`Layout`](Data-types)
+* **includeMdlc** - Include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. Boolean
+* **ContextProperties** - Collection of additional context properties
+  * **Name** - Name of context property
+  * **Layout** - Value for the context property [`Layout`](Data-types)
+
 ### Example
 ```c#
 var loggerTarget = new NLog.Extensions.Logging.MicrosoftILoggerTarget(azureILogger);
