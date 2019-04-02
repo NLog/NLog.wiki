@@ -31,5 +31,5 @@ Alternative override the `CreateInstance`-method as first thing (Before creating
 Then one can "just" perform a reload of the NLog config, after the dependency injection provider has been fully loaded and performed final override of `CreateInstance`. This will make NLog recreate all configuration items once again, and now with a working dependency injection provider that calls the specialized constructor with correct parameters.
 
 ```c#
-NLog.LogManager.Configuration.Reload();
+NLog.LogManager.Configuration = NLog.LogManager.Configuration.Reload();
 ```
