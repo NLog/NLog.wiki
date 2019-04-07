@@ -4,11 +4,9 @@
   * [Getting started .NET Core](https://github.com/NLog/NLog.web/wiki)
   * [How to use structured logging](How-to-use-structured-logging)
 * [Examples](Examples)
-
 * [Troubleshooting](Logging-troubleshooting)
   * [Internal log](Internal-logging)
 * [FAQ](faq)
-* [Platform support](platform-support)
 
 ## Configuration
 
