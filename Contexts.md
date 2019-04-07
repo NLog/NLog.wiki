@@ -22,11 +22,16 @@ At last there are the NestedDiagnosticsContext (NDC) and NestedDiagnosticsLogica
 
 ## Examples
 ```c#
-GlobalDiagnosticsContext.Set("myDataBase","someValue"); // global, render with ${gdc:myDataBase}
-MappedDiagnosticsContext.Set("myProperty","someValue"); // this thread, render with ${mdc:myProperty}
-MappedDiagnosticsLogicalContext.Set("myProperty", "someValue");  // this thread including async, render with ${mdlc:myProperty}
+ // global, render with ${gdc:myDataBase}
+GlobalDiagnosticsContext.Set("myDataBase","someValue");
 
-// NDLC
+// current thread, render with ${mdc:myProperty}
+MappedDiagnosticsContext.Set("myProperty","someValue"); 
+
+// current thread including async, render with ${mdlc:myProperty}
+MappedDiagnosticsLogicalContext.Set("myProperty", "someValue");
+
+// scoped with NDLC
 using (NLog.NestedDiagnosticsLogicalContext.Push("Outer Scope"))
 {
    Logger.Info("Hello Outer");
@@ -35,9 +40,6 @@ using (NLog.NestedDiagnosticsLogicalContext.Push("Outer Scope"))
 
 // structured logging with message templates
 _logger.LogDebug("Logon from {userid}", request.UserId); // render with ${event-properties:item=userid}
-
-
-
 ```
 
 ### .NET Core logging
