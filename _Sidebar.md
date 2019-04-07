@@ -3,7 +3,6 @@
 * [Getting started](Tutorial)
   * [Getting started .NET Core](https://github.com/NLog/NLog.web/wiki)
   * [How to use structured logging](How-to-use-structured-logging)
-* [Examples](Examples)
 * [Troubleshooting](Logging-troubleshooting)
   * [Internal log](Internal-logging)
 * [FAQ](faq)
@@ -28,6 +27,7 @@
 * [Installing targets](Installing-targets)
 * [Visual Studio support](Visual-Studio-support)
 * [Who is using NLog](Who-Is-Using-NLog) 
+* [Advanced Examples](Examples)
 
 ## Extending NLog
 * [Write custom extensions](Extending-NLog)
