@@ -7,7 +7,7 @@ With those classes you could set or unset values at that scope.
 On log event level it's advised to use [Structured logging](How-to-use-structured-logging).
 Another option is use the `Properties` dictionary on the `LogEventInfo`.
 
-At last there are the NestedDiagnosticsContext (NDC) and NestedDiagnosticsLogicalContext (NDLC), use them for scoped context.
+At last there are the `NestedDiagnosticsContext` (NDC) and `NestedDiagnosticsLogicalContext` (NDLC), use them for scoped context.
 
 
 
@@ -39,7 +39,8 @@ using (NLog.NestedDiagnosticsLogicalContext.Push("Outer Scope"))
 }
 
 // structured logging with message templates
-_logger.LogDebug("Logon from {userid}", request.UserId); // render with ${event-properties:item=userid}
+// render with ${event-properties:item=userid}
+_logger.LogDebug("Logon from {userid}", request.UserId); 
 ```
 
 ### .NET Core logging
