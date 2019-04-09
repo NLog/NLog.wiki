@@ -1,6 +1,7 @@
 Besides the information included with the log message, then one can provide extra context information with the LogEvent.
 
-- `${logger}` - Name of the logger-object
+- [${logger}](https://github.com/NLog/NLog/wiki/Logger-Layout-Renderer) - Name of the logger-object.
+- [${level}](https://github.com/NLog/NLog/wiki/Level-Layout-Renderer) - LogEvent Level of importance.
 - [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) - LogEvent Properties - Can be extracted from the log-message and parameters.
 - [${mdlc}](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) - `MappedDiagnosticsLogicalContext` - Provide context properties for the current thread with async Task-support
   > Replaces `${mdc}`
