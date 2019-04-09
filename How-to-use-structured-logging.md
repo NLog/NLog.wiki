@@ -122,7 +122,7 @@ For the JSON layout you could also use: `includeAllProperties`:
 In code you could use `LogEventInfo.MessageTemplateParameters`
 
 # NLog Layout Support
-The [Json Layout](JsonLayout) and [Log4JXml Layout](Log4JXmlEventLayout) already has builtin support for [event-properties](EventProperties-Layout-Renderer), and automatically supports structured logging. Just configure the setting `includeAllProperties="true"`
+The [Json Layout](JsonLayout), [Xml Layout](XmlLayout) and [Log4JXml Layout](Log4JXmlEventLayout) already has builtin support for [event-properties](EventProperties-Layout-Renderer), and automatically supports structured logging. Just configure the setting `includeAllProperties="true"`
 
 NLog 4.5 adds support for rendering the raw message-template, instead of just the formatted message:
 * [$(message:raw=true)](Message-Layout-Renderer)
