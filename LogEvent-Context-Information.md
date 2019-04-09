@@ -9,7 +9,7 @@ Besides the information included with the log message, then one can provide extr
   > Replaces `${ndc}`
 
 ### LogEvent Properties
-See [Structured logging](How-to-use-structured-logging) for how to use the log-message to inject additional properties:
+See [Structured logging](How-to-use-structured-logging) for more details of using the log-message to inject additional properties:
 
 ```c#
 logger.Info("Say hello to {myProperty}", "myValue");
