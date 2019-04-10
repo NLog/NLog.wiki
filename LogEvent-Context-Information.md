@@ -1,11 +1,12 @@
 Besides the information included with the log message, then one can provide extra context information with the LogEvent.
 
-- [${logger}](https://github.com/NLog/NLog/wiki/Logger-Layout-Renderer) - Name of the Logger-object used for writing LogEvent.
-- [${level}](https://github.com/NLog/NLog/wiki/Level-Layout-Renderer) - LogEvent Level of importance.
-- [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) - LogEvent Properties - Can be extracted from the log-message and parameters.
-- [${mdlc}](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) - `MappedDiagnosticsLogicalContext` - Provide context properties for the current thread with async Task-support
+- [${logger}](Logger-Layout-Renderer) - Name of the Logger-object used for writing LogEvent.
+- [${level}](Level-Layout-Renderer) - LogEvent Level of importance.
+- [${exception}](Exception-layout-renderer) - Exception object included with the LogEvent.
+- [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - Can be extracted from the log-message and parameters.
+- [${mdlc}](MDLC-Layout-Renderer) - `MappedDiagnosticsLogicalContext` - Provide context properties for the current thread with async Task-support
   > Replaces `${mdc}`
-- [${ndlc}](https://github.com/NLog/NLog/wiki/NDLC-Layout-Renderer) - `NestedDiagnosticsLogicalContext` - Provide scope detail for the current thread with async Task-support 
+- [${ndlc}](NDLC-Layout-Renderer) - `NestedDiagnosticsLogicalContext` - Provide scope detail for the current thread with async Task-support 
   > Replaces `${ndc}`
 
 ### LogEvent Properties
@@ -23,7 +24,7 @@ logEvent.Properties["myProperty"] = "myValue";
 logger.Log(logEvent);
 ```
 
-LogEvent Properties ca be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](https://github.com/NLog/NLog/wiki/All-Event-Properties-Layout-Renderer) or [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) with `IncludeAllProperties=true`.
+LogEvent Properties ca be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](All-Event-Properties-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeAllProperties=true`.
 
 ### MappedDiagnosticsLogicalContext
 Provide thread context property with the LogEvent:
@@ -33,7 +34,7 @@ using (NLog.MappedDiagnosticsLogicalContext.SetScoped("myProperty", Guid.NewGuid
    logger.Info("myLogEvent");
 }
 ```
-Thread Context Properties can be rendered with `${mdlc:item=myProperty}` or [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) with `IncludeMdlc=true`.
+Thread Context Properties can be rendered with `${mdlc:item=myProperty}` or [JsonLayout](JsonLayout) with `IncludeMdlc=true`.
 
 ### NestedDiagnosticsLogicalContext
 Provide thread scope with the LogEvent:
@@ -48,11 +49,11 @@ Thread Scope names can be rendered with `${ndlc}`.
 ### LayoutRenderers
 NLog has a huge arsenal of LayoutRenderers that makes it easy to capture additional context information:
 
-- [${gdc}](https://github.com/NLog/NLog/wiki/Gdc-layout-renderer) - `GlobalDiagnosticsContext` for global application properties.
-- [${threadid}](https://github.com/NLog/NLog/wiki/ThreadId-Layout-Renderer) - ThreadId of the logging thread.
-- [${ActivityId}](https://github.com/NLog/NLog/wiki/Trace-Activity-Id-Layout-Renderer) - CorrelationId
-- [${processId}](https://github.com/NLog/NLog/wiki/ProcessId-Layout-Renderer) - ProcessId of the application.
-- [${machinename}](https://github.com/NLog/NLog/wiki/Machinename-Layout-Renderer) - MachineName of the application.
+- [${gdc}](Gdc-layout-renderer) - `GlobalDiagnosticsContext` for global application properties.
+- [${threadid}](ThreadId-Layout-Renderer) - ThreadId of the logging thread.
+- [${ActivityId}](Trace-Activity-Id-Layout-Renderer) - CorrelationId
+- [${processId}](ProcessId-Layout-Renderer) - ProcessId of the application.
+- [${machinename}](Machinename-Layout-Renderer) - MachineName of the application.
 - [More LayoutRenderers](https://nlog-project.org/config/?tab=layout-renderers)
 
 ### .NET Core logging
