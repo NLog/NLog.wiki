@@ -4,7 +4,6 @@ Mapped Diagnostic Logical Context is the async version of the [Mapped Diagnostic
 
 See also [[LogEvent Context Information]].
 
-Supported in .NET 4.0 and 4.5.
 
 - As of NLog 4.1 in the NLog package.
 - As of NLog 4.1.1, the Mapped Diagnostics Context supports any `Object` type, not just `String`.
