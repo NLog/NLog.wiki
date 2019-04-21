@@ -1,6 +1,6 @@
 Writes log messages to the database using an ADO.NET provider. The database operation is always executed outside of a transaction.
 
-Supported in .NET, Compact Framework and Mono
+> Platforms Supported: **Limited** (Not available for Silverlight + Xamarin Android + Xamarin iOS)
 
 .NET Core users: add the nuget-package System.Data.SqlClient for SQL server etc.
 
