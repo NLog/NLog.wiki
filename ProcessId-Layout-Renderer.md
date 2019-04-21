@@ -1,6 +1,6 @@
 The identifier of the current process. 
 
-Supported in .NET, Compact Framework and Mono
+> Platforms Supported: **Limited** (Not supported on Silverlight + Xamarin iOS + NetStandard1.3)
 
 ## Configuration Syntax
 ```
