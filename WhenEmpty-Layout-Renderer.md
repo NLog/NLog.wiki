@@ -1,6 +1,6 @@
 Outputs alternative layout when the inner layout produces empty result. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
