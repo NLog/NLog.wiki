@@ -1,6 +1,6 @@
 The short date in a sortable format yyyy-MM-dd. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```
