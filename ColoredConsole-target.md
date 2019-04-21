@@ -1,6 +1,7 @@
 Writes log messages to the console with customizable coloring. 
 
-Supported in .NET and Mono
+> Platforms Supported: **All** (Except Silverlight + NetStandard1.3)
+
 ## Configuration Syntax
 ```xml
 <targets>
