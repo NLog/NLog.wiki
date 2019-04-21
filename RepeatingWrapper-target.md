@@ -1,6 +1,6 @@
 Repeats each log event the specified number of times. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
