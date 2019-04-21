@@ -1,8 +1,8 @@
 Replaces a new lines in the output of another layout with a string.
 
-Added in NLog 4.1
+> Platforms Supported: **All** 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Introduced in NLog 4.1
 
 # Configuration Syntax
 `${replace-newlines:replacement=String}`
