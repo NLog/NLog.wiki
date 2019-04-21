@@ -1,8 +1,8 @@
 The log sequence id.
 
-Introduced in NLog v4.5.
+> Platforms Supported: **All** 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Introduced in NLog v4.5.
 
 ## Configuration syntax
 ```
