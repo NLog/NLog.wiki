@@ -1,6 +1,6 @@
 Encodes the result of another layout output for use with URLs. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```
