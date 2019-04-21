@@ -1,6 +1,6 @@
 Replaces a string in the output of another layout with another string. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```
