@@ -1,5 +1,7 @@
 The default layout is a (plain) text layout.
 
+> Platforms Supported: **All**
+
 The default has four layout renderers and is separated by a `|`
 
 Default:
