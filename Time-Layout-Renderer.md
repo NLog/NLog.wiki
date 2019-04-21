@@ -1,6 +1,6 @@
 The time in a 24-hour, sortable format HH:mm:ss.mmmm. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```
