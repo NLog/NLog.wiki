@@ -1,6 +1,6 @@
 The current application domain's base directory. 
 
-Supported in .NET, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
