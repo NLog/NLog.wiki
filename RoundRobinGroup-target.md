@@ -1,6 +1,6 @@
 Distributes log events to targets in a round-robin fashion. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
