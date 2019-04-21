@@ -1,6 +1,6 @@
 Filters log entries based on a condition. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
