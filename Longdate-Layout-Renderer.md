@@ -1,6 +1,6 @@
 The date and time in a long, sortable format `yyyy-MM-dd HH:mm:ss.ffff`. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```xml
