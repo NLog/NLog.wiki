@@ -1,6 +1,8 @@
 Substring the result
 
-Introduced in NLog 4.6
+> Platforms Supported: **All** 
+
+> Introduced in NLog 4.6
 
 Related:
 
