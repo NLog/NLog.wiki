@@ -1,8 +1,8 @@
 Log event properties data. 
 
-This has the same implementation as `${event-context}`, but the latter is deprecated. 
+This has the same implementation as `${event-context}`, but the latter is deprecated.
 
-Supported in .NET, Silverlight, Compact Framework and Mono
+> Platforms Supported: **All**
 
 To log all properties, use [`${all-event-properties}`](All-Event-Properties-Layout-Renderer).
 
