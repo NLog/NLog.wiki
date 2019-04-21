@@ -1,6 +1,6 @@
 Calls the specified static method on each log message and passes contextual parameters to it. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
