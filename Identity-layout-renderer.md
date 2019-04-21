@@ -1,6 +1,6 @@
 Thread identity information (name and authentication information). 
 
-Supported in .NET and Mono.
+> Platforms Supported: **Limited** (Not supported on Silverlight or NetStandard1.3+1.5)
 
 ## Configuration Syntax
 ```
