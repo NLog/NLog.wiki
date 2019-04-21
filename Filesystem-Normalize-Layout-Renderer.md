@@ -1,6 +1,6 @@
 Filters characters not allowed in the file names by replacing them with safe character. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
