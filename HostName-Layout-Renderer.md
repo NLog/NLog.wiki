@@ -1,8 +1,8 @@
 The computer [DNS HostName](https://docs.microsoft.com/dotnet/api/system.net.dns.gethostname#System_Net_Dns_GetHostName) that the process is running on. 
 
-> Introduced with NLog 4.6
+> Platforms Supported: **Limited** (Not supported on Silverlight)
 
-Supported in .NET and Mono.
+> Introduced with NLog 4.6
 
 ## Configuration Syntax
 ```
