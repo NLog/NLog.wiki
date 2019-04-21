@@ -1,8 +1,8 @@
 The current working directory of the application.
 
-Introduced in NLog v4.5.
+> Platforms Supported: **All**
 
-Supported in .NET and Mono.
+> Introduced in NLog v4.5.
 
 # Configuration Syntax
 
