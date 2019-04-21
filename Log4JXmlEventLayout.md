@@ -1,6 +1,6 @@
 A specialized layout that renders Log4j-compatible XML events. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
