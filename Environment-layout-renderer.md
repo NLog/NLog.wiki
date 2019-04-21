@@ -1,6 +1,6 @@
 The environment variable like Path, TMP, PROCESSOR_ARCHITECTURE etc.
 
-Supported in .NET and Mono
+> Platforms Supported: **Limited** (Not supported on Silverlight)
 
 ## Configuration Syntax
 ```
