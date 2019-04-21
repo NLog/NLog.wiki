@@ -1,6 +1,6 @@
 Filters buffered log entries based on a set of conditions that are evaluated on a group of events. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
