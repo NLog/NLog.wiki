@@ -1,6 +1,6 @@
 System special folder path (includes My Documents, My Music, Program Files, Desktop, and more). 
 
-Supported in .NET, Silverlight and Mono.
+> Platforms Supported: **Limited** (Not supported on NetStandard1.3+1.5)
 
 ## Configuration Syntax
 ```
