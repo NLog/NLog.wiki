@@ -1,6 +1,8 @@
 Left part of a text. 
 
-Introduced in NLog 4.6
+> Platforms Supported: **All** 
+
+> Introduced in NLog 4.6
    
 Related:
 
