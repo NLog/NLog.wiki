@@ -1,6 +1,6 @@
 Use the Mapped Diagnostic Logical Context when you have information that you want available to every logger executing on the current logical context (Similar to "Thread Context Map" in Log4j)
 
-> Platforms Supported: **All** (Except Silverlight)
+> Platforms Supported: **Limited** (Not supported on Silverlight). 
 
 > Introduced with NLog 4.1 (NLog 4.1.1 add support for any `Object` type, not just `String`)
 
