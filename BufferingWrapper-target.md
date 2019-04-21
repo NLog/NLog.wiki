@@ -1,6 +1,6 @@
 A target that buffers log events and sends them in batches to the wrapped target. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
