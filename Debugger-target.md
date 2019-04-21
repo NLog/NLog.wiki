@@ -1,6 +1,6 @@
 Writes log messages to the attached managed debugger. See also [System.Diagnostics.Debugger.Log](https://msdn.microsoft.com/en-us/library/system.diagnostics.debugger.log.aspx)
 
-Supported in .NET, Silverlight and Mono
+> Platforms Supported: **Limited** (Not available for NetStandard1.3 + NetStandard1.5)
 
 ## Configuration Syntax
 ```xml
