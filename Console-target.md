@@ -1,6 +1,6 @@
 Writes log messages to the console. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono
+> Platforms Supported: **Limited** (Not available for Silverlight + NetStandard1.3)
 
 ## Configuration Syntax
 ```xml
