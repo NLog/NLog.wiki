@@ -1,6 +1,6 @@
 The performance counter.
    
-Supported in .NET and Mono.
+> Platforms Supported: **Limited** (Not supported on Silverlight + Xamarin Android/iOS + NetCore)
 
 ## Configuration Syntax
 ```
