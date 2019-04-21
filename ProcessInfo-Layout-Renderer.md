@@ -1,6 +1,6 @@
 The information about the running process. 
 
-Supported in .NET
+> Platforms Supported: **Limited** (Not supported on Silverlight + NetStandard1.3)
 
 ## Configuration Syntax
 ```
