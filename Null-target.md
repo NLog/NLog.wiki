@@ -1,6 +1,6 @@
 Discards log messages. Used mainly for debugging and benchmarking. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
