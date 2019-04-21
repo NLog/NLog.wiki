@@ -1,6 +1,6 @@
 The directory where NLog.dll is located. 
 
-Supported in .NET, Compact Framework and Mono.
+> Platforms Supported: **Limited** (Not supported on Silverlight + NetStandard1.3)
 
 ## Configuration Syntax
 ```
