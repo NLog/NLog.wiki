@@ -2,7 +2,7 @@ Writes log messages to one or more files.
 
 Since NLog 4.3 the `${basedir}` isn't needed anymore for relative paths.
 
-> Platforms Supported: **All** (Except Silverlight)
+> Platforms Supported: **All**
 
 Note for UWP: set concurrentWrites=false. This is a known issue and we are trying to fix this in NLog 4.6
 
