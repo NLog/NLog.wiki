@@ -1,6 +1,6 @@
 The NetBIOS Machine name that the process is running on. 
 
-Supported in .NET and Mono.
+> Platforms Supported: **Limited** (Not supported on Silverlight)
 
 ## Configuration Syntax
 ```
