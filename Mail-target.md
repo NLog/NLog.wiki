@@ -2,7 +2,7 @@ Sends log messages by email using SMTP protocol.
 
 Combines well with [FallbackGroup Target](https://github.com/NLog/NLog/wiki/FallbackGroup-target) in order to create a fallback with multiple SMTP Hosts, example see [here](https://github.com/NLog/NLog/wiki/Mail-target#mail-target-wrapped-by-fallbackgroup-target).
 
-> Platforms Supported: **Limited** (Not available for Silverlight) NetStandard1.3 + NetStandard1.5 must use [MailKit](https://www.nuget.org/packages/NLog.MailKit)
+> Platforms Supported: **Limited** (Not available for Silverlight. NetStandard1.3+1.5 must use [MailKit](https://www.nuget.org/packages/NLog.MailKit)
 
 
 ### MailKit
