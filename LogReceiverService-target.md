@@ -1,6 +1,6 @@
 Sends log messages to a NLog Receiver Service (using WCF or Web Services).
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **Limited** (Not supported for Silverlight + Xamarin Android/iOS). NetStandard must install [NLog.Wcf](https://www.nuget.org/packages/NLog.Wcf/))
 
 ## Configuration Syntax
 ```xml
