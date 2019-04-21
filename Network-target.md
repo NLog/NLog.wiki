@@ -1,9 +1,8 @@
-Sends log messages over the network.
-   
+Sends log messages over the network using TCP / UDP / TSL / HTTP / HTTPS
 
-For SOAP-based webservice support over HTTP use [WebService target](https://github.com/NLog/NLog/wiki/WebService-target).
+> Platforms Supported: **All**
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+For SOAP-based webservice support over HTTP and HTTPS use [WebService target](https://github.com/NLog/NLog/wiki/WebService-target).
 
 ## Configuration Syntax
 ```xml
