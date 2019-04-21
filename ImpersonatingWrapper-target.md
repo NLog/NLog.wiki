@@ -1,6 +1,6 @@
 Impersonates another user for the duration of the write. 
 
-Supported in .NET and Mono
+> Platforms Supported: **Limited** (Not available on Silverlight + Xamarin Android/iOS + NetStandard)
 
 ## Configuration Syntax
 ```xml
