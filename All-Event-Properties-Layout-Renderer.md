@@ -1,8 +1,8 @@
 Log event all context data. 
 
-Introduced in NLog v4.0.
+> Platforms Supported: **All**
 
-Supported in .NET, Silverlight and Mono.
+> Introduced in NLog v4.0.
 
 To log one property, use [`${event-properties}`](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer).
 
