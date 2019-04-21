@@ -1,12 +1,10 @@
 Mapped Diagnostics Context - a thread-local structure that keeps a dictionary of strings and provides methods to output them in layouts.
 
+> Platforms Supported: **All** (NLog 4.1 supports any `Object` type, not just `String`)
+
 Use the Mapped Diagnostics Context when you have information that you want available to every logger executing on the current thread. As the Mapped Diagnostics Context is thread-local, you must configure all properties within the context of each thread where the property value is required.
 
 See also [[LogEvent Context Information]] (Recommends using [MDLC](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) with async Task-support)
- 
-As of NLog 4.1, the Mapped Diagnostics Context supports any `Object` type, not just `String`.
-
-Supported in .NET, Silverlight, Compact Framework and Mono.
 
 ## Configuration Syntax
 ```
