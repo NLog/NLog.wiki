@@ -1,6 +1,6 @@
 The [log level](Log-Levels). 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
