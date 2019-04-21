@@ -1,8 +1,8 @@
 The call site source line number. For full callsite use [CallSiteLayoutRenderer](Callsite-Layout-Renderer)
 
-Introduced in NLog v4.1
+> Platforms Supported: Limited (Not supported on NetStandard 1.3)
 
-Supported in .NET and Mono.
+> Introduced in NLog v4.1
 
 ## Configuration Syntax
 ```
