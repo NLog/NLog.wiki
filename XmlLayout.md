@@ -1,6 +1,8 @@
 A specialized layout that renders to XML.
 
-Added in NLog 4.6
+> Platforms Supported: **All**
+
+> Introduced in NLog 4.6
 
 ```xml
 <target name="xmlFile" xsi:type="File" fileName="${logFileNamePrefix}.xml" >
