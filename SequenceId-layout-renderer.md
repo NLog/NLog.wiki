@@ -1,4 +1,4 @@
-The log sequence id.
+The log sequence id (Reset to zero on application restart)
 
 > Platforms Supported: **All** 
 
