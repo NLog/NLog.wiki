@@ -2,9 +2,9 @@ Limiting Wrapper
 ===================
 Limits the number of logs written to the wrapped target in a given time interval.
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
-Introduced in NLog 4.4.
+> Introduced in NLog 4.4.
 
 ## Configuration Syntax
 ```xml
