@@ -2,7 +2,7 @@ A specialized layout that renders CSV-formatted events.
 
 > Platforms Supported: **All**
 
-Configuration Syntax
+## Configuration Syntax
 ```xml
 <targets>
   <target>
