@@ -1,6 +1,8 @@
 Renders assembly version information from the entry assembly or a named assembly.
 
-Supported in .NET, Silverlight, Compact Framework and Mono. Introduced for ASP.NET / ASP.NET Core in NLog.Web 4.5.0 / NLog.Web.AspNetCore 4.4.0.
+> Platforms Supported: **All**
+
+> Introduced for ASP.NET / ASP.NET Core in NLog.Web 4.5.0 / NLog.Web.AspNetCore 4.4.0.
 
 ## Configuration Syntax
 ```
