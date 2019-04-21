@@ -1,6 +1,6 @@
 Escapes output of another layout using JSON rules. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```
