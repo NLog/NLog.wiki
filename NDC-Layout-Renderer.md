@@ -1,7 +1,7 @@
 Nested Diagnostics Context - a thread-local structure that keeps a stack
 of strings and provides methods to output them in layouts.
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 See also [[LogEvent Context Information]] (Recommends using [[NDLC|NDLC-Layout-Renderer]] instead with async Task-support)
 
