@@ -1,6 +1,6 @@
 Render the application domain name.
 
-From NLog 4.0+, in NLog.Extended
+> Platforms Supported: **Limited** (Not supported on Silverlight or NetStandard1.3+1.5)
 
 ## Configuration Syntax
 ```
