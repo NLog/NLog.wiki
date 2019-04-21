@@ -1,8 +1,8 @@
 Wraps the result of another layout output at specified line length.
 
-Introduced in NLog 4.3.4
+> Platforms Supported: **All** 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Introduced in NLog 4.3.4
 
 ## Configuration Syntax
 ```
