@@ -1,6 +1,6 @@
 Writes log messages to the console with customizable coloring. 
 
-> Platforms Supported: **All** (Except Silverlight + NetStandard1.3)
+> Platforms Supported: **Limited** (Not available for Silverlight + NetStandard1.3)
 
 ## Configuration Syntax
 ```xml
