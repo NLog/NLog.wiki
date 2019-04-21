@@ -1,6 +1,6 @@
 A counter value (increases on each layout rendering). 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 Starting in NLog v4.0 the sequence options have been changed from String to layout
