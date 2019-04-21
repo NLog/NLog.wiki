@@ -1,6 +1,6 @@
 Writes log messages to an ArrayList in memory for programmatic retrieval. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
