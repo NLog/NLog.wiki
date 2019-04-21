@@ -1,6 +1,6 @@
 Renders contents of the specified file. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
