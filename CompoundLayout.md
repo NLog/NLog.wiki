@@ -1,6 +1,8 @@
 A layout that contains one or more nested layouts.
 
-Introduced in NLog 4.3.6
+> Platforms Supported: **All**
+
+> Introduced in NLog 4.3.6
 
 
 ```xml
