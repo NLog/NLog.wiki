@@ -1,4 +1,4 @@
-Sends log messages over the network using TCP / UDP / TSL / HTTP / HTTPS
+Sends log messages over the network using Tcp / Udp / Tsl / Http / Https
 
 > Platforms Supported: **All**
 
