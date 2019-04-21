@@ -1,6 +1,6 @@
 A value from the Registry. 
 
-Supported in .NET, Compact Framework and Mono.
+> Platforms Supported: **Limited** (Not supported on Silverlight, Xamarin Android/iOS + NetCore)
 
 ## Configuration Syntax
 ```
