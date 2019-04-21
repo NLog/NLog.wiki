@@ -1,7 +1,8 @@
 A specialized layout that renders to JSON.
 
-Added in NLog 4.0
+> Platforms Supported: **All**
 
+> Introduced with NLog 4.0
 
 ```xml
 <target name="jsonFile" xsi:type="File" fileName="${logFileNamePrefix}.json" >
