@@ -1,5 +1,7 @@
 Value from the App Settings configuration (app.config / web.config)
 
+> Platforms Supported: **Limited** (Not supported on Silverlight, Xamarin Android/iOS, NetCore)
+
 > NLog 4.6 has this included in the core NLog.dll for NetFramework (Not for NetCore that has [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer))
 
 > NLog 3.0+ requires additional dependency on [NLog.Extended](https://www.nuget.org/packages/NLog.Extended/)
