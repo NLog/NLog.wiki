@@ -1,6 +1,6 @@
 Calls the specified web service on each log message. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
