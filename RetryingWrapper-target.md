@@ -1,6 +1,6 @@
 Retries in case of write error. 
 
-Supported in .NET, Silverligt, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
