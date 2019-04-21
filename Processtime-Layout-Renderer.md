@@ -1,6 +1,6 @@
-The process time in format HH:mm:ss.mmm. 
+The process lifetime in format HH:mm:ss.mmm.
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
