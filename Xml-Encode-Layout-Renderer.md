@@ -1,6 +1,6 @@
 Converts the result of another layout output to be XML-compliant. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```
