@@ -1,6 +1,6 @@
 The information about the garbage collector. 
 
-Supported in .NET and Silverlight
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
