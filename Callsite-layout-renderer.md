@@ -1,6 +1,6 @@
 The call site (class name, method name and source information). 
 
-Supported in .NET, Silverlight and Mono.
+> Platforms Supported: **Limited** (Not supported on NetStandard 1.3)
 
 ## Configuration Syntax
 ```
