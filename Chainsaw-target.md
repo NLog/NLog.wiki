@@ -1,6 +1,6 @@
 Sends log messages to the remote instance of Chainsaw application from log4j. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
