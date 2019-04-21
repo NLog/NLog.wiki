@@ -1,6 +1,6 @@
 High precision timer, based on the value returned from QueryPerformanceCounter() optionally converted to seconds. 
 
-Supported in .NET, Compact Framework and Mono.
+> Platforms Supported: **Limited** (Not supported on Silverlight + Xamarin Android/iOS + NetStandard)
 
 ## Configuration Syntax
 ```
