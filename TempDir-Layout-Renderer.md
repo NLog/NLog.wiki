@@ -1,4 +1,4 @@
-A temporary directory. 
+The temporary directory on the local machine.
 
 > Platforms Supported: **All**
 
