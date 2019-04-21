@@ -1,6 +1,6 @@
 Mock target - useful for testing. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
