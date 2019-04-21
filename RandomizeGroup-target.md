@@ -1,6 +1,6 @@
 Sends log messages to a randomly selected target. 
 
-Supported in .NET, Silverligt, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
