@@ -1,6 +1,6 @@
 Only outputs the inner layout when exception has been defined for log message. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
