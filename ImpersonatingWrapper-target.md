@@ -1,6 +1,6 @@
 Impersonates another user for the duration of the write. 
 
-> Platforms Supported: **Limited** (Not supported for Silverlight + Xamarin Android/iOS). NetStandard must install [NLog.Wcf](https://www.nuget.org/packages/NLog.Wcf/))
+> Platforms Supported: **Limited** (Not supported for Silverlight + Xamarin Android/iOS + NetStandard)
 
 ## Configuration Syntax
 ```xml
