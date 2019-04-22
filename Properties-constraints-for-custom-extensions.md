@@ -1,9 +1,8 @@
-Custom Targets, layout etc. could have properties. There are only limitations if you like to set them from the XML config.
+Custom Targets, layout etc. could have properties. When configuring from the XML config, there are some limitations on the types. 
 
-The following types are supported
 
-## Allowed types
-Allowed types for Targets, Layouts and Layout renderers.
+## Supported types
+Supported types for Targets, Layouts and Layout renderers:
 
 - .NET primitive types: e.g. bool, char, decimal, double, float, int, uint, etc.
 - Enums (use short name in the XML)
