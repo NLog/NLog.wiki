@@ -15,7 +15,7 @@ Explicit usage:
 ${left:inner=Layout:length=Integer}
 ```
 
-`truncate` can be used as a shortcut (Introduced with NLog ver. 4.6.3)
+Ambient property `truncate` can be used as a shortcut (Introduced with NLog ver. 4.6.3)
 ```xml
 ${message:truncate=80}
 ```
