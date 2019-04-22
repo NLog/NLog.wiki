@@ -10,9 +10,14 @@ Related:
 - [${right}](right-layout-renderer)
 
 ## Configuration Syntax
-
+Explicit usage:
 ```xml
 ${left:inner=Layout:length=Integer}
+```
+
+`truncate` can be used as a shortcut:
+```xml
+${message:truncate=80}
 ```
   
 Read more about using the [Configuration File](Configuration-file).
