@@ -1,4 +1,8 @@
-It’s really easy. Create a class that inherits from `NLog.Targets.TargetWithLayout` and override the `Write()` method. In the body of the method invoke `this.Layout.Render()` to get the message text, then send the text to the destination media.
+It’s really easy. 
+
+1. Create a class that inherits from `NLog.Targets.TargetWithLayout`
+2. Override the `Write()` method. 
+3. In the body of this method invoke `this.Layout.Render()` to get the message text, then send the text to the destination media.
 
 Don't forget to [[register your custom target|register-your-custom-component]]!
 
