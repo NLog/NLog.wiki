@@ -35,17 +35,7 @@ For an ASP.NET application, files are searched as follows:
 * NLog.config in application’s directory
 * NLog.dll.nlog in a directory where NLog.dll is located (only if NLog isn't installed in the GAC)
 
-For the .NET Compact Framework -- which doesn’t recognize application configuration files (*.exe.config) or environmental variables, files are searched as follows:
-* applicationname.exe.nlog in application’s directory
-* NLog.config in application’s directory
-* NLog.dll.nlog in a directory where NLog.dll is located  (only if NLog isn't installed in the GAC)
-
-For Xamarin Android, the assets folder is supported. "NLog.config" in the assets folder will be loaded automatically.
-If the file name is different, then use:
-
-```c#
-LogManager.Configuration = new XmlLoggingConfiguration("assets/someothername.config");
-````
+See also [[Explicit NLog configuration loading]] (Includes details about `assets`-folder for Xamarin Android).
 
 <a name="configuration-file-format" />
 
