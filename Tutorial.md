@@ -149,6 +149,7 @@ See full list here: [Layout Renderers](Layout-Renderers)
 One can also use a more complex Layout instead of `SimpleLayout`:
 * [[CsvLayout]]
 * [[JsonLayout]]
+* [[XmlLayout]]
 
 See full list here: [[Layouts]]
 
