@@ -3,7 +3,7 @@
 It is really easy:
 
 - Create a class that inherits from `NLog.Targets.AsyncTaskTarget`
-- Override the `WriteAsyncTask(LogEventInfo logEvent, LogEventInfo logEvent, CancellationToken token)` method.
+- Override the `WriteAsyncTask(LogEventInfo logEvent, CancellationToken token)` method.
 - In the body of this method invoke `this.RenderLogEvent(this.Layout, logEvent)` to get the message text, and invoke `this.GetAllProperties(logEvent)` to get structured properties.
 
 ## Example
