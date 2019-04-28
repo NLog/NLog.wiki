@@ -58,7 +58,10 @@ protected override bool RetryFailedAsyncTask(Exception exception,
                                              int retryCountRemaining,
                                              out TimeSpan retryDelay)
 {
-   return base.RetryFailedAsyncTask(exception, cancellationToken, retryCountRemaining, out retryDelay); // Default behavior
+   return base.RetryFailedAsyncTask(exception,
+                                    cancellationToken,
+                                    retryCountRemaining,
+                                    out retryDelay); // Default behavior
 }
 ```
 
