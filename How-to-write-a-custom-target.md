@@ -8,6 +8,8 @@ Don't forget to [[register your custom target|register-your-custom-component]]!
 
 > See also the updated [[How to write a custom target for structured logging]]
 
+> See also the updated [[How to write an async custom target]]
+
 ### Example
 This is a skeleton target that writes messages to the specified host. Compile using:
 
