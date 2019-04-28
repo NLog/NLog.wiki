@@ -29,7 +29,7 @@ namespace MyNamespace
         protected override Task WriteAsyncTask(LogEventInfo logEvent, CancellationToken token)
         { 
             string logMessage = this.RenderLogEvent(this.Layout, logEvent); 
-            Dictionary<string,object> logProperties = this.GetAllProperties(logEvent);
+            IDictionary<string,object> logProperties = this.GetAllProperties(logEvent);
             return SendTheMessageToRemoteHost(this.Host, logMessage, logProperties); 
         } 
  
