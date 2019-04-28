@@ -50,7 +50,7 @@ There are several options:
 - **RetryDelayMilliseconds** - How many milliseconds to wait before next retry (Default 500ms, and will be doubled on each retry).
 - **RetryCount** - How many attempts to retry the same Task, before it is aborted (Default 0)
 
-If wanting to have more control of when to retry, or perform connection recovery on failure, then override this method:
+If wanting to have more control of when to retry (Checking the `Exception`), or perform connection recovery on failure, then override this method:
 
 ```c#
 protected override bool RetryFailedAsyncTask(Exception exception,
