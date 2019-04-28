@@ -1,0 +1,68 @@
+It is really easy:
+
+- Create a class that inherits from `NLog.Targets.AsyncTaskTarget`
+- Override the `WriteAsyncTask(LogEventInfo logEvent, LogEventInfo logEvent, CancellationToken token)` method.
+- In the body of this method invoke `this.RenderLogEvent(this.Layout, logEvent)` to get the message text, and invoke `this.GetAllProperties(logEvent)` to get structured properties.
+
+## Example
+```csharp
+using NLog;
+using NLog.Config;
+using NLog.Targets;
+ 
+namespace MyNamespace 
+{ 
+    [Target("MyFirst")] 
+    public sealed class MyFirstTarget : AsyncTaskTarget
+    { 
+        public MyFirstTarget()
+        {
+            this.IncludeEventProperties = true; // Include LogEvent Properties by default
+            this.Host = "localhost";
+        }
+ 
+        [RequiredParameter] 
+        public string Host { get; set; }
+ 
+        protected override Task WriteAsyncTask(LogEventInfo logEvent, CancellationToken token)
+        { 
+            string logMessage = this.RenderLogEvent(this.Layout, logEvent); 
+            Dictionary<string,object> logProperties = this.GetAllProperties(logEvent);
+            return SendTheMessageToRemoteHost(this.Host, logMessage, logProperties); 
+        } 
+ 
+        private async Task SendTheMessageToRemoteHost(string host, string message, Dictionary<string, object> properties) 
+        { 
+            // TODO - write me 
+        } 
+    } 
+}
+```
+
+## TargetWithContext Features
+[AsyncTaskTarget inherits the TargetWithContext features](How-to-write-a-custom-target-for-structured-logging#TargetWithContext-Features)
+
+## AsyncTaskTarget Features
+
+### Timeout and Retry Logic
+There are several options:
+
+- **TaskTimeoutSeconds** - How many seconds a Task is allowed to run before it is cancelled. 
+- **RetryDelayMilliseconds** - How many milliseconds to wait before next retry (will double with each retry) 
+- **RetryCount** - How many attempts to retry the same Task, before it is aborted 
+
+### Batch Logic
+Activated when overriding this method:
+
+```c#
+protected override Task WriteAsyncTask(IList<LogEventInfo> logEvents, CancellationToken cancellationToken)
+{
+   // Handle batch of logEvents
+}
+```
+
+There are several options:
+- **BatchSize** - Gets or sets the number of log events that should be processed in a batch by the lazy writer thread.  (Default 1)
+- **TaskDelayMilliseconds** - How many milliseconds to delay the actual write operation to optimize for batching (Default 1 ms)
+- **QueueLimit** - Gets or sets the limit on the number of requests in the lazy writer thread request queue (Default 10000)
+- **OverflowAction** - Gets or sets the action to be taken when the lazy writer thread request queue count exceeds the set limit (Default Discard).
