@@ -31,11 +31,11 @@ namespace MyNamespace
         protected override void Write(LogEventInfo logEvent) 
         { 
             string logMessage = this.RenderLogEvent(this.Layout, logEvent); 
-            Dictionary<string,object> logProperties = this.GetAllProperties(logEvent);
+            IDictionary<string,object> logProperties = this.GetAllProperties(logEvent);
             SendTheMessageToRemoteHost(this.Host, logMessage, logProperties); 
         } 
  
-        private void SendTheMessageToRemoteHost(string host, string message, Dictionary<string, object> properties) 
+        private void SendTheMessageToRemoteHost(string host, string message, IDictionary<string, object> properties) 
         { 
             // TODO - write me 
         } 
