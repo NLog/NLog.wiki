@@ -49,9 +49,9 @@ namespace MyNamespace
 ### Timeout and Retry Logic
 There are several options:
 
-- **TaskTimeoutSeconds** - How many seconds a Task is allowed to run before it is cancelled. 
-- **RetryDelayMilliseconds** - How many milliseconds to wait before next retry (will double with each retry) 
-- **RetryCount** - How many attempts to retry the same Task, before it is aborted 
+- **TaskTimeoutSeconds** - How many seconds a Task is allowed to run before it is cancelled (Default 150 secs)
+- **RetryDelayMilliseconds** - How many milliseconds to wait before next retry (Default 500ms, and will be doubled on each retry).
+- **RetryCount** - How many attempts to retry the same Task, before it is aborted (Default 0)
 
 ### Batch Logic
 Activated when overriding this method:
