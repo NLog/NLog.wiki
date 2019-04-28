@@ -6,6 +6,8 @@ It is really easy:
 - Override the `Write(LogEventInfo logEvent)` method.
 - In the body of this method invoke `this.RenderLogEvent(this.Layout, logEvent)` to get the message text, and invoke `this.GetAllProperties(logEvent)` to get structured properties.
 
+> See also the updated [[How to write a custom async target]]
+
 ## Example
 ```csharp
 using NLog;
