@@ -1,0 +1,65 @@
+It is really easy:
+
+- Create a class that inherits from `NLog.Targets.TargetWithContext`
+- Override the `Write(LogEventInfo logEvent)` method.
+- In the body of this method invoke `this.RenderLogEvent(this.Layout, logEvent)` to get the message text, and invoke `this.GetAllProperties(logEvent)` to get structured properties.
+
+## Example
+```csharp
+using NLog;
+using NLog.Config;
+using NLog.Targets;
+ 
+namespace MyNamespace 
+{ 
+    [Target("MyFirst")] 
+    public sealed class MyFirstTarget : TargetWithContext
+    { 
+        public MyFirstTarget()
+        {
+            this.IncludeEventProperties = true; // Include LogEvent Properties by default
+            this.Host = "localhost";
+        }
+ 
+        [RequiredParameter] 
+        public string Host { get; set; }
+ 
+        protected override void Write(LogEventInfo logEvent) 
+        { 
+            string logMessage = this.RenderLogEvent(this.Layout, logEvent); 
+            Dictionary<string,object> logProperties = this.GetAllProperties(logEvent);
+            SendTheMessageToRemoteHost(this.Host, logMessage, logProperties); 
+        } 
+ 
+        private void SendTheMessageToRemoteHost(string host, string message, Dictionary<string, object> properties) 
+        { 
+            // TODO - write me 
+        } 
+    } 
+}
+```
+
+## TargetWithContext Features
+
+### Additional Context Properties
+Users can easily configure additional context information:
+
+```xml
+<target type="MyFirst" name="first">
+   <contextproperty name="MachineName" layout="${machinename}" />
+   <contextproperty name="ThreadId" layout="${threadid}" />
+</target>
+```
+
+Without needing to inject the details upfront when doing the logging. It is automatically captured by the NLog engine.
+
+### Include MDLC
+[MappedDiagnosticsLogicalContext](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) can be used to provide context-specific details (Ex. request-correlationid).
+
+To automatically capture properties injected into MDLC:
+
+```xml
+<target type="MyFirst" name="first" includeMdlc="true">
+   ...
+</target>
+```
