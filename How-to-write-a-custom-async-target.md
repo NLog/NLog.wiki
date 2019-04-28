@@ -40,11 +40,8 @@ namespace MyNamespace
     } 
 }
 ```
-
-## TargetWithContext Features
-[AsyncTaskTarget inherits the TargetWithContext features](How-to-write-a-custom-target-for-structured-logging#TargetWithContext-Features)
-
 ## AsyncTaskTarget Features
+AsyncTaskTarget has an internal queue (Initial capacity is 10000), so if the Tasks constantly performs timeout then at one point the queue will be filled. The `OverflowAction` will then take over (Default = `Discard` to avoid eating all memory).
 
 ### Timeout and Retry Logic
 There are several options:
@@ -68,3 +65,7 @@ There are several options:
 - **TaskDelayMilliseconds** - How many milliseconds to delay the actual write operation to optimize for batching (Default 1 ms)
 - **QueueLimit** - Gets or sets the limit on the number of requests in the lazy writer thread request queue (Default 10000)
 - **OverflowAction** - Gets or sets the action to be taken when the lazy writer thread request queue count exceeds the set limit (Default Discard).
+
+
+## TargetWithContext Features
+[AsyncTaskTarget inherits the TargetWithContext features](How-to-write-a-custom-target-for-structured-logging#TargetWithContext-Features)
