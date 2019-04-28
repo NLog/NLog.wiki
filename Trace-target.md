@@ -1,6 +1,6 @@
 Sends log messages through System.Diagnostics.Trace. 
 
-Supported in .NET and Mono.
+> Platforms Supported: **Limited** (Not available for Silverlight + NetStandard1.3)
 
 ## Configuration Syntax
 ```xml
