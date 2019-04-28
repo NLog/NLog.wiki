@@ -33,7 +33,7 @@ namespace MyNamespace
             return SendTheMessageToRemoteHost(this.Host, logMessage, logProperties); 
         } 
  
-        private async Task SendTheMessageToRemoteHost(string host, string message, Dictionary<string, object> properties) 
+        private async Task SendTheMessageToRemoteHost(string host, string message, IDictionary<string, object> properties) 
         { 
             // TODO - write me 
         } 
