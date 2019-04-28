@@ -59,7 +59,7 @@ Activated when overriding this method:
 ```c#
 protected override Task WriteAsyncTask(IList<LogEventInfo> logEvents, CancellationToken cancellationToken)
 {
-   // Handle batch of logEvents
+   // TODO - write batch
 }
 ```
 
