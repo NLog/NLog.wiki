@@ -1,3 +1,5 @@
+> Introduced with NLog 4.6
+
 It is really easy:
 
 - Create a class that inherits from `NLog.Targets.AsyncTaskTarget`
