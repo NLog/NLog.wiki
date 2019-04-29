@@ -62,3 +62,27 @@ ${event-properties:MyDateTimeValue:format=yyyy-M-dd}"; -- renders "2015-8-30"
 ${event-properties:MyDateTimeValueWithCulture:culture=en-US} -- renders "8/30/2015 11:26:50 AM"
 ${event-properties:MyDateTimeValueWithCultureAndFormat:format=yyyy-M-dd HH:mm:ss:culture=en-US} -- renders "2015-8-30 11:26:50"
 ```
+
+### Objectpath
+Examples with usage of *Objectpath*. NLog 4.6.3+
+
+Set the property:
+```c#
+var property1 = new { Id = 1, Name = "test", Nested = new { Id = 2 } };
+
+var logger = LogManager.GetLogger("logger1");
+
+// e.g. with WithProperty
+logger.WithProperty("prop1", property1 ).Info("test message");
+
+// or with structured logging
+logger.Info("test Message with {prop1}", property1);
+```
+
+config examples:
+```xml
+${event-properties:prop1} // { Id = 1, Name = test, Nested = { Id = 3 } }
+${event-properties:prop1:objectpath=Id} // 1
+${event-properties:prop1:objectpath=Nested.Id} // 3
+```
+
