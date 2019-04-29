@@ -80,9 +80,9 @@ logger.Info("test Message with {prop1}", property1);
 ```
 
 config examples:
-```xml
-${event-properties:prop1} // { Id = 1, Name = test, Nested = { Id = 3 } }
-${event-properties:prop1:objectpath=Id} // 1
-${event-properties:prop1:objectpath=Nested.Id} // 3
+```
+${event-properties:prop1} -- renders: { Id = 1, Name = test, Nested = { Id = 3 } }
+${event-properties:prop1:objectpath=Id} -- renders: 1
+${event-properties:prop1:objectpath=Nested.Id} -- renders: 3
 ```
 
