@@ -39,6 +39,21 @@ ${event-properties:item=orderId} -- renders "42"
 ${event-properties:item=user} -- renders "Kenny"
 ```
 
+### WithProperty or SetProperty
+
+Introduced in NLog 4.6.3, you could use WithProperty and SetProperty on the logger. 
+
+Examples:
+
+```c#
+// WithProperty
+logger.WithProperty("myProperty", myValue).Info("hello");
+
+// SetProperty
+logger.SetProperty("myProperty", myValue); 
+logger.Info("hello");
+```
+
 ### Properties way
 
 In C# class, create an event and add an element to the Properties dictionary (or the deprecated Context dictionary):
