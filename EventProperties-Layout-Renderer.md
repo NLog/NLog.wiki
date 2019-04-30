@@ -51,9 +51,10 @@ Examples:
 // WithProperty will return a new unique Logger with the newly added property
 logger.WithProperty("myProperty", myValue).Info("hello");
 
-// SetProperty will modify the current Logger, so be careful when using same logger-name multiple places
+// SetProperty will modify the current Logger, so all log calls will have that property
 logger.SetProperty("myProperty", myValue); 
 logger.Info("hello");
+logger.Info("again"); // will also have "myProperty"
 ```
 
 ### Properties way
