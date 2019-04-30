@@ -39,17 +39,19 @@ ${event-properties:item=orderId} -- renders "42"
 ${event-properties:item=user} -- renders "Kenny"
 ```
 
-### WithProperty or SetProperty
+### Logger WithProperty or SetProperty
 
 Introduced in NLog 4.6.3, you could use WithProperty and SetProperty on the logger. 
+
+As an alternative to updating a thread-state using [MDLC](MDLC Layout Renderer) or [NDLC](NDLC Layout Renderer), then one can enrich the Logger to automatically inject one (or more) log-event properties for all log-events being written by that Logger.
 
 Examples:
 
 ```c#
-// WithProperty
+// WithProperty will return a new unique Logger with the new property
 logger.WithProperty("myProperty", myValue).Info("hello");
 
-// SetProperty
+// SetProperty will modify the current Logger, so be careful when using same logger-name multiple places
 logger.SetProperty("myProperty", myValue); 
 logger.Info("hello");
 ```
