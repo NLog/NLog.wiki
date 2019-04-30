@@ -52,6 +52,7 @@ Examples:
 var newLogger = logger.WithProperty("myProperty", myValue);
 newLogger.Info("hello");
 newLogger.Info("again"); // will also have "myProperty"
+logger.Info("hi");       // is not affected
 
 // SetProperty will modify the current Logger, so all log calls will have that property
 logger.SetProperty("myProperty", myValue); 
