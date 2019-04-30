@@ -48,7 +48,7 @@ As an alternative to updating a thread-state using [MDLC](MDLC Layout Renderer) 
 Examples:
 
 ```c#
-// WithProperty will return a new unique Logger with the new property
+// WithProperty will return a new unique Logger with the newly added property
 logger.WithProperty("myProperty", myValue).Info("hello");
 
 // SetProperty will modify the current Logger, so be careful when using same logger-name multiple places
