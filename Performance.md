@@ -2,7 +2,8 @@ NLog is written with performance in mind. So writing a lot of messages should ha
 
 There are some things to know for the optimal performance:
 
-- Don't use `string.format` but pass the arguments to the log method. 
+- Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()`
+- Don't use `string.format` and string interpolation (`$"Hello {world}"`) but pass the arguments to the log method. 
 - Don't write with multiple threads to multiple files. 
 - If even the small overhead of NLog is too much, use "Conditional logging", as described below.
 
