@@ -4,7 +4,7 @@ There are some things to know for the optimal performance:
 
 - Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()`
 - Don't use `string.format` and string interpolation (Ex `$"Hello {world}"`) but pass the arguments to the log method. 
-- Don't write with multiple threads to multiple files. 
+- Avoid having multiple threads writing to the same file, unless using the [AsyncWrapper](../wiki/AsyncWrapper-target)
 - If even the small overhead of NLog is too much, use "Conditional logging", as described below.
 
 ### Deferring message-formatting
