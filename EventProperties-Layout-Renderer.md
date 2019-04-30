@@ -49,7 +49,9 @@ Examples:
 
 ```c#
 // WithProperty will return a new unique Logger with the newly added property
-logger.WithProperty("myProperty", myValue).Info("hello");
+var newLogger = logger.WithProperty("myProperty", myValue);
+newLogger.Info("hello");
+newLogger.Info("again"); // will also have "myProperty"
 
 // SetProperty will modify the current Logger, so all log calls will have that property
 logger.SetProperty("myProperty", myValue); 
