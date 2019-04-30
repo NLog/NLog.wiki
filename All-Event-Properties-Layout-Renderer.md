@@ -22,3 +22,8 @@ ${all-event-properties:format=String:separator=String:includeCallerInformation=B
   * Default value: `, `
 * **includeCallerInformation** - Also render the caller information attributes? .Net 4.5 required.
   * Default value: `false`
+
+
+## Examples
+
+See [[EventProperties-Layout-Renderer#example]]
