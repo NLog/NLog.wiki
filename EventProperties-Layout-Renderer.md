@@ -24,7 +24,7 @@ ${event-properties:item=String:culture=String:format=String:objectpath=String}
 
 ## Example
 
-### Structured logging way
+### Structured logging Properties
 
 NLog 4.5+
 
