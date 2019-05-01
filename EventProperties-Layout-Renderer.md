@@ -11,16 +11,14 @@ To log all properties, use [`${all-event-properties}`](All-Event-Properties-Layo
 ${event-properties:item=String:culture=String:format=String:objectpath=String}
 ```
 
-## Parameters
-
+### Parameters
+* **item** - Name of the item. Required.
 * **objectpath** - property path if the value is an object. Nested properties are supported. Examples: `Id`, `Details.Title`. Introduced in NLog 4.6.3
 
 ### Rendering Options
-* **item** - Name of the item. Required.
 * **culture** - The culture used for rendering. Introduced in NLog 4.1. Default value is `CultureInfo.InvariantCulture`
 * **format** - Format for conversion from object to string. Introduced in NLog 4.1. 
   * `@` means serialize object properties into Json-format. Introduced in NLog 4.5.
-
 
 ## Example
 
