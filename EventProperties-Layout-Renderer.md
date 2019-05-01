@@ -39,28 +39,7 @@ ${event-properties:item=orderId} -- renders "42"
 ${event-properties:item=user} -- renders "Kenny"
 ```
 
-### Logger WithProperty or SetProperty
-
-Introduced in NLog 4.6.3, you could use WithProperty and SetProperty on the logger. 
-
-As an alternative to updating a thread-state using [MDLC](MDLC-Layout-Renderer) or [NDLC](NDLC-Layout-Renderer), then one can enrich the Logger to automatically inject one (or more) log-event properties for all log-events being written by that Logger.
-
-Examples:
-
-```c#
-// WithProperty will return a new unique Logger with the newly added property
-var newLogger = logger.WithProperty("myProperty", myValue);
-newLogger.Info("hello");
-newLogger.Info("again"); // will also have "myProperty"
-logger.Info("hi");       // is not affected
-
-// SetProperty will modify the current Logger, so all log calls will have that property
-logger.SetProperty("myProperty", myValue); 
-logger.Info("hello");
-logger.Info("again"); // will also have "myProperty"
-```
-
-### Properties way
+### LogEvent Properties Dictionary
 
 In C# class, create an event and add an element to the Properties dictionary (or the deprecated Context dictionary):
 ```csharp
@@ -82,6 +61,27 @@ ${event-properties:item=MyValue} -- renders "My custom string"
 ${event-properties:MyDateTimeValue:format=yyyy-M-dd}"; -- renders "2015-8-30"
 ${event-properties:MyDateTimeValueWithCulture:culture=en-US} -- renders "8/30/2015 11:26:50 AM"
 ${event-properties:MyDateTimeValueWithCultureAndFormat:format=yyyy-M-dd HH:mm:ss:culture=en-US} -- renders "2015-8-30 11:26:50"
+```
+
+### Logger WithProperty or SetProperty
+
+Introduced in NLog 4.6.3, you could use WithProperty and SetProperty on the logger. 
+
+As an alternative to updating a thread-state using [MDLC](MDLC-Layout-Renderer) or [NDLC](NDLC-Layout-Renderer), then one can enrich the Logger to automatically inject one (or more) log-event properties for all log-events being written by that Logger.
+
+Examples:
+
+```c#
+// WithProperty will return a new unique Logger with the newly added property
+var newLogger = logger.WithProperty("myProperty", myValue);
+newLogger.Info("hello");
+newLogger.Info("again"); // will also have "myProperty"
+logger.Info("hi");       // is not affected
+
+// SetProperty will modify the current Logger, so all log calls will have that property
+logger.SetProperty("myProperty", myValue); 
+logger.Info("hello");
+logger.Info("again"); // will also have "myProperty"
 ```
 
 ### Objectpath
