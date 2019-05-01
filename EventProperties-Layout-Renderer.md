@@ -89,7 +89,7 @@ Examples with usage of *Objectpath*. NLog 4.6.3+
 
 Set the property:
 ```c#
-var property1 = new { Id = 1, Name = "test", Nested = new { Id = 2 } };
+var property1 = new { Id = 1, Name = "test", Nested = new { Id = 3 } };
 
 var logger = LogManager.GetLogger("logger1");
 
