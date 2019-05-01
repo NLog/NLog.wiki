@@ -83,4 +83,4 @@ There are several options:
 
 
 ## TargetWithContext Features
-[AsyncTaskTarget inherits the TargetWithContext features](How-to-write-a-custom-target-for-structured-logging#TargetWithContext-Features), that allows one to configure additional context properties for extended structured logging.
+[AsyncTaskTarget inherits the TargetWithContext features](How-to-write-a-custom-target-for-structured-logging#TargetWithContext-Features), that allows one to configure additional context properties for extended structured logging capabilities.
