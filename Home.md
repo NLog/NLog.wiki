@@ -8,4 +8,3 @@ For .NET Standard users a limited set is implemented. See the filter in the [sea
 For structured logging, introduced in NLog 4.5, see [How to use structured logging](How-to-use-structured-logging)
 
 Are you missing some targets, layout renderers or renderers in NLog? [Check to extend NLog](Extending-NLog) or even better, [contribute to NLog](https://github.com/NLog/NLog#contributing)!
-test
