@@ -6,8 +6,8 @@ When you configure NLog using [Configuration File](Configuration-file), you can 
 * `internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal"` – determines internal log level. The higher the level, the less verbose the internal log output.
 * `internalLogFile="file.txt"` - adding internalLogFile cause NLog to write its internal debugging messages to the specified file. This includes any exceptions that may be thrown during logging.
     *  Note: only a few layouts are supported, as the internal log needs to be as stable as possible.
-    *  NLog 4.6+: Supported renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}``
-    *  NLog 4.6+: Environment Variables are also supported: e.g. `%myPath%``
+    *  NLog 4.6+: Supported renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}`
+    *  NLog 4.6+: Environment Variables are also supported: e.g. `%myPath%`
 * `internalLogToConsole="false|true"` – sends internal logging messages to the console.
 * `internalLogToConsoleError="false|true"` – sends internal logging messages to the console error output (stderr).
 * `internalLogToTrace="false|true"` – sends internal logging messages to `System.Diagnostics.Trace` (introduced in NLog 4.3)
