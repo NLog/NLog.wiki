@@ -1,7 +1,6 @@
 ASP.NET Request variable. This layout renderer is non supported ASP.NET Core!
 
-Supported in .NET and Mono
-
+> Platforms Supported: **All**
 
 ## ASP.NET Core
 This layout renderer is broken down to separate layout renders who are more ASP.NET Core compatible / future proof:
