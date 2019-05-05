@@ -1,8 +1,8 @@
-Introduced in NLog Web.AspNetCore 4.4.0 & NLog.Web 4.5.0
-
 Render Client IP address 
 
-Supported in ASP.NET &  ASP.NET Core.
+> Platforms Supported: **All**
+
+> Introduced in NLog Web.AspNetCore 4.4.0 & NLog.Web 4.5.0
 
 ## Configuration Syntax
 ```
