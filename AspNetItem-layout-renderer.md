@@ -1,8 +1,6 @@
-ASP.NET Item variable.
-Use this layout renderer to insert the value of the specified variable stored 
- in the ASP.NET `HttpContext.Current.Items` dictionary.
+ASP.NET Item variable from `HttpContext.Current.Items` dictionary.
 
-Supported in .NET and Mono
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
