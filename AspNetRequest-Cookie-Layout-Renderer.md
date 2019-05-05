@@ -1,8 +1,8 @@
-Introduced in NLog.Web 4.3
-
 ASP.NET Request Cookie key/value pairs. 
 
-Supported in ASP.NET, ASP.NET Core and Mono
+> Platforms Supported: **All**
+
+> Introduced in NLog.Web 4.3
 
 ## Configuration Syntax
 ```
