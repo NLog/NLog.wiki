@@ -1,6 +1,6 @@
-ASP.NET MVC Controller Renderer.
+ASP.NET MVC Controller-Name by lookup of `controller`-value in HttpContext.Current.GetRouteData
 
-> Platforms Support: **Limited**
+> Platforms Support: **All**
 
 > Introduced in NLog.Web 4.3
  
