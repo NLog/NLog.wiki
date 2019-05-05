@@ -5,3 +5,6 @@ ASP.NET MVC Action by lookup of `action`-value in HttpContext.Current.GetRouteDa
 ## Example
 
 `${aspnet-mvc-action}`
+
+## Remarks
+Use this layout renderer to insert the Action from MVC Pipeline.
