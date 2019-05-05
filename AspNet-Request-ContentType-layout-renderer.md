@@ -1,8 +1,8 @@
 ASP.NET Content-Type header (Ex. `application/json`)
 
-Supported in [Asp.NetCore](https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.http.httprequest.contenttype)
+> Platforms Supported: **All**
 
-> Introduced with NLog.Web.AspNetCore v4.4.0
+> Introduced with NLog.Web.AspNetCore v4.4.0 and NLog.Web v4.8.0
 
 ## Configuration Syntax
 ```
