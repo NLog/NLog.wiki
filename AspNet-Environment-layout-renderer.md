@@ -1,6 +1,6 @@
 ASP.NET EnvironmentName (`ASPNETCORE_ENVIRONMENT`)
 
-Supported in [Asp.NetCore](https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting.ihostingenvironment.environmentname)
+> Platforms Supported: **Limited** (Only supported in [Asp.NetCore](https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting.ihostingenvironment.environmentname))
 
 > Introduced with NLog.Web.AspNetCore v4.4.0
 
