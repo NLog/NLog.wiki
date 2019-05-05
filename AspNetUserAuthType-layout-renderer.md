@@ -1,6 +1,6 @@
 ASP.NET User variable. 
 
-Supported in .NET and Mono
+> Platforms Supported: **All** 
 
 ## Configuration Syntax
 ```
