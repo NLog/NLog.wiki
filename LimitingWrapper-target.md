@@ -1,5 +1,3 @@
-Limiting Wrapper
-===================
 Limits the number of logs written to the wrapped target in a given time interval.
 
 > Platforms Supported: **All**
