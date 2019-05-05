@@ -1,8 +1,8 @@
-Introduced in NLog.Web 4.3
-
 ASP.NET Request Query String key/value pairs. 
 
-Supported in .NET, .NET Core and Mono
+> Platforms Supported: **All**
+
+> Introduced in NLog.Web 4.3
 
 ## Configuration Syntax
 ```
