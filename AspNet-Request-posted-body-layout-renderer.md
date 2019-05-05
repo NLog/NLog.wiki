@@ -1,8 +1,8 @@
-Introduced in NLog Web.AspNetCore 4.8.1 & NLog.Web 4.8.1
-
 Render the posted body, e.g. FORM or Ajax POST 
 
-Supported in ASP.NET &  ASP.NET Core.
+> Platforms Supported: **All**
+
+> Introduced in NLog Web.AspNetCore 4.8.1 & NLog.Web 4.8.1
 
 ## Configuration Syntax
 ```
