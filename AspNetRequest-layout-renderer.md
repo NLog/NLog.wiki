@@ -1,6 +1,6 @@
-ASP.NET Request variable. This layout renderer is non supported ASP.NET Core!
+ASP.NET Request variable.
 
-> Platforms Supported: **All**
+> Platforms Supported: **All** ([ServerVariables are non-existing in ASP.NET Core. ](https://stackoverflow.com/questions/25849217/vnext-server-variables-missing))
 
 ## ASP.NET Core
 This layout renderer is broken down to separate layout renders who are more ASP.NET Core compatible / future proof:
