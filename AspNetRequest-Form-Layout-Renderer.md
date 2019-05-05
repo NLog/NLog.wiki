@@ -1,8 +1,8 @@
-Introduced in NLog.Web 4.7
-
 ASP.NET Request Form key/value pairs. 
 
-Supported in ASP.NET, ASP.NET Core and Mono
+> Platforms Supported: **All**
+
+> Introduced in NLog.Web 4.7
 
 ## Configuration Syntax
 ```
