@@ -1,9 +1,9 @@
-Introduced in NLog.Web 4.3
+ASP.NET MVC Controller Renderer.
 
-ASP.NET MVC Controller Renderer. 
+> Platforms Support: **Limited**
 
-Supported in .NET, .NET Core and Mono
-
+> Introduced in NLog.Web 4.3
+ 
 ## Configuration Syntax
 ```
 ${aspnet-mvc-controller}
