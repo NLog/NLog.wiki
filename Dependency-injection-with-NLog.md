@@ -56,7 +56,7 @@ Please note that `Configuration.Reload()` will cause all NLog-variables to be re
 The standard NLog targets supports reinitialization, but it is not always supported by 3rdParty NLog targets. This can happen if closing NLog-target performs dispose of members, that are only initialized in the constructor of the NLog-target.
 
 ```c#
-var target = NLog.LogManager.Configuration.FindTargetByName<BlobStorageTarget>("blob");
+var target = NLog.LogManager.Configuration?.FindTargetByName<BlobStorageTarget>("blob");
 target?.Dispose();   // Closes the target so it is uninitialized
 NLog.LogManager.ReconfigExistingLoggers(); // Ensures all targets are initialized
 ```
@@ -64,7 +64,7 @@ NLog.LogManager.ReconfigExistingLoggers(); // Ensures all targets are initialize
 Knowing the name of the NLog-target can sometimes be a challenge, especially if the NLog-target is wrapped using [AsyncWrapper](https://github.com/nlog/NLog/wiki/AsyncWrapper-target) or [BufferingWrapper](https://github.com/nlog/NLog/wiki/BufferingWrapper-target). One can also do this:
 
 ```c#
-NLog.LogManager.Configuration.AllTargets.OfType<BlobStorageTarget>().ToList().ForEach(t => t.Dispose());
+NLog.LogManager.Configuration?.AllTargets.OfType<BlobStorageTarget>().ToList().ForEach(t => t.Dispose());
 NLog.LogManager.ReconfigExistingLoggers(); // Ensures all targets are initialized
 ```
 
