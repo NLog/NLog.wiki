@@ -47,7 +47,7 @@ The recommended solution to this problem is to make use of [GDC](https://github.
 Then one can apply the dynamic configuration change like this:
 ```c#
 NLog.GlobalDiagnosticsContext.Set("targetUri", "http://127.0.0.1/");
-NLog.LogManager.Configuration = NLog.LogManager.Configuration.Reload();
+NLog.LogManager.Configuration = NLog.LogManager.Configuration?.Reload();
 ```
 
 Please note that `Configuration.Reload()` will cause all NLog-variables to be reset. This is why GDC is being used to store the dynamic configuration.
