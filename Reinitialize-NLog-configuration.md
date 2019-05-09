@@ -9,7 +9,7 @@ The recommended solution to this problem is to make use of [GDC](https://github.
 
 Then one can apply the dynamic configuration change like this:
 ```c#
-NLog.GlobalDiagnosticsContext.Set("targetUri", "http://127.0.0.1");
+NLog.GlobalDiagnosticsContext.Set("targetUri", "http://127.0.0.1:9200");
 NLog.LogManager.Configuration = NLog.LogManager.Configuration?.Reload();
 ```
 
