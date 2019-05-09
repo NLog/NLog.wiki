@@ -19,7 +19,7 @@ NLog.Config.ConfigurationItemFactory.Default.CreateInstance.CreateInstance = typ
 };
 ```
 
-## Initialize NLog configuration with Dependency Injection Provider
+## Initialize NLog configuration
 The combination of dynamic logging configuration and dependency injection can give a catch22. You want to have logging up and running early, but this will fail if dependent on custom objects that requires a dependency injection provider is fully loaded.
 
 The "ugly" work-around to this catch22 is to have two constructors for your custom-objects:
