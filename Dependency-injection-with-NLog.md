@@ -19,7 +19,7 @@ NLog.Config.ConfigurationItemFactory.Default.CreateInstance.CreateInstance = typ
 };
 ```
 
-## Initialize NLog configuration
+## Initialize NLog configuration with Dependency Injection Provider
 The combination of dynamic logging configuration and dependency injection can give a catch22. You want to have logging up and running early, but this will fail if dependent on custom objects that requires a dependency injection provider is fully loaded.
 
 The "ugly" work-around to this catch22 is to have two constructors for your custom-objects:
@@ -34,7 +34,7 @@ Then one can "just" perform a reload of the NLog config, after the dependency in
 NLog.LogManager.Configuration = NLog.LogManager.Configuration.Reload();
 ```
 
-## Initialize NLog configuration after runtime changes
+## Initialize NLog configuration
 The combination of dynamic logging configuration and NLog-targets that only applies configuration during initialization can give a catch22. You want to have logging up and running early, but this will fail if NLog-targets initialization depends on configuration settings being available. This can lead to NLog-targets failing to initialize so NLog suddenly is disabled, or NLog-targets never using the configured destination.
 
 #### GDC and whenEmpty
