@@ -4,7 +4,7 @@ The [log level](Log-Levels).
 
 ## Configuration Syntax
 ```
-${level:format=Enum}
+${level:format=Ordinal}
 ```
 Alternatively, add padding to align the message.
 ```
