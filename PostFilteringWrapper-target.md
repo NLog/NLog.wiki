@@ -5,9 +5,11 @@ Filters buffered log entries based on a set of conditions that are evaluated on 
 ## Configuration Syntax
 ```xml
 <targets>
-  <target xsi:type="PostFilteringWrapper" name="String" defaultFilter="Condition">
-    <target xsi:type="wrappedTargetType" ...target properties... />
-    <when exists="Condition" filter="Condition"/><!-- repeated -->
+  <target xsi:type="AsyncWrapper" name="String">
+     <target xsi:type="PostFilteringWrapper" name="String" defaultFilter="Condition">
+       <target xsi:type="wrappedTargetType" ...target properties... />
+       <when exists="Condition" filter="Condition"/><!-- repeated -->
+     </target>
   </target>
 </targets>
 ```
