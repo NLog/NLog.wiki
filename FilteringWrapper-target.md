@@ -11,7 +11,7 @@ Filtering using condition:
   </target>
 </targets>
 ```
-Filtering using filter:
+Filtering using filter (Introduced with NLog 4.6.4):
 ```xml
 <targets>
   <target xsi:type="FilteringWrapper" name="default">
