@@ -27,4 +27,4 @@ Each collection item is represented by \<when /> element with the following attr
   * _filter_ - Resulting filter to be applied when the condition matches. Condition Required.
 
 ## Remarks
-Before NLog 4.6.4 then the filtering only worked when using PostFilteringWrapper with some type of buffering target or wrapper, such as AsyncTargetWrapper, BufferingWrapper or ASPNetBufferingWrapper. It is still a good idea add the wrapper as it will allow the **rules** options (will inspect the entire batch when a single logevent matches _exists_).
+Before NLog 4.6.4 then the filtering only worked when using PostFilteringWrapper with some type of buffering target or wrapper, such as AsyncTargetWrapper, BufferingWrapper or ASPNetBufferingWrapper. It is still a good idea add the wrapper when using the **rules** filtering-logic (will inspect the entire batch when a single logevent matches _exists_).
