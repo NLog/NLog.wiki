@@ -13,6 +13,8 @@ Introduced with NLog ver. 4.5
 </rules>
 ```
 
+Can also be combined with [[FilteringWrapper-target]].
+
 ## Parameters
 ### Filtering Options
 * **layout** - Layout to be used to filter log messages. Layout Required.
