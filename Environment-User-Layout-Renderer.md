@@ -2,6 +2,8 @@ Thread User identity information (username).
 
 > Platforms Supported: **Limited** (Not supported on Silverlight and NetStandard1.3+1.5)
 
+> Introduced with NLog ver. 4.6.4
+
 ## Configuration Syntax
 ```
 ${environment-user:userName=Boolean:domain=Boolean}
