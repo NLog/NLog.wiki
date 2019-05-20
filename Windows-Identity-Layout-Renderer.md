@@ -13,4 +13,4 @@ ${windows-identity:userName=Boolean:domain=Boolean}
 * **domain** - Indicates whether domain name should be included. Boolean Default: True
 
 ## Notes
-[${environment-user}](Environment-User-Layout-Renderer) is an alternative that depends on [Environment.UserName](https://docs.microsoft.com/en-us/dotnet/api/system.environment.username) and works on NetCore2 on both Windows/Linux (and has less overhead).
+[${environment-user}](Environment-User-Layout-Renderer) is an alternative that depends on [Environment.UserName](https://docs.microsoft.com/en-us/dotnet/api/system.environment.username), which is compatible with NetCore2 on both both Windows/Linux (with less overhead).
