@@ -3,6 +3,7 @@ Filters log entries based on a condition.
 > Platforms Supported: **All**
 
 ## Configuration Syntax
+Filtering using condition:
 ```xml
 <targets>
   <target xsi:type="FilteringWrapper" name="String" condition="Condition">
@@ -10,13 +11,25 @@ Filters log entries based on a condition.
   </target>
 </targets>
 ```
+Filtering using filter:
+```xml
+<targets>
+  <target xsi:type="FilteringWrapper" name="default">
+    <filter xsi:type="whenRepeated" layout="${message}" timeoutSeconds="30" action="Ignore" />
+    <target xsi:type="wrappedTargetType" ...target properties... />
+  </target>
+</targets>
+```
+
 
 ## Parameters
 ### General Options
 * **name** - Name of the target.
 
 ### Filtering Options
-* **condition** - Condition expression. Log events who meet this condition will be forwarded to the wrapped target. Condition Required.
+* **condition** - [Condition Expression](When-Filter). Log events who meet this condition will be forwarded to the wrapped target. Condition Required, unless having specified a **filter**.
+* **filter** - Filter expression. For complex filtering logic like [[WhenRepeated-Filter]].
+  > Introduced with NLog 4.6.4
 
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
