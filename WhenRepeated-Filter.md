@@ -3,7 +3,7 @@ Matches when the calculated layout has already been logged. Useful if having an 
 Introduced with NLog ver. 4.5
 
 ## Configuration Syntax
-```
+```xml
 <rules>
   <logger ... >
     <filters>
