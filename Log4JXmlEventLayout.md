@@ -5,8 +5,9 @@ A specialized layout that renders Log4j-compatible XML events.
 ## Configuration Syntax
 ```xml
 <targets>
-  <target>
-    <layout xsi:type="Log4JXmlEventLayout">
+  <target xsi:type="SomeTarget">
+    <layout xsi:type="Log4JXmlEventLayout" includeAllProperties="true">
+       <parameter name="processId" value="${processid}" />
     </layout>
   </target>
 </targets>
@@ -23,6 +24,14 @@ A specialized layout that renders Log4j-compatible XML events.
   > Introduced in NLog 4.5
 * **includeAllProperties** - Indicates whether to include contents of all the log-event properties. Boolean
   > Introduced in NLog 4.4.9
+* **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a named parameter.
+   > Introduced in NLog 4.6.4
+
+   Collection Each collection item is represented by `<parameter /`> element with the following attributes:
+  * **layout** - Layout that should be use to calcuate the value for the parameter. Layout Required.
+  * **name** - Viewer parameter name. Required.
+
+
 
 ## Remarks
 This layout is not meant to be used explicitly. Instead you can use ${log4jxmlevent} layout renderer.
