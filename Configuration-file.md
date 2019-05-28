@@ -120,6 +120,7 @@ A rule is a `logger` element with the following attributes:
  * `writeTo` – comma separated list of targets to write to
  * `final` – no rules are processed after a final rule matches
  * `enabled` - set to `false` to disable the rule without deleting it
+ * `ruleName` - rule identifier to allow rule lookup with  `Configuration.FindRuleByName` and `Configuration.RemoveRuleByName`. Introduced in NLog 4.6.4
 
 Note: Although a rule is named `logger`, it does not _define_ a logger. It _references_ one or more loggers.
 
