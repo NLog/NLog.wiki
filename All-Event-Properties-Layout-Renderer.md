@@ -9,7 +9,7 @@ To log one property, use [`${event-properties}`](https://github.com/NLog/NLog/wi
 ## Configuration Syntax
 
 ```xml
-${all-event-properties:format=String:separator=String:includeCallerInformation=Boolean}
+${all-event-properties:format=String:separator=String:includeCallerInformation=Boolean:includeEmptyValues=boolean}
 ```
 
 ## Parameters
@@ -22,7 +22,7 @@ ${all-event-properties:format=String:separator=String:includeCallerInformation=B
   * Default value: `, `
 * **includeCallerInformation** - Also render the caller information attributes? .Net 4.5 required.
   * Default value: `false`
-
+* **includeEmptyValues** - include empty values? A value is empty when null or in case of a string, null or empty string. Introduced in NLog 4.6.4. Default `false`
 
 ## Examples
 
