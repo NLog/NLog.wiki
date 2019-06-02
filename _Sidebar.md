@@ -1,8 +1,10 @@
 ## [Home](/NLog/NLog/wiki)
 
-* [Getting started](Tutorial)
+* Quick starts
   * [Getting started .NET Core](https://github.com/NLog/NLog.web/wiki)
-  * [How to use structured logging](How-to-use-structured-logging)
+  * [Getting started .NET Framework](Tutorial)
+* [Configure NLog](Configure-NLog)  
+* [How to use structured logging](How-to-use-structured-logging)
 * [Troubleshooting](Logging-troubleshooting)
   * [Internal log](Internal-logging)
 * [FAQ](faq)
