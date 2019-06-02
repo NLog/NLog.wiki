@@ -26,7 +26,7 @@ That's it, you can now compile and run your application and it will be able to u
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
 
-NLog can be configured using XML by adding a `NLog.config` file to your application project (File Properties: Copy Always). NLog will automatically load the NLog.config by [searching multiple file locations](Configuration-file#configuration-file-locations). This is a simple example of the content for `NLog.config`:
+NLog can be configured using XML by adding a `NLog.config` file to your application project (File Properties: Copy If newer). NLog will automatically load the NLog.config by [searching multiple file locations](Configuration-file#configuration-file-locations). This is a simple example of the content for `NLog.config`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
