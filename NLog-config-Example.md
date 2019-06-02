@@ -1,3 +1,5 @@
+Save this file as "nlog.config" in the root of your application.
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
