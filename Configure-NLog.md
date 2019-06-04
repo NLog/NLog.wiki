@@ -95,7 +95,7 @@ public class MyClass
     }
     ..
 }  
-
+````
 
 If having configured the NLog targets correctly, then it will output the message to the configured targets.
 
