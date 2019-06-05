@@ -87,7 +87,7 @@ Using NLog;
 
 public class MyClass 
 {
-    private static Logger = LogManager.GetCurrentClassLogger();
+    private static Logger Logger = LogManager.GetCurrentClassLogger();
 
     public void Foo()
     {
