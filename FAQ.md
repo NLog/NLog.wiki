@@ -61,7 +61,7 @@
 
 * [Logging is not working - how to troubleshoot?](Logging-troubleshooting)
 * [How to properly log exceptions?](How-to-log-exceptions)
-* [How to log extra Context Information](LogEvent-Context-Information)
+* [How to log extra Context Information?](LogEvent-Context-Information)
 * [How to configure logging in a component?](Configure-component-logging)
 * [How do I get the most optimal performance?](performance)
 * [How do I write custom Targets, layouts and layout renderers?](Extending%20NLog)
