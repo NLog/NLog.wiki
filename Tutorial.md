@@ -1,5 +1,3 @@
-# Tutorial
-
 NLog can be setup with the following steps:
 
 1. [Install NLog nuget package](NLog-Install)
