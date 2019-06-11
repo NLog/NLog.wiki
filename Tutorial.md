@@ -10,7 +10,7 @@ After having setup NLog, then make to explore:
 - [How to use Target Wrappers](#Target-Wrappers)
 - [Best practises for using NLog](#Best-practises-for-using-NLog)
 
-If something is not working as expected then check the [Troubleshooting](#Troubleshooting) section.
+If something is not working as expected then check the [Troubleshooting](NLog Install#Troubleshooting) section.
 
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
@@ -213,12 +213,3 @@ NLog.LogManager.Shutdown(); // Flush and close down internal threads and timers
 ```
 
 NET Application running on Mono/Linux are required to stop threads/timers before entering application shutdown phase. Failing to do this will cause unhandled exceptions and segmentation faults, and other unpredictable behavior.
-
-### Troubleshooting
-If something is not working as expected then check here:
-* [Troubleshooting Configuration](Configuration-file#troubleshooting-logging)
-* [Troubleshooting Logging](Logging-troubleshooting)
-* [Check Internal Logging](Internal-logging)
-* [[FAQ]]
-* [Platform support](Platform-support)
-* [External articles and tutorials](Web-resources)
