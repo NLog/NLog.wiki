@@ -10,7 +10,7 @@ After having setup NLog, then make to explore:
 - [How to use Target Wrappers](#Target-Wrappers)
 - [Best practises for using NLog](#Best-practises-for-using-NLog)
 
-If something is not working as expected then check the [Troubleshooting](NLog Install#Troubleshooting) section.
+If something is not working as expected then check the [Troubleshooting](NLog-Install#Troubleshooting) section.
 
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
