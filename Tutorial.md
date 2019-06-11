@@ -4,7 +4,7 @@ NLog can be setup with the following steps:
 2. [Configure NLog Targets for output](#Configure-NLog-Targets-for-output)
 3. [Writing log messages](#Writing-log-messages)
 
-After having setup NLog, then make to explore:
+After having setup NLog, then make sure to explore:
 
 - [How to use Layouts and LayoutRenderers](#Layouts-and-LayoutRenderers)
 - [How to use Target Wrappers](#Target-Wrappers)
