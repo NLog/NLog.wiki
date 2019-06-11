@@ -6,8 +6,8 @@ NLog can be setup with the following steps:
 
 After having setup NLog, then make sure to explore:
 
-- [How to use Layouts and LayoutRenderers](#Layouts-and-LayoutRenderers)
-- [How to use Target Wrappers](#Target-Wrappers)
+- [Layouts and LayoutRenderers](#Layouts-and-LayoutRenderers)
+- [Target Wrappers](#Target-Wrappers)
 - [Best practises for using NLog](#Best-practises-for-using-NLog)
 
 If something is not working as expected then check the [Troubleshooting](NLog-Install#Troubleshooting) section.
