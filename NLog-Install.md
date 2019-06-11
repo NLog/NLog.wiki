@@ -13,9 +13,9 @@ Install-Package NLog.Config
 
 That's it, you can now compile and run your application and it will be able to use NLog.
 
-## Configure NLog Targets for output
+## Tutorial
 
-Next step, see [Configure NLog](Configure-NLog)
+Next step, see [Tutorial](Tutorial)
 
 ## Troubleshooting
 If something is not working as expected then check here:
