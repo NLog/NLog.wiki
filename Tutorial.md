@@ -1,11 +1,18 @@
-## Content
-* [[Configure NLog Targets for output|tutorial#configure-nlog-targets-for-output]]
-* [[Writing log messages|tutorial#writing-log-messages]]
-  * [[Log levels|tutorial#log-levels]]
-  * [[Layouts and LayoutRenderers|tutorial#layouts-and-layoutrenderers]]
-  * [[Best Practices for Logging|tutorial#best-practices-for-logging]]
-* [[Wrappers|tutorial#wrappers]]
-* [[Troubleshooting|tutorial#troubleshooting]]
+# Tutorial
+
+NLog can be setup with the following steps:
+
+1. [Install NLog nuget package](NLog-Install)
+2. [Configure NLog Targets for output](#Configure-NLog-Targets-for-output)
+3. [Writing log messages](#Writing-log-messages)
+
+After having setup NLog, then make to explore:
+
+- [How to use Layouts and LayoutRenderers](#Layouts-and-LayoutRenderers)
+- [How to use Target Wrappers](#Target-Wrappers)
+- [Best practises for using NLog](#Best-practises-for-using-NLog)
+
+If something is not working as expected then check the [Troubleshooting](#Troubleshooting) section.
 
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
@@ -53,64 +60,27 @@ See also [Configuration File](Configuration-file) or [Configuration API](Configu
 See also [Available NLog Targets](Targets#available-targets) for output.
 
 ## Writing log messages
-Example of how to acquire a logger and writing a message to the logger:
-
-### When using Microsoft.Extensions.Logging
-When using Microsoft.Extensions.Logging, e.g. ASP.NET Core or .NET Core console applications:
-
-```c#
-using Microsoft.Extensions.Logging;
-
-public class MyClass 
+```csharp
+public static class Program
 {
-    private readonly ILogger<MyClass> _logger;
+    private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
-    public MyClass(ILogger<MyClass> logger)
+    public void Main()
     {
-        _logger = logger;
+        try
+        {
+           Logger.Info("Hello world");
+           System.Console.ReadKey();
+        }
+        catch (Exception ex)
+        {
+           Logger.Error(ex, "Goodbye cruel world");
+        }
     }
-
-    public void Foo()
-    {
-        _logger.LogInformation("Hello world");
-    }
-    ..
-}   
+}  
 ```
 
-### Classic approach
-With a direct reference to NLog
-
-```csharp
-Using NLog;
-
-
-public class MyClass 
-{
-    private static Logger Logger = LogManager.GetCurrentClassLogger();
-
-    public void Foo()
-    {
-        Logger.Info("Hello World");
-    }
-    ..
-}  
-````
-
-If having configured the NLog targets correctly, then it will output the message to the configured targets.
-
-The logger has a name, which is used by the logging-rules (See `name="*"` in configuration example above) to redirect to the wanted targets.
-
-
-
-When using `NLog.LogManager.GetCurrentClassLogger()` or the injected Logger (`ILogger<MyClass>`), then it will create a logger with the name of the calling class (with namespace). One can also specify an explicit name by using `NLog.LogManager.GetLogger("MyLogger")`.
-
-The logger can write messages with different LogLevels, which is used by the logging-rules (See `minLevel` in configuration example above) so only relevant messages are redirected to the wanted targets:
-
-The logger is not tied to a specific target. The messages written to one logger can reach multiple targets based on the [[logging-rules configuration|Configuration-file#rules]]. Maintaining this separation lets you keep logging statements in your code and easily change how and where the logs are written, just by updating the configuration in one place. See also [Filtering log messages](Filtering-log-messages)
-
-### Log levels
-Each log message has associated log level, which identifies how important/detailed the message is. NLog can route log messages based primarily on their logger name and log level.
+The Logger can write messages with different LogLevels, which is used by the logging-rules (See `minLevel` in configuration example above) so only relevant messages are redirected to the wanted targets. The LogLevel identifies how important/detailed the message is. NLog can route log messages based primarily on their logger name and log level.
 
 NLog supports the following [log levels](Configuration-file#log-levels):
 * `Trace` - very detailed logs, which may include high-volume information such as protocol payloads. This log level is typically only enabled during development
@@ -120,54 +90,18 @@ NLog supports the following [log levels](Configuration-file#log-levels):
 * `Error` - error messages - most of the time these are `Exceptions`
 * `Fatal` - very serious errors!
 
-```csharp
-Using NLog;
+The logger is not tied to a specific target. The messages written to one logger can reach multiple targets based on the [[logging-rules configuration|Configuration-file#rules]]. Maintaining this separation lets you keep logging statements in your code and easily change how and where the logs are written, just by updating the configuration in one place. See also [Filtering log messages](Filtering-log-messages).
 
-public class MyClass
-{
-  private static Logger logger = LogManager.GetCurrentClassLogger();
-
-  public void MyMethod1()
-  {
-    logger.Trace("Sample trace message");
-    logger.Debug("Sample debug message");
-    logger.Info("Sample informational message");
-    logger.Warn("Sample warning message");
-    logger.Error("Sample error message");
-    logger.Fatal("Sample fatal error message");
-
-    // alternatively you can call the Log() method
-    // and pass log level as the parameter.
-    logger.Log(LogLevel.Info, "Sample informational message");
-
-
-    // Example of logging an exception
-    try
-    {
-
-    }
-    catch (Exception ex)
-    {
-        // Log exceptions, first parameter is the exception 
-        logger.Error(ex, "ow noos!"); // render the exception with ${exception}
-        throw;
-    }
-
-
-  }
-}
-```
+NLog is also supported by many logging abstractions like [Microsoft Extension Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki) and [LibLog](https://github.com/damianh/LibLog).
 
 ### Layouts and LayoutRenderers
-It is possible to configure how log messages are written to a NLog target.
-
-This shows the default `SimpleLayout` used by most NLog targets:
+NLog allows you to customize how log messages are written to a NLog target. This shows the default `SimpleLayout` used by most NLog targets:
 
 ```xml
 <target name="logfile" xsi:type="File" fileName="file.txt" layout="${longdate}|${level:uppercase=true}|${logger}|${message}" />
 ```
 
-This can be configured to include more details:
+This can be configured to include extra context information (Ex `${threadid}`):
 
 ```xml
 <target name="logfile" xsi:type="File" fileName="file.txt" layout="${longdate}|${level:uppercase=true}|${logger}|${threadid}|${message}|${exception:format=tostring}" />
@@ -182,9 +116,37 @@ One can also use a more complex Layout instead of `SimpleLayout`:
 
 See full list here: [[Layouts]]
 
+### Target Wrappers
+NLog supports special kinds of targets which do not do any logging by themselves, but which modify the behavior of other loggers. Those targets are called wrappers. The most commonly used ones are:
+* [AsyncWrapper](AsyncWrapper-target) - Improves [[Performance]] by providing asynchronous, buffered execution of target writes.
+* [BufferingWrapper](BufferingWrapper-target) - Simple batching of log messages. Maybe only send batch when certain log event occurs (Ex. Exception).
+* [FallbackGroup](FallbackGroup-target) - Provides fallback-on-error.
+* [RetryingWrapper](RetryingWrapper-target) - Provides retry-on-error.
+
+See full list here: [Target Wrappers](Targets#wrappers)
+
+There is a shortcut for enabling the AsyncWrapper for all targets, by adding `async="true"`:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    <targets async="true">
+        <target name="logfile" xsi:type="File" fileName="file.txt" />
+    </targets>
+
+    <rules>
+        <logger name="*" minlevel="Info" writeTo="logfile" />
+    </rules>
+</nlog>
+```
+
+This will make all writes to the file be asynchronous, which will improve responsiveness of the calling thread.
+
 ### Best Practices for Logging
 
-#### 1. Classic approach: Logger should be a static variable in each class
+#### 1. Logger should be a static variable in each class
 When using `LogManager.GetCurrentClassLogger`:
 
 Creating a new Logger has a small overhead, as it has to acquire locks and allocate objects.
@@ -254,35 +216,7 @@ NLog.LogManager.Shutdown(); // Flush and close down internal threads and timers
 
 NET Application running on Mono/Linux are required to stop threads/timers before entering application shutdown phase. Failing to do this will cause unhandled exceptions and segmentation faults, and other unpredictable behavior.
 
-## Wrappers
-NLog supports special kinds of targets which do not do any logging by themselves, but which modify the behavior of other loggers. Those targets are called wrappers. The most commonly used ones are:
-* [AsyncWrapper](AsyncWrapper-target) - Improves [[Performance]] by providing asynchronous, buffered execution of target writes.
-* [BufferingWrapper](BufferingWrapper-target) - Simple batching of log messages. Maybe only send batch when certain log event occurs (Ex. Exception).
-* [FallbackGroup](FallbackGroup-target) - Provides fallback-on-error.
-* [RetryingWrapper](RetryingWrapper-target) - Provides retry-on-error.
-
-See full list here: [Target Wrappers](Targets#wrappers)
-
-There is a shortcut for enabling the AsyncWrapper for all targets, by adding `async="true"`:
-
-```xml
-<?xml version="1.0" encoding="utf-8" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-
-    <targets async="true">
-        <target name="logfile" xsi:type="File" fileName="file.txt" />
-    </targets>
-
-    <rules>
-        <logger name="*" minlevel="Info" writeTo="logfile" />
-    </rules>
-</nlog>
-```
-
-This will make all writes to the file be asynchronous, which will improve responsiveness of the calling thread.
-
-## Troubleshooting
+### Troubleshooting
 If something is not working as expected then check here:
 * [Troubleshooting Configuration](Configuration-file#troubleshooting-logging)
 * [Troubleshooting Logging](Logging-troubleshooting)
