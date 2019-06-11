@@ -142,7 +142,7 @@ There is a shortcut for enabling the AsyncWrapper for all targets, by adding `as
 
 This will make all writes to the file be asynchronous, which will improve responsiveness of the calling thread.
 
-### Best Practices for Logging
+### Best practises for using NLog
 
 #### 1. Logger should be a static variable in each class
 When using `LogManager.GetCurrentClassLogger`:
