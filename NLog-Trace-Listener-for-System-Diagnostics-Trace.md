@@ -1,5 +1,5 @@
 # NLogTraceListener
-Captures output from System Diagnostics Trace and redirect to NLog Targets.
+Captures output from System Diagnostics Trace and redirects to NLog Targets.
 
 ## Example config
 Needed in your config:
