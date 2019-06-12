@@ -34,3 +34,25 @@ Filtering using filter (Introduced with NLog 4.6.4):
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
+
+
+## Examples
+
+### Repeat filter and buffer
+Filter repeated messages with a buffer
+
+```xml
+ <nlog>
+    <targets>
+        <target name='debug' type='BufferingWrapper'>
+            <target name='filter' type='FilteringWrapper'>
+            <filter type='whenRepeated' layout='${message}' timeoutSeconds='30' action='Ignore' />
+            <target name='memory' type='Memory' />
+            </target>
+        </target>
+    </targets>
+    <rules>
+        <logger name='*' minlevel='Debug' writeTo='debug'/>
+    </rules>
+</nlog>
+```
