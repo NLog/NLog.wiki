@@ -18,24 +18,43 @@ ${appsetting:item=String:default=String}
 * **item** - Key in the apps setting. Required (NLog 4.5 and older used **name**)
 * **Default** - Default value if not present. Optional.
 
-## Example
+## Example AppSettings
 
 Example .config
 
 ```xml
 <configuration>
-    <appSettings>
-        <add key="MyKey" value="MyApplication" />
-    </appSettings>
+  <appSettings>
+    <add key="MyKey" value="MyApplication" />
+  </appSettings>
+  <connectionStrings>
+    <add name="ElasticUrl" connectionString="http://localhost:9200"/>
+  </connectionStrings>
 </configuration>
 ```
 
-Example renderer: produces `MyApplication` is this case.
+Example renderer: produces `MyApplication` is this case:
 ```
 ${appsetting:item=MyKey:default=mydefault}
 ```
 
-Example#2 renderer: produces `mydefault` is this case.
+Example#2 renderer: produces `mydefault` is this case:
 ```
 ${appsetting:item=MyKey2:default=mydefault}
+```
+
+## Example ConnectionStrings
+Introduced with NLog 4.6.5
+
+```xml
+<configuration>
+  <connectionStrings>
+    <add name="ElasticUrl" connectionString="http://localhost:9200"/>
+  </connectionStrings>
+</configuration>
+```
+
+Example#3 renderer: produces `http://localhost:9200` is this case:
+```
+${appsetting:item=connectionStrings.ElasticUrl}
 ```
