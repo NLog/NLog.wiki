@@ -7,7 +7,7 @@ There can be different reasons for extending the NLog logging interface:
 ## Abstract Interface Libraries
 There already exists several libraries that implements an abstract interface:
 
-* [Microsoft.System.Diagnostics.Trace](https://msdn.microsoft.com/en-us/library/system.diagnostics.trace.aspx) ([Setup NLogTraceListener](Send-System-Diagnostic-(Trace)-to-NLog))
+* [Microsoft.System.Diagnostics.Trace](https://msdn.microsoft.com/en-us/library/system.diagnostics.trace.aspx) ([Setup NLogTraceListener](NLog-Trace-Listener-for-System-Diagnostics-Trace))
 * [Common Logging](https://net-commons.github.io/common-logging/)
 * [LibLog](https://github.com/damianh/LibLog/wiki) - Useful for shared libraries
 * [Microsoft.Extensions.Logging](https://github.com/aspnet/Logging)
