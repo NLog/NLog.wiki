@@ -27,9 +27,6 @@ Example .config
   <appSettings>
     <add key="MyKey" value="MyApplication" />
   </appSettings>
-  <connectionStrings>
-    <add name="ElasticUrl" connectionString="http://localhost:9200"/>
-  </connectionStrings>
 </configuration>
 ```
 
@@ -48,6 +45,9 @@ Introduced with NLog 4.6.5
 
 ```xml
 <configuration>
+  <appSettings>
+    <add key="MyKey" value="MyApplication" />
+  </appSettings>
   <connectionStrings>
     <add name="ElasticUrl" connectionString="http://localhost:9200"/>
   </connectionStrings>
