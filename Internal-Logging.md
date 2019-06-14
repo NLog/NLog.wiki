@@ -69,3 +69,7 @@ class Program
   }
 }
 ```
+
+## No internal log at all?
+
+Maybe NLog can't find your nlog.config, see [[Logging-troubleshooting]]
