@@ -11,7 +11,7 @@ For SOAP-based webservice support over HTTP and HTTPS use [WebService target](ht
           name="String"
           onOverflow="Enum"
           newLine="Boolean"
-          lineEnding="CRLF|LF|CR|None"
+          lineEnding="CRLF|LF|CR|Null|None"
           layout="Layout"
           maxMessageSize="Integer"
           encoding="Encoding"
@@ -52,6 +52,7 @@ Possible values:
   * _CRLF_ - Carriage Return and Line Feed. (default)
   * _CR_ - Carriage Return.
   * _LF_ - Line Feed.
+  * _Null_ - Null terminator (\0).
   * _None_ - No end of line characters.
 
 ### Connection Options
