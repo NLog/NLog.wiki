@@ -4,9 +4,11 @@ Render a NLog variable. The variable value can be set from the XML config and/or
 
 > Introduced in 4.1, see also [news post](https://nlog-project.org/2015/08/31/nlog-4-1-0-is-now-available.html)
 
-> If needing to modify global variables at runtime, then it is recommended to use the [[GDC layout renderer]] instead. Because NLog variables are not threadsafe, and should be seen as readonly variables. Also GDC will behave correctly if LoggingConfiguration should change (or reloaded).
-
 > It is faster to use NLog variables directly in config file (Ex. `${myvar}`), instead of using this layout renderer that always performs dynamic lookup (Ex. `${var:myvar}`). 
+
+> Modifying NLog variables at runtime together with NLog configuration changes/reload can cause unexpected changes to NLog variables and produce unexpected output. Instead use [[GDC layout renderer]] when not making use of embedded layout-renderers.
+
+> When having layout-renderers embedded in NLog variables, then it can produce unexpected output if not threadsafe. Usually only happens for custom user-defined layout-renderers, as nearly all NLog default ones are threadsafe.
 
 ## Configuration Syntax
 ```
