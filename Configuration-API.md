@@ -2,6 +2,8 @@ NLog can be also configured programmatically.
 
 All options match with the attribute names in the XML config, so for all config options you could check https://nlog-project.org/config/
 
+There is also a SHFB docs, see https://nlog-project.org/documentation/
+
 ## Use
 In order to configure NLog in code you must complete the following steps:
  1. Create a `LoggingConfiguration` object that will hold the configuration
