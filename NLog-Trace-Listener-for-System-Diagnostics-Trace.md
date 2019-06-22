@@ -1,6 +1,12 @@
 # NLogTraceListener
 Captures output from System Diagnostics Trace and redirects to NLog Targets.
 
+## Parameters
+* **DisableFlush** - Ignore flush operations from System.Diagnostics.Trace (Default = True)
+* **DefaultLogLevel** - Use this default LogLevel for all LogEvents without any LogLevel.
+* **ForceLogLevel** - Always use this LogLevel for all LogEvents (independent on the one provided).
+* **AutoLoggerName** - Always capture StackTrace for each LogEvent and resolve Logger-name from callsite (Default = False)
+
 ## Example config
 Needed in your config:
 
