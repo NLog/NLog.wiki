@@ -1,1 +1,1 @@
-See https://github.com/NLog/NLog/wiki/Configuration-file
+Moved here https://github.com/NLog/NLog/wiki/Configuration-file
