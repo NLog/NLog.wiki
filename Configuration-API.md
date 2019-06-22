@@ -1,1 +1,1 @@
-moved here: https://github.com/NLog/NLog/wiki/Configuration-from-Code
+moved here: https://github.com/NLog/NLog/wiki/Configure-from-code
