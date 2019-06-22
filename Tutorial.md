@@ -1,3 +1,5 @@
+This describes NLog for .NET Framework, e.g. .NET 3.5 - 4.8. Like to use Microsoft's dependency injection libraries with NLog? Check the other tutorials! 
+
 NLog can be setup with the following steps:
 
 1. [Install NLog nuget package](NLog-Install)
