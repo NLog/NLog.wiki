@@ -12,10 +12,11 @@
 ## Configuration
 
 * [All targets, layouts and layout renderers](https://nlog-project.org/config/)
-  * [[File-target]]
-  * [[ColoredConsole-target]]
-  * [[Database-target]]
-  * [[Mail-target]]
+  * Popular:
+    * [[File-target]]
+    * [[ColoredConsole-target]]
+    * [[Database-target]]
+    * [[Mail-target]]
 
 ## Programmatic Configuration
 * [Configure from code tutorial](Configuration-API)
