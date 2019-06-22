@@ -72,4 +72,22 @@ class Example
 ```
 
 ### Passing Custom Values
-Another simple example of additional functionality in code is the use of the [${event-properties}](EventProperties-Layout-Renderer) layout renderer.
+
+Example
+
+```c#
+logger.WithProperty("myProperty", myValue).Info("Message");
+```
+Render with `${event-properties:myProperty}` 
+
+Add this to Layout, e.g.
+
+```c#
+var fileTarget = new FileTarget("target2")
+{
+    FileName = "${basedir}/file.txt",
+    Layout = "${longdate} ${level} ${message}  ${exception} ${event-properties:myProperty}"
+};
+```
+
+For many more examples, see [${event-properties}](EventProperties-Layout-Renderer) layout renderer.
