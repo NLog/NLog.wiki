@@ -1,6 +1,4 @@
-NLog will only produce output if having configured one (or more) NLog targets.
-
-NLog can be configured using XML by adding a NLog.config, that will be described in the page. 
+NLog will only produce output if having configured one (or more) NLog targets. NLog can be configured using XML by adding a NLog.config, that will be described in the page. 
 
 Everything that could be configured from XML file, could be also configured in code, that in short described in [Configuration API](https://github.com/nlog/nlog/wiki/Configuration-API).
 
