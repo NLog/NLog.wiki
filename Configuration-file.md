@@ -1,6 +1,6 @@
 NLog will only produce output if having configured one (or more) NLog targets. NLog can be configured using XML by adding a NLog.config, that will be described in the page. 
 
-Everything that could be configured from XML file, could be also configured in code, that in short described in [Configuration API](https://github.com/nlog/nlog/wiki/Configuration-API).
+Everything that could be configured from XML file, could be also configured in code. How to config from code is in short described in [Configuration API](https://github.com/nlog/nlog/wiki/Configuration-API). 
 
 Please note that most concepts of configuring (XML or from API) are described here with a XML example. 
 
