@@ -18,7 +18,7 @@
   * [[Mail-target]]
 
 ## Programmatic Configuration
-* [Configure from code tutorial](Configuration-API)
+* [Configure from code](https://github.com/NLog/NLog/wiki/Configure-from-code)
 * [Sandcastle documentation](https://nlog-project.org/documentation/)
 
 ## Advanced
