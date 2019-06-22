@@ -1,5 +1,7 @@
 NLog can be also configured programmatically.
 
+All options match with the attribute names in the XML config. 
+
 ## Use
 In order to configure NLog in code you must complete the following steps:
  1. Create a `LoggingConfiguration` object that will hold the configuration
