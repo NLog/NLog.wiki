@@ -1,4 +1,3 @@
----
  ℹ️  Missing the trace/debug logs in .NET Core 2? [Check your appsettings.json](https://github.com/NLog/NLog.Web/wiki/Missing-trace%5Cdebug-logs-in-ASP.NET-Core-2%3F)
 
 ---
