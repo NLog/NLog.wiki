@@ -1,6 +1,6 @@
 NLog can be also configured programmatically.
 
-All options match with the attribute names in the XML config. 
+All options match with the attribute names in the XML config, so for all config options you could check https://nlog-project.org/config/
 
 ## Use
 In order to configure NLog in code you must complete the following steps:
