@@ -1,7 +1,9 @@
 ## [Home](/NLog/NLog/wiki)
 
-* [Getting started](Tutorial)
-  * [(ASP).NET Core](https://github.com/NLog/NLog.web/wiki)
+* Getting started
+  * [.NET Framework](Tutorial)
+  * [ASP.NET Core](https://github.com/NLog/NLog.Web/wiki/Getting-started-with-ASP.NET-Core-2)
+  * [.NET Core Console](https://github.com/NLog/NLog.Extensions.Logging/wiki/Getting-started-with-.NET-Core-2---Console-application)
 * [How to use structured logging](How-to-use-structured-logging)
 * [Troubleshooting](Logging-troubleshooting)
   * [Internal log](Internal-logging)
