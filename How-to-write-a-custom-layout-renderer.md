@@ -1,6 +1,6 @@
 _Since NLog 4.4 there are two ways to create a custom layout renderer._
 
-_You could write a custom layout with one lambda function - it will be registered intermediately, or you could write a class which is easier to share across projects._
+_You could write a custom layout with one lambda function - it will be registered intermediately, or you could write a class which is easier to share across projects and could have options._
 
 ## Lambda Function
 Introduced in NLog 4.4
