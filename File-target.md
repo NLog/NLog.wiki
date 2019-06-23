@@ -235,7 +235,7 @@ If the logfile becomes very large and slow to view, then you can use `archiveAbo
 </nlog>
 ```
 
-It will generate the following filenames:
+It will generate the following filenames (newest first):
 ```
 * logfile.txt
 * logfile.3.txt
