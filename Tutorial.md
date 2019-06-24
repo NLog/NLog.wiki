@@ -14,7 +14,7 @@ After having setup NLog, then make sure to explore:
 
 If something is not working as expected then check the [Troubleshooting](NLog-Install#Troubleshooting) section.
 
-If wanting to use Microsoft Extension Logging then check [.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application) and [ASP.NET.Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2) tutorials.
+If wanting to use Microsoft Extension Logging (MEL) then check [.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application) and [ASP.NET.Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2) tutorials.
 
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
