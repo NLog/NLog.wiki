@@ -1,4 +1,4 @@
-This describes NLog for .NET Framework, e.g. .NET 3.5 - 4.8. Like to use Microsoft's dependency injection libraries with NLog? Check the other tutorials! 
+This describes NLog for .NET Framework (.NET 3.5 - 4.8) and Net Core.
 
 NLog can be setup with the following steps:
 
@@ -13,6 +13,8 @@ After having setup NLog, then make sure to explore:
 - [Best practises for using NLog](#Best-practises-for-using-NLog)
 
 If something is not working as expected then check the [Troubleshooting](NLog-Install#Troubleshooting) section.
+
+If wanting to use Microsoft Extension Logging then check [NetCore](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application) and [AspNetCore](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2) tutorials.
 
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
