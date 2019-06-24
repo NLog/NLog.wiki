@@ -1,4 +1,4 @@
-This describes NLog for .NET Framework (.NET 3.5 - 4.8) and .NET Core.
+This describes NLog for .NET Framework (.NET ver. 3.5 - 4.8) and .NET Core (NetStandard 1.3+)
 
 NLog can be setup with the following steps:
 
