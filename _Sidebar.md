@@ -1,6 +1,6 @@
 ## [Home](/NLog/NLog/wiki)
 
-* Getting started
+* Getting started1
   * [.NET Framework](Tutorial)
   * [ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
   * [.NET Core Console](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application)
