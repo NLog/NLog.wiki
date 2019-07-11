@@ -70,8 +70,8 @@ Performance benchmarks for time source implementations (used [BenchmarkDotNet](h
 
 |        Method |  32-bit Mean | 64-bit Mean |
 |-------------- |------------ |----------- |
-|     FastLocal |   5.772 ns |  3.546 ns |
-|       FastUtc |   5.833 ns |  3.541 ns |
+|     FastLocal |   5.205 ns |  3.546 ns |
+|       FastUtc |   5.202 ns |  3.541 ns |
 | AccurateLocal | 190.481 ns | 85.927 ns |
 |   AccurateUtc | 137.258 ns | 66.451 ns |
 
