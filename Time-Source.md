@@ -68,12 +68,12 @@ Below are the provided time sources with NLog:
 
 Performance benchmarks for time source implementations (used [BenchmarkDotNet](https://github.com/PerfDotNet/BenchmarkDotNet)):
 
-|        Method |      Median |     StdDev |
-|-------------- |-----------: |----------: |
-|     FastLocal |   5.7752 ns |  0.3450 ns |
-|       FastUtc |   5.8330 ns |  0.4939 ns |
-| AccurateLocal | 784.4354 ns | 61.6136 ns |
-|   AccurateUtc |   7.0547 ns |  0.3934 ns |
+|        Method |  32-bit Mean | 64-bit Mean |
+|-------------- |------------ |----------- |
+|     FastLocal |   5.772 ns |  3.546 ns |
+|       FastUtc |   5.833 ns |  3.541 ns |
+| AccurateLocal | 190.481 ns | 85.927 ns |
+|   AccurateUtc | 137.258 ns | 66.451 ns |
 
 ### Custom Time Source
 
