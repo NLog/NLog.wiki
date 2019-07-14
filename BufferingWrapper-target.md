@@ -45,10 +45,11 @@ If the buffer is filled before the `flushTimeout` fires and triggers the asynchr
 This will send the last 50 messages to the `wrappedTargetType`, when an Error occurs:
 
 ```xml
-  <target name="String" xsi:type="AutoFlushWrapper" condition="level >= LogLevel.Error">
+  <target name="String" xsi:type="AutoFlushWrapper" condition="level >= LogLevel.Error" flushOnConditionOnly="true">
      <target xsi:type="BufferingWrapper"
           bufferSize="50"
           overflowAction="Discard">
-     <target xsi:type="wrappedTargetType" ...target properties... />
+        <target xsi:type="wrappedTargetType" ...target properties... />
+     </target>
   </target>
 ```
