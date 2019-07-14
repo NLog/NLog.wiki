@@ -29,7 +29,7 @@ This value determines how the inactivity period is determined. If sliding timeou
 * **overflowAction** - Action to be taken when the buffer exceeds the set `bufferSize`. `Enum` Default: `Flush`. Introduced in NLog 4.5  
 Possible values:
   * Flush - All the log events in the buffer will be written in the wrapped target.
-  * Discard - The oldest log event will be removed from the buffer. If this setting is used, the Flush action will need to be triggered manually using another wrapper like the [AsyncWrapper](https://github.com/nlog/NLog/wiki/AsyncWrapper-target) or by using the `flushTimeout` option.
+  * Discard - The oldest log event will be removed from the buffer. If this setting is used, the Flush action will need to be triggered manually using another wrapper like the [AutoFlushWrapper](AutoFlushWrapper-target) or by using the `flushTimeout` option.
 
 ## Remarks
 
