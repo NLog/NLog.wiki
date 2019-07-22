@@ -79,10 +79,10 @@ Possible values:
   > Introduced in NLog 4.6
 
   Possible values (combination allowed, comma separated):
-  * *Default* - 
-  * *None* - (default in NLog) 
-  * *Ssl2* - really not recommend
-  * *Ssl3* - not recommend
+  * *None* - No SSL/TLS is used
+  * *Default* - Accepts *Tsl* or *Ssl3*
+  * *Ssl2* - really not recommended
+  * *Ssl3* - not recommended
   * *Tls* -  TLS 1.0
   * *Tls11* -  TLS 1.1
   * *Tls12* -  TLS 1.2
@@ -97,5 +97,7 @@ The network address can be:
   * udp6://host:port - force UDP/IPv6 (not supported on Silverlight and on Windows Phone 7.0)
   * http://host:port/pageName - HTTP using POST verb
   * https://host:port/pageName - HTTPS using POST verb
+
 ### Performance Tuning Options
-* _optimizeBufferReuse_ - Target supports reuse of internal buffers, and doesn't have to constantly allocate new buffers Required for legacy NLog-targets, that expects buffers to remain stable after Write-method exit [`Boolean`](Data-types)
+* _optimizeBufferReuse_ - Reduce logging overhead, by allowing buffer reuse. Default: `True`
+  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
