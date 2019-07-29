@@ -18,6 +18,8 @@
 * [How to NLog (2.1 & 3.1) with VisualStudio 2013](https://www.codeproject.com/Articles/749612/How-to-NLog-with-VisualStudio) By Noctis on CodeProject
 * [How to NLog (4.2) with Visual Studio 2015](https://www.codeproject.com/Tips/1052902/How-to-NLog-with-Visual-Studio) By Noctis on CodeProject
 * [NLog Tutorial for .NET Logging – Best Practices](https://stackify.com/nlog-guide-dotnet-logging/) by Stackify.com
+* [NLog vs log4net performance comparison](https://medium.com/@imanushin/net-logging-performance-comparison-20c83aa84333) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/456488/))
+* [Typical logging mistakes](https://medium.com/@imanushin/typical-logging-mistakes-4771fdf0f2d8) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/458436/)). Article is about he most common logging errors (which lead to application performance degradation).
 
 ### Logging Facades
 * [LibLog](http://dhickey.ie/2015/04/introducing-liblog/)
