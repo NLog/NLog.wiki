@@ -1,4 +1,6 @@
 ### Example config for Splunk:
+* You have to authorize against splunk see header attribute
+* Your content must be wrapped in `<parameter name="event">`
 
 ```xml
 <target xsi:type="WebService"
