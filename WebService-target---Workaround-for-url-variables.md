@@ -26,10 +26,6 @@ a target configured as in: https://github.com/NLog/NLog/wiki/Webservice-Target-f
            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
            <TransformOnBuild>true</TransformOnBuild>
        </Content>
-       <None Include="Nlog.Debug.config">
-           <IsTransformFile>true</IsTransformFile>
-           <DependentUpon>Nlog.config</DependentUpon>
-       </None>
        <None Include="Nlog.Release.config">
            <IsTransformFile>true</IsTransformFile>
            <DependentUpon>Nlog.config</DependentUpon>
