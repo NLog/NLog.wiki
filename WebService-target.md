@@ -128,3 +128,21 @@ public class LogMeController : ApiController
     }
 }
 ```
+### Example config for Splunk:
+    <target xsi:type="WebService"
+         name="Splunk"
+         url="http(s)://SPLUNKSERVER/services/collector/event"
+         protocol="JsonPost"
+         encoding="utf-8"
+         preAuthenticate="true">
+      <parameter name="event">
+        <layout xsi:type="JsonLayout">
+          <header name='Authorization' layout='Splunk SPLUNKTOKEN' />
+          <attribute name="Host" layout="${machinename}" />
+          <attribute name="Exception" encode="false" layout="${exception:format=@}" /> 
+          <attribute name="Logger" layout="${logger}" />
+          <attribute name="Level" layout="${level}"/>
+          <attribute name="Date" layout="${longdate}"/>        
+        </layout>
+      </parameter>     
+    </target>
