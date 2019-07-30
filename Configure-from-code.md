@@ -93,3 +93,42 @@ var fileTarget = new FileTarget("target2")
 ```
 
 For many more examples, see [${event-properties}](EventProperties-Layout-Renderer) layout renderer.
+
+
+### Update config in code
+
+Change the filename from code
+
+```c#
+var configuration = LogManager.Configuration;
+var fileTarget = configuration.FindTargetByName<FileTarget>("myTargetName");
+fileTarget.FileName = "${basedir}/file.log"; //Note, as this is of type Layout, you could use layout renderers
+LogManager.Configuration = configuration; //apply
+```
+
+#### Combine nlog.config and config from code
+
+Please note that combining the config file (nlog.config) and changing it in code, the reload of nlog.config could undo your changes. If you combine both, then reapply the changes on the reload event. E.g.
+
+```c#
+// On start of your program
+UpdateConfig();
+
+LogManager.ConfigurationReloaded += (sender, e) =>
+{
+    //Re apply if config reloaded
+    UpdateConfig();
+};
+```
+
+Where `UpdateConfig` is 
+
+```c#
+public void UpdateConfig()
+{
+    var configuration = LogManager.Configuration;
+    var fileTarget = configuration.FindTargetByName<FileTarget>("myTargetName");
+    fileTarget.FileName = "${basedir}/file.log";
+    LogManager.Configuration = configuration; //apply
+}
+```
