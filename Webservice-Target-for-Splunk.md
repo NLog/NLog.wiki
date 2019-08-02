@@ -14,6 +14,7 @@
 OR from config
 <header name='Authorization' layout='Splunk ${configsetting:name=Splunk.Token}' />
 -->
+      <parameter name='sourcetype' layout='_json'/> 
       <parameter name="event">
         <layout xsi:type="JsonLayout">        
           <attribute name="Exception" encode="false" layout="${exception:format=@}" />       
