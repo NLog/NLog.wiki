@@ -1,7 +1,11 @@
-### Given target config
+# Given target config
 a target configured as in: https://github.com/NLog/NLog/wiki/Webservice-Target-for-Splunk
 getting to know transformations with slow-cheeath: https://github.com/microsoft/slow-cheetah/blob/master/doc/transforming_files.md
-### Workaround
+# Workaround
+## Tool driven
+* Create a transformation from nlog.config using the slow-cheetah plugin:
+https://github.com/microsoft/slow-cheetah/blob/master/doc/transforming_files.md
+## Manual
 * Create a Nlog.Release.config to override the hard coded url
   * The name must be same as the name from your original target!
 ```xml
