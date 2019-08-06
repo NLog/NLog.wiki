@@ -88,8 +88,8 @@ This is example will greatly reduce the overhead of default Auto-quoting, becaus
 
 ```xml
     <layout xsi:type="CsvLayout" delimiter="Tab" withHeader="false">
-        <column name="time" layout="${longdate}" quoting="None" />
-        <column name="level" layout="${level:upperCase=true}" quoting="None"/>
+        <column name="time" layout="${longdate}" quoting="Nothing" />
+        <column name="level" layout="${level:upperCase=true}" quoting="Nothing"/>
         <column name="message" layout="${message}" quoting="All" />
         <column name="exception" layout="${exception:format=ToString}" quoting="All"/>
         <column name="property1" layout="${event-properties:property1}"/>
