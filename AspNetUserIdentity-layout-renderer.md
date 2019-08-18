@@ -17,4 +17,4 @@ services.AddIdentity<IdentityUser, IdentityRole>()
     .AddDefaultUI();
 ```
 
-See also [Introduction to Identity on ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity)
+See also [Introduction to Identity on ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity) (Configuring `IdentityOptions`)
