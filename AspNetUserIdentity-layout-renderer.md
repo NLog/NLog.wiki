@@ -8,7 +8,7 @@ ${aspnet-user-identity}
 ```
 
 ### ASP.NET Core Details
-Adding Identity in ASP.NET Core 2.2 in ConfigureServices using `IServiceCollection`:
+Adding Identity in ASP.NET Core 2.2 using `IServiceCollection` in `ConfigureServices`:
 
 ```c#
 services.AddIdentity<IdentityUser, IdentityRole>()
