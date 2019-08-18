@@ -6,3 +6,15 @@ ASP.NET User variable.
 ```
 ${aspnet-user-identity}
 ```
+
+### ASP.NET Core Details
+Adding Identity in ASP.NET Core 2.2 in ConfigureServices using `IServiceCollection`:
+
+```c#
+services.AddIdentity<IdentityUser, IdentityRole>()
+    .AddRoles<IdentityRole>()
+    .AddDefaultTokenProviders()
+    .AddDefaultUI();
+```
+
+See also [Introduction to Identity on ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity)
