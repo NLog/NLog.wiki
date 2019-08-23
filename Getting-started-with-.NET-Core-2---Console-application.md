@@ -119,7 +119,7 @@ static void Main(string[] args)
    try
    {
       var config = new ConfigurationBuilder()
-         .SetBasePath(System.IO.Directory.GetCurrentDirectory())
+         .SetBasePath(System.IO.Directory.GetCurrentDirectory()) //From NuGet Package Microsoft.Extensions.Configuration.Json
          .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
          .Build();
 
