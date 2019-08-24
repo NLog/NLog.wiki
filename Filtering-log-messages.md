@@ -15,6 +15,8 @@ e.g.
 
 Note: defaultAction is introduced in NLog 4.6
 
+It is also possible to inject your filter-method as lambda using `NLog.Filters.WhenMethodFilter` (Introduced with NLog 4.6.7)
+
 ## Routing
 [Logging Rules](https://github.com/nlog/NLog/wiki/Configuration-file#rules) is the most efficient way to perform filtering using the name of the Logger.
 
@@ -31,8 +33,7 @@ By not specifying `writeTo=` then it act like a blackhole with almost no overhea
 
 Compared to the `<filters>` this is more efficient and could be easier to write. 
 
-
-## Example in C#
+#### Example in C#
 
 ```xml
 <logger name="*" writeTo="file">
@@ -42,8 +43,7 @@ Compared to the `<filters>` this is more efficient and could be easier to write.
 </logger> 
 ```
 
-could be written in C# like this: 
-
+Could be written in C# like this:
 
 ```C#
 var config = LogManager.Configuration;
@@ -59,12 +59,28 @@ loggingRule.Filters.Add(new ConditionBasedFilter()
     Condition = "length('${message}') > 100",
     Action = FilterResult.Ignore
 });
-
 config.LoggingRules.Add(loggingRule);
 
 // apply config
 LogManager.Configuration = config;
 ```
+
+## Semi Dynamic Routing Rules
+Routing rules are more efficient, but it was difficult to modify the loglevel filters. Their performance comes from their static nature. This has now changed with NLog 4.6.7, which enables Layout-logic in the LogLevel-filters:
+```xml
+<nlog>
+   <variable name='myLevel' value='Warn'/>
+    <rules>
+      <logger minLevel='${var:myLevel}'/>
+    </rules>
+</nlog>
+```
+Then NLog 4.6.7 allows you to do this:
+```c#
+LogManager.Configuration.Variables["myLevel"] = "Debug";
+LogManager.ReconfigExistingLoggers();
+```
+This could be used to create a special activate-debug-mode-method. The method changes the loglevel-variable as shown above, and then schedules a timer to restore default-level to "Warn" after 5 mins.
 
 ### Deprecated filters
 
