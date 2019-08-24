@@ -14,7 +14,8 @@ Writes log messages to the console with customizable coloring.
           useDefaultRowHighlightingRules="Boolean"
           errorStream="Boolean"
           enableAnsiOutput="Boolean"
-          detectConsoleAvailable="Boolean">
+          detectConsoleAvailable="Boolean"
+          DetectOutputRedirected="Boolean">
     <highlight-row backgroundColor="Enum" condition="Condition" foregroundColor="Enum"/><!-- repeated -->
     <highlight-word backgroundColor="Enum" foregroundColor="Enum" ignoreCase="Boolean"
                     regex="String" text="String" wholeWords="Boolean" compileRegex="Boolean"/><!-- repeated -->
@@ -36,9 +37,14 @@ Read more about using the [[Configuration File]].
 ### Output Options
 * **errorStream** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data types) Default: False
 
-* **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. Boolean Default: `false` (introduced in 4.3.10 with default: `true`. Since NLog 4.4 default `false`)
+* **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. Boolean Default: `false`
+  > Introduced in NLog 4.3.10 with default: `true`, then NLog 4.4 changed default to `false`.
 
-* **enableAnsiOutput** - Enables output using ANSI Color Codes. Needed for e.g. Visual Studio Code. Introduced in NLog 4.6
+* **detectOutputRedirected** - Indicates whether the console target should disable coloring when it detects that `Console.IsOutputRedirected = true` (Skip coloring when pipe to file)
+  > Introduced in NLog 4.6.7
+
+* **enableAnsiOutput** - Enables output using ANSI Color Codes. Needed for e.g. Visual Studio Code.
+  > Introduced in NLog 4.6
 
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
