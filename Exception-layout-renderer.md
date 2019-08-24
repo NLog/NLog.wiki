@@ -10,10 +10,19 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
 
 ## Parameters
 ### Rendering Options
-* **format** - Format of the output. Must be a comma-separated list of exception properties: `Message`, `Type`, `ShortType`, `ToString`, `Method`, `StackTrace`, `Data` & `@`. This parameter value is case-insensitive. Default: `message`
-  * `@` means serialize all Exception-properties into Json-format. Introduced in NLog 4.5
+* **format** - Format of the output. Default: `message`. Must be a comma-separated list of exception properties:
+  - _Message_ - Serialize `Exception.Message`
+  - _Type_ - Serialize `Exception.GetType().FullName`
+  - _ShortType_ - Serialize `Exception.GetType().Name`
+  - _ToString_ - Serialize `Exception.ToString()`
+  - _Method_ - Serialize `Exception.TargetSite`
+  - _StackTrace_ - Serialize `Exception.StackTrace`
+  - _Data_ - Serialize the dictionary `Exception.Data` 
+  - _Source_ - Serialize `Exception.Source`. Introduced in NLog 4.6.7
+  - _TargetSite_ - Serialize `Exception.TargetSite`. Introduced in NLog 4.6.7
+  - _@_ - Serialize all Exception-properties into Json-format. Introduced in NLog 4.5
 
-* **innerFormat** - Format of the output of inner exceptions. Must be a comma-separated list of exception properties: `Message`, `Type`, `ShortType`, `ToString`, `Method`, `StackTrace`, `Data` & `@`. This parameter value is case-insensitive. 
+* **innerFormat** - Format of the output of inner exceptions. Must be a comma-separated list of exception properties (As shown above). This parameter value is case-insensitive. 
 
 * **maxInnerExceptionLevel** - Maximum number of inner exceptions to include in the output. By default inner exceptions are not enabled for compatibility with NLog 1.0.Integer. Default: 0
 
