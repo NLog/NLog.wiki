@@ -12,8 +12,8 @@ ${exception:objectpath=String} // Ambient way
 
 ## Parameters
 ### Rendering Options
-* **objectpath** - Path to the property. 
-* **format** - Format when rendering
+* **objectpath** - Path to the property. Nested properties are supported. Arrarys aren't supported.
+* **format** - Format when rendering.
 * **culture** - Culture code used for formatting.
 
 ## Example
