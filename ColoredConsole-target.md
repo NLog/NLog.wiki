@@ -161,9 +161,11 @@ Each collection item is represented by \<highlight-word /> element with the foll
 
 ### Programmatic example
 
-	var consoleTarget = new ColoredConsoleTarget();
-	
-	var highlightRule = new ConsoleRowHighlightingRule();
-	highlightRule.Condition = ConditionParser.ParseExpression("level == LogLevel.Info");
-	highlightRule.ForegroundColor = ConsoleOutputColor.Green;
-	consoleTarget.RowHighlightingRules.Add(highlightRule);
+```c#
+var consoleTarget = new ColoredConsoleTarget();
+
+var highlightRule = new ConsoleRowHighlightingRule();
+highlightRule.Condition = ConditionParser.ParseExpression("level == LogLevel.Info");
+highlightRule.ForegroundColor = ConsoleOutputColor.Green;
+consoleTarget.RowHighlightingRules.Add(highlightRule);
+```
