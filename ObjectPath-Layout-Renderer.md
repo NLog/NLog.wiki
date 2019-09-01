@@ -18,7 +18,7 @@ ${exception:objectpath=String} // Ambient way
 
 ## Example
 
-// Assume we catch `new ExternalException("Exception with errorCode", 5000)`
+Assume we catch `new ExternalException("Exception with errorCode", 5000)`
 
 ```
 ${exception:objectpath=HResult} // results in 5000
