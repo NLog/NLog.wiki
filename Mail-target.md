@@ -181,3 +181,16 @@ Example configuration for a Mailserver Fallback with multiple hosts.
             layout="Layout" />
 </target>
 ```
+
+### MailKit Target using Amazon AWS SMTP:
+
+```xml
+<target name="MailAWS" xsi:type="Mail"
+            smtpServer="email-smtp.us-east-1.amazonaws.com"
+            smtpPort="587"
+            smtpAuthentication="Basic"
+            smtpUserName="xxxxxxxx"
+            smtpPassword="xxxxxxxxxx"
+            secureSocketOption="StartTls"
+            from="logger@xxxx.xxx" to="xxx@gmail.com" />
+```
