@@ -43,7 +43,7 @@ In C# class, create an event and add an element to the Properties dictionary (or
 ```csharp
 ...
 Logger logger = LogManager.GetCurrentClassLogger();
-LogEventInfo theEvent = new LogEventInfo(LogLevel.Debug, "", "Pass my custom value");
+LogEventInfo theEvent = new LogEventInfo(LogLevel.Debug, null, "Pass my custom value");
 theEvent.Properties["MyValue"] = "My custom string";
 theEvent.Properties["MyDateTimeValue"] = new DateTime(2015, 08, 30, 11, 26, 50);
 theEvent.Properties["MyDateTimeValueWithCulture"] = new DateTime(2015, 08, 30, 11, 26, 50);
