@@ -20,9 +20,10 @@ ${all-event-properties:format=String:separator=String:includeCallerInformation=B
   * Default value: `[key]=[value]`
 * **separator** - The string that will be used to separate key/value pairs.
   * Default value: `, `
-* **includeCallerInformation** - Also render the caller information attributes? .Net 4.5 required.
+* **includeCallerInformation** - Also render the caller information attributes? Introduced in NLog 4.1 (Net45 required)
   * Default value: `false`
-* **includeEmptyValues** - include empty values? A value is empty when null or in case of a string, null or empty string. Introduced in NLog 4.6.4. Default `false`
+* **includeEmptyValues** - include empty values? A value is empty when null or in case of a string, null or empty string. Introduced in NLog 4.6.4.
+  * Default value: `false`
 
 ## Examples
 
