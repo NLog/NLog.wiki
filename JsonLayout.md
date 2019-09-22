@@ -34,10 +34,12 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
 * **Attribute**
   * **name** - Required. The name of the key in JSON
   * **layout** - The [layout](Layouts) for the key.
-  * **encode** - Enable or disable JSON encoding for the attribute. Enabled by default.
+  * **encode** - Enable or disable JSON encoding for the attribute. Default = true
   > Introduced in NLog 4.1
-  * **escapeUnicode** - Escape unicode-characters (non-ascii) using **\u**. Enabled by default.
+  * **escapeUnicode** - Escape unicode-characters (non-ascii) using **\u**. Default = true
   > Introduced in NLog 4.4.7
+  * **IncludeEmptyValue** - Include attribute when Layout output is empty. Default = false
+  > Introduced in NLog 4.5
 * **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Disabled by default.
   > Introduced in NLog 4.1
 * **renderEmptyObject** - Gets or sets the option to render the empty object value `{}`, default `true`.
