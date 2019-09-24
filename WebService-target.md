@@ -89,7 +89,7 @@ The web service must implement a method that accepts a number of string paramete
     <targets>
         <target type='WebService'
                 name='ws'
-                url='http://localhost:1234/logme'
+                url='http://localhost:1234/logme/post'
                 protocol='HttpPost'
                 encoding='UTF-8'   >
             <parameter name='param1' type='System.String' layout='${message}'/> 
@@ -97,7 +97,7 @@ The web service must implement a method that accepts a number of string paramete
         </target>
     </targets>
     <rules>
-      <logger name='*' writeTo='ws'></logger>
+      <logger name='*'writeTo='ws'></logger>
     </rules>
 </nlog>
 ```
