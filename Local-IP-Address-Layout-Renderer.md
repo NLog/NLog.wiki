@@ -11,5 +11,4 @@ ${local-ip:addressFamily=InterNetwork}
 
 ## Parameters
 
-### Rendering Options
 * **AddressFamily** - Explicitly prioritize IP addresses from a certain [AddressFamily](https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.addressfamily) (Ex. InterNetwork / InterNetworkV6)
