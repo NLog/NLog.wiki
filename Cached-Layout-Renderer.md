@@ -17,12 +17,15 @@ ${other:cached=Boolean}
 
 ### Caching Options
 * **cached** - Indicates whether this CachedLayoutRendererWrapper is enabled. Boolean Default: True
-* **clearCache** - Introduced in NLog 4.2. Indicates when the cache is cleared. Possible options: `None, OnInit, Onclose`.  ClearCacheOption Default: `OnInit, OnClose`. 
-* **cacheKey** - the layout to be checked if the cache is still valid. For example, the current day. Default `null`. Introduced in NLog 4.3.9
+* **clearCache** - Indicates when the cache is cleared. Possible options: `None, OnInit, Onclose`.  ClearCacheOption Default: `OnInit, OnClose`. 
+  > Introduced in NLog 4.2. 
+* **cacheKey** - the layout to be checked if the cache is still valid. For example, the current day. Default: `null`.
+  > Introduced in NLog 4.3.9
+* **cachedSeconds** - Cached value will expire after timeout. Default: infinite
+  > Introduced in NLog 4.6.8
 
 ### Transformation Options
 * **inner** - Wrapped layout. Layout
-
 
 ## Examples
 * `${cached:cached=true:clearCache=OnInit,OnClose:inner=l}`: The value of `l` is cached and the cache will be cleared when the layout renderer is initialized or when it is closed. This is the same as `${cached:cached=true:inner=l}`.
