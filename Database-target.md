@@ -288,7 +288,7 @@ END
 ### Example: simple logs to database target
 
 Logger call:
-```
+```c#
 logger.Info("my info message");
 ```
 
@@ -315,7 +315,7 @@ Structured logging is used here. See [structured logging](https://github.com/NLo
 
 
 Logger call:
-```
+```c#
 logger.Info("my info message with {Property1}", "value1");
 ```
 
@@ -329,7 +329,7 @@ config:
         VALUES
         (@message, @machinenameParam, @propertyParam1)
     </commandtext>
-    <parameter name="@messageParam" layout="${message}" /> <!-- this will be "my info message"-->
+    <parameter name="@messageParam" layout="${message}" /> <!-- this will be: my info message with "Value1" -->
     <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
     <parameter name="@propertyParam1" layout="${event-properties:Property1}" /> <!-- this will be "value1" -->
     </target>
