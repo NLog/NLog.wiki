@@ -285,7 +285,7 @@ BEGIN
 END
 ```
 
-### Example 1: simple logs to database target
+### Example: simple logs to database target
 
 Logger call:
 ```
@@ -310,8 +310,8 @@ config:
 
 This will create a log record in the database with "my info message" and the machine name.
 
-### Example 2: with custom properties:
-I will use structured logging here. See [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
+### Example: log with custom properties:
+Structured logging is used here. See [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
 
 
 Logger call:
