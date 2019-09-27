@@ -285,6 +285,61 @@ BEGIN
 END
 ```
 
+### Example 1: simple logs to database target
+
+Logger call:
+```
+logger.Info("my info message");
+```
+
+config:
+
+```xml
+<target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
+    <commandtext>
+        INSERT INTO Table
+        (message, machinename)
+        VALUES
+        (@message, @machinenameParam)
+    </commandtext>
+    <parameter name="@messageParam" layout="${message}" /> <!-- this will be "my info message"-->
+    <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
+    </target>
+</targets>
+```
+
+This will create a log record in the database with "my info message" and the machine name.
+
+### Example 2: with custom properties:
+I will use structured logging here. See [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
+
+
+Logger call:
+```
+logger.Info("my info message with {Property1}", "value1");
+```
+
+config:
+
+```xml
+<target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
+    <commandtext>
+        INSERT INTO Table
+        (message, machinename, property1)
+        VALUES
+        (@message, @machinenameParam, @propertyParam1)
+    </commandtext>
+    <parameter name="@messageParam" layout="${message}" /> <!-- this will be "my info message"-->
+    <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
+    <parameter name="@propertyParam1" layout="${event-properties:Property1}" /> <!-- this will be "value1" -->
+    </target>
+</targets>
+```
+
+This will create a log record in the database with "my info message" , the machine name and the custom property with "value1".
+
+  
+
 ### DbProvider Examples
 
 #### MySql and .NET Core
