@@ -338,6 +338,41 @@ config:
 
 This will create a log record in the database with "my info message" , the machine name and the custom property with "value1".
 
+### Example: log with custom properties, not all in the message
+This combines structured logging and `WithProperty`. You need at least NLog 4.6.3 for this.
+
+
+Logger call:
+
+```c#
+logger.WithProperty("Property2", "value2")
+      .Info("my info message {Property1}", "value1");
+
+```
+
+config:
+
+```xml
+<target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
+    <commandtext>
+        INSERT INTO Table
+        (message, machinename, property1, property2)
+        VALUES
+        (@message, @machinenameParam, @propertyParam2)
+    </commandtext>
+    <parameter name="@messageParam" layout="${message}" /> <!-- this will be: my info message with "value1"-->
+    <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
+    <parameter name="@propertyParam1" layout="${event-properties:Property1}" /> <!-- this will be "value1" -->
+    <parameter name="@propertyParam2" layout="${event-properties:Property2}" /> <!-- this will be "value2" -->
+    </target>
+</targets>
+```
+
+This will create a log record in the database with `my info message with "Value1"` , the machine name and the custom properties "value1" and "value2"
+
+Note, now "value1" is in the message and "value2" isn't.
+  
+
   
 
 ### DbProvider Examples
