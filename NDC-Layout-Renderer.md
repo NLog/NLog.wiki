@@ -3,7 +3,7 @@ of strings and provides methods to output them in layouts.
 
 > Platforms Supported: **All** 
 
-See also [[LogEvent Context Information]] (Recommends using [[NDLC|NDLC-Layout-Renderer]] instead with async Task-support)
+See also [NLog Context](Context). (Recommends using [[NDLC|NDLC-Layout-Renderer]] instead with async Task-support)
 
 ## Configuration Syntax
 ```
