@@ -6,7 +6,7 @@ Use the Mapped Diagnostic Logical Context when you have information that you wan
 
 Mapped Diagnostic Logical Context is the async version of the [Mapped Diagnostics Context](Mdc-Layout-Renderer) - a logical call context structure that keeps a dictionary of strings and provides methods to output them in layouts. Allows for maintaining state across asynchronous tasks and call contexts.
 
-See also [[LogEvent Context Information]].
+See also [NLog Context](Context).
 
 ## Configuration Syntax
 ```
