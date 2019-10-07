@@ -1,10 +1,10 @@
-Global Diagnostics Context - a dictionary structure to hold per-application-instance values.
+Global Diagnostic Context - a dictionary structure to hold per-application-instance values.
 
 > Platforms Supported: **All** (NLog 4.1 allows storing any `Object` type, not just `String`)
 
 Use the Global Diagnostics Context when you want to make certain information available to every logger in the current process.
 
-See also [[LogEvent Context Information]].
+See also [NLog Context](Context).
 
 ## Configuration Syntax
 ```
