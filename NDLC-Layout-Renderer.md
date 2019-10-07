@@ -4,7 +4,7 @@ Nested Diagnostics Logical Context - Is the async version of [[NDC Layout Render
 
 > Introduced in NLog 4.4.1
 
-See also [[LogEvent Context Information]].
+See also [NLog Context](Context).
 
 ## Configuration Syntax
 ```
