@@ -6,8 +6,10 @@ Render the posted body, e.g. FORM or Ajax POST
 
 ## Configuration Syntax
 ```
-${aspnet-request-posted-body} - Produces - {username:xyz,password:xyz}
+${aspnet-request-posted-body}
 ```
+
+Render example: `{username:xyz,password:xyz}`
 
 ## Parameters:
 
