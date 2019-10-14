@@ -1,4 +1,4 @@
- ⚠️  Missing the trace/debug logs? [Check your appsettings.json](https://github.com/NLog/NLog.Web/wiki/Missing-trace%5Cdebug-logs-in-ASP.NET-Core-2%3F)
+ ⚠️  Missing the trace/debug logs? [Check your appsettings.json](https://github.com/NLog/NLog.Web/wiki/Missing-trace%5Cdebug-logs-in-ASP.NET-Core-3%3F)
 
 ---
  ℹ️  See also [example in GitHub](https://github.com/NLog/NLog.Web/tree/dev/examples/ASP.NET%20Core%203/ASP.NET%20Core%203%20-%20VS2019)
