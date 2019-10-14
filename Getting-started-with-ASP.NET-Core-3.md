@@ -7,8 +7,8 @@
 
 This tutorial is for ASP.NET Core 3.
 
-- For ASP.NET Core 2, check [Getting started with ASP.NET Core 3](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
-- Looking for ASP.NET Core 1? [Go here!](https://github.com/NLog/NLog.Web/wiki/Getting-started-with-ASP.NET-Core-(csproj---vs2017))
+- For ASP.NET Core 2, check [Getting started with ASP.NET Core 2](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
+- For ASP.NET Core 1? [Go here!](https://github.com/NLog/NLog.Web/wiki/Getting-started-with-ASP.NET-Core-(csproj---vs2017))
 
 
 ### 0. Create a new ASP.NET Core project
