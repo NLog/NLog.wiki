@@ -147,6 +147,7 @@ The Logging configuration specified in `appsettings.json` overrides any call to 
 ```json
 {
   "Logging": {
+    "IncludeScopes": false,
     "LogLevel": {
       "Default": "Trace",
       "Microsoft": "Warning",
