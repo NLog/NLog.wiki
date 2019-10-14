@@ -2,7 +2,8 @@
 
 * Getting started
   * [.NET Framework](Tutorial)
-  * [ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
+  * [ASP.NET Core 2](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
+  * [ASP.NET Core 2](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-3)
   * [.NET Core Console](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application)
 * [How to use structured logging](How-to-use-structured-logging)
 * [Troubleshooting](Logging-troubleshooting)
