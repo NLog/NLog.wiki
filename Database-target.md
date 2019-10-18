@@ -396,6 +396,13 @@ Install package: https://www.nuget.org/packages/Microsoft.Data.SQLite/
 dbProvider="Microsoft.Data.Sqlite.SqliteConnection, Microsoft.Data.Sqlite"
 ```
 
+#### Npgsql and .NET core
+Install package: https://www.nuget.org/packages/Npgsql/
+
+```xml
+dbProvider="Npgsql.NpgsqlConnection, Npgsql"
+```
+
 #### Oracle.ManagedDataAccess and .NET
 
 ```xml
