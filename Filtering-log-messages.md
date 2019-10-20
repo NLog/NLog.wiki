@@ -80,7 +80,7 @@ Then NLog 4.6.7 allows you to do this:
 LogManager.Configuration.Variables["myLevel"] = "Debug";
 LogManager.ReconfigExistingLoggers();
 ```
-This could be used to create a special activate-debug-mode-method. The method changes the loglevel-variable as shown above, and then schedules a timer to restore default-level to "Warn" after 5 mins.
+This could be used to create a special activate-debug-mode-method. After changing the loglevel-variable as shown above, then one could schedule a timer to restore default-level to "Warn" after 5 mins.
 
 ### Deprecated filters
 
