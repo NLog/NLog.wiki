@@ -22,7 +22,7 @@ Read more about using the [Configuration File](Configuration-file).
 ### Transformation Options
 * _inner_ - Wrapped layout. [DefaultParameter] so Inner: is not required if it's the first [`Layout`](Data-types)
 
-* _length_ - Length in characters. If <c xmlns="">null</c>, then the whole string [`Integer`](Data-types) Required. Default: `null`
+* _length_ - Length in characters. If <c xmlns="">null</c>, then the whole string [`Integer`](Data-types). Default: `null`
       
 
 * _start_ - Start index. [`Integer`](Data-types) Default: `0`
