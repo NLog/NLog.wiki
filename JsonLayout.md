@@ -59,7 +59,11 @@ When a name contains a comma, single quote the value. E.g. `'value,withquote',va
   > Introduced in NLog 4.4.7
 * **MaxRecursionLimit** - How far should the JSON serializer follow object references before backing off. Integer. Default `0` (0 = No object reflection)
   > Introduced in NLog 4.5
+* **EscapeForwardSlash** - Should forward slashes be escaped? If true, `/` will be converted to `\/`. Default `true`
+  > Introduced in NLog 4.6.8
  
+
+
 ## Notes
 * Currently the layout will always create a non-nested object with properties.
 * The JSON will be written on one line, so no newlines. 
