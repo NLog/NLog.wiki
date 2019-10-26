@@ -382,6 +382,10 @@ Install package: https://www.nuget.org/packages/MySql.Data/
 ```xml
 dbProvider="MySql.Data.MySqlClient.MySqlConnection, MySql.Data"
 ```
+or if using packages: https://www.nuget.org/packages/MySqlConnector/ and MySqlConnector.Logging.NLog
+```xml
+dbProvider="MySql.Data.MySqlClient.MySqlConnection, MySqlConnector"
+```
 
 #### System.Data.SQLite and .NET Core
 Install package: https://www.nuget.org/packages/System.Data.SQLite
