@@ -393,6 +393,13 @@ Install package: https://www.nuget.org/packages/System.Data.SQLite
 dbProvider="System.Data.SQLite.SQLiteConnection, System.Data.SQLite"
 ```
 
+#### Microsoft.Data.SqlClient and .NET Core
+Install package: https://www.nuget.org/packages/Microsoft.Data.SqlClient/
+
+```xml
+dbProvider="Microsoft.Data.SqlClient.SqlConnection, Microsoft.Data.SqlClient"
+```
+
 #### Microsoft.Data.Sqlite and .NET Core
 Install package: https://www.nuget.org/packages/Microsoft.Data.SQLite/
 
