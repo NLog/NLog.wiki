@@ -12,7 +12,7 @@ ${exception:objectpath=String} // Ambient way
 
 ## Parameters
 ### Rendering Options
-* **objectpath** - Path to the property. Nested properties are supported. Arrarys aren't supported.
+* **objectpath** - Path to the property. Nested properties are supported. Arrays aren't supported.
 * **format** - Format when rendering.
 * **culture** - Culture code used for formatting.
 
