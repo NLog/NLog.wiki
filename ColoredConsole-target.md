@@ -169,3 +169,18 @@ highlightRule.Condition = ConditionParser.ParseExpression("level == LogLevel.Inf
 highlightRule.ForegroundColor = ConsoleOutputColor.Green;
 consoleTarget.RowHighlightingRules.Add(highlightRule);
 ```
+
+
+### Visual Studio Output window
+
+The Visual Studio "Output Window" is bit tricky with colors. It is not a real console window - it just displays the console output from the application.
+
+You could get colors by prefixing the message in your config:
+
+- "Error: " - for errors - red
+- "Warning: " - for warnings - orange
+
+
+See https://stackoverflow.com/questions/2426609/how-do-i-write-color-text-to-the-visual-studio-output-window-from-c
+
+Or use VSColorOutput (VS2019): https://marketplace.visualstudio.com/items?itemName=MikeWard-AnnArbor.VSColorOutput
