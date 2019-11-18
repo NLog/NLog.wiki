@@ -181,6 +181,6 @@ You could get colors by prefixing the message in your config:
 - "Warning: " - for warnings - orange
 
 
-See https://stackoverflow.com/questions/2426609/how-do-i-write-color-text-to-the-visual-studio-output-window-from-c
+See [Stackoverflow](https://stackoverflow.com/a/54004318/201303)
 
 Or use [The Visual Studio extension VSColorOutput](https://marketplace.visualstudio.com/items?itemName=MikeWard-AnnArbor.VSColorOutput) (VS2015-2019). Then you could also use the [regular Console target](https://github.com/NLog/NLog/wiki/Console-target).
