@@ -183,4 +183,4 @@ You could get colors by prefixing the message in your config:
 
 See https://stackoverflow.com/questions/2426609/how-do-i-write-color-text-to-the-visual-studio-output-window-from-c
 
-Or use VSColorOutput (VS2019): https://marketplace.visualstudio.com/items?itemName=MikeWard-AnnArbor.VSColorOutput
+Or use [The Visual Studio extension VSColorOutput](https://marketplace.visualstudio.com/items?itemName=MikeWard-AnnArbor.VSColorOutput) (VS2015-2019). Then you could also use the regular Console target.
