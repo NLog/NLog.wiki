@@ -25,4 +25,24 @@ OR from config
       </parameter>    
     </target>
 ```
-  
+
+### Alternative TCP/UDP config for Splunk
+Setup Splunk Input:
+- From the Splunk `Settings`, select `Data Inputs`
+- Click `Add new` for TCP (or UDP)
+- Configure the TCP (or UDP) port to use
+- On the page `Input Settings` you can (optionally) specify various things about the data you are going to be sending. There are two particularly useful settings here, the `sourcetype` and `index`
+- Click Review and then Submit
+
+Setup NLog Network Target:
+
+```xml
+<target xsi:type="Network"
+         name="Splunk"
+         address="tcp://<splunk-address>:<splunk-port>" newLine="true">
+</target>
+```
+
+Splunk supports SYSLOG format for TCP/UDP, so maybe try out [NLog.Targets.Syslog](https://www.nuget.org/packages/NLog.Targets.Syslog/)
+
+Notice that UDP-protocol has restrictions for log-message size, so they can become discarded.
