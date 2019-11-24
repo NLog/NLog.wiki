@@ -39,7 +39,9 @@ Setup NLog Network Target:
 ```xml
 <target xsi:type="Network"
          name="Splunk"
-         address="tcp://<splunk-address>:<splunk-port>" newLine="true">
+         address="tcp://<splunk-address>:<splunk-port>"
+         newLine="true"
+         layout="${level}|${logger}|${message}|{exception:format=tostring}">
 </target>
 ```
 
