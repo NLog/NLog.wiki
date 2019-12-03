@@ -29,7 +29,7 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-* **WriteBuffer** - Instead of calling `Console.WriteLine` then it writes buffer directly to `Console.Write`. When combined with AsyncWrapper it will double the output performance. Useful when redirecting console in cloud-function. Default: `False`.
+* **WriteBuffer** - Instead of calling `Console.WriteLine` then it writes buffer directly to `Console.Write`. When combined with AsyncWrapper it will allow batching and double output performance. Useful when redirecting console in cloud-function. Default: `False`.
   > Introduced with NLog v4.6.8
 
 ### Console Options
