@@ -99,11 +99,11 @@ Each collection item is represented by \<parameter /> element with the following
   * _precision_ - Database parameter precision. [Byte](Data types) Default: 0
   * _scale_ - Database parameter scale. [Byte](Data types) Default: 0
   * _size_ - Database parameter size. [Integer](Data types) Default: 0
-  * _dbType_ - One of the values of [DbType](https://docs.microsoft.com/en-us/dotnet/api/system.data.dbtype) (e.g. "int32", "decimal", "datetime2"), 
+  * _dbType_ - One of the values of [DbType](https://docs.microsoft.com/en-us/dotnet/api/system.data.dbtype) (e.g. "Int32", "Decimal", "DateTime"), 
   or a value of DBType like prefixed with the property name, e.g. "SqlDbType.NChar" will set the property "SqlDbType" on "NChar".
   Another example: `"NpgsqlDbType.Json"` with NpgsqlParameter. 
    Introduced in NLog 4.6
-  * _parameterType_*. Optional parametertype (System.Type), will be recognized from the _dbType_.  When using special DbType like `SqlDbType.SmallInt` then one can specify `parameterType="Int16"` to help  - This will skip the overhead of first rendering to string, and parsing the string into the expected type.   Introduced in NLog 4.6
+  * _parameterType_*. Optional parametertype (System.Type), will be recognized from the _dbType_.  When using special DbType like `SqlDbType.SmallInt` then one can specify `parameterType="System.Int16"` to help  - This will skip the overhead of first rendering to string, and parsing the string into the expected type.   Introduced in NLog 4.6
   * _format_ - format for parsing the value when not using the rawValue, of if the rawValue conversion to has been failed. Introduced in NLog 4.6
   * _culture_ - culture for parsing the value, analogous as "format". Introduced in NLog 4.6
 
