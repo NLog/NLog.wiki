@@ -88,7 +88,7 @@ Possible values:
   * Rolling - Rolling style numbering (the most recent is always #0 then #1, ..., #N).
   * Sequence - Sequence style numbering. The most recent archive has the highest number.
   * Date - Date style numbering. The date is formatted according to the value of `archiveDateFormat`.
-    - **Warning**: NLog 4.4.13 (or older) does not support this mode together with `archiveAboveSize` as it fails to archive into an already existing date file. NLog 4.5.7 improves this by correctly merging when date archive file already exists.
+    - **Warning**: NLog 4.4.13 (or older) does not support this mode together with `archiveAboveSize` as it fails to archive into an already existing date file. NLog 4.5.7 (and newer) improves this by correctly merging when date archive file already exists.
   * DateAndSequence - Combination of _Date_ and _Sequence_ .Archives will be stamped with the prior period (Year, Month, Day) datetime.
      The most recent archive has the highest number (in combination with the date). The date is formatted according to the value of _archiveDateFormat_.
 
