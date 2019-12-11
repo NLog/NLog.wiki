@@ -80,14 +80,15 @@ Caution: Enabling this option can considerably slow down your file logging in mu
 * **maxArchiveFiles** - Maximum number of archive files that should be kept. If _maxArchiveFiles_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0  
 
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
-It may contain a special placeholder {#####} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
-**Warning: when deleting archives files is enabled (e.g. _maxArchiveFiles_ ), the folder of the archives should different than the log files. Otherwise, all content, not just logs, in the folder that is not log archives from the target will be deleted.**
+It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
+   - **Warning**: NLog 4.4 (or older) will perform very aggressive cleanup if having configured `maxArchiveFiles` without having specified the special placeholder {###}. NLog 4.4 will delete any file from the archive folder (not just log files), so make sure specify an isolated folder. This has been fixed in NLog 4.5 (and newer) where cleanup wildcard is not as dangerous, and allows same folder archives.
 
 * **archiveNumbering** - Way file archives are numbered. See also [Archive Numbering Examples](FileTarget-Archive-Examples#archive-numbering-examples)   
 Possible values:
   * Rolling - Rolling style numbering (the most recent is always #0 then #1, ..., #N).
   * Sequence - Sequence style numbering. The most recent archive has the highest number.
-  * Date - Date style numbering. The date is formatted according to the value of _archiveDateFormat_. **Warning: combining this mode with _archiveAboveSize_ is not supported. Archive files are not merged.  **
+  * Date - Date style numbering. The date is formatted according to the value of `archiveDateFormat`.
+    - **Warning**: NLog 4.4 (or older) does not support this mode together with `archiveAboveSize` as it fails to archive into an already existing date file. NLog 4.5.7 improves this by correctly merging when date archive file already exists.
   * DateAndSequence - Combination of _Date_ and _Sequence_ .Archives will be stamped with the prior period (Year, Month, Day) datetime.
      The most recent archive has the highest number (in combination with the date). The date is formatted according to the value of _archiveDateFormat_.
 
