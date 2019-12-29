@@ -80,16 +80,18 @@ Don't combine the Async attribute and AsyncWrapper. This will only slow down pro
 The async attribute is a shorthand for:
 
 ```xml
-xsi:type="AsyncWrapper overflowAction="Discard" queueLimit="10000" batchSize="100" timeToSleepBetweenBatches="50"
+xsi:type="AsyncWrapper overflowAction="Discard" queueLimit="10000" batchSize="200" timeToSleepBetweenBatches="1"
 ```
 
 So if you write a lot of messages (more then 10000) in a short time, it's possible that messages will be lost. This is intended behavior as keeping all the messages or waiting for all the messages to be written, could have impact on the performance of your program.
 
-If you need all the log messages, do use the AsyncWrapper instead of the async attribute. 
+If you need all the log messages, then use AsyncWrapper with the wanted `overflowAction`, instead of the async attribute. 
 
-### Asynchronously writing and threads
+### Asynchronously writing and custom targets
 
-When messages are written asynchronously, this is done in another thread. Some targets require to write on the main thread and so if asynchronous writing is used, the message get lost.
+When messages are written asynchronously, this is done in another thread. There can be custom NLog targets that requires writing to happen on the main thread for proper context capture. When used together with AsyncWrapper then asynchronous writing is used and context information can be lost.
+
+By default all standard NLog targets supports use of AsyncWrapper. Custom NLog targets that inherits from `TargetWithContext` should also by default work correctly with AsyncWrapper.
 
 ### BufferingWrapper and Async
-The [BufferingWrapper](https://github.com/NLog/NLog/wiki/BufferingWrapper-target) can write asynchronously by itself. No need to use the async attribute or AsyncWrapper. See [remarks at the BufferingWrapper](https://github.com/NLog/NLog/wiki/BufferingWrapper-target#buffer-and-asynchronously-writing).
+The [BufferingWrapper](https://github.com/NLog/NLog/wiki/BufferingWrapper-target) can also asynchronously when having configured `FlushTimeout`. AsyncWrapper is intended for improving performance, where BufferingWrapper is intended for throttling or even discarding LogEvents. AsyncWrapper has an internal buffer optimized to handle many concurrent threads.
