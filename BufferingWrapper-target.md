@@ -33,13 +33,18 @@ Possible values:
 
 ## Remarks
 
+### Buffering and custom targets
+
+When messages are written into the BufferingWrapper, then LogEvents are queued for writing at a later stage. There can be custom NLog targets that requires writing to happen on the main thread for proper context capture (without being queued). When used together with BufferingWrapper then context information can be lost.
+
+By default all standard NLog targets supports use of BufferingWrapper. Custom NLog targets that inherits from `TargetWithContext` should also by default work correctly with BufferingWrapper.
+
+
 ### Buffer and asynchronously writing
 
-If `flushTimeout` is larger than `0`, then the messages are written asynchronously. There is then no need to use this target in combination with the `async` attribute or the [AsyncWrapper](https://github.com/NLog/NLog/wiki/AsyncWrapper-target).
+If `flushTimeout` is larger than `0`, then the messages are written asynchronously. If the buffer is filled before the `flushTimeout` fires and triggers the asynchronous flush, then the logging thread will be performing the flush, and be blocked by the operation.
 
-When messages are written asynchronously, this is done in another thread. This means context information like thread-user-identity is different.
-
-If the buffer is filled before the `flushTimeout` fires and triggers the asynchronous flush, then the logging thread will be performing the flush, and be blocked by the operation.
+Because the BufferingWrapper is not intended for performance optimization, but for throttling or even discarding LOgEvents. Then it can be a good idea to make use of the `async` attribute or the [AsyncWrapper](https://github.com/NLog/NLog/wiki/AsyncWrapper-target).
 
 ### Send batch when triggered by event
 This will send the last 50 messages to the `wrappedTargetType`, when an Error occurs:
