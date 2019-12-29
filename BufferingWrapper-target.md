@@ -44,7 +44,7 @@ By default all standard NLog targets supports use of BufferingWrapper. Custom NL
 
 If `flushTimeout` is larger than `0`, then the messages are written asynchronously. If the buffer is filled before the `flushTimeout` fires and triggers the asynchronous flush, then the logging thread will be performing the flush, and be blocked by the operation.
 
-Because the BufferingWrapper is not intended for performance optimization, but for throttling or even discarding LOgEvents. Then it can be a good idea to make use of the `async` attribute or the [AsyncWrapper](https://github.com/NLog/NLog/wiki/AsyncWrapper-target).
+Because the BufferingWrapper is not intended for performance optimization, but for throttling or even discarding LogEvents. Then it can be a good idea to make use of the `async` attribute or the [AsyncWrapper](https://github.com/NLog/NLog/wiki/AsyncWrapper-target).
 
 ### Send batch when triggered by event
 This will send the last 50 messages to the `wrappedTargetType`, when an Error occurs:
