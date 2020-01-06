@@ -6,7 +6,7 @@ Please note that most concepts of configuring (XML or from API) are described he
 
 # Contents
 [File locations](#configuration-file-locations)<br />
-[File layout](#configuration-file-format)<br />
+[NLog config XML](#configuration-file-format)<br />
 [Top-level elements](#top-level-elements)<br />
 [Targets](#targets)<br />
 [Rules](#rules)<br />
@@ -43,11 +43,29 @@ See also [[Explicit NLog configuration loading]] (Includes details about `assets
 
 <a name="configuration-file-format" />
 
-# File layout
+# NLog config XML
+NLog configuration is formatted as XML and is either embedded in a Visual Studio project config file (app.config or web.config) or is a stand-alone XML file (Remember to configure File Properties: `Copy If newer`)
 
-NLog configuration is formatted as XML and is either embedded in a Visual Studio project config file (app.config or web.config) or is a stand-alone XML file.
+Example XML for a stand-alone `NLog.config`:
 
-To embed in a project config file, add an nlog `section` element under `configSections` and add an `nlog` element. For example:
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    <targets>
+        <target name="logfile" xsi:type="File" fileName="file.txt" />
+        <target name="logconsole" xsi:type="Console" />
+    </targets>
+
+    <rules>
+        <logger name="*" minlevel="Info" writeTo="logconsole" />
+        <logger name="*" minlevel="Debug" writeTo="logfile" />
+    </rules>
+</nlog>
+```
+
+To embed NLog config XML inside `app.config` / `web.config` file, add an nlog `section` element under `configSections` and add an `nlog` element. For example:
 
 ```xml
 <configuration>
@@ -56,21 +74,19 @@ To embed in a project config file, add an nlog `section` element under `configSe
   </configSections>
   ...
   <nlog>
-  ...
+    <targets>
+       <target name="logconsole" xsi:type="Console" />
+    </targets>
+    <rules>
+       <logger name="*" minlevel="Info" writeTo="logconsole" />
+    </rules>
   </nlog>
 </configuration>
-```
-As a stand-alone file, the root element is `nlog`. For example:
-
-```xml
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-...
-</nlog>
 ```
 
 The use of an XML namespace is optional, but enables Intellisense in Visual Studio.
 
-NLog config is case-insensitive when **not** using a namespace and is case-sensitive when using a namespace.
+NLog config XML is case-insensitive for Xml-Nodes and Xml-Attributes, when **not** using a namespace and is case-sensitive when using a namespace.
 
 <a name="top-level-elements" />
 
