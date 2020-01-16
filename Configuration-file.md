@@ -16,7 +16,7 @@ Please note that most concepts of configuring (XML or from API) are described he
 [Asynchronous processing and wrapper targets](#asynchronous-processing-and-wrapper-targets)<br />
 [Default wrappers](#default-wrappers)<br />
 [Default target parameters](#default-target-parameters)<br />
-[Extensions](#extensions)
+[Extensions](#extensions)<br />
 [Automatic reconfiguration](#automatic-reconfiguration)<br />
 [Include files](#include-files)<br />
 [Content escaping](#content-escaping)<br />
