@@ -29,7 +29,7 @@ Read more about using the [[Configuration File]].
 ### Setup MemoryTarget and enumerate messages
 ```c#
 var config = new NLog.Config.LoggingConfiguration();
-var memoryTarget = new MemoryTarget();
+var memoryTarget = new NLog.Targets.MemoryTarget();
 memoryTarget.Layout = "${message}";   // Message format
 config.AddRuleForAllLevels(memoryTarget);
 LogManager.Configuration = config;
