@@ -10,17 +10,17 @@ Please note that most concepts of configuring (XML or from API) are described he
 [Top-level elements](#top-level-elements)<br />
 [Targets](#targets)<br />
 [Rules](#rules)<br />
-[Include files](#include-files)<br />
+[Log levels](#log-levels)<br />
 [Variables](#variables)<br />
 [Layouts and layout renderers](#layouts-and-layout-renderers)<br />
-[Log levels](#log-levels)<br />
-[Automatic reconfiguration](#automatic-reconfiguration)<br />
-[Troubleshooting logging](#troubleshooting-logging)<br />
 [Asynchronous processing and wrapper targets](#asynchronous-processing-and-wrapper-targets)<br />
 [Default wrappers](#default-wrappers)<br />
 [Default target parameters](#default-target-parameters)<br />
-[Content escaping](#content-escaping)<br />
 [Extensions](#extensions)
+[Automatic reconfiguration](#automatic-reconfiguration)<br />
+[Include files](#include-files)<br />
+[Content escaping](#content-escaping)<br />
+[Troubleshooting logging](#troubleshooting-logging)<br />
 
 <a name="configuration-file-locations" />
 
@@ -231,26 +231,25 @@ Configures messages from any class in the "Name.Space" namespace to be written t
 
 Configures to ignore messages from any class in the `Name.Space` namespace with level between `Debug` and `Error` (which is `Debug`, `Info`, `Warn`, `Error`). The first rule selects loggers, but since there is no `writeTo`, these messages are not logged. And, since this rule contains 'final=true', the last rule does not apply to loggers matching the first rule.
 
-<a name="include-files" />
 
-# Include files
-NLog provides an include file feature so that configuration can be stored in multiple files. 
+<a name="log-levels" />
 
-```xml
-<include file="nlog-common.config" />
-```
+# Log levels
 
-Like most attributes in NLog config, the file attribute may reference variables. The following example includes a file named the same as the machine that nlog is running on.
+Each log entry has a level. And each logger is configured to include or ignore certain levels. A common configuration is to specify the minimum level where that level and higher levels are included. For example, if the minimum level is Info, then Info, Warn, Error and Fatal are logged, but Debug and Trace are ignored.
 
-```xml
-<include file="${machinename}.config"/>
-```
+The log levels, in descending order, are as follows:
 
-Set the attribute `ignoreErrors` to `true` to prevent a startup failure if the include file cannot be loaded -- file not found, invalid XML, ....  Use the [Troubleshooting logging](#troubleshooting-logging) section to log errors. This attribute is optional and defaults to `false`.
+|Level|Typical Use|
+------|-------
+|Fatal|Something bad happened; application is going down|
+|Error|Something failed; application may or may not continue|
+|Warn|Something unexpected; application will continue|
+|Info|Normal behavior like mail sent, user updated profile etc.|
+|Debug|For debugging; executed query, user authenticated, session expired|
+|Trace|For trace debugging; begin method X, end method X|
 
-Since NLog 4.4.2, wildcards (`*`) are allowed. E.g. `<include file="nlog-*.config"/>`
-
-A larger example can be found here: [XML config `<include />` example](XML-config-include-example)
+There is one more level, Off. Since it is the highest value and is not used for entries, it disables logging when used as the minimum log level.
 
 <a name="variables" />
 
@@ -320,51 +319,6 @@ As you can see, the ${logger} layout renderer was used in the fileName attribute
 * Other.Name.Space.Class1.txt
 * Other.Name.Space.Class2.txt
 * Other.Name.Space.Class3.txt
-
-<a name="log-levels" />
-
-# Log levels
-
-Each log entry has a level. And each logger is configured to include or ignore certain levels. A common configuration is to specify the minimum level where that level and higher levels are included. For example, if the minimum level is Info, then Info, Warn, Error and Fatal are logged, but Debug and Trace are ignored.
-
-The log levels, in descending order, are as follows:
-
-|Level|Typical Use|
-------|-------
-|Fatal|Something bad happened; application is going down|
-|Error|Something failed; application may or may not continue|
-|Warn|Something unexpected; application will continue|
-|Info|Normal behavior like mail sent, user updated profile etc.|
-|Debug|For debugging; executed query, user authenticated, session expired|
-|Trace|For trace debugging; begin method X, end method X|
-
-There is one more level, Off. Since it is the highest value and is not used for entries, it disables logging when used as the minimum log level.
-
-<a name="automatic-reconfiguration" />
-
-# Automatic reconfiguration
-The configuration file is read automatically at program startup. In a long running process (such as a Windows service or an ASP.NET application) it’s sometimes desirable to temporarily increase the log level without stopping the application. NLog can monitor logging configuration files and re-read them each time they are modified. To enable this mechanism, you simply add `autoReload="true"` parameter to the configuration file.
-```xml
-<nlog autoReload="true">
-   ...
-</nlog>
-```
-
-Note that automatic reconfiguration supports include files, so each time one of the included files is changed, the entire configuration gets reloaded.
-
-_Just to make it explicit, automatic reloading will NOT stop/recycle the IIS Application Pool._
-
-<a name="troubleshooting-logging" />
-
-# Troubleshooting logging
-Sometimes our application doesn’t write anything to the log files, even though we have supposedly configured logging properly. There can be many reasons for logs not being written. The most common problems are permissions issues, usually in an ASP.NET process, where the `aspnet_wp.exe` or `w3wp.exe` process may not have write access to the directory where we want to store logs.
-
-NLog is designed to swallow run-time exceptions that may result from logging. The following settings can change this behavior and/or redirect these messages.
-* `<nlog throwExceptions="true" />` - adding the `throwExceptions` attribute in the config file causes NLog to stop masking exceptions and pass them to the calling application instead. This attribute is useful at deployment time to quickly locate any problems. It is critical that one configure `throwExceptions` to `"false"` as soon as the application is properly configured to run, so accidental logging problems will not cause application to hang or crash. 
-* `<nlog throwConfigExceptions="true" />`  - Similar to `throwExceptions` but isolated to configuration exceptions only. Unlike `throwExceptions` then it is not dangerous to have enabled, and is recommended for production environments where it is critical that initial setup of logging configuration succeeds. Introduced in NLog 4.3. Default `null` (Means not configured and instead use value of `throwExceptions`)
-* `<nlog internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal" />` – determines the internal log level. The higher the level, the less verbose the internal log output. The output is usually very helpful when needing to diagnose logging issues. See [[Internal-logging]] for options to setup output to File or Console.
-
-See also [[Logging-troubleshooting]]
 
 <a name="asynchronous-processing-and-wrapper-targets" />
 
@@ -447,27 +401,6 @@ Alternatively you can specify a single `<default-target-parameters />` that appl
 </nlog>
 ```
 
-
-<a name="content-escaping" />
-
-# Content escaping
-In the configuration file some characters needs to be escaped. 
-Because it XML file, the `<` and `>` brackets should be escaped with `&lt;` and `&gt;`. This also holds for the attribute values, like a condition.
-
-Inside a layout we need to escape the  `}` bracket and the colon `:` should be escaped because:
-
-- `:` is the value separator.
-- `}` is the end of the layout
-
-
-Nested layout renderers doesn't need escaping. Also the backslash doesn't need an escape. 
-
-Examples:
-
-- `${appdomain:format={1\}{0\}}` (escape of `}`)
-- `${rot13:inner=${ndc:topFrames=3:separator=x}}` (no escaping needed)
-- `${when:when=1 == 1:Inner=Test\: Hello}` (escape of `:`)
-
 <a name="extensions" />
 
 # Extensions
@@ -491,4 +424,72 @@ Configuration file example:
 </nlog>
 ```
 
-Starting from NLog 4.0 assemblies with the name "NLog*.dll", like “NLog.CustomTarget.dll” are now loaded automatically. This assembly should be in the same folder as `NLog.dll`. 
+Starting from NLog 4.0 assemblies with the name "NLog*.dll", like “NLog.CustomTarget.dll” are now loaded automatically. This assembly should be in the same folder as `NLog.dll`.
+
+<a name="automatic-reconfiguration" />
+
+# Automatic reconfiguration
+The configuration file is read automatically at program startup. In a long running process (such as a Windows service or an ASP.NET application) it’s sometimes desirable to temporarily increase the log level without stopping the application. NLog can monitor logging configuration files and re-read them each time they are modified. To enable this mechanism, you simply add `autoReload="true"` parameter to the configuration file.
+```xml
+<nlog autoReload="true">
+   ...
+</nlog>
+```
+
+Note that automatic reconfiguration supports include files, so each time one of the included files is changed, the entire configuration gets reloaded.
+
+_Just to make it explicit, automatic reloading will NOT stop/recycle the IIS Application Pool._
+
+
+<a name="include-files" />
+
+# Include files
+NLog provides an include file feature so that configuration can be stored in multiple files. 
+
+```xml
+<include file="nlog-common.config" />
+```
+
+Like most attributes in NLog config, the file attribute may reference variables. The following example includes a file named the same as the machine that nlog is running on.
+
+```xml
+<include file="${machinename}.config"/>
+```
+
+Set the attribute `ignoreErrors` to `true` to prevent a startup failure if the include file cannot be loaded -- file not found, invalid XML, ....  Use the [Troubleshooting logging](#troubleshooting-logging) section to log errors. This attribute is optional and defaults to `false`.
+
+Since NLog 4.4.2, wildcards (`*`) are allowed. E.g. `<include file="nlog-*.config"/>`
+
+A larger example can be found here: [XML config `<include />` example](XML-config-include-example) 
+
+<a name="content-escaping" />
+
+# Content escaping
+In the configuration file some characters needs to be escaped. 
+Because it XML file, the `<` and `>` brackets should be escaped with `&lt;` and `&gt;`. This also holds for the attribute values, like a condition.
+
+Inside a layout we need to escape the  `}` bracket and the colon `:` should be escaped because:
+
+- `:` is the value separator.
+- `}` is the end of the layout
+
+
+Nested layout renderers doesn't need escaping. Also the backslash doesn't need an escape. 
+
+Examples:
+
+- `${appdomain:format={1\}{0\}}` (escape of `}`)
+- `${rot13:inner=${ndc:topFrames=3:separator=x}}` (no escaping needed)
+- `${when:when=1 == 1:Inner=Test\: Hello}` (escape of `:`)
+
+<a name="troubleshooting-logging" />
+
+# Troubleshooting logging
+Sometimes our application doesn’t write anything to the log files, even though we have supposedly configured logging properly. There can be many reasons for logs not being written. The most common problems are permissions issues, usually in an ASP.NET process, where the `aspnet_wp.exe` or `w3wp.exe` process may not have write access to the directory where we want to store logs.
+
+NLog is designed to swallow run-time exceptions that may result from logging. The following settings can change this behavior and/or redirect these messages.
+* `<nlog throwExceptions="true" />` - adding the `throwExceptions` attribute in the config file causes NLog to stop masking exceptions and pass them to the calling application instead. This attribute is useful at deployment time to quickly locate any problems. It is critical that one configure `throwExceptions` to `"false"` as soon as the application is properly configured to run, so accidental logging problems will not cause application to hang or crash. 
+* `<nlog throwConfigExceptions="true" />`  - Similar to `throwExceptions` but isolated to configuration exceptions only. Unlike `throwExceptions` then it is not dangerous to have enabled, and is recommended for production environments where it is critical that initial setup of logging configuration succeeds. Introduced in NLog 4.3. Default `null` (Means not configured and instead use value of `throwExceptions`)
+* `<nlog internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal" />` – determines the internal log level. The higher the level, the less verbose the internal log output. The output is usually very helpful when needing to diagnose logging issues. See [[Internal-logging]] for options to setup output to File or Console.
+
+See also [[Logging-troubleshooting]]
