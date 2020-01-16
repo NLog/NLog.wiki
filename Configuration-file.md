@@ -360,16 +360,11 @@ _Just to make it explicit, automatic reloading will NOT stop/recycle the IIS App
 Sometimes our application doesn’t write anything to the log files, even though we have supposedly configured logging properly. There can be many reasons for logs not being written. The most common problems are permissions issues, usually in an ASP.NET process, where the `aspnet_wp.exe` or `w3wp.exe` process may not have write access to the directory where we want to store logs.
 
 NLog is designed to swallow run-time exceptions that may result from logging. The following settings can change this behavior and/or redirect these messages.
-* `<nlog throwExceptions="true" />` - adding the `throwExceptions` attribute in the config file causes NLog to stop masking exceptions and pass them to the calling application instead. This attribute is useful at deployment time to quickly locate any problems. It’s recommended to set `throwExceptions` to `"false"` as soon as the application is properly configured to run, so that any accidental logging problems won’t crash the application. 
-* `<nlog throwConfigExceptions="true" />`  - the same as `throwExceptions` but for configuration exceptions. If not set (or `null`), this is the same value as `throwExceptions`. Introduced in NLog 4.3. Default `null` (so same value as `throwExceptions`)
-* `<nlog internalLogFile="file.txt" />` - adding `internalLogFile` causes NLog to write its internal debugging messages to the specified file. This includes any exceptions that may be thrown during logging.
-    *  Note: only a few layouts are supported, as the internal log needs to be as stable as possible.
-    *  NLog 4.6+: Supported renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}``
-    *  NLog 4.6+: Environment Variables are also supported: e.g. `%myPath%``
-* `<nlog internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal" />` – determines the internal log level. The higher the level, the less verbose the internal log output.
-* `<nlog internalLogToConsole="false|true" />` – determines whether internal logging messages are sent to the console.
-* `<nlog internalLogToConsoleError="false|true" />` – determines whether internal logging messages are sent to the console error output (stderr).
-* `<nlog internalLogToTrace="false|true" />` – determines whether internal logging messages are sent to the `System.Diagnostics.Trace`, which can be easily viewed in Visual Studio.
+* `<nlog throwExceptions="true" />` - adding the `throwExceptions` attribute in the config file causes NLog to stop masking exceptions and pass them to the calling application instead. This attribute is useful at deployment time to quickly locate any problems. It is critical that one configure `throwExceptions` to `"false"` as soon as the application is properly configured to run, so accidental logging problems will not cause application to hang or crash. 
+* `<nlog throwConfigExceptions="true" />`  - Similar to `throwExceptions` but isolated to configuration exceptions only. Unlike `throwExceptions` then it is not dangerous to have enabled, and is recommended for production environments where it is critical that initial setup of logging configuration succeeds. Introduced in NLog 4.3. Default `null` (Means not configured and instead use value of `throwExceptions`)
+* `<nlog internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal" />` – determines the internal log level. The higher the level, the less verbose the internal log output. The output is usually very helpful when needing to diagnose logging issues. See [[Internal-logging]] for options to setup output to File or Console.
+
+See also [[Logging-troubleshooting]]
 
 <a name="asynchronous-processing-and-wrapper-targets" />
 
