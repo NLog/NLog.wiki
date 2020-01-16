@@ -25,29 +25,31 @@ Read more about using the [[Configuration File]].
   > Introduced with NLog v4.6
 
 ## Examples
-### Logging to an array
-(snippet from    [Memory Simple Example.cs](https://github.com/NLog/NLog/blob/43eca983676d87f1d9d9f28872304236393827ba/examples/targets/Configuration%20API/Memory/Simple/Example.cs)  )
 
+### Setup MemoryTarget and enumerate messages
 ```c#
-MemoryTarget target = new MemoryTarget();                                                  
-target.Layout = "${message}";                                                              
-                                                                                           
-NLog.Config.SimpleConfigurator.ConfigureForTargetLogging(target, LogLevel.Debug);          
-                                                                                           
-Logger logger = LogManager.GetLogger("Example");                                           
-logger.Debug("log message");                                                               
-                                                                                           
-foreach (string s in target.Logs)                                                          
-{                                                                                          
-    Console.Write("logged: {0}", s);                                                       
-}                                                                                          
+var config = new NLog.Config.LoggingConfiguration();
+var memoryTarget = new MemoryTarget();
+memoryTarget.Layout = "${message}";   // Message format
+config.AddRuleForAllLevels(memoryTarget);
+LogManager.Configuration = config;
+
+Logger logger = LogManager.GetLogger("Example");
+logger.Debug("log message");
+
+foreach (string s in memoryTarget.Logs)
+{
+    Console.Write("logged: {0}", s);
+}
 ```
 
 See also [Memory Target Tests](https://github.com/NLog/NLog/blob/43eca983676d87f1d9d9f28872304236393827ba/tests/NLog.UnitTests/Targets/MemoryTargetTests.cs)
 
-### reading from existing target
+See also [Memory Simple Example.cs](https://github.com/NLog/NLog/blob/43eca983676d87f1d9d9f28872304236393827ba/examples/targets/Configuration%20API/Memory/Simple/Example.cs)
+
+### Reading from existing target
 
 ```
 var target = LogManager.Configuration.FindTargetByName<MemoryTarget>("target1");
-var logs = target.Logs;
+var logEvents = target.Logs;
 ```
