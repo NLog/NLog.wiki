@@ -11,7 +11,7 @@
 
 **Quick install**
 
-⚠️ [NLog.Config](https://www.nuget.org/packages/NLog.Config/) from NuGet only works for .NET Framework projects. If using .NET Core or `<PackageReference>` then one should not use this package.
+⚠️ [NLog.Config](https://www.nuget.org/packages/NLog.Config/) from NuGet only works for .NET Framework projects. If using .NET Core or `<PackageReference>` then one should NOT use this package.
 
 [NLog.Config](https://www.nuget.org/packages/NLog.Config/) from NuGet makes it easy to setup both [NLog](https://www.nuget.org/packages/NLog) and [NLog.Schema](https://www.nuget.org/packages/NLog.Schema) packages together with a starter `NLog.config`.
 
