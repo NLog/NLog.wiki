@@ -2,9 +2,8 @@ Writes log messages to one or more files.
 
 Since NLog 4.3 the `${basedir}` isn't needed anymore for relative paths.
 
-> Platforms Supported: **All**
+> Platforms Supported: **All** ( ⚠️ UWP should use `concurrentWrites=false`)
 
-Note for UWP: set concurrentWrites=false. This is a known issue and we are trying to fix this in NLog 4.6
 
 ## Configuration Syntax
 ```xml
@@ -160,7 +159,7 @@ Setting this to false may improve performance a bit, but you'll receive an error
 ### Performance Tuning Options
 * **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. Changing this property to true will improve performance a lot, but will also keep the file handle locked. Consider setting _openFileCacheTimeout_ = 30 when enabling this, as it will allow archive operations and react to log file being deleted. [Boolean](Data-types) Default: False 
 
-* **concurrentWrites** - Enables support for optimized concurrent writes to same log file from multiple processes on the same machine-host, when using _keepFileOpen_ = true. By using a special technique that lets it keep the files open from multiple processes. If only single process (and single AppDomain) application is logging, then it is faster to set to _concurrentWrites_ = False.  [Boolean](Data-types) Default: True. Note: in UWP this setting should be `false`
+* **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#Multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special technique that lets it keep the files open from multiple processes. If only single process (and single AppDomain) application is logging, then it is faster to set to _concurrentWrites_ = False.  [Boolean](Data-types) Default: True. Note: in UWP this setting should be `false`
 
 * **openFileCacheTimeout** - Maximum number of seconds that files are kept open. If this number is negative the files are not automatically closed after a period of inactivity. [Integer](Data-types#integer) Default: -1  
 
@@ -208,6 +207,35 @@ The simplest use of File target is to produce single log file. In order to do th
     </rules>
 </nlog>
 ```
+
+### Batch write and asynchronous logging
+The file target has support for batch writing, where multiple log messages are written in one file-operation. Batch write will improve performance, especially when using `KeepFileOpen=false`. Batch writing is enabled automatically when using the [AsyncWrapper](AsyncWrapper-target). This can be done by adding the attribute `async="true"` to the `<targets>`-element.
+
+Asynchronous logging is recommended for multi-threaded server applications, but might not be worth it for quick-finishing command line application. Make sure to [remember to flush](Tutorial#5-remember-to-flush) or else output can be dropped.
+
+```xml
+<?xml version="1.0" ?>
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ 
+    <targets async="true">
+        <target type="File" name="logfile" fileName="${basedir}/logs/${level}.txt" keepFileOpen="true" />
+    </targets>
+ 
+    <rules>
+        <logger name="*" minlevel="Debug" writeTo="logfile" />
+    </rules>
+</nlog>
+```
+
+### Multi processes writing same file
+The file target supports that multiple applications are concurrently writing to the same file. This mode is activated with `concurrentWrites=true`. The IIS-application can run multiple AppDomains, and each AppDomain operates like a child process. When multiple processes are concurrently writing to the same file, then some locking for coordination is needed. NLog has support for the following locking-modes:
+
+* **Operating System File Locks** - Default mode that is supported on most platforms. This mode is enabled with `KeepFileOpen=False`. File locking from operating system are not fair and doesn't scale when having more than 2 processes writing to the same file. Exceptions will be thrown when one process tries to open a file, that is currently in use by another process. NLog tries to handle these exception by retrying on error (`concurrentWriteAttempts=10`) together with randomizing how long to wait before retry (`concurrentWriteAttemptDelay=1`). When you start to increase the number of processes, then the chance of failing 10 times in row increases, and so log messages are lost. 
+
+* **Global Mutex Locks** - NLog uses global mutex for inter-process communication, and supported on many platforms. This mode is enabled with `KeepFileOpen=True` and `ConcurrentWrites=true`. The performance is much higher and with much less memory allocations. It works great on Windows, and most Linux platforms using NetCore2 or newer versions of MONO. But seldom works for platforms for mobile devices like UWP / Xamarin Android / Xamarin iOS as these platforms are restricted from creating global locks. 
+
+* **Atomic File Append** - .NET Framework on Windows has support for atomic file append mode. This mode is enabled with `KeepFileOpen=True` and `ConcurrentWrites=true`. This mode is only supported for .NET Framework on Windows platform. The lock synchronization is fair, and happens at the operating system level. It is the fastest concurrent mode available with minimum overhead.
 
 ### Archive old log files
 NLog 4.5 makes it easy to setup archive logic to move/cleanup old files. You just need to configure `maxArchiveFiles` and it will automatically perform cleanup.
@@ -296,28 +324,6 @@ The following configuration will create one log file for each day. Log files wil
 </nlog>
 ```
 
-### Asynchronous logging
-Depending on your usage scenario it may be useful to add an AsyncWrapper target the file target. This way all your log messages will be written on a separate thread so your main thread can be unblocked more quickly. Asynchronous logging is recommended for multi-threaded server applications which run for a long time and is not recommended for quickly-finishing command line applications.
-```xml
-<?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
- 
-    <targets>
-        <!-- Log in a separate thread, possibly queuing up to
-        5000 messages. When the queue overflows, discard any
-        extra messages-->
- 
-        <target name="file" xsi:type="AsyncWrapper" queueLimit="5000" overflowAction="Discard">
-            <target xsi:type="File" fileName="${basedir}/logs/${level}.txt" keepFileOpen="true" />
-        </target>
-    </targets>
- 
-    <rules>
-        <logger name="*" minlevel="Debug" writeTo="file" />
-    </rules>
-</nlog>
-```
 ### Creating comma-separated log file (CSV)
 In order to create comma-separated files (CSV), use the following configuration, which utilizes CsvLayout. The resulting file will have 4 columns and will be formatted according to CSV rules:
 ```xml
