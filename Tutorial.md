@@ -57,7 +57,7 @@ NLog.LogManager.Configuration = config;
 
 The [rules](Configuration-file#rules) redirects logger output to the wanted output targets. The rules also provides [filtering options](Filtering-log-messages#routing) to output only relevant logevents. Usually based on logger-name and loglevel (Ex. `name="*" minlevel="Trace"` means everything).
 
-See also [Configuration File](Configuration-file) or [Configuration API](Configuration-API)
+See also [Configuration File](Configuration-file) or [Configure from code](Configure-from-code)
 
 See also [Available NLog Targets](Targets#available-targets) for output.
 
