@@ -1,6 +1,6 @@
 ![NLog](https://nlog-project.org/images/NLog.png)
 
-Welcome to the NLog documentation! Just start with one of the tutorials to log messages within minutes!
+Welcome to the NLog documentation! Just start with one of the [tutorials](Tutorial) to log messages within minutes!
 
 NLog supports the .NET Frameworks 3.5 - 4.8 and also supports using ASP.NET Core 1 and 2 and Microsoft dependency injection. See the getting started pages. 
 
