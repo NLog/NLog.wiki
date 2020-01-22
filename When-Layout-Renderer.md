@@ -38,6 +38,12 @@ Write "Good" if the loglevel is trace/debug/info and otherwise "Bad":
 ${when:when=level<=LogLevel.Info:inner=Good:else=Bad}
 ```
 
+Write suffix to property-value when available:
+
+```
+${when:when='${event-properties:item=PropName}'=='':else= ${event-properties:item=PropName} Secs}
+```
+
 ## Escaping
 
 ### Since NLog 4.2 
