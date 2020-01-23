@@ -13,6 +13,7 @@ Writes log messages to the database using an ADO.NET provider. The database oper
           connectionString="Layout"
           connectionStringName="String"
           keepConnection="Boolean"
+          isolationLevel="System.Data.IsolationLevel"
           dbDatabase="Layout"
           dbUserName="Layout"
           dbPassword="Layout"
@@ -71,7 +72,10 @@ Read more about using the [[Configuration File]].
 * **connectionStringName** - Name of the connection string to lookup in app.config. The ProviderName of the connectionstring will be used to determine the SQL type. Since NLog 4.3 this  ProviderName attribute isn't required anymore and the `dbProvider` will be used as fallback.
   > Not supported on NetCore as app.config has been replaced with appsettings.json
 
-* **keepConnection** - Indicates whether to keep the database connection open between the log events. [Boolean](Data types) Default: `false`  
+* **keepConnection** - Indicates whether to keep the database connection open between the log events. [Boolean](Data types) Default: `false`
+
+* **isolationLevel** - Activates transactions when doing batching. This will improve performance as it will write multiple rows in a single transaction. Default: [Not set](https://docs.microsoft.com/en-us/dotnet/api/system.data.isolationlevel)
+  > Introduced with NLog 4.7
 
 * **dbDatabase** - Database name. If the ConnectionString is not provided this value will be used to construct the "Database=" part of the connection string. [Layout](Data types)  
 
