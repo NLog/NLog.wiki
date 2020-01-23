@@ -24,7 +24,7 @@ logEvent.Properties["myProperty"] = "myValue";
 logger.Log(logEvent);
 ```
 
-It is also possible to inject properties into the Logger-object, so are always added:
+It is also possible to inject properties into the Logger-object, so they are always added:
 ```c#
 logger.WithProperty("myProperty", "myValue").Info("Hello");
 ```
