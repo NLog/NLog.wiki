@@ -10,6 +10,10 @@ Alternatively, add padding to align the message.
 ```
 ${pad:padding=5:inner=${level:uppercase=true}}
 ```
+Alternatively, truncate to align the message:
+```
+${level:uppercase=true:truncate=3}
+```
 
 ## Parameters
 * **format** - Output format of the level. Introduced in 4.4.6 Default: Name  
