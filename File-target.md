@@ -17,6 +17,7 @@ Since NLog 4.3 the `${basedir}` isn't needed anymore for relative paths.
           lineEnding="Enum"
           archiveAboveSize="Long"
           maxArchiveFiles="Integer"
+          maxArchiveDays="Integer"
           archiveFileName="Layout"
           archiveNumbering="Enum"
           archiveDateFormat="String"
@@ -76,7 +77,10 @@ Possible values:
 Caution: Enabling this option can considerably slow down your file logging in multi-process scenarios. If only one process is going to be writing to the file, consider setting ConcurrentWrites to false for maximum performance. 
 **Warning: combining this mode with _Archive Numbering Date_ is not supported. Archive files are not merged. _DateAndSequence_ will work**
  
-* **maxArchiveFiles** - Maximum number of archive files that should be kept. If _maxArchiveFiles_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0  
+* **maxArchiveFiles** - Maximum number of archive files that should be kept. If _maxArchiveFiles_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0
+
+* **maxArchiveDays** - Maximum age of archive files that should be kept. Has no effect when _archiveNumbering_ is `Rolling`. If _maxArchiveDays_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0
+  > Introduced with NLog 4.7
 
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
 It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
@@ -151,8 +155,7 @@ The following value makes NLog write logging events to files based on the log le
 Setting this to false may improve performance a bit, but you'll receive an error when attempting to write to a directory that's not present.
 
 * **enableArchiveFileCompression** - Indicates whether to compress the archive files into the zip files. [Boolean](Data-types) Default: False
-    > Supported in:
-    > * NLog v4.0 for .NET 4.5
+  > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40
 
 * **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
 
