@@ -4,81 +4,29 @@ All options match with the attribute names in the XML config, so for all config 
 
 There is also a SHFB docs, see https://nlog-project.org/documentation/
 
-## Use
-In order to configure NLog in code you must complete the following steps:
- 1. Create a `LoggingConfiguration` object that will hold the configuration
- 2. Create one or more targets (objects of classes inheriting from `Target`)
- 3. Set the properties of the targets
- 4. Define logging rules through `LoggingRule` objects and add them to the configuration's `LoggingRules`
- 5. Activate the configuration by assigning the configuration object to `LogManager.Configuration`
+## Simple Example
+```csharp
+var config = new NLog.Config.LoggingConfiguration();
 
-## Examples
-### Multiple targets
-This sample demonstrates the programmatic creation of two targets: one is a colored console, and the other is a file and rules that send messages to them for messages whose level is `Debug` or higher.
-```c#
-using NLog;
-using NLog.Targets;
-using NLog.Config;
-
-class Example
-{
-    static void Main(string[] args)
-    {
-        // Step 1. Create configuration object 
-        var config = new LoggingConfiguration();
-
-        // Step 2. Create targets
-        var consoleTarget = new ColoredConsoleTarget("target1")
-        {
-            Layout = @"${date:format=HH\:mm\:ss} ${level} ${message} ${exception}"
-        };
-        config.AddTarget(consoleTarget);
-
-        var fileTarget = new FileTarget("target2")
-        {
-            FileName = "${basedir}/file.txt",
-            Layout = "${longdate} ${level} ${message}  ${exception}"
-        };
-        config.AddTarget(fileTarget);
-
-
-        // Step 3. Define rules
-        config.AddRuleForOneLevel(LogLevel.Error, fileTarget); // only errors to file
-        config.AddRuleForAllLevels(consoleTarget); // all to console
-
-        // Step 4. Activate the configuration
-        LogManager.Configuration = config;
-
-        // Example usage
-        Logger logger = LogManager.GetLogger("Example");
-        logger.Trace("trace log message");
-        logger.Debug("debug log message");
-        logger.Info("info log message");
-        logger.Warn("warn log message");
-        logger.Error("error log message");
-        logger.Fatal("fatal log message");
-
-        //Example of logging exceptions
-
-        try
-        {
-
-        }
-        catch (Exception ex)
-        {
-            logger.Error(ex, "ow noos!");
-            throw;
-        }
-    }
-}
+// Targets where to log to: File and Console
+var logfile = new NLog.Targets.FileTarget("logfile") { FileName = "file.txt" };
+var logconsole = new NLog.Targets.ConsoleTarget("logconsole");
+            
+// Rules for mapping loggers to targets            
+config.AddRule(LogLevel.Info, LogLevel.Fatal, logconsole);
+config.AddRule(LogLevel.Debug, LogLevel.Fatal, logfile);
+            
+// Apply config           
+NLog.LogManager.Configuration = config;
 ```
 
-### Passing Custom Values
+## Extended Features
 
-Example
+### Passing Custom Values
+There are many ways to capture current [[Context]] and output it to the final target. Simple example:
 
 ```c#
-logger.WithProperty("myProperty", myValue).Info("Message");
+logger.Info("Message with {myProperty}", myValue);
 ```
 Render with `${event-properties:myProperty}` 
 
@@ -94,15 +42,26 @@ var fileTarget = new FileTarget("target2")
 
 For many more examples, see [${event-properties}](EventProperties-Layout-Renderer) layout renderer.
 
-
 ### Update config in code
+It is possible to dive into the NLog `LoggingConfiguration` and assign properties directly. But NLog is much happier about using its Layout-logic when possible. Example:
 
-Change the filename from code
+```xml
+<target type="file" name="logfile" filename="${gdc:CompanyName:whenEmpty=Default}_${shortdate}.log" />
+```
+
+Then in code one can just update the [GDC](https://github.com/nlog/nlog/wiki/Gdc-Layout-Renderer)-item, and it will take effect right away:
+```c#
+NLog.GlobalDiagnosticsContext.Set("CompanyName", "SuperPower");
+```
+
+This removes the need to know the exact NLog-target names in the NLog.config, so it decouples the logic even further and makes it more resilient.
+
+But if you really want to get your hands dirty, then here you go:
 
 ```c#
 var configuration = LogManager.Configuration;
 var fileTarget = configuration.FindTargetByName<FileTarget>("myTargetName");
-fileTarget.FileName = "${basedir}/file.log"; //Note, as this is of type Layout, you could use layout renderers
+fileTarget.FileName = "SuperPower" + "_${shortdate}.log";
 LogManager.Configuration = configuration; //apply
 ```
 
