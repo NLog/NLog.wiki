@@ -24,7 +24,12 @@ logEvent.Properties["myProperty"] = "myValue";
 logger.Log(logEvent);
 ```
 
-LogEvent Properties ca be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](All-Event-Properties-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeAllProperties=true`.
+It is also possible to inject properties into the Logger-object, so are always added:
+```c#
+logger.WithProperty("myProperty").Info("Hello");
+```
+
+LogEvent Properties can be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](All-Event-Properties-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeAllProperties=true`.
 
 ### MappedDiagnosticsLogicalContext
 Provide thread context property with the LogEvent:
