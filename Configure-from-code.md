@@ -26,7 +26,7 @@ NLog.LogManager.Configuration = config;
 There are many ways to capture current [[Context]] and output it to the final target. Simple example:
 
 ```c#
-logger.Info("Message with {myProperty}", myValue);
+logger.Info("Message with {myProperty}", "myValue");
 ```
 Render with `${event-properties:myProperty}` 
 
