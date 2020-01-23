@@ -14,19 +14,21 @@ ${pad:padding=5:inner=${level:uppercase=true}}
 ## Parameters
 * **format** - Output format of the level. Introduced in 4.4.6 Default: Name  
   Possible values:
-  * _Name_ - Render the full level name.
+  * _Name_ - Render the standard level name.
+  * _FullName_ - R
+    > Introduced in NLog 4.7
   * _FirstCharacter_ - Render the first character of the level.
   * _Ordinal_ - Render the ordinal (aka number) for the level.
 
-  | Level | FirstCharacter | Ordinal |
-  | ----- | -------------- | ------- |
-  | Trace | T              | 0
-  | Debug | D              | 1
-  | Info  | I              | 2
-  | Warn  | W              | 3
-  | Error | E              | 4
-  | Fatal | F              | 5
-  | Off   | O              | 6
+  | Name  | FullName | FirstCharacter | Ordinal |
+  | ----- | -------- | -------------- | ------- |
+  | Trace | Trace    | T              | 0
+  | Debug | Debug    | D              | 1
+  | Info  | Information | I           | 2
+  | Warn  | Warning  | W              | 3
+  | Error | Error    | E              | 4
+  | Fatal | Fatal    | F              | 5
+  | Off   | Off      | O              | 6
 
 ## Examples
 ### Basic
