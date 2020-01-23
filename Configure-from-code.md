@@ -42,6 +42,17 @@ var fileTarget = new FileTarget("target2")
 
 For many more examples, see [${event-properties}](EventProperties-Layout-Renderer) layout renderer.
 
+### Creating dynamic Layouts
+NLog Layout will implicitly convert from string-objects. It will automatically parse the string and compile it into the recognized [[Layout-Renderers]]. But it is also possible to generate a Layout from a simple lambda-method:
+
+```c#
+var unixTime = NLog.Layouts.Layout.CreateFromMethod(logEvent => ((DateTimeOffset)logEvent.TimeStamp).ToUnixTimeSeconds().ToString());
+var jsonLayout = NLog.Layouts.JsonLayout()
+{
+    `Attributes = { new NLog.Layouts.JsonAttribute("unixtime", unixTime) }
+};
+```
+
 ### Update config in code
 It is possible to dive into the NLog `LoggingConfiguration` and assign properties directly. But NLog is much happier about using its Layout-logic when possible. Example:
 
