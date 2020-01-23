@@ -43,13 +43,21 @@ var fileTarget = new FileTarget("target2")
 For many more examples, see [${event-properties}](EventProperties-Layout-Renderer) layout renderer.
 
 ### Creating dynamic Layouts
-NLog Layout will implicitly convert from string-objects. It will automatically parse the string and compile it into the recognized [[Layout-Renderers]]. But it is also possible to generate a Layout from a simple lambda-method:
+NLog Layout will implicitly convert from string-objects. It will automatically parse the string and compile it into the recognized [[Layout-Renderers]].
+
+NLog will perform validation when parsing, but errors detected will be swallowed unless having enabled `LogManger.ThrowConfigExceptions`. But one can also force NLog to throw parsing error no matter what:
+
+```c#
+var layout = NLog.Layouts.Layout.CreateFromString("${evil}", throwConfigExceptions: true); // will throw
+```
+
+NLog also allows you to generate a Layout from a simple lambda-method:
 
 ```c#
 var unixTime = NLog.Layouts.Layout.CreateFromMethod(logEvent => ((DateTimeOffset)logEvent.TimeStamp).ToUnixTimeSeconds().ToString());
 var jsonLayout = NLog.Layouts.JsonLayout()
 {
-    `Attributes = { new NLog.Layouts.JsonAttribute("unixtime", unixTime) }
+    Attributes = { new NLog.Layouts.JsonAttribute("unixtime", unixTime) { Encode = false } }
 };
 ```
 
