@@ -26,7 +26,7 @@ logger.Log(logEvent);
 
 It is also possible to inject properties into the Logger-object, so are always added:
 ```c#
-logger.WithProperty("myProperty").Info("Hello");
+logger.WithProperty("myProperty", "myValue").Info("Hello");
 ```
 
 LogEvent Properties can be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](All-Event-Properties-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeAllProperties=true`.
