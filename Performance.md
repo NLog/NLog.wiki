@@ -1,11 +1,12 @@
-NLog is written with performance in mind. So writing a lot of messages should have no significant impact. For this reason also NLog minimal parses your messages. 
+NLog is written with performance in mind, and is optimized to have minimal impact on the actual code-execution. It can can easily handle 1.000.000 messages/sec, but if you use NLog in ways not intended, then you might not get the expected performance.
 
-There are some things to know for the optimal performance:
+### Logger optimizations
+When using the NLog Logger, then there are some things that affects optimal performance:
 
 - Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()`
 - Don't use `string.format` and string interpolation (Ex `$"Hello {world}"`) but pass the arguments to the log method. 
-- Avoid having multiple threads writing to the same file, unless using the [AsyncWrapper](../wiki/AsyncWrapper-target)
-- If even the small overhead of NLog is too much, use "Conditional logging", as described below.
+- Avoid having multiple threads writing to the same file, unless using the [AsyncWrapper](AsyncWrapper-target)
+- If even the small overhead of NLog is too much, then consider using "Conditional logging", as described below.
 
 ### Deferring message-formatting
 
