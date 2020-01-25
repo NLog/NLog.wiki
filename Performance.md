@@ -1,6 +1,6 @@
 NLog is written with performance in mind, and is optimized to have minimal impact on the actual code-execution. It can can easily handle 1.000.000 messages/sec, but if you use NLog in ways not intended, then you might not get the expected performance.
 
-### Logger optimizations
+## Logger optimizations
 When using the NLog Logger, then there are some things that affects optimal performance:
 
 - Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()`
@@ -32,6 +32,10 @@ Logger.ConditionalTrace("entering method {0}", methodname);
 
 This call will be removed by the .Net compiler if the DEBUG conditional compilation symbol is not set – default on a release build.
 
+## InternalLogger overhead
+NLog [[Internal Logging]] is very useful for troubleshooting. To be alerted about potential logging issues, then one can enable `internalLogLevel="Warn"` to get warnings and errors.
+
+During troubleshooting sessions then one might use `internalLogLevel="Trace"`, but make sure to turn it off again when issue has been resolved. The InternalLogger is not written for performance, and will give a significant performance hit.
 
 ## File Logging Performance
 Single process applications (in single AppDomain) can optimize performance by configuring the FileTarget attributes:
