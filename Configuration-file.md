@@ -262,7 +262,7 @@ Define a custom variable as follows:
 <variable name="varname" value="xxx" />
 ```
 
-The value of a variable can be inserted into an attribute value via the `${varname}` syntax. A variable value can even be used to define the value another variable. The following example shows using a pre-defined variable `shortdate` and defining and using a custom variable `logDirectory`.
+The value of a variable can be inserted into an attribute value via the `${varname}` syntax. A variable value can even be used to define the value of another variable. The following example shows using a pre-defined variable `shortdate` and defining and using a custom variable `logDirectory`.
 
 ```xml
 <nlog>
