@@ -37,8 +37,8 @@ NLog [[Internal Logging]] is very useful for troubleshooting. To be alerted abou
 
 During troubleshooting sessions then one might use `internalLogLevel="Trace"`, but make sure to turn it off again when issue has been resolved. The InternalLogger is not written for performance, and will give a significant performance hit.
 
-## Debugger Symbol Loading
-Visual Studio 2019 has especially bad performance when it comes to loading debugging symbols (Older Visual Studio versions also had issues). NLog will by default scan for assemblies that contains extensions for NLog, this will atomically trigger loading of debugging symbols. This will be give the experience that NLog is very slow.
+## Automatic Extension Loading
+NLog will by default scan for assemblies that contains extensions for NLog, this will atomically trigger loading of debugging symbols. This will be give the experience that NLog is very slow.
 
 #### Configure NLog to NOT scan for assemblies
 Executing this statement before loading NLog Config or creating NLog Logger will skip assembly scan:
