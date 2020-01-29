@@ -137,3 +137,15 @@ NLog.LogManager.Setup().SetupInternalLogger(s =>
    s.SetMinimumLogLevel(LogLevel.Warn).LogToFile("C:\\Hello.txt");
 );
 ```
+
+To setup custom reflection of object-types:
+
+```c#
+LogManager.Setup().SetupSerialization(s =>
+   s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
+      Type = ex.GetType().ToString(),
+      Message = ex.Message,
+      Status = ex.Status,
+   });
+);
+```
