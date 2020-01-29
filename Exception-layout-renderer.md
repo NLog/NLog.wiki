@@ -66,14 +66,6 @@ throw ex;
 ${exception:format=toString,Data}
 ```
 
-### Log full with inner exceptions
-
-max 10 depth
-
-```
-${exception:format=toString,Data:maxInnerExceptionLevel=10}
-```
-
 ### Log exception data with newline
 
 ```
@@ -95,6 +87,18 @@ LogManager.Setup().SetupSerialization(s =>
       Response = ex.Response.ToString(),  // Call your custom method to render stream as string
    })
 );
+```
+
+This can then be used together with:
+
+```
+${exception:format=ToString,Properties,Data}
+```
+
+Or like this for generating JSON:
+
+```
+${exception:format=@}
 ```
 
 ## More Info and Examples
