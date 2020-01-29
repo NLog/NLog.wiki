@@ -118,7 +118,7 @@ To register a custom LayoutRenderer:
 
 ```c#
 NLog.LogManager.Setup().SetupExtensions(s =>
-   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString());
+   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
 );
 ```
 
@@ -126,7 +126,7 @@ To register a custom Target:
 
 ```c#
 NLog.LogManager.Setup().SetupExtensions(s =>
-   s.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst");
+   s.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
 );
 ```
 
@@ -134,7 +134,7 @@ To setup the NLog Internal Logging:
 
 ```c#
 NLog.LogManager.Setup().SetupInternalLogger(s =>
-   s.SetMinimumLogLevel(LogLevel.Warn).LogToFile("C:\\Hello.txt");
+   s.SetMinimumLogLevel(LogLevel.Warn).LogToFile("C:\\Hello.txt")
 );
 ```
 
@@ -146,6 +146,6 @@ LogManager.Setup().SetupSerialization(s =>
       Type = ex.GetType().ToString(),
       Message = ex.Message,
       Status = ex.Status,
-   });
+   })
 );
 ```
