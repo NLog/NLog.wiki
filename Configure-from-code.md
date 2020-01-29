@@ -110,3 +110,30 @@ public void UpdateConfig()
     LogManager.Configuration = configuration; //apply
 }
 ```
+
+## LogFactory Initial Setup
+NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead the static methods on the different NLog types.
+
+To register a custom LayoutRenderer:
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>
+   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString());
+);
+```
+
+To register a custom Target:
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>
+   s.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst");
+);
+```
+
+To setup the NLog Internal Logging:
+
+```c#
+NLog.LogManager.Setup().SetupInternalLogger(s =>
+   s.SetMinimumLogLevel(LogLevel.Warn).LogToFile("C:\\Hello.txt");
+);
+```
