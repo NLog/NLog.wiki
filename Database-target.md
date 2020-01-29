@@ -55,7 +55,7 @@ Read more about using the [[Configuration File]].
 
   Note for .NET Core one should install the Nuget-package for the DbProvider (Ex. System.Data.SqlClient), and instead use the fully qualified name of the provider connection type (class implementing IDbConnection). See also [DbProvider Examples](#dbprovider-examples)
 
-  Note for .NET then one can also use the invariant name as registered in machine.config or app.config. Common values are (Not supported by NET Core):
+  Note for .NET Framework then one can also use the invariant name as registered in machine.config or app.config. Common values are (Not supported by NET Core):
    * System.Data.SqlClient -
    * System.Data.OracleClient - (deprecated in .NET Framework 4)
    * Oracle.DataAccess.Client -
