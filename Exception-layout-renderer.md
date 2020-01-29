@@ -80,5 +80,22 @@ ${exception:format=toString,Data:maxInnerExceptionLevel=10}
 ${exception:format=data:exceptionDataSeparator=\r\n}
 ```
 
+## Custom Exception Serialization
+NLog 4.7 allows you to override the object reflection for certain object-types. This can be useful for objects with dangerous properties or complex properties.
+
+```c#
+LogManager.Setup().SetupSerialization(s =>
+   s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
+      Type = ex.GetType().ToString(),
+      Message = ex.Message,
+      StackTrace = ex.StackTrace,
+      Source = ex.Source,
+      InnerException = ex.InnerException,
+      Status = ex.Status,
+      Response = ex.Response.ToString(),  // Call your custom method to render stream as string
+   })
+);
+```
+
 ## More Info and Examples
 For more information, see [How to properly log exceptions](How-to-log-exceptions).
