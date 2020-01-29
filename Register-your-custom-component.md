@@ -22,6 +22,25 @@ Include your assembly with the `<extensions>` syntax. Use the assembly name (not
 
 Register manually your extension. Do this a soon as possible, e.g. `main()`, or `app_start`.
 
+### LogFactory SetupExtensions
+NLog 4.7 introduces a new method LogManager.Setup(), that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
+
+To register a custom LayoutRenderer:
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>
+   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
+);
+```
+
+To register a custom Target:
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>
+   s.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
+);
+```
+
 ### Short syntax
 Short syntax introduced in NLog 4.4
 ```c#
