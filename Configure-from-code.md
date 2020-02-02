@@ -48,13 +48,13 @@ NLog Layout will implicitly convert from string-objects. It will automatically p
 NLog will perform validation when parsing, but errors detected will be swallowed unless having enabled `LogManger.ThrowConfigExceptions`. But one can also force NLog to throw parsing error no matter what:
 
 ```c#
-var layout = NLog.Layouts.Layout.CreateFromString("${evil}", throwConfigExceptions: true); // will throw
+var layout = NLog.Layouts.Layout.FromString("${evil}", throwConfigExceptions: true); // will throw
 ```
 
 NLog also allows you to generate a Layout from a simple lambda-method:
 
 ```c#
-var unixTime = NLog.Layouts.Layout.CreateFromMethod(logEvent => ((DateTimeOffset)logEvent.TimeStamp).ToUnixTimeSeconds().ToString());
+var unixTime = NLog.Layouts.Layout.FromMethod(logEvent => ((DateTimeOffset)logEvent.TimeStamp).ToUnixTimeSeconds().ToString());
 var jsonLayout = NLog.Layouts.JsonLayout()
 {
     Attributes = { new NLog.Layouts.JsonAttribute("unixtime", unixTime) { Encode = false } }
