@@ -27,8 +27,13 @@ LayoutRenderer.Register("message-length", (logEvent) => logEvent.Message.Length)
 LayoutRenderer.Register("targetCount",(logEvent, config) => config.AllTargets.Count);
 ```
 
+NLog 4.7 introduces a fluent registration API using `LogManager.Setup()`
 
-
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>
+   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
+);
+```
 
 ## Class
 Create a class that inherits from `NLog.LayoutRenderers.LayoutRenderer`, set the `[LayoutRenderer("your-name")]` on the class and override the `Append(StringBuilder builder, LogEventInfo logEvent)` method. 
