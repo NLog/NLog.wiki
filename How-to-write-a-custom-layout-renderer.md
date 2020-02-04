@@ -35,8 +35,13 @@ Include the NLog.Web (ASP.NET) or NLog.Web.AspNetCore  package;
 
 And usage:
 
-```
-AspNetLayoutRendererBase.Register("SessionItem1", (logEventInfo, httpContext, loggingConfiguration) => httpContext.Session["SessionItem"]); // usage ${SessionItem1}
+```c#
+using NLog.Web.LayoutRenderers; 
+
+
+AspNetLayoutRendererBase.Register("SessionItem1", 
+      (logEventInfo, httpContext, loggingConfiguration)
+           => httpContext.Session["SessionItem"]); // usage ${SessionItem1}
 ```
 
 ### Fluent setup
