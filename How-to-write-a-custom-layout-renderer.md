@@ -27,6 +27,20 @@ LayoutRenderer.Register("message-length", (logEvent) => logEvent.Message.Length)
 LayoutRenderer.Register("targetCount",(logEvent, config) => config.AllTargets.Count);
 ```
 
+
+### Http context
+Need the http context (e.g. Request, Session etc) for ASP.NET or ASP.NET Core?
+
+Include the NLog.Web (ASP.NET) or NLog.Web.AspNetCore  package;
+
+And usage:
+
+```
+AspNetLayoutRendererBase.Register("SessionItem1", (logEventInfo, httpContext, loggingConfiguration) => httpContext.Session["SessionItem"]); // usage ${SessionItem1}
+```
+
+### Fluent setup
+
 NLog 4.7 introduces a fluent registration API using `LogManager.Setup()`
 
 ```c#
