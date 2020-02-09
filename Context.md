@@ -31,6 +31,11 @@ logger.WithProperty("myProperty", "myValue").Info("Hello");
 
 LogEvent Properties can be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](All-Event-Properties-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeAllProperties=true`.
 
+In the config you need:
+```
+${event-properties:myProperty}
+```
+
 ### MappedDiagnosticsLogicalContext
 Provide thread context property with the LogEvent:
 ```c#
