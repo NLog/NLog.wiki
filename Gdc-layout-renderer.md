@@ -13,7 +13,7 @@ ${gdc:item=String}
 
 ## Parameters
 ### Rendering Options
-* **item** - Name of the item. Required.
+* **item** - Name of the item. Required. **Note**: case sensitive! 
 
 ## Example
 ### Simple Properties
