@@ -132,15 +132,6 @@ public static IHostBuilder CreateHostBuilder(string[] args) =>
       })
       .UseNLog();  // NLog: Setup NLog for Dependency injection
 
-public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-    WebHost.CreateDefaultBuilder(args)
-        .UseStartup<Startup>()
-        .ConfigureLogging(logging =>
-        {
-            logging.ClearProviders();
-            logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
-        })
-        .UseNLog();  // NLog: setup NLog for Dependency injection
 ```
 
 ### 5. Configure appsettings.json
