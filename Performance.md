@@ -15,8 +15,15 @@ NLog has a strong focus on being able to defer the message-formatting. When usin
 The NLog Logger (During the creation of LogEventInfo) checks whether all parameters are immutable / primitive. If one is complex-object, then message-formatting is not deferred. When having more than 5 parameters then it will skip the performance optimization, because checking the immutable state of the parameters has a cost.
 
 ### Conditional logging
+In extreme cases logging could affect the performance of your application. There is a small overhead when writing a lot of log messages. 
 
-In extreme cases logging could affect the performance of your application. There is a small overhead when writing a lot of log messages.
+If having a complex logging statement, then one can consider checking if LogLevel is enabled before executing it:
+
+```c#
+if (Logger.IsDebugEnabled)
+    Logger.Debug(GenerateMassiveLogEvent());
+```
+
 Starting of NLog 4.0 it’s possible to only include the `Trace` and `Debug` call with a debug release. 
 Instead of:
 
