@@ -3,7 +3,7 @@ NLog is written with performance in mind, and is optimized to have minimal impac
 ## Logger optimizations
 When using the NLog Logger, then there are some things that affects optimal performance:
 
-- Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()`
+- Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()` by using static readonly variables.
 - Don't use `string.format` and string interpolation (Ex `$"Hello {world}"`) but pass the arguments to the log method. 
 - Avoid having multiple threads writing to the same file, unless using the [AsyncWrapper](AsyncWrapper-target)
 - If even the small overhead of NLog is too much, then consider using "Conditional logging", as described below.
