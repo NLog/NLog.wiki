@@ -1,7 +1,7 @@
 Besides the information included with the log message, then one can provide extra context information with the LogEvent.
 
 - [${logger}](Logger-Layout-Renderer) - Name of the Logger-object used for writing LogEvent.
-- [${level}](Level-Layout-Renderer) - LogEvent Level of importance.
+- [${level}](Level-Layout-Renderer) - LogEvent Level of importance / severity.
 - [${exception}](Exception-layout-renderer) - Exception object included with the LogEvent.
 - [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - Can be extracted from the log-message and parameters.
 - [${mdlc}](MDLC-Layout-Renderer) - `MappedDiagnosticsLogicalContext` - Provide context properties for the current thread with async Task-support
