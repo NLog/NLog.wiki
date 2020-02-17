@@ -58,7 +58,7 @@ Also print exception data, e.g.
 
 ```c#
 var ex = new Exception();
-ex.Data("data1", "val2");
+ex.Data.Add("data1", "val2");
 throw ex;
 ```
 
