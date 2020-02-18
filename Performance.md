@@ -73,3 +73,5 @@ This can be done for all registered targets by placing this as first element ins
 ```xml
 <default-wrapper xsi:type="AsyncWrapper" timeToSleepBetweenBatches="0" overflowAction="Block" />
 ```
+
+When enabling async writing, then [Remember to Flush](../wiki/Tutorial#5-remember-to-flush) to ensure background threads have completed writing before application exit.
