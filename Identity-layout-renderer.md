@@ -2,6 +2,11 @@ Thread identity information (name and authentication information).
 
 > Platforms Supported: **Limited** (Not supported on Silverlight or NetStandard1.3+1.5)
 
+
+### Note .NET Core 3
+
+Set `AppDomain.CurrentDomain.SetPrincipalPolicy(PrincipalPolicy.UnauthenticatedPrincipal)` in the Main method of your application, otherwise this renderer will render empty. ([Read more](https://github.com/dotnet/runtime/issues/29151))
+
 ## Configuration Syntax
 ```
 ${identity:authType=Boolean:separator=String:name=Boolean
