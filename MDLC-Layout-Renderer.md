@@ -41,3 +41,16 @@ using (MappedDiagnosticsLogicalContext.SetScoped("Property", "PropertyValue")) {
 }
 // "Property" item has been removed from current context
 ```
+
+### .NET Core logging
+
+When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `BeginScope` and [more advanced options](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-properties-with-Microsoft-Extension-Logging):
+
+```c#
+//note: render userId via ${mdlc:userid}
+using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
+{
+   _logger.LogDebug("Start process {ProccessName}, "Main");
+}
+
+```
