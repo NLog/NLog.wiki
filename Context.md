@@ -74,7 +74,7 @@ When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `Beg
 //note: render userId via ${mdlc:userid}
 using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
 {
-   _logger.LogDebug("Logon from {0}", request.UserId);
+   _logger.LogDebug("Start process {ProccessName}, "Main");
 }
 
 ```
