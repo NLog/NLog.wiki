@@ -112,7 +112,7 @@ public void UpdateConfig()
 ```
 
 ## LogFactory Initial Setup
-NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead pf static methods on the different NLog types.
+NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
 
 To register a custom LayoutRenderer:
 
