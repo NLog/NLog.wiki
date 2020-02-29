@@ -1,4 +1,4 @@
-The call site source line number. For full callsite use [CallSiteLayoutRenderer](Callsite-Layout-Renderer)
+The call site source line number. For full callsite use [${callsite}](CallSiteLayoutRenderer)
 
 > Platforms Supported: Limited (Not supported on NetStandard 1.3)
 
@@ -15,3 +15,5 @@ ${callsite-linenumber:skipFrames=Integer}
 
 ## Notes
 Please also note that this infers heavy performance hit when doing lots of logging, as it has to capture full StackTrace for every log message.
+
+If symbol symbol information is not available, then it will only output source-code line-number `0`. Symbol information from PDB files must be deployed with the application to retrieve and output source-code line-number. For applications compiled in release mode, then inlining can occur and cause "unexpected" line-numbers.
