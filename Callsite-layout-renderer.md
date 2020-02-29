@@ -25,3 +25,5 @@ ${callsite:className=Boolean:fileName=Boolean:includeSourcePath=Boolean:methodNa
 please note that the method name won't work well with async methods before NLog 4.3 - it will always show `MoveNext`. 
 
 Please also note that this infers heavy performance hit when doing lots of logging, as it has to capture full StackTrace for every log message.
+
+If symbol symbol information is not available, then it will not be able to output source-code filename or line-number. Symbol information from PDB files must be deployed with the application to retrieve and output source-code line-number. For applications compiled in release mode, then inlining can occur and cause "unexpected" line-numbers.
