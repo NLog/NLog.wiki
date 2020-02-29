@@ -9,8 +9,8 @@ ${callsite:className=Boolean:fileName=Boolean:includeSourcePath=Boolean:methodNa
 
 ## Parameters
 ### Rendering Options
-* **className** - Indicates whether to render the class name.Boolean Default: `True`
-* **includeNamespace** - Include namespace in class name? Boolean Default: `True`
+* **className** - Indicates whether to render the class name. Boolean Default: `True`
+* **includeNamespace** - Include namespace in class name. Boolean Default: `True`
   > Introduced with NLog v4.4
 * **fileName** - Indicates whether to render the source file name and line number.Boolean Default: `False`
 * **includeSourcePath** - Indicates whether to include source file path.Boolean Default: `True`
