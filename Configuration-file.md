@@ -168,9 +168,9 @@ Since NLog 4.6, wildcards (* and ?) are allowed in any position.
 
 Rules are processed in sequential order. Multiple rules may apply to a logger. Use `final` to stop processing rules after a match is found.
 
-A rule defines which log entry level(s) are matched. Entries with other levels will not match this rule. A commonly used specifier is `minLevel`. The other specifiers allow for more advanced configuration.
+A rule defines which log entry level(s) are matched. Entries with other levels will not match this rule. A commonly used specifier is `minlevel`. The other specifiers allow for more advanced configuration.
 
-If a rule contains more than one level-declaring attribute (`level`, `levels`, `minLevel` and `maxLevel`) only the first level-declaring attribute or set is used and the rest are ignored.
+If a rule contains more than one level-declaring attribute (`level`, `levels`, `minlevel` and `maxlevel`) only the first level-declaring attribute or set is used and the rest are ignored.
 
 The level-declaring attributes are processed in the following order:
 
@@ -179,7 +179,7 @@ The level-declaring attributes are processed in the following order:
 1. `minlevel` and `maxlevel` (these have the same priority)
 1. _none_ (all levels are logged)
 
-For example: if `minLevel="Warn" level="Info"` is used, the rule will only use `Info`
+For example: if `minlevel="Warn" level="Info"` is used, the rule will only use `Info`
                
 In case a rule is marked as `final` and contains any level-declaring attributes, the `final` attribute applies only to the specified levels.
 
@@ -194,7 +194,7 @@ e.g.
 <variable name='test' value='debug'/>
 
 <rules>
-  <logger minLevel='${test}'/>
+  <logger minlevel='${test}'/>
 </rules>
 ```
 
@@ -419,7 +419,7 @@ Configuration file example:
     <target name="a1" type="MyFirst" host="localhost"/> 
   </targets> 
   <rules> 
-    <logger name="*" minLevel="Info" appendTo="a1"/> 
+    <logger name="*" minlevel="Info" appendTo="a1"/> 
   </rules> 
 </nlog>
 ```
