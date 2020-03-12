@@ -73,7 +73,7 @@ Possible values:
   * None - Don't insert any line ending.
 
 ### Archival Options
-> !! Caution !! Before NLog ver. 4.7, then the archive-logic would give a huge performance hit when using `ConcurrentWrites=true` (Default value). Consider to use `ConcurrentWrites=false` an `KeepFileOpen=true` for maximum performance, when not having multiple processed writing to the same file. 
+> **!!Caution!!** Before NLog ver. 4.7, then the archive-logic would give a huge performance hit when activated together with `ConcurrentWrites=true` (Default value). Consider to use `ConcurrentWrites=false` and `KeepFileOpen=true` for maximum performance, when not having multiple processed writing to the same file. 
 
 * **archiveAboveSize** - Size in bytes above which log files will be automatically archived. [Long](Data-types#long)  
   > Before NLog ver. 4.5.7  then this would not work together with `archiveNumbering=Date`. Newer version will correctly merge into the existing file on archive.
