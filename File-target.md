@@ -73,10 +73,11 @@ Possible values:
   * None - Don't insert any line ending.
 
 ### Archival Options
+> !! Caution !! Before NLog ver. 4.7, then the archive-logic would give a huge performance hit when using `ConcurrentWrites=true` (Default value). Consider to use `ConcurrentWrites=false` an `KeepFileOpen=true` for maximum performance, when not having multiple processed writing to the same file. 
+
 * **archiveAboveSize** - Size in bytes above which log files will be automatically archived. [Long](Data-types#long)  
-Caution: Enabling this option can considerably slow down your file logging in multi-process scenarios. If only one process is going to be writing to the file, consider setting ConcurrentWrites to false for maximum performance. 
-**Warning: combining this mode with _Archive Numbering Date_ is not supported. Archive files are not merged. _DateAndSequence_ will work**
- 
+  > Before NLog ver. 4.5.7  then this would not work together with `archiveNumbering=Date`. Newer version will correctly merge into the existing file on archive.
+
 * **maxArchiveFiles** - Maximum number of archive files that should be kept. If _maxArchiveFiles_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0
 
 * **maxArchiveDays** - Maximum age of archive files that should be kept. Has no effect when _archiveNumbering_ is `Rolling`. If _maxArchiveDays_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0
@@ -84,14 +85,14 @@ Caution: Enabling this option can considerably slow down your file logging in mu
 
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
 It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
-   - **Warning**: NLog 4.4.13 (or older) will perform very aggressive cleanup if having configured `maxArchiveFiles` without having specified the special placeholder {###}. NLog 4.4 will delete any file from the archive folder (not just log files), so make sure specify an isolated folder. This has been fixed in NLog 4.5 (and newer) where cleanup wildcard is not as dangerous, and allows same folder archives.
+   - **Warning**: Before NLog 4.5 then it would lead to very aggressive cleanup if having configured `maxArchiveFiles` without having specified the special placeholder {###}. NLog 4.4 would delete any file from the archive folder (not just log files), so make sure specify an isolated folder. This has been fixed in NLog 4.5 (and newer) where cleanup wildcard is not as dangerous, and allows same folder archives.
 
 * **archiveNumbering** - Way file archives are numbered. See also [Archive Numbering Examples](FileTarget-Archive-Examples#archive-numbering-examples)   
 Possible values:
   * Rolling - Rolling style numbering (the most recent is always #0 then #1, ..., #N).
   * Sequence - Sequence style numbering. The most recent archive has the highest number.
   * Date - Date style numbering. The date is formatted according to the value of `archiveDateFormat`.
-    - **Warning**: NLog 4.4.13 (or older) does not support this mode together with `archiveAboveSize` as it fails to archive into an already existing date file. NLog 4.5.7 (and newer) improves this by correctly merging when date archive file already exists.
+    - **Warning**: Before NLog ver. 4.5.7  then this would not work together with `archiveAboveSize`. Newer version will correctly merge into the existing file on archive.
   * DateAndSequence - Combination of _Date_ and _Sequence_ .Archives will be stamped with the prior period (Year, Month, Day) datetime.
      The most recent archive has the highest number (in combination with the date). The date is formatted according to the value of _archiveDateFormat_.
 
@@ -110,9 +111,7 @@ Possible values:
   * Thursday - Archive every Thursday. Introduced in NLog 4.4.4.
   * Friday - Archive every Friday. Introduced in NLog 4.4.4.
   * Saturday - Archive every Saturday. Introduced in NLog 4.4.4.
-> Files are moved to the archive as part of the write operation if the current period of time changes. For example if the current hour changes from 10 to 11, the first write that will occur on or after 11:00 will trigger the
-> archiving. Caution: Enabling this option can considerably slow down your file logging in multi-process scenarios. If only one process is going to be writing to the file, consider setting ConcurrentWrites to false for maximum
-> performance.
+  > Files are moved to the archive as part of the write operation if the current period of time changes. For example if the current hour changes from 10 to 11, the first write that will occur on or after 11:00 will trigger the
 
 * **archiveDateFormat** - Specifies the date format used for archive numbering. Default format depends on the archive period. This option works only when the "ArchiveNumbering" parameter is set to Date or DateAndSequence
 
