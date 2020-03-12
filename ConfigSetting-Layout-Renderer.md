@@ -15,14 +15,14 @@ NLog.Extensions.Logging.ConfigSettingLayoutRenderer.DefaultConfiguration = confi
 
 ## Configuration Syntax
 ```
-${configsetting:name=String:default=String}
+${configsetting:item=String:default=String}
 ```
 
 ## Parameters
 
 ### Rendering Options
 
-* **name** - Key in the config. Required. Use `.` for nested objects.
+* **item** - Key in the config. Required. Use `.` for nested objects.
 * **Default** - Default value if not present. Optional.
 
 ## Example
@@ -42,13 +42,13 @@ Example: appsettings.json:
 Config Setting Lookup:
 
 ```
-${configsetting:name=Mode} // renders "Prod"
-${configsetting:name=Options.StorageConnectionString} // renders "UseDevelopmentStorage=true"
-${configsetting:name=Options.TableName:default=MyTable} // renders "MyTable"
+${configsetting:item=Mode} // renders "Prod"
+${configsetting:item=Options.StorageConnectionString} // renders "UseDevelopmentStorage=true"
+${configsetting:item=Options.TableName:default=MyTable} // renders "MyTable"
 ```   
 
 Config Setting Lookup Cached:
 
 ```
-${configsetting:cached=True:name=Mode}
+${configsetting:cached=True:item=Mode}
 ```
