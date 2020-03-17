@@ -38,4 +38,4 @@ Strip illegal filename characters from logger name:
   value="${replace:inner=${logger}:searchFor=(\\.[\\w]+)+:replaceWith=:regex=true}" />
 ```
 
-There is a dedicated layout [${replace-newlines}](https://github.com/NLog/NLog/wiki/Replace-NewLines-Layout-Renderer) for replacing / removing newlines (both Unix and Windows newlines)
+There is a dedicated layout [${replace-newlines}](https://github.com/NLog/NLog/wiki/Replace-NewLines-Layout-Renderer) for replacing / removing newlines (handles both Unix and Windows newlines)
