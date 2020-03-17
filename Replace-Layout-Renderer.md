@@ -27,7 +27,8 @@ ${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
 Custom level mapping:
 
 ```xml
-<variable name="lvl" value="${replace:inner=${level:uppercase=true}:searchFor=FATAL:replaceWith=CRITICAL}" />
+<variable name="lvl"
+  value="${replace:inner=${level:uppercase=true}:searchFor=FATAL:replaceWith=CRITICAL}" />
 ```
 
 Strip illegal filename characters from logger name:
