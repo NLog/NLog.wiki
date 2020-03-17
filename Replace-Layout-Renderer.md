@@ -24,9 +24,17 @@ ${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
 * **inner** - Wrapped layout. Layout
 
 ## Example
-Replace newlines with `-`
+Custom level mapping:
 
 ```xml
-<variable name="replacedname" 
-  value="${replace:searchFor=\\n+:replaceWith=-:regex=true:inner=${message}}" />
+<variable name="lvl" value="${replace:searchFor=Fatal:replaceWith=CRITICAL:inner=${level}" />
 ```
+
+Strip illegal filename characters from logger name:
+
+```xml
+<variable name="loggerFileName" 
+  value="${replace:searchFor=(\\.[\\w]+)+:replaceWith=:regex=true:inner=${logger}}" />
+```
+
+There is a dedicated layout [${replace-newlines}](https://github.com/NLog/NLog/wiki/Replace-NewLines-Layout-Renderer) for replacing / removing newlines (both Unix and Windows newlines)
