@@ -4,6 +4,8 @@ Replaces a new lines in the output of another layout with a string.
 
 > Introduced in NLog 4.1
 
+> For general purpose search and replace there is also [${replace}](https://github.com/nlog/NLog/wiki/Replace-Layout-Renderer)
+
 # Configuration Syntax
 `${replace-newlines:replacement=String}`
 
