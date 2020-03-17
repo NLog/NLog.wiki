@@ -27,14 +27,14 @@ ${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
 Custom level mapping:
 
 ```xml
-<variable name="lvl" value="${replace:searchFor=Fatal:replaceWith=CRITICAL:inner=${level}" />
+<variable name="lvl" value="${replace:inner=${level}:searchFor=Fatal:replaceWith=CRITICAL}" />
 ```
 
 Strip illegal filename characters from logger name:
 
 ```xml
 <variable name="loggerFileName" 
-  value="${replace:searchFor=(\\.[\\w]+)+:replaceWith=:regex=true:inner=${logger}}" />
+  value="${replace:inner=${logger}:searchFor=(\\.[\\w]+)+:replaceWith=:regex=true}" />
 ```
 
 There is a dedicated layout [${replace-newlines}](https://github.com/NLog/NLog/wiki/Replace-NewLines-Layout-Renderer) for replacing / removing newlines (both Unix and Windows newlines)
