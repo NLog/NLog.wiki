@@ -133,7 +133,7 @@ Possible values:
 
 * **skipCertificateValidation** - Only for NLog.MailKit. Introduced in NLog.MailKit 1.1 - skip SSL certification check
 
-* **priority** - The mail message priority. When using NLog without NLog.MailKit, use "Low, Normal and High". After switching to NLog.MailKit the valid values are "NonUrgent, Normal and Urgent"
+* **priority** - The mail message priority. When using NLog without NLog.MailKit, use `Low, Normal, High`. After switching to NLog.MailKit the valid values are `NonUrgent, Normal, Urgent`
 
 ## Remarks
 
