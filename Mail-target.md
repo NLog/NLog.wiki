@@ -23,9 +23,11 @@ or use
 And add to your nlog.config:
 
 ```xml
-<extensions>
+<nlog>
+  <extensions>
     <add assembly="NLog.MailKit"/>
-</extensions>
+  </extensions>
+  ...
 ```
 
 Bug/feature requests for NLog.MailKit please [on the NLog.MailKit repo](https://github.com/NLog/NLog.MailKit)
@@ -60,6 +62,7 @@ Bug/feature requests for NLog.MailKit please [on the NLog.MailKit repo](https://
           pickupDirectoryLocation="String"
           timeout="Integer"
           skipCertificateValidation="Boolean"
+          priority="Layout"
  />
 </targets>
 ```
@@ -129,6 +132,8 @@ Possible values:
   * _SpecifiedPickupDirectory_ - Email is copied to the directory specified by the PickupDirectoryLocation property for delivery by an external application.
 
 * **skipCertificateValidation** - Only for NLog.MailKit. Introduced in NLog.MailKit 1.1 - skip SSL certification check
+
+* **priority** - The mail message priority. When using NLog without NLog.MailKit, use "Low, Normal and High". After switching to NLog.MailKit the valid values are "NonUrgent, Normal and Urgent"
 
 ## Remarks
 
