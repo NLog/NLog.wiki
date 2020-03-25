@@ -23,7 +23,7 @@ Include your assembly with the `<extensions>` syntax. Use the assembly name (not
 Register manually your extension. Do this a soon as possible, e.g. `main()`, or `app_start`.
 
 ### LogFactory SetupExtensions
-NLog 4.7 (which isn't out yet??) introduces a new method LogManager.Setup(), that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
+NLog 4.7 introduces a new method LogManager.Setup(), that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
 
 To register a custom LayoutRenderer:
 
