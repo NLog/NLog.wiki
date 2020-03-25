@@ -100,6 +100,9 @@ Read more about using the [[Configuration File]].
 
 * **body** - Same as _Layout_ property. Mail message body (repeated for each log message send in one mail). [Layout](Data-types) Default: `${message}${newline}` 
 
+* **priority** - The mail message priority. When using NLog without NLog.MailKit, use `Low, Normal, High`. After switching to NLog.MailKit the valid values are `NonUrgent, Normal, Urgent`
+
+
 ### SMTP Options
 * **smtpUserName** - Username used to connect to SMTP server (used when SmtpAuthentication is set to "basic"). [Layout](Data-types)
 
@@ -132,8 +135,6 @@ Possible values:
   * _SpecifiedPickupDirectory_ - Email is copied to the directory specified by the PickupDirectoryLocation property for delivery by an external application.
 
 * **skipCertificateValidation** - Only for NLog.MailKit. Introduced in NLog.MailKit 1.1 - skip SSL certification check
-
-* **priority** - The mail message priority. When using NLog without NLog.MailKit, use `Low, Normal, High`. After switching to NLog.MailKit the valid values are `NonUrgent, Normal, Urgent`
 
 ## Remarks
 
