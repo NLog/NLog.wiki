@@ -72,16 +72,34 @@ contains('${message}', 'Cannot insert the value NULL into column ''Col1')
 ```
 
 ## Extensibility
-New condition functions are easy to add; just create a public static class with a static function and mark the class and method with the attributes `[ConditionMethods]` and `[ConditionMethod]` respectively. 
+New custom condition functions methods can also be added.
+
+NLog 4.7 allows you to register your own condition methods using `LogFactory.Setup()`. Where a lambda can be registered like this:
+
+```c#
+LogManager.Setup().SetupExtensions(s => 
+   s.RegisterConditionMethod("hasParameters", evt => evt.Parameters?.Length > 0)
+);
+```
+
+And a static method like this:
+
+```c#
+LogManager.Setup().SetupExtensions(s =>
+   s.RegisterConditionMethod("hasPriority", typeof(NLogConditionMethods).GetMethod("HasPriority", BindingFlags.Static))
+);
+```
+
+Alternative way of adding custom condition methods is creating a public static class with a static function and mark the class and method with the attributes `[ConditionMethods]` and `[ConditionMethod]` respectively. 
 
 You can find a sample implementation of a custom filter [here](https://github.com/NLog/NLog/blob/8201a362b8702be97facae2c6af83c2a6e9b54d1/tests/SampleExtensions/MyConditionMethods.cs)
 
-Then you have to tell NLog where to find your assembly
+Then you have to tell NLog where to find your assembly (Ex. `NLog.ConditionMethodsAssembly.dll`)
 
 ```xml
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.netfx35.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" >
     <extensions>
-		<add assembly="NLog.Extensions" />
+		<add assembly="NLog.ConditionMethodsAssembly" />
     </extensions>
    ...
 <nlog>
