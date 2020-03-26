@@ -51,7 +51,7 @@ NLog will perform validation when parsing, but errors detected will be swallowed
 var layout = NLog.Layouts.Layout.FromString("${evil}", throwConfigExceptions: true); // will throw
 ```
 
-NLog also allows you to generate a Layout from a simple lambda-method:
+NLog 4.7 also allows you to generate a Layout from a simple lambda-method:
 
 ```c#
 var unixTime = NLog.Layouts.Layout.FromMethod(logEvent => ((DateTimeOffset)logEvent.TimeStamp).ToUnixTimeSeconds().ToString());
