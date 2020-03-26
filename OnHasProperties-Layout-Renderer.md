@@ -2,6 +2,8 @@ Only outputs the inner layout when [event properties](../wiki/EventProperties-La
 
 > Platforms Supported: **All**
 
+> Introduced with NLog 4.7
+
 ## Configuration Syntax
 ```
 ${onHasProperties:inner=Layout}
