@@ -213,7 +213,7 @@ The simplest use of File target is to produce single log file. In order to do th
 ### Batch write and asynchronous logging
 The file target has support for batch writing, where multiple log messages are written in one file-operation. Batch write will improve performance, especially when using `KeepFileOpen=false`. Batch writing is enabled automatically when using the [AsyncWrapper](AsyncWrapper-target). This can be done by adding the attribute `async="true"` to the `<targets>`-element.
 
-Asynchronous logging is recommended for multi-threaded server applications, but might not be worth it for quick-finishing command line application. Make sure to [remember to flush](Tutorial#5-remember-to-flush) or else output can be dropped.
+Asynchronous logging is recommended for multi-threaded server applications, but might not be worth it for quick-finishing command line application. Make sure to [remember to flush](Tutorial#5-remember-to-flush) at application shutdown, or else output can be dropped.
 
 ```xml
 <?xml version="1.0" ?>
