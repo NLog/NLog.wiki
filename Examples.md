@@ -1,6 +1,7 @@
-## Samples covering .NET Core and ASP.NET Core logging
+## Using NLog as .NET Core and ASP.NET Core logging provider
 
-See [Logging.Samples](https://github.com/akovac35/Logging.Samples) for .NET Core and ASP.NET Core logging using various logger frameworks.
+[Logging.Samples](https://github.com/akovac35/Logging.Samples) demonstrate how to use NLog
+for .NET Core and ASP.NET Core logging. Samples are provided for console, test, web api, web app and entity framework core configurations.
 
 ## Using NLog with GMail
 
