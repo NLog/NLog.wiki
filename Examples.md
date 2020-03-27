@@ -1,3 +1,7 @@
+## Samples covering .NET Core and ASP.NET Core logging
+
+See [Logging.Samples](https://github.com/akovac35/Logging.Samples) for .NET Core and ASP.NET Core logging using various logger frameworks.
+
 ## Using NLog with GMail
 
 In order to use [Mail target](Mail-target) with GMail, you need to use the following server configuration:
