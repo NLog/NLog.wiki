@@ -4,7 +4,7 @@ Use the Mapped Diagnostic Logical Context when you have information that you wan
 
 > Introduced with NLog 4.1 (NLog 4.1.1 add support for any `Object` type, not just `String`)
 
-Mapped Diagnostic Logical Context is the async version of the [Mapped Diagnostics Context](Mdc-Layout-Renderer) - a logical call context structure that keeps a dictionary of strings and provides methods to output them in layouts. Allows for maintaining state across asynchronous tasks and call contexts.
+Mapped Diagnostic Logical Context is the async version of the legacy [Mapped Diagnostics Context](Mdc-Layout-Renderer) - a logical call context structure that keeps a dictionary of strings and provides methods to output them in layouts. Allows for maintaining state across asynchronous tasks and call contexts.
 
 See also [NLog Context](Context).
 
