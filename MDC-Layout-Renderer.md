@@ -2,7 +2,7 @@ Mapped Diagnostics Context (MDC) - a thread-local structure that keeps a diction
 
 > Platforms Supported: **All** (NLog 4.1 supports any `Object` type, not just `String`)
 
-MDC is considered legacy, and instead is recommmended to use [MDLC](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) that includes support for async Tasks. See also [NLog Context](Context)
+MDC is considered legacy, and instead is recommended to use [MDLC](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) that includes support for async Tasks. See also [NLog Context](Context)
 
 ## Configuration Syntax
 ```
