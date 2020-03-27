@@ -1,10 +1,8 @@
-Mapped Diagnostics Context - a thread-local structure that keeps a dictionary of strings and provides methods to output them in layouts.
+Mapped Diagnostics Context (MDC) - a thread-local structure that keeps a dictionary of strings and provides methods to output them in layouts.
 
 > Platforms Supported: **All** (NLog 4.1 supports any `Object` type, not just `String`)
 
-Use the Mapped Diagnostics Context when you have information that you want available to every logger executing on the current thread. As the Mapped Diagnostics Context is thread-local, you must configure all properties within the context of each thread where the property value is required.
-
-See also [NLog Context](Context). (Recommends using [MDLC](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) with async Task-support)
+MDC is considered legacy, and instead is recommmended to use [MDLC](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) that includes support for async Tasks. See also [NLog Context](Context)
 
 ## Configuration Syntax
 ```
