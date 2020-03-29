@@ -1,9 +1,9 @@
-Besides the information included with the log message, then one can provide extra context information with the LogEvent.
+Besides the information included with the log message, then there are several options for capturing additional local context state with the LogEvent:
 
 - [${logger}](Logger-Layout-Renderer) - Name of the Logger-object used for writing LogEvent.
 - [${level}](Level-Layout-Renderer) - LogEvent Level of importance / severity.
 - [${exception}](Exception-layout-renderer) - Exception object included with the LogEvent.
-- [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - Can be extracted from the log-message and parameters.
+- [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - Can added explicitly or extracted from the log-message and parameters using [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging).
 - [${activityid}](Trace-Activity-Id-Layout-Renderer) - `System.Diagnostics.Trace.CorrelationManager.ActivityId` allows you to assign and capture correlation-id / request-id. Alternative one can use [${aspnet-TraceIdentifier}](https://github.com/NLog/NLog/wiki/AspNetTraceIdentifier-Layout-Renderer)
 - [${mdlc}](MDLC-Layout-Renderer) - `MappedDiagnosticsLogicalContext` - Provide context properties for the current thread with async Task-support
   > Replaces `${mdc}`
