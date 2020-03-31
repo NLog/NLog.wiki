@@ -19,10 +19,13 @@ ${level:uppercase=true:truncate=3}
 * **format** - Output format of the level. Introduced in 4.4.6 Default: Name  
   Possible values:
   * _Name_ - Render the standard level name.
+    > Introduced in NLog 4.4.6
   * _FullName_ - Render the full level name (Expands "Info" and "Warn")
     > Introduced in NLog 4.7
   * _FirstCharacter_ - Render the first character of the level.
+    > Introduced in NLog 4.4.6
   * _Ordinal_ - Render the ordinal (aka number) for the level.
+    > Introduced in NLog 4.4.6
 
   | Name  | FullName | FirstCharacter | Ordinal |
   | ----- | -------- | -------------- | ------- |
