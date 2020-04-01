@@ -263,6 +263,8 @@ NLog 4.5 makes it easy to setup archive logic to move/cleanup old files with dyn
 </nlog>
 ```
 
+NLog 4.7 (and newer) adds support for the option `MaxArchiveDays`. It works like `MaxArchiveFiles` but instead inspect the timestamp of the files in the archive. They can be combined. Ex. `maxArchiveDays="30" maxArchiveFiles="90"` (Deletes files older than 30 days or if more than 90 files in archive).
+
 If using NLog older than ver. 4.5 (or have very special needs), then also see [[FileTarget-Archive-Examples]]
 
 ### Static Filename with ArchiveEvery
