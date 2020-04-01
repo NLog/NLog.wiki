@@ -242,9 +242,31 @@ The file target supports that multiple applications are concurrently writing to 
 It is recommended to enable [asynchronous logging](#Batch-write-and-asynchronous-logging) as it will reduce the overhead from file locking coordination.
 
 ### Archive old log files
-NLog 4.5 makes it easy to setup archive logic to move/cleanup old files. You just need to configure `maxArchiveFiles` and it will automatically perform cleanup.
+NLog 4.5 makes it easy to setup archive logic to move/cleanup old files with dynamic fileName-Layout. You just need to configure `maxArchiveFiles` and it will automatically perform cleanup.
 
-If the `fileName` is static and doesn't include a `${date}` layout, then you can use `archiveEvery="Day"` to ensure that it starts a new logfile every day. If the `fileName` does include `${date}` layout, then you should NOT configure `archiveEvery` (Unless it is `Year` for very special cases).
+```xml
+<?xml version="1.0" ?>
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ 
+    <targets>
+        <target name="file" xsi:type="File"
+            layout="${longdate} ${logger} ${message}${exception:format=ToString}" 
+            fileName="${basedir}/logs/AppLog.${shortdate}.txt" 
+            maxArchiveFiles="4"
+            archiveAboveSize="10240" />
+    </targets>
+ 
+    <rules>
+        <logger name="*" minlevel="Debug" writeTo="file" />
+    </rules>
+</nlog>
+```
+
+If using NLog older than ver. 4.5 (or have very special needs), then also see [[FileTarget-Archive-Examples]]
+
+### Static Filename with ArchiveEvery
+If the `fileName` should be static and doesn't include a `${date}` layout, then you can use `archiveEvery="Day"` to ensure that it starts a new logfile every day. If the `fileName` does include `${date}` layout, then you should NOT configure `archiveEvery` (Unless it is `Year` for very special cases).
 
 If the logfile becomes very large and slow to view, then you can use `archiveAboveSize=` to ensure that it starts a new logfile when filesize reaches a certain limit.
 
@@ -275,9 +297,6 @@ It will generate the following filenames (newest first):
 * logfile.2.txt
 * logfile.1.txt
 ```
-
-If using NLog older than ver. 4.5 (or have very special needs), then also see [[FileTarget-Archive-Examples]]
-
 
 ### Per-level log files
 Single File target can be used to write to multiple files at once. The following configuration will cause log entries for each log level to be written to a separate file, so you will get:
