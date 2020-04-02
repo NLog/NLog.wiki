@@ -116,6 +116,14 @@ public void UpdateConfig()
 ## LogFactory Initial Setup
 NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
 
+Faster and more secure startup by not loading random assemblies with `NLog` as filename-prefix:
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>
+   s.AutoLoadAssemblies(false)
+);
+```
+
 To register a custom LayoutRenderer:
 
 ```c#
