@@ -81,7 +81,7 @@ logger.Info("Test {@value1}", new { OrderId = 2, Status = "Processing"}); // ano
 ```
 
 ## Output captured properties
-When formatting the log message, then it will automatically serialize the parameters (see [Formatting of the message](#formatting-of-the-message)). It is also possible to configure NLog Layout to serialize a specific object. This can be done by using [${event-properties}](EventProperties-Layout-Renderer) or [${all-event-properties}](All-Event-Properties-Layout-Renderer), for example:
+When formatting the log message, then it will automatically serialize the parameters (see [Formatting of the message](#formatting-of-the-message)). It is also possible to configure NLog Layout to serialize the individual properties. This can be done by using [${event-properties}](EventProperties-Layout-Renderer) or [${all-event-properties}](All-Event-Properties-Layout-Renderer), for example:
 
 ```xml
     <target xsi:type="File" name="jsonFile" fileName="c:\temp\nlog-json-${shortdate}.log">
