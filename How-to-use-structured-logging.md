@@ -58,8 +58,6 @@ It's possible to control formatting by preceding `@` or `$`:
 
 ### Examples
 
-
-
 ```c#
 Object o = null;
 
@@ -82,29 +80,16 @@ logger.Info("Test {@value1}", new { OrderId = 2, Status = "Processing"}); // ano
 
 ```
 
-
-
-
-## Capture parameters
-
-The parameters will be serialized to the message (see Formatting of the message) and could be retrieved as object by using 
-
-`${event-properties}` or `${all-event-properties}`, for example:
+## Output captured properties
+When formatting the log message, then it will automatically serialize the parameters (see [Formatting of the message](#formatting-of-the-message)). It is also possible to configure NLog Layout to serialize a specific object. This can be done by using [${event-properties}](EventProperties-Layout-Renderer) or [${all-event-properties}](All-Event-Properties-Layout-Renderer), for example:
 
 ```xml
     <target xsi:type="File" name="jsonFile" fileName="c:\temp\nlog-json-${shortdate}.log">
-
-      <layout xsi:type="JsonLayout">
-        <attribute name="time" layout="${longdate}" />
-        <attribute name="level" layout="${level:upperCase=true}"/>
-        <attribute name="message" layout="${message}" />
-        <attribute name="orderid" layout="${event-properties:orderid}" />
-      </layout>
-
+      <layout>${longdate}|${level}|${logger}|${message}|${all-event-properties}{exception:format=tostring}</layout>
     </target>
 ```
 
-For the JSON layout you could also use: `includeAllProperties`:
+The [Json Layout](JsonLayout), [Xml Layout](XmlLayout) and [Log4JXml Layout](Log4JXmlEventLayout) already has builtin support for [event-properties](EventProperties-Layout-Renderer), and automatically supports structured logging. Just configure the setting `includeAllProperties="true"`
 
 ```xml
     <target xsi:type="File" name="jsonFile" fileName="c:\temp\nlog-json-${shortdate}.log">
@@ -116,13 +101,9 @@ For the JSON layout you could also use: `includeAllProperties`:
       </layout>
 
     </target>
-
 ```
 
-In code you could use `LogEventInfo.MessageTemplateParameters`
-
-# NLog Layout Support
-The [Json Layout](JsonLayout), [Xml Layout](XmlLayout) and [Log4JXml Layout](Log4JXmlEventLayout) already has builtin support for [event-properties](EventProperties-Layout-Renderer), and automatically supports structured logging. Just configure the setting `includeAllProperties="true"`
+In code you can use `LogEventInfo.Properties`. If having special interest in format-options for the captured parameters then one can use `LogEventInfo.MessageTemplateParameters`
 
 NLog 4.5 adds support for rendering the raw message-template, instead of just the formatted message:
 * [$(message:raw=true)](Message-Layout-Renderer)
@@ -144,8 +125,6 @@ These NLog targets already supports structured logging:
 * [WebService Target](WebService-target) has automatic support by using the [Json Layout](JsonLayout) for JSON-post.
 
 There are already many custom NLog targets that provide the ability to store log-events in central storage, and allow a Web-Application to query the log-events along with their event-properties. These targets will automatically benefit from structured logging, and allow the Web-Application to perform effective queries.
-
-
 
 
 ## Advanced
