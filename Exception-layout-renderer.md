@@ -18,11 +18,11 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
   - _Method_ - Serialize `Exception.TargetSite`
   - _StackTrace_ - Serialize `Exception.StackTrace`
   - _Data_ - Serialize the dictionary `Exception.Data` 
-  - _Source_ - Serialize `Exception.Source`. Introduced in NLog 4.6.7
-  - _TargetSite_ - Serialize `Exception.TargetSite`. Introduced in NLog 4.6.7
-  - _HResult_ - Serialize `Exception.HResult`. Introduced in NLog 4.6.8
-  - _Properties_ - Appends any additional properties that specific type of Exception might have. Introduced in NLog 4.6.8
-  - _@_ - Serialize all Exception-properties into Json-format. Introduced in NLog 4.5
+  - _Source_ - Serialize `Exception.Source`. _Introduced in NLog 4.6.7_
+  - _TargetSite_ - Serialize `Exception.TargetSite`. _Introduced in NLog 4.6.7_
+  - _HResult_ - Serialize `Exception.HResult`. _Introduced in NLog 4.6.8_
+  - _Properties_ - Appends any additional properties that specific type of Exception might have. _Introduced in NLog 4.6.8_
+  - _@_ - Serialize all Exception-properties into Json-format. _Introduced in NLog 4.5_
 
 * **innerFormat** - Format of the output of inner exceptions. Must be a comma-separated list of exception properties (As shown above). This parameter value is case-insensitive. 
 
