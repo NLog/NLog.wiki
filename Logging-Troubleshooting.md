@@ -1,49 +1,65 @@
 ## Possible causes
 
-When you get no log output from NLog, this can be because of the following reasons:
+When you get no log output from NLog, then you should check these normal pitfalls:
  1. NLog cannot find the configuration file. This can happen when the NLog.config file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Set `Build Action = Content` and `Copy to Output Directory = Copy if newer` to fix this)
 It will also not find it if you configured NLog in your `Web.config`/`App.config`/etc. and some NuGet packages do just that without asking you on install. 
  2. Is your configuration file valid XML? 
  3. Logging rules are incorrect or no rules are defined
+ 4. Forgettting to call `NLog.LogManager.Shutdown()` before application exist, so targets are not flushed correctly.
  4. Application tracing code is incorrect.
  5. There is a runtime problem with the target (such as missing permissions)
  6. Logs are written to a different location.
 
-
 ## Troubleshooting steps
+When the checkpoints listed above doesn't resolve the issue, then one can try these troubleshooting steps:
 
- 1. The first step is to make sure that NLog finds your config file. It is recommended to use NLog.config located in the same directory as your application, but there are other options. See [NLog Configuration](Configuration-file) for more information. Once you've made sure that the configuration file is there, proceed to the next step.
- 2. Configuration file is read when you create your first Logger, so the best way to validate that your configuration file is syntactically valid is to create one in the `Main()` method of your program.
-```csharp
-class Program
-{
-    static void Main()
-    {
-        Logger logger = LogManager.GetLogger("foo");
-    }
-}
-```
-When troubleshooting, it is advised to turn on exceptions, so that NLog will report any problems to the calling application. This can be done in one of two ways:
-  * In config file add `throwExceptions="true"` to the root element, so that it looks like this:
+ 1. The first step is to make sure that NLog finds your config file. It is recommended to use NLog.config located in the same directory as your application, but NLog does scan multiple file locations (See also [NLog Configuration](Configuration-file)). Once you've made sure that the configuration file is there, proceed to the next step.
+ 2. If not having issues with finding `NLog.config`, then include the xml-attribute `throwConfigExceptions="true"` for the NLog.config. This will ensure NLog will "explode" when something is wrong with loading the NLog.config (Also invalid XML):
 ```xml
-<nlog throwExceptions="true">
-   ...
+<nlog throwConfigExceptions="true">
+    <targets>
+       ...
+    </targets>
+    <rules>
+       ...
+    </rules>
 </nlog>
 ```
-  * You can also set `LogManager.ThrowExceptions` to true at the beginning of your program:
+ 3. If the problem is not loading an invalid NLog.config, then activate the NLog InternalLogger and check for issues when loading the NLog.config and writing to the targets. This will output all events happening while loading the NLog.config:
+     * NLog InternalLogger can tell you if you have permissions issues so it cannot write to the wanted location.
+```xml
+<nlog internalLogLevel="Debug"
+      internalLogFile="C:\Temp\NLog.Internal.txt"
+      internalLogToConsole="true"
+      throwConfigExceptions="true">
+    <targets>
+       ...
+    </targets>
+    <rules>
+       ...
+    </rules>
+</nlog>
+```
+ 4. If the NLog InternalLogger is not producing any output, then you are most likely having issues with loading the NLog.config. Instead you can activate the NLog InternalLogger within the application to see any errors when loading NLog.config. The Configuration is read when you create your first Logger, so make sure to enable the InternalLogger before having initialized any static Logger objects:
 ```csharp
 class Program
 {
+    // Make sure to comment out static Logger-objects, or else InternalLogger will not work
+    // readonly static Logger = LogManager.GetCurrentClassLogger();
+
     static void Main()
     {
-        LogManager.ThrowExceptions = true;
+        NLog.Commmon.InternalLogger.LogLevel = LogLevel.Debug;
+        NLog.Commmon.InternalLogger.LogToConsole = true;
+        NLog.Commmon.InternalLogger.LogFile = "C:\\Temp\\NLog.Internal.txt";
         Logger logger = LogManager.GetLogger("foo");
+        logger.Info("Program started");
+        LogManager.Shutdown();  // Remember to flush
     }
 }
 ```
-Now, when loading the configuration file, you should see exception being raised.
-
- 3. To eliminate the possibility that your logging rules are incorrect, add the rule which matches all loggers and all levels at the beginning of your `<rules>` section.
+ 5. To eliminate the possibility that your logging rules are incorrect, add the rule which matches all loggers and all levels at the beginning of your `<rules>` section.
+     * Also ensure that an explicit flush is made before application shutdown, in case NLog target is having delays in network communication. Ex. by calling `NLog.LogManager.Shutdown()`.
 ```xml
 <nlog throwExceptions="true">
   <targets>
@@ -54,19 +70,26 @@ Now, when loading the configuration file, you should see exception being raised.
   </rules>
 </nlog>
 ```
- 4. If it still does not work, there is a possibility is that the code in your application may be incorrect. To make sure this is not the case, add the following code to your `Main()` method:
+ 6. Last resort when all other steps fail then you can try to enable `LogManager.ThrowExceptions`. It is only intended for unit-testing, and it can have unwanted side-effects like unwanted application crashes. So make sure to turn it off again when doing troubleshooting:
 ```csharp
 class Program
 {
+    // Make sure to comment out static Logger-objects, or else InternalLogger will not work
+    // readonly static Logger = LogManager.GetCurrentClassLogger();
+
     static void Main()
     {
+        NLog.LogManager.ThrowExceptions = true; // TODO Remove this when done trouble-shooting
+        NLog.Commmon.InternalLogger.LogLevel = LogLevel.Debug;
+        NLog.Commmon.InternalLogger.LogToConsole = true;
+        NLog.Commmon.InternalLogger.LogFile = "C:\\Temp\\NLog.Internal.txt";
         Logger logger = LogManager.GetLogger("foo");
-        logger.Info("Program started"); 
+        logger.Info("Program started");
+        LogManager.Shutdown();  // Remember to flush
     }
 }
 ```
- 5. If there is any problem with the target you're using (such as insufficient permissions when writing to a file), you should get an exception explaining the problem right from the place where the problem occurred.
- 6. If after following steps 1..5 you still don't see your log messages - there is another possibility: your log files may be written to a different location. If you don't use a fully qualified name of the file (such as c:\logs\log.txt, or `${basedir}\log.txt` your logs may be written to the working directory, which is not necessarily the same directory as where the application resides.
+ 7. If after following steps 1..6 you still don't see your log messages - there is another possibility: your log files may be written to a different location. If you don't use a fully qualified name of the file (such as c:\logs\log.txt, or `${basedir}\log.txt` your logs may be written to the working directory, which is not necessarily the same directory as where the application resides.
 
 
 ## Internal Logging
