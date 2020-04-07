@@ -1,9 +1,6 @@
 Writes log messages to one or more files. 
 
-Since NLog 4.3 the `${basedir}` isn't needed anymore for relative paths.
-
 > Platforms Supported: **All** ( ⚠️ UWP should use `concurrentWrites=false`)
-
 
 ## Configuration Syntax
 ```xml
@@ -209,7 +206,7 @@ The simplest use of File target is to produce single log file. In order to do th
 ```
 
 ### Filename Directory
-File Target supports relative paths, where it will implicitly use `${basedir}` (AppDomain.BaseDirectory) since NLog 4.3. It is also possible to specify an absolute path or make use of these helpers:
+File Target supports relative paths since NLog 4.3, where it will implicitly use `${basedir}` (AppDomain.BaseDirectory). It is also possible to specify an absolute path or make use of these helpers:
 
 - `${basedir:processDir=true}` - Executable Directory
 - `${specialfolder:folder=CommonApplicationData}` - application data for all users.
