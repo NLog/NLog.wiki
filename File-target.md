@@ -107,8 +107,6 @@ Possible values:
     > * Silverlight 4.0
 
 ### Archival Options
-> **!!Caution!!** Before NLog ver. 4.7, then the archive-logic would give a huge performance hit when activated together with `ConcurrentWrites=true` (Default value). Consider to use `ConcurrentWrites=false` and `KeepFileOpen=true` for maximum performance, when not having multiple processed writing to the same file. 
-
 * **deleteOldFileOnStartup** - Indicates whether to delete old log file on startup. [Boolean](Data-types) Default: False. This option works only when the "FileName" parameter denotes a single file.
 
 * **archiveAboveSize** - Size in bytes above which log files will be automatically archived. [Long](Data-types#long)  
