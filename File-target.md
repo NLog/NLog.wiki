@@ -222,7 +222,7 @@ To remove all doubt, then one can also use absolute-paths. And by using NLog con
 </targets>
 ```
 
-It is also possible to override the directory for the filename at runtime using [GDC](Gdc-layout-renderer):
+It is also possible to override the directory at runtime using [GDC](Gdc-layout-renderer):
 
 ```xml
 <targets>
