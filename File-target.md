@@ -210,6 +210,35 @@ The simplest use of File target is to produce single log file. In order to do th
 </nlog>
 ```
 
+### Filename Directory
+File Target supports relative paths, where it will implicitly use `${basedir}` (AppDomain.BaseDirectory). It is also possible to specify an absolute path or make use of these helpers:
+
+- `${basedir:processDir=true}` - Executable Directory
+- `${specialfolder:folder=CommonApplicationData}` - application data for all users.
+- `${specialfolder:folder=ApplicationData}` -  roaming application data for current user.
+- `${specialfolder:folder=LocalApplicationData}` -  non roaming application data
+
+To remove all doubt, then one can also use absolute-paths. And by using NLog config variables then one can reuse the absolute path for multiple file targets:
+
+```xml
+<variable name="logDirectory" value="C:/AppDir/" />
+<targets>
+<target type="file" name="logfile" filename="${logDirectory}App.log" />
+</targets>
+```
+
+It is also possible to override the directory for the filename at runtime using [GDC](Gdc-layout-renderer):
+
+```xml
+<targets>
+<target type="file" name="logfile" filename="${gdc:logDirectory:whenEmpty=${baseDir}}/App.log" />
+</targets>
+```
+
+```c#
+NLog.GlobalDiagnosticsContext.Set("logDirectory", "C:/Temp/");
+```
+
 ### Batch write and asynchronous logging
 The file target has support for batch writing, where multiple log messages are written in one file-operation. Batch write will improve performance, especially when using `KeepFileOpen=false`. Batch writing is enabled automatically when using the [AsyncWrapper](AsyncWrapper-target). This can be done by adding the attribute `async="true"` to the `<targets>`-element.
 
