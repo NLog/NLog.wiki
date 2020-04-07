@@ -72,8 +72,44 @@ Possible values:
   * LF - Insert LF character (ASCII 10) after each line.
   * None - Don't insert any line ending.
 
+### Output Options
+* **fileName** - Name of the file to write to. [Layout](Data-types) Required.  
+This FileName string is a layout which may include instances of layout renderers. This lets you use a single target to write to multiple files.  
+The following value makes NLog write logging events to files based on the log level in the directory where the application runs. `${basedir}/${level}.log` All Debug messages will go to `Debug.log`, all Info messages will go to `Info.log` and so on. You can combine as many of the layout renderers as you want to produce an arbitrary log file name. See also [Filename Directory](#filename-directory)
+
+* **enableFileDelete** - Indicates whether to enable log file(s) to be deleted. [Boolean](Data-types) Default: True  
+
+* **createDirs** - Indicates whether to create directories if they don't exist. [Boolean](Data-types) Default: True  
+Setting this to false may improve performance a bit, but you'll receive an error when attempting to write to a directory that's not present.
+
+* **replaceFileContentsOnEachWrite** - Indicates whether to replace file contents on each write instead of appending log message at the end. [Boolean](Data-types) Default: False  
+
+* **fileAttributes** - File attributes (Windows only).  
+Possible values:
+  * Archive - File should be archived.
+  * ~~Compressed~~ - Compress won't work due to .Net restrictions. You can use enableArchiveFileCompression.
+  * DeleteOnClose - Delete file after it is closed.
+  * Device - Device file.
+  * Encrypted - Encrypted file.
+  * Hidden - Hidden file.
+  * NoBuffering - The system opens a file with no system caching.
+  * Normal - Normal file.
+  * NotContentIndexed - File should not be indexed by the content indexing service.
+  * PosixSemantics - A file is accessed according to POSIX rules.
+  * Readonly - Read-only
+  * ReadOnly - Read-only file.
+  * ReparsePoint - Reparse point.
+  * SparseFile - Sparse file.
+  * System - System file.
+  * Temporary - File is temporary (should be kept in cache and not written to disk if possible).
+  * WriteThrough - The system writes through any intermediate cache and goes directly to disk.
+    > This parameter is not supported in:
+    > * Silverlight 4.0
+
 ### Archival Options
 > **!!Caution!!** Before NLog ver. 4.7, then the archive-logic would give a huge performance hit when activated together with `ConcurrentWrites=true` (Default value). Consider to use `ConcurrentWrites=false` and `KeepFileOpen=true` for maximum performance, when not having multiple processed writing to the same file. 
+
+* **deleteOldFileOnStartup** - Indicates whether to delete old log file on startup. [Boolean](Data-types) Default: False. This option works only when the "FileName" parameter denotes a single file.
 
 * **archiveAboveSize** - Size in bytes above which log files will be automatically archived. [Long](Data-types#long)  
   > Before NLog ver. 4.5.7  then this would not work together with `archiveNumbering=Date`. Newer version will correctly merge into the existing file on archive.
@@ -116,42 +152,6 @@ Possible values:
 * **archiveDateFormat** - Specifies the date format used for archive numbering. Default format depends on the archive period. This option works only when the "ArchiveNumbering" parameter is set to Date or DateAndSequence
 
 * **archiveOldFileOnStartup** - Achive old log file on startup.
-
-### Output Options
-* **replaceFileContentsOnEachWrite** - Indicates whether to replace file contents on each write instead of appending log message at the end. [Boolean](Data-types) Default: False  
-
-* **fileAttributes** - File attributes (Windows only).  
-Possible values:
-  * Archive - File should be archived.
-  * ~~Compressed~~ - Compress won't work due to .Net restrictions. You can use enableArchiveFileCompression.
-  * DeleteOnClose - Delete file after it is closed.
-  * Device - Device file.
-  * Encrypted - Encrypted file.
-  * Hidden - Hidden file.
-  * NoBuffering - The system opens a file with no system caching.
-  * Normal - Normal file.
-  * NotContentIndexed - File should not be indexed by the content indexing service.
-  * PosixSemantics - A file is accessed according to POSIX rules.
-  * Readonly - Read-only
-  * ReadOnly - Read-only file.
-  * ReparsePoint - Reparse point.
-  * SparseFile - Sparse file.
-  * System - System file.
-  * Temporary - File is temporary (should be kept in cache and not written to disk if possible).
-  * WriteThrough - The system writes through any intermediate cache and goes directly to disk.
-    > This parameter is not supported in:
-    > * Silverlight 4.0
-
-* **fileName** - Name of the file to write to. [Layout](Data-types) Required.  
-This FileName string is a layout which may include instances of layout renderers. This lets you use a single target to write to multiple files.  
-The following value makes NLog write logging events to files based on the log level in the directory where the application runs. `${basedir}/${level}.log` All Debug messages will go to `Debug.log`, all Info messages will go to `Info.log` and so on. You can combine as many of the layout renderers as you want to produce an arbitrary log file name. See also [Filename Directory](#filename-directory)
-
-* **deleteOldFileOnStartup** - Indicates whether to delete old log file on startup. [Boolean](Data-types) Default: False. This option works only when the "FileName" parameter denotes a single file.
-
-* **enableFileDelete** - Indicates whether to enable log file(s) to be deleted. [Boolean](Data-types) Default: True  
-
-* **createDirs** - Indicates whether to create directories if they don't exist. [Boolean](Data-types) Default: True  
-Setting this to false may improve performance a bit, but you'll receive an error when attempting to write to a directory that's not present.
 
 * **enableArchiveFileCompression** - Indicates whether to compress the archive files into the zip files. [Boolean](Data-types) Default: False
   > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40
