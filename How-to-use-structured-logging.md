@@ -116,8 +116,8 @@ NLog 4.5 extends the following NLog LayoutRenderers with support for serializing
 * [${mdc}](Mdc-Layout-Renderer) - Thread Context
 * [${mdlc}](Mdlc-Layout-Renderer) - Async Context
 
-# NLog Target Support
-Any NLog destination target that handles [event-properties](EventProperties-Layout-Renderer) will be able to take advantage of structured logging.
+## NLog Target Support
+Any NLog destination target that handles [event-properties](EventProperties-Layout-Renderer) will be able to take advantage of structured logging. Many targets already has support for the option `includeEventProperties="true"`, that comes automatically when inheriting from `TargetWithContext`.
 
 These NLog targets already supports structured logging:
 
@@ -126,8 +126,41 @@ These NLog targets already supports structured logging:
 
 There are already many custom NLog targets that provide the ability to store log-events in central storage, and allow a Web-Application to query the log-events along with their event-properties. These targets will automatically benefit from structured logging, and allow the Web-Application to perform effective queries.
 
+## Transform captured properties
 
-## Advanced
+### Extract single property
+NLog 4.6.3 allows you to navigate into a complex object and extract a single property. Ex:
+
+```c#
+logger.Debug("{shopitem} added to basket by {user}", new { Id=6, Name = "Jacket", Color = "Orange" }, "Kenny");
+```
+
+Then one can extract specific details from `shopItem`-property:
+
+```xml
+      <layout xsi:type="JsonLayout">
+        <attribute name="shopitemId" layout="${event-properties:shopitem:objectPath=Id}" />
+      </layout>
+```
+
+### Customize Object Reflection
+NLog 4.7 allows you to transform large (or dangerous) objects into a more reduced/safe object:
+
+```c#
+LogManager.Setup().SetupSerialization(s =>
+   s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
+      Type = ex.GetType().ToString(),
+      Message = ex.Message,
+      StackTrace = ex.StackTrace,
+      Source = ex.Source,
+      InnerException = ex.InnerException,
+      Status = ex.Status,
+      Response = ex.Response.ToString(),  // Call your custom method to render stream as string
+   })
+);
+```
+
+# Advanced
 
 ### I need a custom formatter
 
