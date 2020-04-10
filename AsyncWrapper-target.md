@@ -45,6 +45,9 @@ Possible values:
 
 ## Remarks
 
+### Remember to Flush
+[Remember to Flush](Tutorial#5-remember-to-flush) before application exit, is very important when enabling use of the Asynchronous target wrapper.
+
 ### Async attribute
 Asynchronous target wrapper allows the logger code to execute more quickly, by queuing messages and processing them in a separate thread. You should wrap targets that spend a non-trivial amount of time in their `Write()` method with asynchronous target to speed up logging. Because asynchronous logging is quite a common scenario, NLog supports a shorthand notation for wrapping all targets with AsyncWrapper. Just add `async="true"` to the `<targets/>` element in the configuration file.
 
@@ -54,6 +57,28 @@ Example:
   ... your targets go here ...
 </targets>
 ```
+
+### Async attribute will discard by default
+The async attribute is a shorthand for:
+
+```xml
+xsi:type="AsyncWrapper overflowAction="Discard" queueLimit="10000" batchSize="200" timeToSleepBetweenBatches="1"
+```
+
+So if you write a lot of messages (more then 10000) in a short time, it's possible that messages will be lost. This is intended behavior as keeping all the messages or waiting for all the messages to be written, could have impact on the performance of your program.
+
+If you need all the log messages, then you can change from `<targets async="true">` to using `<default-wrapper>`:
+
+```xml
+<targets>
+    <default-wrapper xsi:type="AsyncWrapper" overflowAction="Block" />
+
+    ... your targets go here ...
+</targets>
+```
+
+### Async attribute and AsyncWrapper 
+Avoid explicitly using `AsyncWrapper` when already having enabled `<targets async="true">`. It will actually give a performance hit and slow down processing.
 
 ### AsyncWrapper and `<rules>`
 
@@ -72,20 +97,6 @@ When using the `AsyncWrapper`, do write to the wrapper in your ` <rules>` sectio
     </rules>
   </targets> 
 ```
-
-### Async attribute and AsyncWrapper 
-Don't combine the Async attribute and AsyncWrapper. This will only slow down processing and will behave unreliably.
-
-### Async attribute will discard by default
-The async attribute is a shorthand for:
-
-```xml
-xsi:type="AsyncWrapper overflowAction="Discard" queueLimit="10000" batchSize="200" timeToSleepBetweenBatches="1"
-```
-
-So if you write a lot of messages (more then 10000) in a short time, it's possible that messages will be lost. This is intended behavior as keeping all the messages or waiting for all the messages to be written, could have impact on the performance of your program.
-
-If you need all the log messages, then use AsyncWrapper with the wanted `overflowAction`, instead of the async attribute. 
 
 ### Asynchronously writing and custom targets
 
