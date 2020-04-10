@@ -287,7 +287,7 @@ This syntax provides the following advantages over the older syntax:
 * A default value can be configured for a variable, e.g. `${var:password:default=unknown}`
 * By default, variables are reset when the configuration reloads. In order to take the variables from current
 configuration, add `keepVariablesOnReload="true"` to the `nlog` element (introduced in NLog 4.4).
-* By default, variables are reset when loading new configuration. So it is impossible to load a new LoggingConfiguration and override a NLog Config Variable at the same time. Instead it is recommended to use [${gdc}](Gdc-Layout-Renderer) for setting up global context before loading NLog Config. See also [Configuration API](Configure-from-code#update-config-in-code)
+* By default, variables are reset when loading new configuration. So it is impossible to load a new LoggingConfiguration and override a NLog Config Variable at the same time. NLog targets that only applies settings during initialization will fail to acquire the wanted variable value. Instead it is recommended to use [${gdc}](Gdc-Layout-Renderer) for setting up global context before loading NLog Config. See also [Configuration API](Configure-from-code#update-config-in-code)
 
 <a name="layouts-and-layout-renderers" />
 
