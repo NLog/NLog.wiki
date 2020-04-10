@@ -1,4 +1,4 @@
-Provides asynchronous, buffered execution of target writes. 
+Provides asynchronous, buffered execution of target writes. It activates a concurrent queue that optimizes for multi-threaded writing to the same target. This allows better handling of bursts in logevents. It also activates batch-writing of logevents to make the writing to target faster.
 
 > Platforms Supported: **All**
 
