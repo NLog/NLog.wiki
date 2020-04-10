@@ -342,7 +342,7 @@ To define a wrapper in the configuration file, simply nest a target node within 
 </targets>
 ```
 
-Because asynchronous processing is a common scenario, NLog supports a shorthand notation to enable it for all targets without the need to specify explicit wrappers. You can simply set `async="true"` on targets element and all your targets within that element will be wrapped with the `AsyncWrapper` target.
+Because asynchronous processing is a common scenario, NLog supports a shorthand notation to enable it for all targets without the need to specify explicit wrappers. You can simply set `async="true"` on targets element and all your targets within that element will be wrapped with the [AsyncWrapper](AsyncWrapper-target) target.
 ```xml
 <nlog>
   <targets async="true">
@@ -350,6 +350,8 @@ Because asynchronous processing is a common scenario, NLog supports a shorthand 
   </targets>
 </nlog>
 ```
+
+[Remember to Flush](Tutorial#5-remember-to-flush) is very important, when using asynchronous background writing. It ensures all logging is written before application exit.
 
 <a name="default-wrappers" />
 
