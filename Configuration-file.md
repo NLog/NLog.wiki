@@ -9,8 +9,8 @@ Please note that most concepts of configuring (XML or from API) are described he
 [NLog config XML](#configuration-file-format)<br />
 [Top-level elements](#top-level-elements)<br />
 [Targets](#targets)<br />
-[Rules](#rules)<br />
 [Log levels](#log-levels)<br />
+[Rules](#rules)<br />
 [Variables](#variables)<br />
 [Layouts and layout renderers](#layouts-and-layout-renderers)<br />
 [Asynchronous processing and wrapper targets](#asynchronous-processing-and-wrapper-targets)<br />
@@ -124,6 +124,25 @@ This example demonstrates a `targets` section which defines multiple targets: tw
 
 NLog provides many predefined [Targets](Targets). It’s actually very easy to create your own target - see [How to write a custom Target](How-to-write-a-custom-target).
 
+<a name="log-levels" />
+
+# Log levels
+
+Each log entry has a level. And each logger is configured to include or ignore certain levels. A common configuration is to specify the minimum level where that level and higher levels are included. For example, if the minimum level is Info, then Info, Warn, Error and Fatal are logged, but Debug and Trace are ignored.
+
+The log levels, in descending order, are as follows:
+
+|Level|Typical Use|
+------|-------
+|Fatal|Something bad happened; application is going down|
+|Error|Something failed; application may or may not continue|
+|Warn|Something unexpected; application will continue|
+|Info|Normal behavior like mail sent, user updated profile etc.|
+|Debug|For debugging; executed query, user authenticated, session expired|
+|Trace|For trace debugging; begin method X, end method X|
+
+There is one more level, Off. Since it is the highest value and is not used for entries, it disables logging when used as the minimum log level.
+
 <a name="rules" />
 
 # Rules
@@ -142,6 +161,7 @@ A rule is a `logger` element with the following attributes:
  * `enabled` - set to `false` to disable the rule without deleting it
  * `ruleName` - rule identifier to allow rule lookup with  `Configuration.FindRuleByName` and `Configuration.RemoveRuleByName`. Introduced in NLog 4.6.4
 
+## Logger Name Filter
 Note: Although a rule is named `logger`, it does not _define_ a logger. It _references_ one or more loggers.
 
 A rule is mapped to a logger by matching the rule `name` pattern to a logger name. A rule `name` attribute may include wildcard characters (* and ?) to match logger names by wildcard matching.  
@@ -168,6 +188,7 @@ Since NLog 4.6, wildcards (* and ?) are allowed in any position.
 
 Rules are processed in sequential order. Multiple rules may apply to a logger. Use `final` to stop processing rules after a match is found.
 
+## Logger Level Filter
 A rule defines which log entry level(s) are matched. Entries with other levels will not match this rule. A commonly used specifier is `minlevel`. The other specifiers allow for more advanced configuration.
 
 If a rule contains more than one level-declaring attribute (`level`, `levels`, `minlevel` and `maxlevel`) only the first level-declaring attribute or set is used and the rest are ignored.
@@ -183,23 +204,21 @@ For example: if `minlevel="Warn" level="Info"` is used, the rule will only use `
                
 In case a rule is marked as `final` and contains any level-declaring attributes, the `final` attribute applies only to the specified levels.
 
+## Dynamic Logger Level Filter
+The logging rules provides high performance because of their static nature. The options for configuration has been very limited. But recent changes has now been made to improve this:
 
-### Variables for level attributes
-
-It's not possible to use layout-renderers in the level attributes (`level`, `minlevel` etc), but since NLog 4.6 you can use variables.
-
-e.g.
-
+- NLog 4.6 added support for using NLog Config Variables to configure level attributes. (`level`, `minlevel` etc):
 ```xml
-<variable name='test' value='debug'/>
+<variable name='globalLevel' value='debug'/>
 
 <rules>
-  <logger minlevel='${test}'/>
+  <logger minlevel='${globalLevel}'/>
 </rules>
 ```
 
-So you can't use `${gdc:myLevel}`. If you need to change the rules dynamically, use the [API](Configuration-API).
+- NLog 4.6.4 added support for lookup of Logging Rules using `RuleName` using [Configuration API](Configure-from-code)
 
+- NLog 4.6.7 added support for using NLog Layout like `${gdc:globalLevel}` to dynamically change level attributes at runtime. See also [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
 
 <a name="example-rules" />
 
@@ -231,30 +250,10 @@ Configures messages from any class in the "Name.Space" namespace to be written t
 
 Configures to ignore messages from any class in the `Name.Space` namespace with level between `Debug` and `Error` (which is `Debug`, `Info`, `Warn`, `Error`). The first rule selects loggers, but since there is no `writeTo`, these messages are not logged. And, since this rule contains 'final=true', the last rule does not apply to loggers matching the first rule.
 
-
-<a name="log-levels" />
-
-# Log levels
-
-Each log entry has a level. And each logger is configured to include or ignore certain levels. A common configuration is to specify the minimum level where that level and higher levels are included. For example, if the minimum level is Info, then Info, Warn, Error and Fatal are logged, but Debug and Trace are ignored.
-
-The log levels, in descending order, are as follows:
-
-|Level|Typical Use|
-------|-------
-|Fatal|Something bad happened; application is going down|
-|Error|Something failed; application may or may not continue|
-|Warn|Something unexpected; application will continue|
-|Info|Normal behavior like mail sent, user updated profile etc.|
-|Debug|For debugging; executed query, user authenticated, session expired|
-|Trace|For trace debugging; begin method X, end method X|
-
-There is one more level, Off. Since it is the highest value and is not used for entries, it disables logging when used as the minimum log level.
-
 <a name="variables" />
 
 # Variables
-Variables allow you to enhance configuration by accessing environment information and to simplify configuration by reducing repeated text. NLog defines variables that you can use in your configuration. Also, you can define and use custom variables.
+NLog Config Variables allows you to simplify configuration by reducing repeated text. Variable can be used to give a human name to a NLog Layout that is commonly used (or is long and complex). This makes it easier to organize and structure the NLog config.
 
 Define a custom variable as follows:
 
@@ -276,7 +275,7 @@ The value of a variable can be inserted into an attribute value via the `${varna
 
 With this syntax, a variable must be defined before use. Otherwise configuration initialization will fail.
 
-NLog 4.1 introduced a new syntax for using a variable value. See [Variable layout renderer](https://github.com/NLog/NLog/wiki/Var-Layout-Renderer). 
+NLog 4.1 introduced a new syntax for using a variable value. See [Variable layout renderer](Var-Layout-Renderer). 
 
 ```xml
 ${var:varname}
@@ -284,10 +283,11 @@ ${var:varname}
 
 This syntax provides the following advantages over the older syntax:
 
-* Variables can be changed, deleted and created from the API
+* Variables can be changed, deleted and created from the [Configuration API](Configure-from-code)
 * A default value can be configured for a variable, e.g. `${var:password:default=unknown}`
 * By default, variables are reset when the configuration reloads. In order to take the variables from current
 configuration, add `keepVariablesOnReload="true"` to the `nlog` element (introduced in NLog 4.4).
+* By default, variables are reset when loading new configuration. So it is impossible to load a new LoggingConfiguration and override a NLog Config Variable at the same time. Instead it is recommended to use [${gdc}](Gdc-Layout-Renderer) for setting up global context before loading NLog Config. See also [Configuration API](Configure-from-code#update-config-in-code)
 
 <a name="layouts-and-layout-renderers" />
 
