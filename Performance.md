@@ -63,15 +63,14 @@ Single process applications (in single AppDomain) can optimize performance by co
 
 See also [FileTarget - Performance](../wiki/File-target#performance-tuning-options)
 
-To avoid the blocking file write operation, then one can consider to wrap the FileTarget within a [AsyncWrapper](../wiki/AsyncWrapper-target) (Very important if using _keepFileOpen_ = False). This will also optimize the writing against the disk, as it will be done in batches. Be careful as the default behavior is to discard log operations if they come fast. It is recommended to set:
-
-- _overflowAction_ = Block 
-- _timeToSleepBetweenBatches_ = 0 (When using NLog 4.6 one can skip this as 1 ms has become default value)
-
-This can be done for all registered targets by placing this as first element inside the `<targets>` section:
+To avoid the blocking file write operation, then one can consider to wrap the FileTarget within a [AsyncWrapper](../wiki/AsyncWrapper-target) (Very important if using _keepFileOpen_ = False). This will also optimize the writing to disk, as it will be done in batches. Be careful as the default behavior is to discard log operations if they come fast. So it recommended to change the overflow-policy:
 
 ```xml
-<default-wrapper xsi:type="AsyncWrapper" timeToSleepBetweenBatches="0" overflowAction="Block" />
+<targets>
+   <default-wrapper xsi:type="AsyncWrapper" overflowAction="Block" />
+
+   ... Your File Targets Here ...
+</targets>
 ```
 
-When enabling async writing, then [Remember to Flush](../wiki/Tutorial#5-remember-to-flush) to ensure background threads have completed writing before application exit.
+[Remember to Flush](../wiki/Tutorial#5-remember-to-flush) is very important, to ensure background threads have completed writing before application exit.
