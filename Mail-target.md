@@ -4,33 +4,6 @@ Sends log messages by email using SMTP protocol.
 
 Combines well with [FallbackGroup Target](https://github.com/NLog/NLog/wiki/FallbackGroup-target) in order to create a fallback with multiple SMTP Hosts, example see [here](#mail-target-wrapped-by-fallbackgroup-target).
 
-### MailKit
-
-The `SmtpClient` is not part of .NET Standard 1.x. Also notice that the original [SmtpClient](https://docs.microsoft.com/en-us/dotnet/api/system.net.mail.smtpclient) of .NET is obsolete in favor of MailKit:
-
-![image](https://user-images.githubusercontent.com/5808377/44685633-351b0600-aa4c-11e8-9eec-48dd9fadb963.png)
-
-The NLog.MailKit is the Mail target implementation which uses MailKit. Including the NLog.MailKit package will replace the original mail target and has the same options as the original mail target
-
-- `Install-Package NLog.MailKit`
-
-or use
-
-```xml
-<PackageReference Include="NLog.MailKit" Version="3.0.0" />
-```
-
-And add to your nlog.config:
-
-```xml
-<nlog>
-  <extensions>
-    <add assembly="NLog.MailKit"/>
-  </extensions>
-  ...
-```
-
-Bug/feature requests for NLog.MailKit please [on the NLog.MailKit repo](https://github.com/NLog/NLog.MailKit)
 
 ## Configuration Syntax
 ```xml
@@ -139,6 +112,34 @@ Possible values:
 * **skipCertificateValidation** - Only for NLog.MailKit. Introduced in NLog.MailKit 1.1 - skip SSL certification check
 
 ## Remarks
+
+### .NET Standard 1.x / MailKit package
+
+The `SmtpClient` is not part of .NET Standard 1.x. Also notice that the original [SmtpClient](https://docs.microsoft.com/en-us/dotnet/api/system.net.mail.smtpclient) of .NET is obsolete in favor of MailKit:
+
+![image](https://user-images.githubusercontent.com/5808377/44685633-351b0600-aa4c-11e8-9eec-48dd9fadb963.png)
+
+The NLog.MailKit is the Mail target implementation which uses MailKit. Including the NLog.MailKit package will replace the original mail target and has the same options as the original mail target
+
+- `Install-Package NLog.MailKit`
+
+or use
+
+```xml
+<PackageReference Include="NLog.MailKit" Version="3.0.0" />
+```
+
+And add to your nlog.config:
+
+```xml
+<nlog>
+  <extensions>
+    <add assembly="NLog.MailKit"/>
+  </extensions>
+  ...
+```
+
+Bug/feature requests for NLog.MailKit please [on the NLog.MailKit repo](https://github.com/NLog/NLog.MailKit)
 
 ### Application Configuration File
 If the application config file contains mail settings, fx.:
