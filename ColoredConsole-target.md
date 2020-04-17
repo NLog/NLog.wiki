@@ -1,6 +1,8 @@
-Writes log messages to the console with customizable coloring. 
+Writes log messages to the console with customizable coloring.
 
 > Platforms Supported: **Limited** (Not available for Silverlight + NetStandard1.3)
+
+There is also the simple [[Console-Target]] without any overhead from coloring.
 
 ## Configuration Syntax
 ```xml
@@ -15,7 +17,7 @@ Writes log messages to the console with customizable coloring.
           errorStream="Boolean"
           enableAnsiOutput="Boolean"
           detectConsoleAvailable="Boolean"
-          DetectOutputRedirected="Boolean">
+          detectOutputRedirected="Boolean">
     <highlight-row backgroundColor="Enum" condition="Condition" foregroundColor="Enum"/><!-- repeated -->
     <highlight-word backgroundColor="Enum" foregroundColor="Enum" ignoreCase="Boolean"
                     regex="String" text="String" wholeWords="Boolean" compileRegex="Boolean"/><!-- repeated -->
