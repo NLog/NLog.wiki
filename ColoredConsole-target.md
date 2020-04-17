@@ -172,6 +172,10 @@ highlightRule.ForegroundColor = ConsoleOutputColor.Green;
 consoleTarget.RowHighlightingRules.Add(highlightRule);
 ```
 
+### Microsoft Extension Logging AddConsole
+The NLog Layout of the ColoredConsole-Target can be configured to match the output of the default MEL AddConsole().
+
+See also [NLog Console and AddConsole](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-Console-and-AddConsole)
 
 ### Visual Studio Output window
 
