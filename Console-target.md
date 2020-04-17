@@ -2,6 +2,8 @@ Writes log messages to the console.
 
 > Platforms Supported: **Limited** (Not available for Silverlight + NetStandard1.3)
 
+There is also the colorful [[ColoredConsole-Target]] that can color single words or entire rows.
+
 ## Configuration Syntax
 ```xml
 <targets>
