@@ -1,6 +1,6 @@
 The current process executable directory of the application.
 
-> Platforms Supported: **Limited** (Not available for NetStandard1.3)
+> Platforms Supported: **Limited** (Not supported for NetStandard1.3)
 
 > Introduced in NLog v4.7.1.
 
