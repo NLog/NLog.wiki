@@ -14,3 +14,4 @@ The current working directory of the application.
 
 **file:** Name of the file to be Path.Combine()'d with the current directory.
 
+See also: [FileTarget FileName Directory](https://github.com/NLog/NLog/wiki/File-target#filename-directory)
