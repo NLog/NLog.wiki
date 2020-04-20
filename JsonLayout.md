@@ -35,17 +35,19 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
   * **name** - Required. The name of the key in JSON
   * **layout** - The [layout](Layouts) for the key.
   * **encode** - Enable or disable JSON encoding for the attribute. Default = true
-  > Introduced in NLog 4.1
+    > Introduced in NLog 4.1
   * **escapeUnicode** - Escape unicode-characters (non-ascii) using **\u**. Default = true
-  > Introduced in NLog 4.4.7
+    > Introduced in NLog 4.4.7
   * **IncludeEmptyValue** - Include attribute when Layout output is empty. Default = false
-  > Introduced in NLog 4.5
+    > Introduced in NLog 4.5
+  * **EscapeForwardSlash** - Should forward slashes also be escaped. Default = true,
+    > Introduced in NLog 4.6.8
 * **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Disabled by default.
-  > Introduced in NLog 4.1
+   > Introduced in NLog 4.1
 * **renderEmptyObject** - Gets or sets the option to render the empty object value `{}`, default `true`.
-  > Introduced in NLog 4.3.7
+   > Introduced in NLog 4.3.7
 * **includeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. Boolean
-  > Introduced in NLog 4.6
+   > Introduced in NLog 4.6
 * **IncludeGdc** - Indicates whether to include contents of the [[GlobalDiagnosticsContext|GDC-Layout-Renderer]] dictionary. Boolean
   > Introduced in NLog 4.4.10
 * **includeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. Boolean
