@@ -160,6 +160,8 @@ LogManager.Setup().SetupSerialization(s =>
 );
 ```
 
+This can also be used to output object-fields, as the NLog Object Reflection only sees object-properties. By transforming into an Anonymous Type, and assigning the wanted object-fields to named properties.
+
 If more dynamic reflection is required, then one can also just return a `Dictionary<string, object>` instead of returning an Anonymous Type (The performance hit is a little higher).
 
 # Advanced
