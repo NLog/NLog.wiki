@@ -39,6 +39,7 @@ This would write:
 * **IncludeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. `Boolean`
 * **IncludeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. `Boolean`
 * **IncludeAllProperties** - Include all events properties of a logevent? Default: `false`.
+* **ExcludeProperties** - Comma separated string with names which properties to exclude. Only used when includeAllProperties is true. Case sensitive. Default empty When a name contains a comma, single quote the value. E.g. 'value,withquote',value2. 
 
 * **PropertiesElementName** -  Element name to use when rendering properties. Support string-format where {0} means property-key-name.  Skips closing element tag when having configured PropertiesElementValueAttribute
 * **PropertiesElementKeyAttribute** - Attribute name to use when rendering property-key. When `null` (or empty) then key-attribute is not included. Will replace newlines in attribute-value with  `&#13;&#10;`
