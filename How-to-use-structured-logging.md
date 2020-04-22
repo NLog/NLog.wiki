@@ -89,7 +89,13 @@ When formatting the log message, then it will automatically serialize the parame
     </target>
 ```
 
-The [Json Layout](JsonLayout), [Xml Layout](XmlLayout) and [Log4JXml Layout](Log4JXmlEventLayout) already has builtin support for [event-properties](EventProperties-Layout-Renderer), and automatically supports structured logging. Just configure the setting `includeAllProperties="true"`
+There are several NLog Layout types that supports structured logging:
+
+- [Json Layout](JsonLayout)
+- [Log4JXml Layout](Log4JXmlEventLayout)
+- [Xml Layout](XmlLayout)
+
+Just Just configure the setting `includeAllProperties="true"`.
 
 ```xml
     <target xsi:type="File" name="jsonFile" fileName="c:\temp\nlog-json-${shortdate}.log">
@@ -103,8 +109,6 @@ The [Json Layout](JsonLayout), [Xml Layout](XmlLayout) and [Log4JXml Layout](Log
     </target>
 ```
 
-In code you can use `LogEventInfo.Properties`. If having special interest in format-options for the captured parameters then one can use `LogEventInfo.MessageTemplateParameters`
-
 NLog 4.5 adds support for rendering the raw message-template, instead of just the formatted message:
 * [$(message:raw=true)](Message-Layout-Renderer)
 
@@ -116,13 +120,17 @@ NLog 4.5 extends the following NLog LayoutRenderers with support for serializing
 * [${mdc}](Mdc-Layout-Renderer) - Thread Context
 * [${mdlc}](Mdlc-Layout-Renderer) - Async Context
 
+In code you can use `LogEventInfo.Properties`. If having special interest in format-options for the captured parameters then one can use `LogEventInfo.MessageTemplateParameters`
+
 ## NLog Target Support
 Any NLog destination target that handles [event-properties](EventProperties-Layout-Renderer) will be able to take advantage of structured logging. Many targets already has support for the option `includeEventProperties="true"`, that comes automatically when inheriting from `TargetWithContext`.
 
-These NLog targets already supports structured logging:
+NLog Targets with supports for NLog Layout as payload will automatically support structured logging:
 
-* [NLogViewer Target](NLogViewer-target) has automatic support by using the [Log4JXml Layout](Log4JXmlEventLayout).
-* [WebService Target](WebService-target) has automatic support by using the [Json Layout](JsonLayout) for JSON-post.
+* [NLogViewer Target](NLogViewer-target) makes use of [Log4JXml Layout](Log4JXmlEventLayout).
+* [WebService Target](WebService-target) can perform JSON-post with [Json Layout](JsonLayout).
+* [Network Target](Network-target) can publish both [Json Layout](JsonLayout) and [Xml Layout](XmlLayout) to any TCP/UDP-endpoint.
+* [Database Target](Database-target) can write to an XML column using [Xml Layout](XmlLayout)
 
 There are already many custom NLog targets that provide the ability to store log-events in central storage, and allow a Web-Application to query the log-events along with their event-properties. These targets will automatically benefit from structured logging, and allow the Web-Application to perform effective queries.
 
