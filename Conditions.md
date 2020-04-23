@@ -1,1 +1,1 @@
-See https://github.com/NLog/NLog/wiki/When-Filter
+See https://github.com/NLog/NLog/wiki/When-Filter#conditions
