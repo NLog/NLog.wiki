@@ -17,6 +17,8 @@ ${stacktrace:format=Enum:topFrames=Integer:skipFrames=Integer:separator=String}
 * **topFrames** - Number of top stack frames to be rendered. Integer Default: 3
 * **skipFrames** - Numberof frames to skip. Integer Default: 0
 * **separator** - Stack frame separator string. Default: =>. To set new line use `&#13;&#10;`
+* **captureStackTrace** - Logger should capture StackTrace, if it was not provided manually. Default: _true_
+  > Introduced with NLog 4.7.1
 
 ## Examples
 
