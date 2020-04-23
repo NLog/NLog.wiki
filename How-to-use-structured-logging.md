@@ -89,13 +89,13 @@ When formatting the log message, then it will automatically serialize the parame
     </target>
 ```
 
-There are several NLog Layout types that supports structured logging, by just enabling `includeAllProperties="true"`:
+NLog Layouts with option `includeAllProperties="true"`, that will write the properties captured by structured logging:
 
 - [Json Layout](JsonLayout)
 - [Log4JXml Layout](Log4JXmlEventLayout)
 - [Xml Layout](XmlLayout)
 
-Like this:
+It can be configured like this:
 
 ```xml
     <target xsi:type="File" name="jsonFile" fileName="c:\temp\nlog-json-${shortdate}.log">
