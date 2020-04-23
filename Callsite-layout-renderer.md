@@ -20,6 +20,8 @@ ${callsite:className=Boolean:fileName=Boolean:includeSourcePath=Boolean:methodNa
 * **cleanNamesOfAsyncContinuations** - Indicates whether the method and class names will be cleaned up if it is detected as an async continuation. Boolean Default: `False`
   > Introduced with NLog v4.5
 * **skipFrames** - The number of frames to skip. Integer Default: `0`
+* **captureStackTrace** - Logger should capture StackTrace, if it was not provided manually. Default: _true_
+  > Introduced with NLog 4.7.1
 
 ## Notes
 please note that the method name won't work well with async methods before NLog 4.3 - it will always show `MoveNext`. 
