@@ -1,4 +1,4 @@
-Only outputs the inner layout when the specified condition has been met.  See [Conditions page](https://github.com/NLog/NLog/wiki/Conditions).
+Only outputs the inner layout when the specified condition has been met.  See [Conditions](https://github.com/NLog/NLog/wiki/When-Filter#conditions).
 
 > Platforms Supported: **All**
 
