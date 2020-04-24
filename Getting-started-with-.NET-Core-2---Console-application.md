@@ -109,7 +109,15 @@ private static IServiceProvider BuildDi(IConfiguration config)
 }
 ```
 
-#### 3.3 Update your `main()`
+#### 3.3 Add required usings
+```c#
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using NLog;
+using NLog.Extensions.Logging;
+```
+#### 3.4 Update your `main()`
 
 First create the DI container, then get your `Runner` and start running!
 
