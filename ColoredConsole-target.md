@@ -97,10 +97,10 @@ Each collection item is represented by \<highlight-word /> element with the foll
 | Black | Black Color | #000000 | \x1B[30m | \x1B[40m |
 | Blue | Blue Color | #0000FF | \x1B[94m | \x1B[104m |
 | Cyan | Cyan Color | #00FFFF | \x1B[96m | \x1B[106m |
-| DarkBlue | Dark blue Color | #000080 | \x1B[34m | \x1B[44m |
+| DarkBlue | Dark Blue Color | #000080 | \x1B[34m | \x1B[44m |
 | DarkCyan | Dark Cyan Color | #008080 | \x1B[36m | \x1B[46m |
 | DarkGray | Dark Gray Color | #808080 | \x1B[90m | \x1B[100m |
-| DarkGreen | Dark green Color | #008000 | \x1B[32m | \x1B[42m | 
+| DarkGreen | Dark Green Color | #008000 | \x1B[32m | \x1B[42m | 
 | DarkMagenta | Dark Magenta Color | #800080 | \x1B[35m | \x1B[45m |
 | DarkRed | Dark Red Color | #800000 | \x1B[31m | \x1B[41m |
 | DarkYellow | Dark Yellow Color | #808000 | \x1B[33m | \x1B[43m |
