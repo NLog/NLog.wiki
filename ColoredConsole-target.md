@@ -48,6 +48,9 @@ Read more about using the [[Configuration File]].
 * **enableAnsiOutput** - Enables output using ANSI Color Codes. Needed for e.g. Visual Studio Code.
   > Introduced in NLog 4.6
 
+* **autoFlush** - Performs explicit flush after every console write. Useful if having redirected to custom console-stream that doesn't has autoflush enabled.
+  > Introduced in NLog 4.6.3
+
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
