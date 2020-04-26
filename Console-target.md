@@ -35,11 +35,15 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
   > Introduced with NLog v4.6.8
 
 ### Console Options
-* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default` (`UTF-8` on silverlight). Starting for NLog 4.0.
+* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default` (`UTF-8` on silverlight).
+  > Introduced in NLog 4.0.
 
 * **error** - Indicates whether to send the log messages to the standard error instead of the standard output. [Boolean](Data types) Default: `false`
 
 * **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. [Boolean](Data types) Default: `false` (introduced in 4.3.10 with default: `true`. Since NLog 4.4 default `false`)
+
+* **autoFlush** - Performs explicit flush after every console write. Useful if having redirected to custom console-stream that doesn't has autoflush enabled. Boolean. Default = False.
+  > Introduced in NLog 4.6.3
 
 ### Example
 ```xml
