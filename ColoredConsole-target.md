@@ -93,7 +93,7 @@ Each collection item is represented by \<highlight-word /> element with the foll
 
 | Color Enum | Description | HEX Code | ANSI Foreground | ANSI Background |
 | --- | --- | --- | --- | --- |
-| NoChange | Don't change the color. | | | |
+| NoChange | Don't change the color | | | |
 | Black | Black Color | #000000 | \x1B[30m | \x1B[40m |
 | Blue | Blue Color | #0000FF | \x1B[94m | \x1B[104m |
 | Cyan | Cyan Color | #00FFFF | \x1B[96m | \x1B[106m |
