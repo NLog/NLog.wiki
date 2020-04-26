@@ -57,7 +57,7 @@ Read more about using the [[Configuration File]].
 
 ### Highlighting Rules
 * **useDefaultRowHighlightingRules** - Indicates whether to use default row highlighting rules. [Boolean](Data types) Default: True
-The default rules are:
+The default rules are using these [Colors](#Colors) :
 <table>
 <thead>
 <th>Condition</th><th>Foreground Color</th><th>Background Color</th>
@@ -74,95 +74,42 @@ The default rules are:
 
 * **rowHighlightingRules** - The row highlighting rules. [Collection](Data types)  
 Each collection item is represented by \<highlight-row /> element with the following attributes:
-  * **backgroundColor** - Background color. Default: NoChange  
-Possible values:
-    * Black - Black Color (#000000).
-    * Blue - Blue Color (#0000FF).
-    * Cyan - Cyan Color (#00FFFF).
-    * DarkBlue - Dark blue Color (#000080).
-    * DarkCyan - Dark Cyan Color (#008080).
-    * DarkGray - Dark Gray Color (#808080).
-    * DarkGreen - Dark green Color (#008000).
-    * DarkMagenta - Dark Magenta Color (#800080).
-    * DarkRed - Dark Red Color (#800000).
-    * DarkYellow - Dark Yellow Color (#808000).
-    * Gray - Gray Color (#C0C0C0).
-    * Green - Green Color (#00FF00).
-    * Magenta - Magenta Color (#FF00FF).
-    * NoChange - Don't change the color.
-    * Red - Red Color (#FF0000).
-    * White - White Color (#FFFFFF).
-    * Yellow - Yellow Color (#FFFF00).
-
+  * **backgroundColor** - Background color. [Color Enum](#Colors) Default: NoChange  
+  * **foregroundColor** - Foreground color. [Color Enum](#Colors) Default: NoChange  
   * **condition** - Condition that must be met in order to set the specified foreground and background color. [Condition](Conditions) Required.  
-
-  * **foregroundColor** - Foreground color. Default: NoChange  
-Possible values:
-    * Black - Black Color (#000000).
-    * Blue - Blue Color (#0000FF).
-    * Cyan - Cyan Color (#00FFFF).
-    * DarkBlue - Dark blue Color (#000080).
-    * DarkCyan - Dark Cyan Color (#008080).
-    * DarkGray - Dark Gray Color (#808080).
-    * DarkGreen - Dark green Color (#008000).
-    * DarkMagenta - Dark Magenta Color (#800080).
-    * DarkRed - Dark Red Color (#800000).
-    * DarkYellow - Dark Yellow Color (#808000).
-    * Gray - Gray Color (#C0C0C0).
-    * Green - Green Color (#00FF00).
-    * Magenta - Magenta Color (#FF00FF).
-    * NoChange - Don't change the color.
-    * Red - Red Color (#FF0000).
-    * White - White Color (#FFFFFF).
-    * Yellow - Yellow Color (#FFFF00).
 
 * **wordHighlightingRules** - The word highlighting rules. [Collection](Data types)  
 Each collection item is represented by \<highlight-word /> element with the following attributes:
-  * **backgroundColor** - Background color. Default: NoChange  
-  Possible values:
-    * Black - Black Color (#000000).
-    * Blue - Blue Color (#0000FF).
-    * Cyan - Cyan Color (#00FFFF).
-    * DarkBlue - Dark blue Color (#000080).
-    * DarkCyan - Dark Cyan Color (#008080).
-    * DarkGray - Dark Gray Color (#808080).
-    * DarkGreen - Dark green Color (#008000).
-    * DarkMagenta - Dark Magenta Color (#800080).
-    * DarkRed - Dark Red Color (#800000).
-    * DarkYellow - Dark Yellow Color (#808000).
-    * Gray - Gray Color (#C0C0C0).
-    * Green - Green Color (#00FF00).
-    * Magenta - Magenta Color (#FF00FF).
-    * NoChange - Don't change the color.
-    * Red - Red Color (#FF0000).
-    * White - White Color (#FFFFFF).
-    * Yellow - Yellow Color (#FFFF00).
-
-  * **foregroundColor** - Foreground color. Default: NoChange  
-  Possible values:
-    * Black - Black Color (#000000).
-    * Blue - Blue Color (#0000FF).
-    * Cyan - Cyan Color (#00FFFF).
-    * DarkBlue - Dark blue Color (#000080).
-    * DarkCyan - Dark Cyan Color (#008080).
-    * DarkGray - Dark Gray Color (#808080).
-    * DarkGreen - Dark green Color (#008000).
-    * DarkMagenta - Dark Magenta Color (#800080).
-    * DarkRed - Dark Red Color (#800000).
-    * DarkYellow - Dark Yellow Color (#808000).
-    * Gray - Gray Color (#C0C0C0).
-    * Green - Green Color (#00FF00).
-    * Magenta - Magenta Color (#FF00FF).
-    * NoChange - Don't change the color.
-    * Red - Red Color (#FF0000).
-    * White - White Color (#FFFFFF).
-    * Yellow - Yellow Color (#FFFF00).
-
-  * **ignoreCase** - Indicates whether to ignore case when comparing texts. [Boolean](Data types)  Default: `false` 
+  * **backgroundColor** - Background color. [Color Enum](#Colors) Default: NoChange  
+  * **foregroundColor** - Foreground color. [Color Enum](#Colors) Default: NoChange
+  * **text** - Text to be matched. You must specify either text or regex.
   * **regex** - Regular expression to be matched. You must specify either text or regex.  
-  * **text** - Text to be matched. You must specify either text or regex.  
+  * **ignoreCase** - Indicates whether to ignore case when comparing texts. [Boolean](Data types)  Default: `false` 
   * **wholeWords** - Indicates whether to match whole words only. [Boolean](Data types) Default: `false`  
-  * **compileRegex** - Introduced in NLog 4.3. Compiles the Regex. If `false`, the regex cache is used. Setting this to `true` can improve performance, but costs memory. Default: `false` 
+  * **compileRegex** - Introduced in NLog 4.3. Compiles the Regex. If `false`, the regex cache is used. Setting this to `true` can improve performance, but costs memory. Default: `false`
+  * **condition** - Introduced in NLog 4.7.1. Condition that must be met before scanning for words to highlight. [Condition](Conditions). 
+
+### Colors
+
+| Color Enum | Description | HEX Code | ANSI Foreground | ANSI Background |
+| --- | --- | --- | --- | --- |
+| NoChange | Don't change the color. | | | |
+| Black | Black Color | #000000 | \x1B[30m | \x1B[40m |
+| Blue | Blue Color | #0000FF | \x1B[94m | \x1B[104m |
+| Cyan | Cyan Color | #00FFFF | \x1B[96m | \x1B[106m |
+| DarkBlue | Dark blue Color | #000080 | \x1B[34m | \x1B[44m |
+| DarkCyan | Dark Cyan Color | #008080 | \x1B[36m | \x1B[46m |
+| DarkGray | Dark Gray Color | #808080 | \x1B[90m | \x1B[100m |
+| DarkGreen | Dark green Color | #008000 | \x1B[32m | \x1B[42m | 
+| DarkMagenta | Dark Magenta Color | #800080 | \x1B[35m | \x1B[45m |
+| DarkRed | Dark Red Color | #800000 | \x1B[31m | \x1B[41m |
+| DarkYellow | Dark Yellow Color | #808000 | \x1B[33m | \x1B[43m |
+| Gray | Gray Color | #C0C0C0 | \x1B[37m | \x1B[47m |
+| Green | Green Color | #00FF00 | \x1B[92m | \x1B[102m |
+| Magenta | Magenta Color | #FF00FF | \x1B[95m | \x1B[105m |
+| Red | Red Color | #FF0000 | \x1B[91m | \x1B[101m |
+| White | White Color | #FFFFFF | \x1b[97m | \x1B[107m |
+| Yellow | Yellow Color | #FFFF00 | \x1B[93m | \x1B[103m |
 
 ### Programmatic example
 
