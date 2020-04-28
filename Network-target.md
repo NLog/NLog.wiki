@@ -70,7 +70,8 @@ Possible values:
   * _Block_ - Block until there's more room in the queue.
   * _DiscardMessage_ - Discard the connection item.
 
-* **maxQueueSize** - Maximum queue size. Only used for TCP (not http/https/udp). Will removes messages when if too many. 0 is no max. `Integer`. Default: 0
+* **maxQueueSize** - Maximum queue size. Not used for UDP. Will removes messages if too many. 0 is no max. `Integer`. Default: 0
+  > NLog 4.6.7 enabled queue for http/https and NLog 4.7.1 enabled this setting for http/https.
 
 * **KeepAliveTimeSeconds** - Idle time before first TCP keep-alive probe is sent. Faster detection of stale TCP connections. Currently only implemented for TCP. `Integer`. Default: 0 (Disabled)
   > Introduced in NLog 4.6
