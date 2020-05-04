@@ -1,4 +1,4 @@
-Exception information provided through a call to one of the Logger.*Exception() methods. 
+Exception information provided together with the LogEvent. See also [How to properly log exceptions](How-to-log-exceptions).
 
 > Platforms Supported: **All**
 
@@ -30,13 +30,16 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
 
 * **separator** - Separator used to concatenate parts specified in the Format. Default: single space
 * **innerExceptionSeparator** - Separator between inner exceptions. Default: new line
-* **exceptionDataSeparator** -  Separator used to concatenate the exception data parts. Default: `;`. Introduced in NLog 4.3.9
+* **exceptionDataSeparator** -  Separator used to concatenate the exception data parts. Default: `;`
+  > Introduced in NLog 4.3.9
+
+* **baseException** - Render innermost Exception from Exception.GetBaseException(). Boolean. Default: `false`
+  > Introduced in NLog 4.7.1
 
 ## Examples
 
 ### Log only message
-Only message of the first exception
-
+Only message of the top exception
 ```
 ${exception}
 ```
@@ -45,15 +48,14 @@ or
 ${exception:format=message}
 ```
 
-
-### Log full (but without Data)
-`ToString` is also printing the innerExceptions
+### Log full (without Data)
+`ToString` will also print the innerException:
 
 ```
 ${exception:format=toString}
 ```
 
-### Log full
+### Log full (including Data)
 Also print exception data, e.g.
 
 ```c#
@@ -100,6 +102,3 @@ Or like this for generating JSON:
 ```
 ${exception:format=@}
 ```
-
-## More Info and Examples
-For more information, see [How to properly log exceptions](How-to-log-exceptions).
