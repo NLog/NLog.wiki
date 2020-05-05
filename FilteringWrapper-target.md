@@ -39,20 +39,20 @@ Filtering using filter (Introduced with NLog 4.6.4):
 ## Examples
 
 ### Repeat filter and buffer
-Filter repeated messages with a buffer
+Filter repeated LogEvents, so it will only send mail every 5 minutes:
 
 ```xml
  <nlog>
     <targets>
-        <target name='debug' type='BufferingWrapper'>
-            <target name='filter' type='FilteringWrapper'>
-            <filter type='whenRepeated' layout='${message}' timeoutSeconds='30' action='Ignore' />
-            <target name='memory' type='Memory' />
-            </target>
+      <target xsi:type="FilteringWrapper" name="filter-mail">
+        <filter type="whenRepeated" layout="${exception:format=Type}" timeoutSeconds="300" action="Ignore" />
+        <target xsi:type="Mail" name="instant-mail">
+          <subject>${exception:format=Type}</subject>
         </target>
+      </target>
     </targets>
     <rules>
-        <logger name='*' minlevel='Debug' writeTo='debug'/>
+        <logger name='*' minlevel='Debug' writeTo='filter-mail'/>
     </rules>
 </nlog>
 ```
