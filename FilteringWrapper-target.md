@@ -38,7 +38,7 @@ Filtering using filter (Introduced with NLog 4.6.4):
 
 ## Examples
 
-### Repeat filter and buffer
+### Repeat filter
 Filter repeated LogEvents, so it will only send mail every 5 minutes:
 
 ```xml
