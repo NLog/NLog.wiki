@@ -21,7 +21,7 @@ LayoutRenderer.Register("text-fixed", (logEvent) => "2");
 LayoutRenderer.Register("trace-identifier", (logEvent) => HttpContext.Current.TraceIdentifier);
 
 //Using logEventInfo, ${message-length}
-LayoutRenderer.Register("message-length", (logEvent) => logEvent.Message.Length);
+LayoutRenderer.Register("message-length", (logEvent) => logEvent.FormattedMessage.Length);
 
 //Using config, ${targetCount}
 LayoutRenderer.Register("targetCount",(logEvent, config) => config.AllTargets.Count);
