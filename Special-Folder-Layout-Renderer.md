@@ -69,7 +69,7 @@ ${specialfolder:dir=String:file=String:folder=Enum}
   * CommonApplicationData - application data for all users.
   * MyDocuments - My Documents
   * DesktopDirectory - Desktop directory
-  * LocalApplicationData - non roaming application data
+  * LocalApplicationData - non roaming application data for current user
   * Personal - user profile directory
   * System - System directory
 
