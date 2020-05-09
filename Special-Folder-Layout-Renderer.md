@@ -65,7 +65,7 @@ ${specialfolder:dir=String:file=String:folder=Enum}
 
   Full list of options is available at [MSDN](https://msdn.microsoft.com/en-us/library/system.environment.specialfolder(v=vs.110).aspx). The most common ones are:
   * ApplicationData - roaming application data for current user
-    > Careful with using this folder when running as Windows Service User
+    > Careful with using this folder when running as Windows Service User. Consider using `CommonApplicationData`
   * CommonApplicationData - application data for all users.
   * MyDocuments - My Documents
   * DesktopDirectory - Desktop directory
