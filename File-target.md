@@ -209,9 +209,9 @@ The simplest use of File target is to produce single log file. In order to do th
 File Target supports relative paths since NLog 4.3, where it will implicitly use `${basedir}` (AppDomain.BaseDirectory). It is also possible to specify an absolute path or make use of these helpers:
 
 - `${basedir:processDir=true}` - Executable Directory
-- `${specialfolder:folder=CommonApplicationData:cached=true}` - application data for all users.
+- `${specialfolder:folder=CommonApplicationData:cached=true}` - application data for all users. Good when running as Windows Service.
 - `${specialfolder:folder=ApplicationData:cached=true}` -  roaming application data for current user.
-- `${specialfolder:folder=LocalApplicationData:cached=true}` -  non roaming application data
+- `${specialfolder:folder=LocalApplicationData:cached=true}` -  non roaming application data for current user.
 
 To remove all doubt, then one can also use absolute-paths. And by using NLog config variables then one can reuse the absolute path for multiple file targets:
 
