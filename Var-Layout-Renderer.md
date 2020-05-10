@@ -10,8 +10,6 @@ Render a NLog variable. The variable value can be set from the XML config and/or
 
 > Modifying NLog variables at runtime together with NLog configuration changes/reload can cause unexpected changes to NLog variables and produce unexpected output. Instead use [[GDC layout renderer]] when not making use of embedded layout-renderers.
 
-> When having layout-renderers embedded in NLog variables, then it can produce unexpected output if not threadsafe. Usually only happens for custom user-defined layout-renderers, as nearly all NLog default ones are threadsafe.
-
 ## Configuration Syntax
 ```
 ${var:name=String:default=String}
