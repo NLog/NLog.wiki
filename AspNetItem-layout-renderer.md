@@ -1,4 +1,4 @@
-ASP.NET Item variable from `HttpContext.Current.Items` dictionary.
+ASP.NET Item variable from `HttpContext.Items` dictionary.
 
 > Platforms Supported: **All**
 
@@ -21,9 +21,9 @@ Example usage of `${aspnet-item}`
 
 
 ```c#
-HttpContext.Current.Items["myvariable"] = 123;
-HttpContext.Current.Items["stringvariable"] = "aaa BBB";
-HttpContext.Current.Items["anothervariable"] = DateTime.Now;
+HttpContext.Items["myvariable"] = 123;
+HttpContext.Items["stringvariable"] = "aaa BBB";
+HttpContext.Items["anothervariable"] = DateTime.Now;
 
 ${aspnet-item:variable=myvariable} - produces "123"
 ${aspnet-item:variable=anothervariable} - produces "01/01/2006 00:00:00"
