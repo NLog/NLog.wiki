@@ -47,7 +47,7 @@ If `flushTimeout` is larger than `0`, then the messages are written asynchronous
 Because the BufferingWrapper is not intended for performance optimization, but for throttling or even discarding LogEvents. Then it can be a good idea to make use of the `async` attribute or the [AsyncWrapper](https://github.com/NLog/NLog/wiki/AsyncWrapper-target).
 
 ### Send batch when triggered by event
-This will send the last 50 messages to the `wrappedTargetType`, when an Error occurs:
+This will send the last 50 messages to the `myTargetType`, when an Error occurs:
 
 ```xml
   <target name="String" xsi:type="AutoFlushWrapper"
