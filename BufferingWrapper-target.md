@@ -50,11 +50,11 @@ Because the BufferingWrapper is not intended for performance optimization, but f
 This will send the last 50 messages to the `wrappedTargetType`, when an Error occurs:
 
 ```xml
-  <target name="String" xsi:type="AutoFlushWrapper" condition="level >= LogLevel.Error" flushOnConditionOnly="true">
-     <target xsi:type="BufferingWrapper"
-          bufferSize="50"
-          overflowAction="Discard">
-        <target xsi:type="wrappedTargetType" ...target properties... />
+  <target name="String" xsi:type="AutoFlushWrapper"
+          condition="level >= LogLevel.Error"
+          flushOnConditionOnly="true">
+     <target xsi:type="BufferingWrapper" bufferSize="50" overflowAction="Discard">
+         <target xsi:type="myTargetType" ...target properties... />
      </target>
   </target>
 ```
