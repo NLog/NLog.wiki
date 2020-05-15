@@ -63,7 +63,7 @@ Single process applications (in single AppDomain) can optimize performance by co
 
 See also [FileTarget - Performance](../wiki/File-target#performance-tuning-options)
 
-To avoid the blocking file write operation, then one can consider to wrap the FileTarget within a [AsyncWrapper](../wiki/AsyncWrapper-target) (Very important if using _keepFileOpen_ = False). This will also optimize the writing to disk, as it will be done in batches. Be careful as the default behavior is to discard log operations if they come fast. So it recommended to change the overflow-policy for non-network targets:
+To avoid the blocking file write operation, then one can consider to wrap the FileTarget within a [AsyncWrapper](../wiki/AsyncWrapper-target) (Very important if using _keepFileOpen_ = False). This will also optimize the writing to disk, as it will be done in batches. Be careful as the default behavior is to discard log operations if they come fast. So it is recommended to change the overflow-policy for non-network targets:
 
 ```xml
 <targets>
