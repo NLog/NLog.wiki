@@ -37,7 +37,7 @@ Read more about using the [[Configuration File]].
 * **footer** - Footer. [Layout](Layout)
 
 ### Output Options
-* **errorStream** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data types) Default: False
+* **errorStream** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data-types) Default: False
 
 * **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. Boolean Default: `false`
   > Introduced in NLog 4.3.10 with default: `true`, then NLog 4.4 changed default to `false`.
@@ -56,7 +56,7 @@ Read more about using the [[Configuration File]].
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
 
 ### Highlighting Rules
-* **useDefaultRowHighlightingRules** - Indicates whether to use default row highlighting rules. [Boolean](Data types) Default: True
+* **useDefaultRowHighlightingRules** - Indicates whether to use default row highlighting rules. [Boolean](Data-types) Default: True
 The default rules are using these [Colors](#Colors) :
 <table>
 <thead>
@@ -72,20 +72,20 @@ The default rules are using these [Colors](#Colors) :
 </tbody>
 </table>
 
-* **rowHighlightingRules** - The row highlighting rules. [Collection](Data types)  
+* **rowHighlightingRules** - The row highlighting rules. [Collection](Data-types)  
 Each collection item is represented by \<highlight-row /> element with the following attributes:
   * **backgroundColor** - Background color. [Color Enum](#Colors) Default: NoChange  
   * **foregroundColor** - Foreground color. [Color Enum](#Colors) Default: NoChange  
   * **condition** - Condition that must be met in order to set the specified foreground and background color. [Condition](Conditions) Required.  
 
-* **wordHighlightingRules** - The word highlighting rules. [Collection](Data types)  
+* **wordHighlightingRules** - The word highlighting rules. [Collection](Data-types)  
 Each collection item is represented by \<highlight-word /> element with the following attributes:
   * **backgroundColor** - Background color. [Color Enum](#Colors) Default: NoChange  
   * **foregroundColor** - Foreground color. [Color Enum](#Colors) Default: NoChange
   * **text** - Text to be matched. You must specify either text or regex.
   * **regex** - Regular expression to be matched. You must specify either text or regex.  
-  * **ignoreCase** - Indicates whether to ignore case when comparing texts. [Boolean](Data types)  Default: `false` 
-  * **wholeWords** - Indicates whether to match whole words only. [Boolean](Data types) Default: `false`  
+  * **ignoreCase** - Indicates whether to ignore case when comparing texts. [Boolean](Data-types)  Default: `false` 
+  * **wholeWords** - Indicates whether to match whole words only. [Boolean](Data-types) Default: `false`  
   * **compileRegex** - Introduced in NLog 4.3. Compiles the Regex. If `false`, the regex cache is used. Setting this to `true` can improve performance, but costs memory. Default: `false`
   * **condition** - Introduced in NLog 4.7.1. Condition that must be met before scanning for words to highlight. [Condition](Conditions). 
 
