@@ -123,7 +123,7 @@ NLog 4.5 extends the following NLog LayoutRenderers with support for serializing
 In code you can use `LogEventInfo.Properties`. If having special interest in format-options for the captured parameters then one can use `LogEventInfo.MessageTemplateParameters`
 
 ## NLog Target Support
-Any NLog destination target that handles [event-properties](EventProperties-Layout-Renderer) will be able to take advantage of structured logging. Many targets already has support for the option `includeEventProperties="true"`, that comes automatically when inheriting from `TargetWithContext`.
+Any NLog destination target that handles [event-properties](EventProperties-Layout-Renderer) will be able to take advantage of structured logging. Many targets already has support for the option `includeEventProperties="true"`, that comes automatically when inheriting from [TargetWithContext](https://github.com/NLog/NLog/wiki/How-to-write-a-custom-target-for-structured-logging).
 
 NLog Targets with supports for NLog Layout as payload will automatically support structured logging:
 
