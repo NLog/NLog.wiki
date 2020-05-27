@@ -1,4 +1,4 @@
-Sends log messages over the network using Tcp / Udp / Tsl / Http / Https
+Sends log messages over the network using Tcp / Udp / Tls / Http / Https
 
 > Platforms Supported: **All**
 
@@ -81,7 +81,7 @@ Possible values:
 
   Possible values (combination allowed, comma separated):
   * *None* - No SSL/TLS is used
-  * *Default* - Accepts *Tsl* or *Ssl3*
+  * *Default* - Accepts *Tls* or *Ssl3*
   * *Ssl2* - really not recommended
   * *Ssl3* - not recommended
   * *Tls* -  TLS 1.0
