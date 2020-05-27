@@ -3,7 +3,7 @@ If you have trouble getting NLog to work properly you may want to enable interna
 ## Enabling internal logging using configuration file
 When you configure NLog using [Configuration File](Configuration-file), you can enable internal logging by setting the following attribute on the `<nlog>` element:
 
-* `internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal"` – determines internal log level. The higher the level, the less verbose the internal log output.
+* `internalLogLevel="Off|Trace|Debug|Info|Warn|Error|Fatal"` – determines internal log level. The higher the level, the less verbose the internal log output.
 * `internalLogFile="file.txt"` - adding internalLogFile cause NLog to write its internal debugging messages to the specified file. This includes any exceptions that may be thrown during logging.
     *  Note: only a few layouts are supported, as the internal log needs to be as stable as possible.
     *  NLog 4.6+: Environment Variables are also supported: e.g. `%appdata%`
