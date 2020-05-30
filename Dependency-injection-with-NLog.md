@@ -1,7 +1,7 @@
 NLog allows one to override the default method for creating new objects when loading configuration from `NLog.config`.
 
 ```C#
-NLog.Config.ConfigurationItemFactory.Default.CreateInstance
+ConfigurationItemFactory.Default.CreateInstance // namespace NLog.Config
 ```
 
 NLog will only be able to create objects of known types. To support custom objects one must also register the config-item-type before it will be recognized. See also [[Register your custom component]]
