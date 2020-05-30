@@ -10,6 +10,7 @@ NLog will by default use the default constructor for creating new objects. But o
 
 ```C#
 var defaultConstructor = NLog.Config.ConfigurationItemFactory.Default.CreateInstance;
+
 NLog.Config.ConfigurationItemFactory.Default.CreateInstance.CreateInstance = type =>
 {
    if (type == typeof(MyCustomTarget))
