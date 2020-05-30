@@ -9,9 +9,11 @@ NLog will only be able to create objects of known types. To support custom objec
 NLog will by default use the default constructor for creating new objects. But one can override the creation like this:
 
 ```C#
-var defaultConstructor = NLog.Config.ConfigurationItemFactory.Default.CreateInstance;
+using NLog.Config;
 
-NLog.Config.ConfigurationItemFactory.Default.CreateInstance.CreateInstance = type =>
+var defaultConstructor = ConfigurationItemFactory.Default.CreateInstance;
+
+ConfigurationItemFactory.Default.CreateInstance.CreateInstance = type =>
 {
    if (type == typeof(MyCustomTarget))
        return new MyCustomTarget(myCustomParameter);
