@@ -6,7 +6,7 @@ When using the NLog Logger, then there are some things that affects optimal perf
 - Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()` by using static readonly variables.
 - Don't use `string.format` and string interpolation (Ex `$"Hello {world}"`) but pass the arguments to the log method. 
 - Avoid having multiple threads writing to the same file, unless using the [AsyncWrapper](AsyncWrapper-target)
-- If even the small overhead of NLog is too much, then consider using "Conditional logging", as described below.
+- Consider using "Conditional logging" if the creation of the log-message has an overhead, and logging is not always turned on.
 
 ### Deferring message-formatting
 
@@ -15,7 +15,7 @@ NLog has a strong focus on being able to defer the message-formatting. When usin
 The NLog Logger (During the creation of LogEventInfo) checks whether all parameters are immutable / primitive. If one is complex-object, then message-formatting is not deferred. When having more than 5 parameters then it will skip the performance optimization, because checking the immutable state of the parameters has a cost.
 
 ### Conditional logging
-In extreme cases logging could affect the performance of your application. There is a small overhead when writing a lot of log messages. 
+NLog Logger has very little overhead when LogLevel is not enabled for any targets. But it might be notiecable if running in a tight loop and doing almost nothing, besides calling NLog Logger.
 
 If having a complex logging statement, then one can consider checking if LogLevel is enabled before executing it:
 
@@ -37,7 +37,7 @@ Use:
 Logger.ConditionalTrace("entering method {0}", methodname);
 ```
 
-This call will be removed by the .Net compiler if the DEBUG conditional compilation symbol is not set – default on a release build.
+This call will be removed by the .Net compiler if the DEBUG conditional compilation symbol is not set – default for release build.
 
 ## InternalLogger overhead
 NLog [[Internal Logging]] is very useful for troubleshooting. To be alerted about potential logging issues, then one can enable `internalLogLevel="Warn"` to get warnings and errors.
