@@ -10,7 +10,7 @@ After having setup NLog, then make sure to explore:
 
 - [Layouts and LayoutRenderers](#Layouts-and-LayoutRenderers)
 - [Target Wrappers](#Target-Wrappers)
-- [Best practises for using NLog](#Best-practises-for-using-NLog)
+- [Best practices for using NLog](#Best-practices-for-using-NLog)
 
 If something is not working as expected then check the [Troubleshooting](NLog-Install#Troubleshooting) section.
 
