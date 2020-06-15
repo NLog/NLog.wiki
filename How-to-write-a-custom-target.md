@@ -51,3 +51,29 @@ namespace MyNamespace
 Consider the above example. There’s a property called “Host” that does just that. Having a public property that sets the required configuration parameters is enough for NLog to use it. 
 
 Each attribute that you put in the `<target />` definition gets passed to the appropriate public property. NLog takes care of the appropriate conversions necessary so that you can use integer, string, datetime, boolean parameters. Check also [[Properties-constraints-for-custom-extensions]]
+
+### How to handle object lifetime
+When needing to create interfaces to external framework, then it is recommended to override `InitializeTarget` and close/release interfaces in `CloseTarget`.
+
+```c#
+namespace MyNamespace
+{
+    [Target("MyFirst")]
+    public sealed class MyFirstTarget: TargetWithLayout
+    {
+        protected override void InitializeTarget()
+        {
+            base.InitializeTarget();
+            // TODO Custom Init Logic
+        }
+
+        protected override void CloseTarget()
+        {
+            // TODO Custom Close Logic
+            base.CloseTarget();
+        }
+    }
+}
+```
+
+It is possible for the same target object to be initialized and closed many times during the lifetime of the application. It is recommended not to use the constructor to start background-threads or initialize interfaces. It is possible to override the Dispose-method, but this method will only be called at the end of application-lifetime.
