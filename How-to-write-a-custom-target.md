@@ -53,7 +53,7 @@ Consider the above example. There’s a property called “Host” that does jus
 Each attribute that you put in the `<target />` definition gets passed to the appropriate public property. NLog takes care of the appropriate conversions necessary so that you can use integer, string, datetime, boolean parameters. Check also [[Properties-constraints-for-custom-extensions]]
 
 ### How to handle object lifetime
-When needing to create interfaces to external framework, then it is recommended to override `InitializeTarget` and close/release interfaces in `CloseTarget`.
+When needing to create interfaces to external framework or start background-threads, then it is recommended to override `InitializeTarget` and close/release resources again in `CloseTarget`.
 
 ```c#
 namespace MyNamespace
