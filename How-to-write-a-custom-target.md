@@ -76,4 +76,4 @@ namespace MyNamespace
 }
 ```
 
-It is possible for the same target object to be initialized and closed many times during the lifetime of the application. It is recommended not to use the constructor to start background-threads or initialize interfaces. It is possible to override the Dispose-method, but this method will only be called at the end of application-lifetime.
+It is possible for the same target object to be initialized and closed many times during the lifetime of the application. It is recommended not to use the constructor to start background-threads or initialize interfaces, but merely focus on setting up initial state without starting anything. It is possible to override the Dispose-method, but this method will only be called at the end of application-lifetime.
