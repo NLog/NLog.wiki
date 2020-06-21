@@ -1,4 +1,4 @@
-ASP.NET Request URL Referrer. 
+ASP.NET HTTP Request URL Referrer. 
 
 > Platforms Supported: **All**
 
@@ -8,6 +8,3 @@ ASP.NET Request URL Referrer.
 ```
 ${aspnet-request-referrer}
 ```
-
-## Remarks
-Use this layout renderer to insert the HTTP Request Referrer.
