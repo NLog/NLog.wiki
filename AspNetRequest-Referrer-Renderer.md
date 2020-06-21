@@ -1,4 +1,4 @@
-ASP.NET HTTP Request URL Referrer. 
+ASP.NET Request HTTP URL Referrer. 
 
 > Platforms Supported: **All**
 
