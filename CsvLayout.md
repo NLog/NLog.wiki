@@ -68,7 +68,7 @@ Each collection item is represented by `<column />` element with the following a
 ## Example
 
 ```xml
-<target xsi:type="File" name="csvFileExample" fileName="${csvPath}">
+<target xsi:type="File" name="csvFileExample" fileName="./CsvLogExample.csv">
     <layout xsi:type="CsvLayout" delimiter="Tab" withHeader="false">
         <column name="time" layout="${longdate}" />
         <column name="level" layout="${level:upperCase=true}"/>
