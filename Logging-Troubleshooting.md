@@ -80,9 +80,9 @@ class Program
     static void Main()
     {
         NLog.LogManager.ThrowExceptions = true; // TODO Remove this when done trouble-shooting
-        NLog.Commmon.InternalLogger.LogLevel = LogLevel.Debug;
-        NLog.Commmon.InternalLogger.LogToConsole = true;
-        NLog.Commmon.InternalLogger.LogFile = "C:\\Temp\\NLog.Internal.txt";
+        NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
+        NLog.Common.InternalLogger.LogToConsole = true;
+        NLog.Common.InternalLogger.LogFile = "C:\\Temp\\NLog.Internal.txt";
         Logger logger = LogManager.GetLogger("foo");
         logger.Info("Program started");
         LogManager.Shutdown();  // Remember to flush
