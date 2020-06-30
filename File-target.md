@@ -114,6 +114,8 @@ Possible values:
 * **maxArchiveDays** - Maximum age of archive files that should be kept. Has no effect when _archiveNumbering_ is `Rolling`. If _maxArchiveDays_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0
   > Introduced with NLog 4.7
 
+  > Not supported for `archiveNumbering="Rolling"`, or `archiveNumbering="Sequence"` with custom `archiveFileName`-path.
+
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
 It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
    - **Warning**: Before NLog 4.5 then it would lead to very aggressive cleanup if having configured `maxArchiveFiles` without having specified the special placeholder {###}. NLog 4.4 would delete any file from the archive folder (not just log files), so make sure specify an isolated folder. This has been fixed in NLog 4.5 (and newer) where cleanup wildcard is not as dangerous, and allows same folder archives.
