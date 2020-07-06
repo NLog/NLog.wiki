@@ -38,35 +38,37 @@ There are environment variables which control internal logging. You can set thos
 
 ## Enabling internal logging programmatically
 Internal logging can be configured through code by setting the following properties on InternalLogger class:
-* **InternalLogger.LogLevel** - specifies internal logging level
-* **InternalLogger.LogFile** - specifies name of the log file (null will disable logging to a file)
-* **InternalLogger.LogToConsole** - enables or disables logging to the console
-* **InternalLogger.LogToConsoleError** - enables or disables logging to the console error stream
-* **InternalLogger.LogToTrace** - enables or disables logging to `System.Diagnostics.Trace` (introduced in NLog 4.3)
-* **InternalLogger.LogWriter** - specifies a `TextWriter` object to use for logging
-* **InternalLogger.IncludeTimestamp** - enables or disables whether timestamps should be included in the internal log output (NLog 4.3+)
+* **NLog.Common.InternalLogger.LogLevel** - specifies internal logging level
+* **NLog.Common.InternalLogger.LogFile** - specifies name of the log file (null will disable logging to a file)
+* **NLog.Common.InternalLogger.LogToConsole** - enables or disables logging to the console
+* **NLog.Common.InternalLogger.LogToConsoleError** - enables or disables logging to the console error stream
+* **NLog.Common.InternalLogger.LogWriter** - specifies a `TextWriter` object to use for logging.
+* **NLog.Common.InternalLogger.LogToTrace** - enables or disables logging to `System.Diagnostics.Trace`
+  > Introduced with NLog 4.3
+* **NLog.Common.InternalLogger.IncludeTimestamp** - enables or disables whether timestamps should be included in the internal log output
+  > Introduced with NLog 4.3
+* **NLog.Common.InternalLogger.LogMessageReceived** - Raises an [event](https://nlog-project.org/documentation/v4.7.0/html/T_NLog_Common_InternalLoggerMessageEventArgs.htm) for every message received by InternalLogger
+  > Introduced with NLog 4.7
 * ** 
 
 ```csharp
 using NLog;
-using NLog.Common;
  
 class Program
 {
   static void Main()
   {
     // enable internal logging to the console
-    InternalLogger.LogToConsole = true;
+    NLog.Common.InternalLogger.LogToConsole = true;
  
     // enable internal logging to a file
-    InternalLogger.LogFile = "c:\\log.txt";
+    NLog.Common.InternalLogger.LogFile = "c:\\log.txt";
 
     // enable internal logging to a custom TextWriter
-    InternalLogger.LogWriter = new StringWriter(); //e.g. TextWriter writer = File.CreateText("C:\\perl.txt")
+    NLog.Common.InternalLogger.LogWriter = new StringWriter(); //e.g. TextWriter writer = File.CreateText("C:\\perl.txt")
 
- 
     // set internal log level
-    InternalLogger.LogLevel = LogLevel.Trace;
+    NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
   }
 }
 ```
