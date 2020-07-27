@@ -45,7 +45,7 @@ For many more examples, see [${event-properties}](EventProperties-Layout-Rendere
 ### Creating dynamic Layouts
 NLog Layout will implicitly convert from string-objects. It will automatically parse the string and compile it into the recognized [[Layout-Renderers]].
 
-NLog will perform validation when parsing, but errors detected will be swallowed unless having enabled `LogManger.ThrowConfigExceptions`. But one can also force NLog to throw parsing error no matter what:
+NLog will perform validation when parsing, but errors detected will be swallowed unless having enabled `LogManager.ThrowConfigExceptions`. But one can also force NLog to throw parsing error no matter what:
 
 ```c#
 var layout = NLog.Layouts.Layout.FromString("${evil}", throwConfigExceptions: true); // will throw
