@@ -6,5 +6,21 @@ ASP.NET Trace Identifier
 
 ## Configuration Syntax
 ```
-${aspnet-TraceIdentifier}
+${aspnet-TraceIdentifier:ignoreActivityId=boolean}
 ```
+
+## Options: 
+
+* **ignoreActivityId**: ASP.NET Core 3 only: if true - use `HttpContext.TraceIdentifier` instead of `System.Diagnostics.Activity.Current.Id`
+
+
+## Notes
+
+### Which TraceIdentifier is used?
+
+- ASP.NET Core 3: by default `System.Diagnostics.Activity.Current.Id`. 
+- ASP.NET Core 1+2: `HttpContext.TraceIdentifier`
+- ASP.NET: `HttpWorkerRequest.RequestTraceIdentifier`.
+
+
+See [code](https://github.com/NLog/NLog.Web/blob/master/src/Shared/LayoutRenderers/AspNetTraceIdentifierLayoutRenderer.cs)
