@@ -18,6 +18,8 @@
   * [[Database-target]]
   * [[Mail-target]]
 
+* [Using NLog with appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json)
+
 ## Programmatic Configuration
 * [Configure from code](https://github.com/NLog/NLog/wiki/Configure-from-code)
 * [Sandcastle documentation](https://nlog-project.org/documentation/)
