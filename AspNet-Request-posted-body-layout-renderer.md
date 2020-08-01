@@ -27,7 +27,7 @@ Default 30720 Bytes = 30 KiB
 For ASP.NET Core 3 you need:
 
 - NLog.Web.AspNetCore 4.9.3+
-- This code in Configure of Startup:
+- This code in `Configure` method of `Startup` class:
 
      ```c#
     // needed for  ${aspnet-request-posted-body} with an API Controller. Must be before app.UseEndpoints
