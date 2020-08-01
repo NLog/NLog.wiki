@@ -1,6 +1,6 @@
 Render the posted body, e.g. FORM or Ajax POST 
 
-> Platforms Supported: **All**
+> Platforms Supported: **All**. Note the special requirement for ASP.NET Core 3
 
 > Introduced in NLog Web.AspNetCore 4.8.1 & NLog.Web 4.8.1
 
@@ -20,3 +20,52 @@ Default 30720 Bytes = 30 KiB
 ## Remarks
 
 - Will re-read the input stream and will restore the position before reading (if allowed)
+
+### ASP.NET Core 3
+
+
+For ASP.NET Core 3 you need:
+
+- NLog.Web.AspNetCore 4.9.3+
+- This code in Configure of Startup:
+
+     ```c#
+    // needed for  ${aspnet-request-posted-body} with an API Controller. Must be before app.UseEndpoints
+    app.Use(async (context, next) => {
+        context.Request.EnableBuffering();
+        await next();
+    });
+     ```
+
+   full example:
+    ```c#
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        if (env.IsDevelopment())
+        {
+            app.UseDeveloperExceptionPage();
+        }
+        else
+        {
+            app.UseExceptionHandler("/Home/Error");
+            // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+            app.UseHsts();
+        }
+        app.UseHttpsRedirection();
+        app.UseStaticFiles();
+        app.UseRouting();
+        app.UseAuthorization();
+
+        // needed for  ${aspnet-request-posted-body} with an API Controller. Must be before app.UseEndpoints
+        app.Use(async (context, next) => {
+            context.Request.EnableBuffering();
+            await next();
+        });
+
+        app.UseEndpoints(endpoints =>
+        {
+            endpoints.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}");
+        });
+    ```
