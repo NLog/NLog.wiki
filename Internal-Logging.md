@@ -76,3 +76,12 @@ class Program
 ## No internal log at all?
 
 Maybe NLog can't find your nlog.config, see [[Logging-troubleshooting]]
+
+## Description of InternalLogger LogLevels
+
+* `LogLevel.Fatal` - Just before application is going to crash.
+* `LogLevel.Error` - Logging pipeline has failed, and logevents has been discarded.
+* `LogLevel.Warn` - Detected invalid configuration but can recover. Detected connection lost but can recover.
+* `LogLevel.Info` - Application lifetime events like logging configuration loaded, and shutting down logging engine.
+* `LogLevel.Debug` - Reporting interesting events for detailed diagnostics. Having reflection issues when serializing logevents.
+* `LogLevel.Trace` - Dumping verbose configuration details.
