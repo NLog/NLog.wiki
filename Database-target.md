@@ -73,7 +73,7 @@ Read more about using the [[Configuration File]].
 * **connectionString** - Connection string. When provided, it overrides the values specified in DBHost, DBUserName, DBPassword, DBDatabase and DBProvider. [Layout](Layout)  
 
 * **connectionStringName** - Name of the connection string to lookup in app.config. The ProviderName of the connectionstring will be used to determine the SQL type. Since NLog 4.3 this  ProviderName attribute isn't required anymore and the `dbProvider` will be used as fallback.
-  > Not supported on NetCore as app.config has been replaced with appsettings.json
+  > Not supported on NetCore as app.config has been replaced with appsettings.json. Use [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) in connectionString instead
 
 * **keepConnection** - Indicates whether to keep the database connection open between the log events. [Boolean](Data types) Default: `false`
 
