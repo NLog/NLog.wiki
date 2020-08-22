@@ -17,9 +17,9 @@ If condition isn't set, a flush will occur after each successful write.
 * **name** - Name of the target.  
 * **condition** - [Condition](https://github.com/NLog/NLog/wiki/When-Filter#conditions) is expression used to determine if flush must be executed.
   > Introduced in NLog 4.4
-* **asyncFlush** - Delay the flush until the LogEvent has been confirmed as written. Default `true`.
+* **asyncFlush** - Delay the flush until the LogEvent has been confirmed as written. Default `true` - for NLog 4.7 this is default `true`, but default `false` for the [AsyncTaskTarget](https://nlog-project.org/documentation/v4.7.0/html/T_NLog_Targets_AsyncTaskTarget.htm)
   > Introduced in NLog 4.4.6
-* **FlushOnConditionOnly** - Ignores explicit flush operations caused by calling `NLog.LogManager.Flush()` or `NLog.LogManager.Shutdown()`. Useful when combined with [BufferingWrapper](BufferingWrapper-target) and `overflowAction=Discard`.
+* **flushOnConditionOnly** - Ignores explicit flush operations caused by calling `NLog.LogManager.Flush()` or `NLog.LogManager.Shutdown()`. Useful when combined with [BufferingWrapper](BufferingWrapper-target) and `overflowAction=Discard`.
   > Introduced in NLog 4.6.6
 
 ## Examples
