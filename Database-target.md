@@ -113,7 +113,7 @@ Each collection item is represented by \<parameter /> element with the following
   * _parameterType_*. Optional parametertype (System.Type), will be recognized from the _dbType_.  When using special DbType like `SqlDbType.SmallInt` then one can specify `parameterType="System.Int16"` to help  - This will skip the overhead of first rendering to string, and parsing the string into the expected type.   Introduced in NLog 4.6
   * _format_ - format for parsing the value when not using the rawValue, of if the rawValue conversion to has been failed. Introduced in NLog 4.6
   * _culture_ - culture for parsing the value, analogous as "format". Introduced in NLog 4.6
- * _allowDbNull_ - empty value will be translate into DbNull. Requires database column to allow NULL values. Introduced in NLog 4.7.4. Empty values are `null` for nullable types and `null` and `''` for strings. 
+  * _allowDbNull_ - empty value will be translate into DbNull. Requires database column to allow NULL values. Introduced in NLog 4.7.4. Empty values are `null` for nullable types and `null` and `''` for strings. 
 
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
