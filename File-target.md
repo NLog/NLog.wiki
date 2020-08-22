@@ -20,6 +20,7 @@ Writes log messages to one or more files.
           archiveDateFormat="String"
           archiveEvery="Enum"          
           archiveOldFileOnStartup="Boolean"
+          archiveOldFileOnStartupAboveSize="Long"
           replaceFileContentsOnEachWrite="Boolean"
           fileAttributes="Enum"
           fileName="Layout"
@@ -148,7 +149,9 @@ Possible values:
 
 * **archiveDateFormat** - Specifies the date format used for archive numbering. Default format depends on the archive period. This option works only when the "ArchiveNumbering" parameter is set to Date or DateAndSequence
 
-* **archiveOldFileOnStartup** - Achive old log file on startup.
+* **archiveOldFileOnStartup** - Archive old log file on startup.
+
+* **archiveOldFileOnStartupAboveSize** - File size threshold to archive old log file on startup. Default value is 0 which means that the file is archived as soon as **archiveOldFileOnStartup** is enabled. Introduced in NLog 4.7
 
 * **enableArchiveFileCompression** - Indicates whether to compress the archive files into the zip files. [Boolean](Data-types) Default: False
   > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40
