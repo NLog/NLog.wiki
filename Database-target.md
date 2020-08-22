@@ -161,12 +161,14 @@ Each collection item is represented by \<parameter /> element with the following
   * **ignoreFailures** - Indicates whether to ignore failures. [Boolean](Layout)  
 
 
-## Command properties
+## Command and connection properties
 
-Introduced in NLog 4.7:
+Introduced in NLog 4.7, you could add properties to the connection (e.g. SqlConnection, OracleConnection) and the Command  (e.g. SqlCommand, OracleCommand). this could be useful for the Azure  Access Token
 
+### Examples
 ```xml
 <commandProperty name="CommandTimeout" layout="${gdc:DefaultCommandTimeout}" propertyType="System.Int32" />
+<connectionProperty name="AccessToken" layout="${gdc:AccessToken}" propertyType="System.String" />
 ```
 
 Full example:
@@ -177,6 +179,7 @@ Full example:
         commandText="[dbo].[NLog_AddEntry_p]"
         >
   <commandProperty name="CommandTimeout" layout="${gdc:DefaultCommandTimeout}" propertyType="System.Int32" />
+  <connectionProperty name="AccessToken" layout="${gdc:AccessToken}" propertyType="System.String" /> 
   <parameter name="@logged"         layout="${date}" />
   <parameter name="@level"          layout="${level}" />
   <parameter name="@message"        layout="${message}" />
