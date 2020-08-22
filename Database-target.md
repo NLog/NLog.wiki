@@ -161,6 +161,29 @@ Each collection item is represented by \<parameter /> element with the following
   * **ignoreFailures** - Indicates whether to ignore failures. [Boolean](Layout)  
 
 
+## Command properties
+
+Introduced in NLog 4.7:
+
+```xml
+<commandProperty name="CommandTimeout" layout="${gdc:DefaultCommandTimeout}" propertyType="System.Int32" />
+```
+
+Full example:
+```xml
+<target name="db"
+        xsi:type="Database"
+        commandType="StoredProcedure"
+        commandText="[dbo].[NLog_AddEntry_p]"
+        >
+  <commandProperty name="CommandTimeout" layout="${gdc:DefaultCommandTimeout}" propertyType="System.Int32" />
+  <parameter name="@logged"         layout="${date}" />
+  <parameter name="@level"          layout="${level}" />
+  <parameter name="@message"        layout="${message}" />
+  <parameter name="@logger"         layout="${logger}" />
+</target>
+```
+
 ## About DbType and IRawValue
 
 The DbType works as follows
