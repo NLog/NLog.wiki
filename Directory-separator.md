@@ -1,5 +1,7 @@
 Renders the OS dependent directory separator
 
+Introduced in NLog 4.7
+
 
 > Platforms Supported: **All**
 
