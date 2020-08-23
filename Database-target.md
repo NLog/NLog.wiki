@@ -38,6 +38,7 @@ see [Providers examples](https://github.com/NLog/NLog/wiki/Database-target#dbpro
               scale="Byte" 
               size="Integer"
               dbType="DbType" 
+              allowDbNull="Boolean"
               format="string" 
               parameterType="Type" /> <!-- repeated -->
   </target>
