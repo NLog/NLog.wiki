@@ -30,13 +30,14 @@ namespace MyNamespace
         }
  
         [RequiredParameter] 
-        public string Host { get; set; }
+        public Layout Host { get; set; }
  
         protected override void Write(LogEventInfo logEvent) 
         { 
-            string logMessage = this.Layout.Render(logEvent); 
+            string logMessage = RenderLogEvent(this.Layout, logEvent);
+            string host = RenderLogEvent(this.Host, logEvent);
  
-            SendTheMessageToRemoteHost(this.Host, logMessage); 
+            SendTheMessageToRemoteHost(host, logMessage); 
         } 
  
         private void SendTheMessageToRemoteHost(string host, string message) 
