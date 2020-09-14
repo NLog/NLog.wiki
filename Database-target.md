@@ -331,12 +331,12 @@ config:
 
 ```xml
 <target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
-    <commandtext>
+    <commandText>
         INSERT INTO Table
         (message, machinename)
         VALUES
         (@message, @machinenameParam)
-    </commandtext>
+    </commandText>
     <parameter name="@messageParam" layout="${message}" /> <!-- this will be "my info message"-->
     <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
     </target>
@@ -358,12 +358,12 @@ config:
 
 ```xml
 <target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
-    <commandtext>
+    <commandText>
         INSERT INTO Table
         (message, machinename, property1)
         VALUES
         (@message, @machinenameParam, @propertyParam1)
-    </commandtext>
+    </commandText>
     <parameter name="@messageParam" layout="${message}" /> <!-- this will be: my info message with "Value1" -->
     <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
     <parameter name="@propertyParam1" layout="${event-properties:Property1}" /> <!-- this will be "value1" -->
@@ -396,12 +396,12 @@ config:
 
 ```xml
 <target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
-    <commandtext>
+    <commandText>
         INSERT INTO Table
         (message, machinename, property1, property2)
         VALUES
         (@message, @machinenameParam, @propertyParam2)
-    </commandtext>
+    </commandText>
     <parameter name="@messageParam" layout="${message}" /> <!-- this will be: my info message with "value1"-->
     <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
     <parameter name="@propertyParam1" layout="${event-properties:Property1}" /> <!-- this will be "value1" -->
