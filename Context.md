@@ -47,6 +47,8 @@ using (NLog.MappedDiagnosticsLogicalContext.SetScoped("MethodScopeId", Guid.NewG
 ```
 Thread Context Properties can be rendered with `${mdlc:item=myProperty}` or [JsonLayout](JsonLayout) with `IncludeMdlc=true`.
 
+> Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update MDLC with provided properties.
+
 ### NestedDiagnosticsLogicalContext
 Handles thread context naming of a scope. Ex. assigning MethodName for the method-call-scope:
 ```c#
@@ -56,6 +58,8 @@ using (NLog.NestedDiagnosticsLogicalContext.Push("MethodScopeName"))
 }
 ```
 Thread Scope names can be rendered with `${ndlc}`.
+
+> Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update NDLC with provided scope-name.
 
 ### LayoutRenderers
 NLog has a huge arsenal of LayoutRenderers that makes it easy to capture additional context information:
