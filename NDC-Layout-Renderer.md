@@ -3,7 +3,7 @@ of strings and provides methods to output them in layouts.
 
 > Platforms Supported: **All** 
 
-See also [NLog Context](Context). (Recommends using [[NDLC|NDLC-Layout-Renderer]] instead with async Task-support)
+NDC is considered legacy, and instead is recommended to use [[NDLC|NDLC-Layout-Renderer]] that includes support for async Tasks. See also [NLog Context](Context)
 
 ## Configuration Syntax
 ```
