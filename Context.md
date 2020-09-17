@@ -45,7 +45,7 @@ using (NLog.MappedDiagnosticsLogicalContext.SetScoped("MethodScopeId", Guid.NewG
    logger.Info("myLogEvent");
 }
 ```
-Thread Context Properties can be rendered with [${mdlc:item=myProperty}](MDLC-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeMdlc=true`.
+Thread Context Properties can be rendered with [${mdlc:item=MethodScopeId}](MDLC-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeMdlc=true`.
 
 > Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update MDLC with provided properties.
 
