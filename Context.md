@@ -40,19 +40,19 @@ ${event-properties:myProperty}
 ### MappedDiagnosticsLogicalContext
 Handles thread context properties for a scope. Ex. assigning RequestId for the method-call-scope:
 ```c#
-using (NLog.MappedDiagnosticsLogicalContext.SetScoped("MethodScopeId", Guid.NewGuid()))
+using (NLog.MappedDiagnosticsLogicalContext.SetScoped("myRequestId", Guid.NewGuid()))
 {
    logger.Info("myLogEvent");
 }
 ```
-Thread Context Properties can be rendered with [${mdlc:item=MethodScopeId}](MDLC-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeMdlc=true`.
+Thread Context Properties can be rendered with [${mdlc:item=myRequestId}](MDLC-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeMdlc=true`.
 
 > Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update NLog MDLC with provided properties.
 
 ### NestedDiagnosticsLogicalContext
 Handles thread context naming of a scope. Ex. assigning MethodName for the method-call-scope:
 ```c#
-using (NLog.NestedDiagnosticsLogicalContext.Push("MethodScopeName"))
+using (NLog.NestedDiagnosticsLogicalContext.Push("myMethodName"))
 {
    logger.Info("myLogEvent");
 }
