@@ -1,4 +1,4 @@
-Mapped Diagnostic Logical Context (MDLC) acts like a dictionary of named properties with values, that are stored in an Async-Local structure (Similar to "Thread Context Map" in Log4j).  It is the async version of [Mapped Diagnostics Context](Mdc-Layout-Renderer). 
+Mapped Diagnostic Logical Context (MDLC) acts like a dictionary of named properties with values, that are stored in an Async-Local structure (Similar to "Thread Context Map" in Log4j).  It is the async version of [MDC Layout Renderer(Mdc-Layout-Renderer). 
 
 > Platforms Supported: **Limited** (Not supported on Silverlight). 
 
