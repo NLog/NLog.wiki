@@ -4,7 +4,7 @@ Nested Diagnostics Logical Context (NDLC) acts like a stack of string, that are 
 
 > Introduced in NLog 4.4.1
 
-It enables one to assign a scope-name, so all logger-events created within the scoped logical context, can automatically capture the scope-name without needing to specify it with each LogEvent. The specified scope states will automatically flow together with async Tasks.
+It enables one to assign a scope-name to the active scope (Ex. a request method-name). Then all logger-events created within the scoped logical context, can automatically capture the scope-name without needing to specify it with each LogEvent. The specified scope states will automatically flow together with async Tasks.
 
 See also [NLog Context](Context).
 
