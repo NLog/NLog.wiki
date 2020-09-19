@@ -1,4 +1,4 @@
-Nested Diagnostics Logical Context - Is the async version of [[NDC Layout Renderer|NDC-Layout-Renderer]]. It makes the nested context available to every logger executing on the current logical context. (Similar to "Thread Context" in Log4j)
+Nested Diagnostics Logical Context - Is the async version of [[NDC Layout Renderer|NDC-Layout-Renderer]]. It enables one to assign a scope-name, so all logger-events created within the scoped logical context, can automatically capture the scope-name in the LogEvent. (Similar to "Thread Context" in Log4j)
 
 > Platforms Supported: **Limited** (Not supported on Silverlight)
 
