@@ -1,10 +1,10 @@
-Use the Mapped Diagnostic Logical Context when you have information that you want available to every logger executing on the current logical context (Similar to "Thread Context Map" in Log4j)
+Mapped Diagnostic Logical Context (MDLC) acts like a dictionary of named properties with values, that are stored in an Async-Local structure (Similar to "Thread Context Map" in Log4j).  It is the async version of [Mapped Diagnostics Context](Mdc-Layout-Renderer). 
 
 > Platforms Supported: **Limited** (Not supported on Silverlight). 
 
 > Introduced with NLog 4.1 (NLog 4.1.1 add support for any `Object` type, not just `String`)
 
-Mapped Diagnostic Logical Context is the async version of the legacy [Mapped Diagnostics Context](Mdc-Layout-Renderer) - a logical call context structure that keeps a dictionary of strings and provides methods to output them in layouts. Allows for maintaining state across asynchronous tasks and call contexts.
+It enables one to assign one or more named properties to the active scope (Ex. a request CorrelationId). So all logger-events created within the scoped logical context, can automatically capture the scope-properties without needing to specify it with each LogEvent. The specified scope states will automatically flow together with async Tasks.
 
 See also [NLog Context](Context).
 
