@@ -1,6 +1,6 @@
 Nested Diagnostics Logical Context (NDLC) acts like a stack of string, that are stored in an Async-Local structure (Similar to "Thread Context" in Log4j). It is the async version of [[NDC Layout Renderer|NDC-Layout-Renderer]]
 
-It enables one to assign a scope-name, so all logger-events created within the scoped logical context, can automatically capture the scope-name without needing to specify it with each LogEvent. The specified scopes will automatically flow together with async Tasks.
+It enables one to assign a scope-name, so all logger-events created within the scoped logical context, can automatically capture the scope-name without needing to specify it with each LogEvent. The specified scope states will automatically flow together with async Tasks.
 
 > Platforms Supported: **Limited** (Not supported on Silverlight)
 
