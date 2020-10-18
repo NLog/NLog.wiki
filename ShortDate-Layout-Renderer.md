@@ -9,6 +9,6 @@ ${shortdate:universalTime=Boolean}
 
 ## Parameters
 ### Rendering Options
-* **_universalTime** - Indicates whether to output UTC time instead of local time. Boolean Default: False  
+* **universalTime** - Indicates whether to output UTC time instead of local time. Boolean Default: False  
 
  
