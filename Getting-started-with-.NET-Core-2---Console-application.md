@@ -71,6 +71,14 @@ It is recommended to read the [NLog Tutorial](https://github.com/NLog/NLog/wiki/
 
 If you like to include other targets or layout renderers, check the [Platform support](https://github.com/NLog/NLog/wiki/platform-support).
 
+Ensure to configure your project-file to copy NLog.config to the output directory:
+
+```xml
+ <ItemGroup>
+     <None Update="nlog.config" CopyToOutputDirectory="Always" />
+ </ItemGroup>
+```
+
 ### 3. Update your program
 
 #### 3.1 Create your runner class
