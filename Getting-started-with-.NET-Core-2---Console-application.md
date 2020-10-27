@@ -55,9 +55,9 @@ We use this example:
   <targets>
     <!-- write logs to file -->
     <target xsi:type="File" name="logfile" fileName="c:\temp\console-example.log"
-            layout="${longdate}|${level}|${message} |${all-event-properties}${exception:format=tostring}" />
+            layout="${longdate}|${level}|${message} |${all-event-properties} ${exception:format=tostring}" />
     <target xsi:type="Console" name="logconsole"
-            layout="${longdate}|${level}|${message} |${all-event-properties}${exception:format=tostring}" />
+            layout="${longdate}|${level}|${message} |${all-event-properties} ${exception:format=tostring}" />
   </targets>
 
   <!-- rules to map from logger name to target -->
