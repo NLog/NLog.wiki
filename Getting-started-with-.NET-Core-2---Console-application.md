@@ -54,15 +54,15 @@ We use this example:
   <!-- the targets to write to -->
   <targets>
     <!-- write logs to file -->
-    <target xsi:type="File" name="target1" fileName="c:\temp\console-example.log"
+    <target xsi:type="File" name="logfile" fileName="c:\temp\console-example.log"
             layout="${longdate}|${level}|${message} |${all-event-properties}${exception:format=tostring}" />
-    <target xsi:type="Console" name="target2"
+    <target xsi:type="Console" name="logconsole"
             layout="${longdate}|${level}|${message} |${all-event-properties}${exception:format=tostring}" />
   </targets>
 
   <!-- rules to map from logger name to target -->
   <rules>
-    <logger name="*" minlevel="Trace" writeTo="target1,target2" />
+    <logger name="*" minlevel="Trace" writeTo="logfile,logconsole" />
   </rules>
 </nlog>
 ```
