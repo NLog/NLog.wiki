@@ -1,0 +1,13 @@
+ASP.NET [User Claims](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims) authorization values.
+
+> Platforms Supported: **Limited** (Only supported in ASP.NET Core)
+
+> Introduced with NLog.Web.AspNetCore v4.9.4
+
+## Configuration Syntax
+```
+${aspnet-user-claim:ClaimTypes.Name}
+```
+
+## Remarks
+See also [ClaimTypes](https://docs.microsoft.com/en-us/dotnet/api/system.security.claims.claimtypes)-constants.
