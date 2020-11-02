@@ -5,7 +5,7 @@ When you get no log output from NLog, then you should check these normal pitfall
 It will also not find it if you configured NLog in your `Web.config`/`App.config`/etc. and some NuGet packages do just that without asking you on install. 
  2. Is your configuration file valid XML? 
  3. Logging rules are incorrect or no rules are defined
- 4. Forgettting to call `NLog.LogManager.Shutdown()` before application exist, so targets are not flushed correctly.
+ 4. Forgettting to call `NLog.LogManager.Shutdown()` before application exits, so targets are not flushed correctly.
  4. Application tracing code is incorrect.
  5. There is a runtime problem with the target (such as missing permissions)
  6. Logs are written to a different location.
