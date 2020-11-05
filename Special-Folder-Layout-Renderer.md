@@ -28,7 +28,7 @@ ${specialfolder:dir=String:file=String:folder=Enum}
     * Xamarin Mono = `$HOME/.local/share` (or $XDG_DATA_HOME if set)
     * Xamarin iOS = `/data/Containers/Data/Application/@GENERATED_NAME@/Documents`
     * Xamarin Android = `/data/data/@PACKAGE_NAME@/files/.local/share`
-  * **LocalApplicationData** - Application data for all users (Good when running as Windows Service)
+  * **CommonApplicationData** - Application data for all users (Good when running as Windows Service)
     * Windows Path = `C:\ProgramData`
     * Xamarin Mono = `/usr/share`
     * Xamarin iOS = `/usr/share`
