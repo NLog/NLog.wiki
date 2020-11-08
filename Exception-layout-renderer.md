@@ -36,6 +36,9 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
 * **baseException** - Render innermost Exception from Exception.GetBaseException(). Boolean. Default: `false`
   > Introduced in NLog 4.7.1
 
+* **flattenException** - Automatically flatten [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception) from async operations to extract its inner exceptions. Boolean. Default: `true`
+  > Introduced in NLog 4.7.6
+
 ## Examples
 
 ### Log only message
