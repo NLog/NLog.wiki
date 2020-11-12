@@ -86,7 +86,7 @@ There are several options:
 [AsyncTaskTarget inherits the TargetWithContext features](How-to-write-a-custom-target-for-structured-logging#TargetWithContext-Features), that allows one to configure additional context properties for extended structured logging capabilities.
 
 ```xml
-<target type="MyFirst" name="first">
+<target type="MyFirst" name="first" includeEventProperties="true">
    <contextproperty name="MachineName" layout="${machinename}" />
    <contextproperty name="ThreadId" layout="${threadid}" />
 </target>
