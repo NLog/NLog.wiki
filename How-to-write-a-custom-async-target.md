@@ -91,3 +91,5 @@ There are several options:
    <contextproperty name="ThreadId" layout="${threadid}" />
 </target>
 ```
+
+The properties can be accesed inside `WriteAsyncTask`-method by calling `this.GetAllProperties(logEvent)`.
