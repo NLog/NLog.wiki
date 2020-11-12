@@ -92,4 +92,4 @@ There are several options:
 </target>
 ```
 
-The properties can be retrieved inside `WriteAsyncTask`-method by calling `this.GetAllProperties(logEvent)`.
+The structured properties can be retrieved inside `WriteAsyncTask`-method by calling `this.GetAllProperties(logEvent)`.
