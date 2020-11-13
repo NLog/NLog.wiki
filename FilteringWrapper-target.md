@@ -15,8 +15,8 @@ Filtering using filter (Introduced with NLog 4.6.4):
 ```xml
 <targets>
   <target xsi:type="FilteringWrapper" name="default">
-    <filter xsi:type="whenRepeated" layout="${message}" timeoutSeconds="30" action="Ignore" />
     <target xsi:type="wrappedTargetType" ...target properties... />
+    <filter xsi:type="whenRepeated" layout="${message}" timeoutSeconds="30" action="Ignore" />
   </target>
 </targets>
 ```
@@ -45,10 +45,10 @@ Filter repeated LogEvents, so it will only send mail every 5 minutes (Introduced
  <nlog>
     <targets>
       <target xsi:type="FilteringWrapper" name="filter-mail">
-        <filter type="whenRepeated" layout="${exception:format=Type}" timeoutSeconds="300" action="Ignore" />
         <target xsi:type="Mail" name="instant-mail">
           <subject>${exception:format=Type}</subject>
         </target>
+        <filter type="whenRepeated" layout="${exception:format=Type}" timeoutSeconds="300" action="Ignore" />
       </target>
     </targets>
     <rules>
