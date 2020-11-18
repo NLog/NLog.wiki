@@ -6,7 +6,7 @@ When you configure NLog using [Configuration File](Configuration-file), you can 
 * `internalLogLevel="Off|Trace|Debug|Info|Warn|Error|Fatal"` – determines internal log level. The higher the level, the less verbose the internal log output.
 * `internalLogFile="file.txt"` - adding internalLogFile cause NLog to write its internal debugging messages to the specified file. This includes any exceptions that may be thrown during logging.
     *  Note: only a few layouts are supported, as the internal log needs to be as stable as possible.
-    *  NLog 4.6+: Environment Variables are also supported: e.g. `%appdata%`
+    *  NLog 4.6+: Environment Variables are also supported: e.g. `%appdata%` or `%HOME%`
     *  NLog 4.6+: Supports renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}`
     *  NLog 4.7.1+: Supports renderer (without options): `${processdir}`
 * `internalLogToConsole="false|true"` – sends internal logging messages to the console.
@@ -17,7 +17,7 @@ When you configure NLog using [Configuration File](Configuration-file), you can 
 
 Here is an example of a configuration file which enables internal logging to a file:
 ```xml
-<nlog internalLogFile="c:\log.txt" internalLogLevel="Trace">
+<nlog internalLogFile="c:\nlog-internal.txt" internalLogLevel="Trace">
    <targets>
       <!-- target configuration here -->
    </targets>
@@ -62,7 +62,7 @@ class Program
     NLog.Common.InternalLogger.LogToConsole = true;
  
     // enable internal logging to a file
-    NLog.Common.InternalLogger.LogFile = "c:\\log.txt";
+    NLog.Common.InternalLogger.LogFile = "c:\\nlog-internal.txt"; // On Linux one can use "/home/nlog-internal.txt"
 
     // enable internal logging to a custom TextWriter
     NLog.Common.InternalLogger.LogWriter = new StringWriter(); //e.g. TextWriter writer = File.CreateText("C:\\perl.txt")
