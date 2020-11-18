@@ -2,6 +2,8 @@ The current application domain's base directory.
 
 > Platforms Supported: **All**
 
+> See also [${processdir}](https://github.com/NLog/NLog/wiki/ProcessDir-Layout-Renderer), [${specialfolder}](https://github.com/NLog/NLog/wiki/Special-Folder-Layout-Renderer), [${currentdir}](https://github.com/NLog/NLog/wiki/CurrentDir-Layout-Renderer), [${tempdir}](https://github.com/NLog/NLog/wiki/TempDir-Layout-Renderer)
+
 ## Configuration Syntax
 ```
 ${basedir:dir=String:file=String:processDir=boolean}
