@@ -149,7 +149,7 @@ Possible values:
 
 * **archiveDateFormat** - Specifies the date format used for archive numbering. Default format depends on the archive period. This option works only when the "ArchiveNumbering" parameter is set to Date or DateAndSequence
 
-* **archiveOldFileOnStartup** - Archive old log file on startup.
+* **archiveOldFileOnStartup** - Archive old log file on startup. Default: False
 
 * **archiveOldFileOnStartupAboveSize** - File size threshold to archive old log file on startup. Default value is 0 which means that the file is archived as soon as **archiveOldFileOnStartup** is enabled. Introduced in NLog 4.7
 
