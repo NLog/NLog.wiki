@@ -69,9 +69,9 @@ LogManager.Configuration = config;
 Routing rules are more efficient, but it was difficult to modify the loglevel filters. Their performance comes from their static nature. This has now changed with NLog 4.6.7, which enables Layout-logic in the LogLevel-filters:
 ```xml
 <nlog>
-   <variable name='myLevel' value='Warn'/>
+   <variable name="myLevel" value="Warn" />
     <rules>
-      <logger minLevel='${var:myLevel}'/>
+      <logger minLevel="${var:myLevel}" />
     </rules>
 </nlog>
 ```
