@@ -1,7 +1,7 @@
 ## Possible causes
 
 When you get no log output from NLog, then you should check these normal pitfalls:
- 1. NLog cannot find the configuration file. This can happen when the NLog.config file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Set `Build Action = Content` and `Copy to Output Directory = Copy if newer` to fix this)
+ 1. NLog cannot find the configuration file. This can happen when the `NLog.config` file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Set `Build Action = Content` and `Copy to Output Directory = Copy if newer` to fix this)
 It will also not find it if you configured NLog in your `Web.config`/`App.config`/etc. and some NuGet packages do just that without asking you on install. 
  2. Is your configuration file valid XML? 
  3. Logging rules are incorrect or no rules are defined
@@ -14,7 +14,7 @@ It will also not find it if you configured NLog in your `Web.config`/`App.config
 When the checkpoints listed above doesn't resolve the issue, then one can try these troubleshooting steps:
 
  1. The first step is to make sure that NLog finds your config file. It is recommended to use NLog.config located in the same directory as your application, but NLog does scan multiple file locations (See also [NLog Configuration](Configuration-file)). Once you've made sure that the configuration file is there, proceed to the next step.
- 2. If not having issues with finding `NLog.config`, then include the xml-attribute `throwConfigExceptions="true"` for the NLog.config. This will ensure NLog will "explode" when something is wrong with loading the NLog.config (Also invalid XML):
+ 2. If not having issues with finding `NLog.config`, then include the xml-attribute `throwConfigExceptions="true"` for the `NLog.config`. This will ensure NLog will "explode" when something is wrong with loading the NLog.config (Also invalid XML):
 ```xml
 <nlog throwConfigExceptions="true">
     <targets>
@@ -25,11 +25,11 @@ When the checkpoints listed above doesn't resolve the issue, then one can try th
     </rules>
 </nlog>
 ```
- 3. If the problem is not loading an invalid NLog.config, then activate the NLog InternalLogger and check for issues when loading the NLog.config and writing to the targets. This will output all events happening while loading the NLog.config:
+ 3. If the problem is not loading an invalid NLog.config, then activate the NLog InternalLogger and check for issues when loading the NLog.config and writing to the targets. This will output all events happening while loading the `NLog.config`:
      * NLog InternalLogger can tell you if you have permissions issues so it cannot write to the wanted location.
 ```xml
 <nlog internalLogLevel="Debug"
-      internalLogFile="C:\Temp\NLog.Internal.txt"
+      internalLogFile="c:\temp\nlog-internal.txt"
       internalLogToConsole="true"
       throwConfigExceptions="true">
     <targets>
@@ -51,7 +51,7 @@ class Program
     {
         NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
-        NLog.Common.InternalLogger.LogFile = "C:\\Temp\\NLog.Internal.txt";
+        NLog.Common.InternalLogger.LogFile = "c:\temp\nlog-internal.txt"; // On Linux one can use "/home/nlog-internal.txt"
         Logger logger = LogManager.GetLogger("foo");
         logger.Info("Program started");
         LogManager.Shutdown();  // Remember to flush
@@ -82,7 +82,7 @@ class Program
         NLog.LogManager.ThrowExceptions = true; // TODO Remove this when done trouble-shooting
         NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
-        NLog.Common.InternalLogger.LogFile = "C:\\Temp\\NLog.Internal.txt";
+        NLog.Common.InternalLogger.LogFile = "c:\temp\nlog-internal.txt"; // On Linux one can use "/home/nlog-internal.txt"
         Logger logger = LogManager.GetLogger("foo");
         logger.Info("Program started");
         LogManager.Shutdown();  // Remember to flush
@@ -96,7 +96,7 @@ class Program
 
 NLog has its own [internal logging](Internal-logging) system which can be used to troubleshoot problems with log routing and configuration. The simplest way to enable is to add the following attributes to your configuration file:
 
-* `internalLogFile="c:\path\to\internal_log_file.txt"` - specifies the location of the internal log file
+* `internalLogFile="c:\path\to\nlog-internal.txt"` - specifies the location of the internal log file
 * `internalLogLevel="Trace"` specifies the level of detail of information written to the internal log file
 * `internalLogToConsole="true"` writes internal log to the console output
 
