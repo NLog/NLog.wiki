@@ -7,7 +7,7 @@ With the use of `<filters>` you may ignore (blacklist) and/or allow (whitelist) 
 e.g.
 ```xml
 <logger name="*" writeTo="file">
-  <filters defaultAction='Log'>
+  <filters defaultAction="Log">
     <when condition="length('${message}') > 100" action="Ignore" />
   </filters>
 </logger> 
@@ -37,7 +37,7 @@ Compared to the `<filters>` this is more efficient and could be easier to write.
 
 ```xml
 <logger name="*" writeTo="file">
-  <filters defaultAction='Log'>
+  <filters defaultAction="Log">
     <when condition="length('${message}') > 100" action="Ignore" />
   </filters>
 </logger> 
