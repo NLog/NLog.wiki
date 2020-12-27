@@ -16,15 +16,12 @@ ${aspnet-TraceIdentifier:ignoreActivityId=boolean}
 
 ## Notes
 
-### .NET Framework needs ETW
-
-.NET Framework Requires IIS ETW feature enabled, see [Microsoft docs](https://docs.microsoft.com/en-us/iis/configuration/system.webServer/httpTracing/)
-
 ### Which TraceIdentifier is used?
 
 - ASP.NET Core 3: by default `System.Diagnostics.Activity.Current.Id`. 
 - ASP.NET Core 1+2: `HttpContext.TraceIdentifier`
 - ASP.NET: `HttpWorkerRequest.RequestTraceIdentifier`.
+   - Requires IIS ETW feature enabled, see [Microsoft docs](https://docs.microsoft.com/en-us/iis/configuration/system.webServer/httpTracing/)
 
 
 See [code](https://github.com/NLog/NLog.Web/blob/master/src/Shared/LayoutRenderers/AspNetTraceIdentifierLayoutRenderer.cs)
