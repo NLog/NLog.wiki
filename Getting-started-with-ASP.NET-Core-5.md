@@ -148,7 +148,7 @@ The Logging configuration specified in `appsettings.json` overrides any call to 
 
 Remember to also update any environment specific configuration to avoid any surprises. Ex `appsettings.Development.json` 
 
-### 6. Write logs
+### 5. Write logs
 
 Inject the ILogger in your controller:
 
@@ -174,7 +174,7 @@ public class HomeController : Controller
 
 ```
 
-### 7. Example Output
+### 6. Example Output
 
 When starting the ASP.NET Core website, we get two files:
 
