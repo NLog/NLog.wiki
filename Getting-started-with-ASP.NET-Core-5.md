@@ -181,24 +181,21 @@ When starting the ASP.NET Core website, we get two files:
 #### nlog-own-2020-12-29.log
 
 ```
-2020-12-29 16:33:56.1446||DEBUG|ASP.NET_Core_5_NLog_Example.Program|init main |url: |action: 
-2020-12-29 16:33:58.3061||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! |url: https://localhost/|action: Index
-2020-12-29 16:34:29.3883||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! |url: https://localhost/|action: Index
-2020-12-29 16:34:31.2588||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! |url: https://localhost/|action: Index
-2020-12-29 16:34:31.8185||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! |url: https://localhost/|action: Index
+2020-12-29 16:47:02.5291||DEBUG|ASP.NET_Core_5_NLog_Example.Program|init main |url: |action: 
+2020-12-29 16:47:03.5943|1|DEBUG|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|NLog injected into HomeController |url: https://localhost/|action: Index
+2020-12-29 16:47:03.5943||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! |url: https://localhost/|action: Index
+
 ```
 
 #### nlog-all-2020-12-29.log
 
 ```
-2020-12-29 16:33:56.1446||DEBUG|ASP.NET_Core_5_NLog_Example.Program|init main 
-2020-12-29 16:33:58.1872||INFO|Microsoft.Hosting.Lifetime|Application started. Press Ctrl+C to shut down. 
-2020-12-29 16:33:58.1872||INFO|Microsoft.Hosting.Lifetime|Hosting environment: Development 
-2020-12-29 16:33:58.2046||INFO|Microsoft.Hosting.Lifetime|Content root path: D:\nlog\NLog.Web\examples\ASP.NET Core 5\ASP.NET Core 5 NLog Example 
-2020-12-29 16:33:58.3061||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! 
-2020-12-29 16:34:29.3883||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! 
-2020-12-29 16:34:31.2588||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! 
-2020-12-29 16:34:31.8185||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index! 
+2020-12-29 16:47:02.5291||DEBUG|ASP.NET_Core_5_NLog_Example.Program|init main 
+2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Application started. Press Ctrl+C to shut down. 
+2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Hosting environment: Development 
+2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Content root path: D:\nlog\NLog.Web\examples\ASP.NET Core 5\ASP.NET Core 5 NLog Example 
+2020-12-29 16:47:03.5943|1|DEBUG|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|NLog injected into HomeController 
+2020-12-29 16:47:03.5943||INFO|ASP.NET_Core_5_NLog_Example.Controllers.HomeController|Hello, this is the index!  
 ```
 
 ## Configure NLog Targets for output
