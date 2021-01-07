@@ -149,7 +149,7 @@ There is one more level, Off. Since it is the highest value and is not used for 
 
 The `rules` section controls what Logger-objects and [log levels](#log-levels) are active and their output [targets](#targets). 
 
-When creating a NLog Logger-object then one must provide a logger-name like `NLog.LogManager.GetLogger("blah blah")`. The logger-name can also be extracted from class-context by using `NLog.LogManager.GetCurrentClassLogger()`.
+When creating a NLog Logger-object then one must provide a logger-name like `NLog.LogManager.GetLogger("blah blah")`. The logger-name can also be extracted from class-context by using `NLog.LogManager.GetCurrentClassLogger()` where logger-name becomes "NameSpace.ClassName".
 
 A single rule is defined with a `logger` element that filters what Logger-objects to match:
 
