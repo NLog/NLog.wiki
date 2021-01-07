@@ -147,11 +147,13 @@ There is one more level, Off. Since it is the highest value and is not used for 
 
 # Rules
 
-The `rules` section maps loggers to [targets](#targets) and [log levels](#log-levels). 
+The `rules` section controls what Logger-objects and [log levels](#log-levels) are active and their output [targets](#targets). 
 
-A rule is a `logger` element with the following attributes:
+When creating a NLog Logger-object then one must provide a logger-name like `NLog.LogManager.GetLogger("blah blah")`. The logger-name can also be extracted from class-context by using `NLog.LogManager.GetCurrentClassLogger()`.
 
- * `name` – logger name filter - may include wildcard characters (* and ?)
+A single rule is defined with a `logger` element that filters what Logger-objects to match:
+
+ * `name` – Match logger-name of the Logger-object - may include wildcard characters (* and ?)
  * `minlevel` – minimal level to log
  * `maxlevel` – maximum level to log
  * `level` – single level to log
@@ -161,8 +163,22 @@ A rule is a `logger` element with the following attributes:
  * `enabled` - set to `false` to disable the rule without deleting it
  * `ruleName` - rule identifier to allow rule lookup with  `Configuration.FindRuleByName` and `Configuration.RemoveRuleByName`. Introduced in NLog 4.6.4
 
-## Logger Name Filter
+The example below shows a single rule that will match ALL Logger-objects independent of their logger-name because of `name="*"*. At the same time it will only match LogEvents with LogLevel = Info (or more severe). LogEvents matching these criterias will be written to the console-target.
+
+```xml
+<targets>
+       <target name="logconsole" xsi:type="Console" />
+</targets>
+<rules>
+       <logger name="*" minlevel="Info" writeTo="logconsole" />
+</rules>
+```
+
+Rules are processed in sequential order. Multiple rules may apply to a logger. Use `final` to stop processing rules after a match is found.
+
 Note: Although a rule is named `logger`, it does not _define_ a logger. It _references_ one or more loggers.
+
+## Logger Name Filter
 
 A rule is mapped to a logger by matching the rule `name` pattern to a logger name. A rule `name` attribute may include wildcard characters (* and ?) to match logger names by wildcard matching.  
  * `*` - matches 0 or more characters
@@ -185,8 +201,6 @@ Since NLog 4.6, wildcards (* and ?) are allowed in any position.
   <logger name="*" minlevel="Info" writeTo="logconsole" />
 </rules>
 ```
-
-Rules are processed in sequential order. Multiple rules may apply to a logger. Use `final` to stop processing rules after a match is found.
 
 ## Logger Level Filter
 A rule defines which log entry level(s) are matched. Entries with other levels will not match this rule. A commonly used specifier is `minlevel`. The other specifiers allow for more advanced configuration.
