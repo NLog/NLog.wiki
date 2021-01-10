@@ -163,7 +163,7 @@ A single rule is defined with a `logger` element that filters what Logger-object
  * `enabled` - set to `false` to disable the rule without deleting it
  * `ruleName` - rule identifier to allow rule lookup with  `Configuration.FindRuleByName` and `Configuration.RemoveRuleByName`. Introduced in NLog 4.6.4
 
-The example below shows a single rule that will match ALL Logger-objects independent of their logger-name because of `name="*"*`. At the same time it will only match LogEvents with minimum LogLevel = Info (or more severe). LogEvents matching these criterias will be written to the console-target.
+The example below shows a single rule that will match ALL Logger-objects independent of their logger-name because of `name="*"`. At the same time it will only match LogEvents with minimum LogLevel = Info (or more severe). LogEvents matching these criterias will be written to the console-target.
 
 ```xml
 <targets>
@@ -289,13 +289,15 @@ The value of a variable can be inserted into an attribute value via the `${varna
 
 With this syntax, a variable must be defined before use. Otherwise configuration initialization will fail.
 
-NLog 4.1 introduced a new syntax for using a variable value. See [Variable layout renderer](Var-Layout-Renderer). 
+NLog Config variables can operate in two modes:
 
-```xml
-${var:varname}
-```
+- Static mode - `${varName}`
+- Dynamic mode - `${var:varName}`
+  - Introduced with NLog 4.1
 
-This syntax provides the following advantages over the older syntax:
+Static mode works for all types of properties independent of their type, but they will not react to runtime changes.
+
+Dynamic mode only works for properties of the type NLog `Layout` but provides the following advantages:
 
 * Variables can be changed, deleted and created from the [Configuration API](Configure-from-code)
 * A default value can be configured for a variable, e.g. `${var:password:default=unknown}`
