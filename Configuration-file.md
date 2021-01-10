@@ -296,7 +296,7 @@ NLog Config variables can operate in two modes:
 
 Static mode works for all types of properties independent of their type, but they will not react to runtime changes.
 
-Dynamic mode only works for properties of the type NLog `Layout` but provides the following advantages:
+Dynamic mode only works for properties of the type NLog `Layout`, and provides the following abilities:
 
 * Variables can be changed, deleted and created from the [Configuration API](Configure-from-code)
 * A default value can be configured for a variable, e.g. `${var:password:default=unknown}`
