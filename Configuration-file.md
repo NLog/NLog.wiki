@@ -292,8 +292,7 @@ With this syntax, a variable must be defined before use. Otherwise configuration
 NLog Config variables can operate in two modes:
 
 - Static mode - `${varName}`
-- Dynamic mode - `${var:varName}`
-  - Introduced with NLog 4.1
+- Dynamic mode - `${var:varName}` (Introduced with NLog 4.1)
 
 Static mode works for all types of properties independent of their type, but they will not react to runtime changes.
 
