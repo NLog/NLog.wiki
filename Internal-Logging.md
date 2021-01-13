@@ -50,6 +50,8 @@ Internal logging can be configured through code by setting the following propert
 * **NLog.Common.InternalLogger.LogMessageReceived** - Raises an [event](https://nlog-project.org/documentation/v4.7.0/html/T_NLog_Common_InternalLoggerMessageEventArgs.htm) for every message received by InternalLogger
   > Introduced with NLog 4.7
 
+For best diagnostic output then make sure to enable NLog InternalLogger, before creating the first NLog Logger-object.
+
 ```csharp
 using NLog;
  
@@ -68,6 +70,9 @@ class Program
 
     // set internal log level
     NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
+
+    // Perform test output, ensure NLog Logger is created after InternalLogger is enabled.
+    NLog.LogManager.GetLogger("Test").Info("Hello World");
   }
 }
 ```
