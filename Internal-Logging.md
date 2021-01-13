@@ -49,7 +49,6 @@ Internal logging can be configured through code by setting the following propert
   > Introduced with NLog 4.3
 * **NLog.Common.InternalLogger.LogMessageReceived** - Raises an [event](https://nlog-project.org/documentation/v4.7.0/html/T_NLog_Common_InternalLoggerMessageEventArgs.htm) for every message received by InternalLogger
   > Introduced with NLog 4.7
-* ** 
 
 ```csharp
 using NLog;
