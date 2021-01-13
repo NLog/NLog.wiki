@@ -71,7 +71,7 @@ class Program
     // set internal log level
     NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
 
-    // Perform test output, ensure NLog Logger is created after InternalLogger is enabled.
+    // Perform test output, ensure first NLog Logger is created after InternalLogger is enabled.
     NLog.LogManager.GetLogger("Test").Info("Hello World");
   }
 }
