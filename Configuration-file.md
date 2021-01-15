@@ -176,7 +176,7 @@ The example below shows a single rule that will match ALL Logger-objects indepen
 
 Rules are processed in sequential order. Multiple rules may apply to a logger. Use `final` to stop processing rules after a match is found.
 
-Note: Although a rule is named `logger`, it does not _define_ a logger. It _references_ one or more loggers.
+Note: Although a rule is named `logger`, it does not _define_ a logger. It _references_ one or more loggers based on the name-pattern.
 
 ## Logger Name Filter
 
