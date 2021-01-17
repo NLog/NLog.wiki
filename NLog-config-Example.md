@@ -1,5 +1,31 @@
 Save this file as "nlog.config" in the root of your application.
 
+## Simple config example:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      autoReload="true"
+      internalLogLevel="Warn"
+      internalLogFile="d:\work\log.txt">
+
+    <variable name="defaultLayout" value="${longdate}|${level}|${message:withException=true}" />
+
+    <targets>
+        <target name="logfile" xsi:type="File" fileName="file.txt" layout="${defaultLayout}" />
+        <target name="console" xsi:type="ColoredConsole" layout="${defaultLayout}" />
+    </targets>
+
+    <rules>
+        <logger name="*" minlevel="Info" writeTo="logconsole" />
+        <logger name="*" minlevel="Debug" writeTo="logfile" />
+    </rules>
+</nlog>
+```
+
+## Advanced config example:
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
@@ -18,9 +44,6 @@ Save this file as "nlog.config" in the root of your application.
 
   <!-- define various log targets -->
   <targets>
-    <!-- write logs to console -->
-    <target xsi:type="ColoredConsole" name="console" layout="${longdate}|${level}|${message:withException=true}" />
-
     <!-- write logs to file -->
     <target xsi:type="File" name="file" fileName="${basedir}/logs/${shortdate}.log"
             layout="${longdate} ${aspnet-request:servervariable=URL} ${uppercase:${level}} ${message}" />
@@ -115,7 +138,6 @@ Save this file as "nlog.config" in the root of your application.
 
   <rules>
     <logger name="*" minlevel="Trace" writeTo="allOutputs" />
-    <logger name="*" minlevel="Info" writeTo="console" />
   </rules>
 </nlog>
 ````
