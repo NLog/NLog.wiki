@@ -18,6 +18,9 @@ Save this file as "nlog.config" in the root of your application.
 
   <!-- define various log targets -->
   <targets>
+    <!-- write logs to console -->
+    <target xsi:type="ColoredConsole" name="console" layout="${longdate}|${level}|${message:withException=true}" />
+
     <!-- write logs to file -->
     <target xsi:type="File" name="file" fileName="${basedir}/logs/${shortdate}.log"
             layout="${longdate} ${aspnet-request:servervariable=URL} ${uppercase:${level}} ${message}" />
@@ -112,6 +115,7 @@ Save this file as "nlog.config" in the root of your application.
 
   <rules>
     <logger name="*" minlevel="Trace" writeTo="allOutputs" />
+    <logger name="*" minlevel="Info" writeTo="console" />
   </rules>
 </nlog>
 ````
