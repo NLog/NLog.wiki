@@ -131,7 +131,7 @@ See also [NLog Console and AddConsole](https://github.com/NLog/NLog.Extensions.L
 
 The Visual Studio "Output Window" is bit tricky with colors. It is not a real console window - it just displays the console output from the application.
 
-You could get colors by prefixing the message in your config:
+You could get colors by prefixing the message in your config (Ex. `Layout="${level:format=FulleName}: ${message}"`)
 
 - "Error: " - for errors - red
 - "Warning: " - for warnings - orange
