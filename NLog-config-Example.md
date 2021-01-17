@@ -12,8 +12,8 @@ Save this file as "nlog.config" in the root of your application.
   <variable name="gmailPassword" value="${trim-whitespace:${file-contents:${basedir}/gmailpassword.txt}}" />
 
   <extensions>
-    <!-- load NLog.Extended to enable ASP.NET-specific functionality -->
-    <add assembly="NLog.Extended" />
+    <!-- load NLog.Web.AspNetCore to enable ASP.NET-specific functionality -->
+    <add assembly="NLog.Web.AspNetCore" />
   </extensions>
 
   <!-- define various log targets -->
