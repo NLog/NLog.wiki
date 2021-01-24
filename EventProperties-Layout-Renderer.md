@@ -106,3 +106,4 @@ ${event-properties:prop1:objectpath=Id} -- renders: 1
 ${event-properties:prop1:objectpath=Nested.Id} -- renders: 3
 ```
 
+See also [Transform captured properties](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging#transform-captured-properties)
