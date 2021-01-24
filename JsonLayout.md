@@ -46,17 +46,19 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
    > Introduced in NLog 4.1
 * **renderEmptyObject** - Gets or sets the option to render the empty object value `{}`, default `true`.
    > Introduced in NLog 4.3.7
-* **includeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. Boolean
+* **includeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] (MDC) dictionary. Boolean
    > Introduced in NLog 4.6
-* **IncludeGdc** - Indicates whether to include contents of the [[GlobalDiagnosticsContext|GDC-Layout-Renderer]] dictionary. Boolean
+* **IncludeGdc** - Indicates whether to include contents of the [[GlobalDiagnosticsContext|GDC-Layout-Renderer]] (GDC) dictionary. Boolean
   > Introduced in NLog 4.4.10
-* **includeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. Boolean
-  > Introduced in NLog 4.4.10 (.NET 4.0 or 4.5 required)
+* **includeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] (MDLC) dictionary. Boolean
+  > Introduced in NLog 4.4.10 (Not supported by NET35)
 * **includeAllProperties** - Include all events properties of a logevent? default: `false`.
   > Introduced in NLog 4.4
 * **excludeProperties** - comma separated string with names which properties to exclude. Only used when _includeAllProperties_ is `true`. Case sensitive. Default empty
 When a name contains a comma, single quote the value. E.g. `'value,withquote',value2`.
   > Introduced in NLog 4.4
+* **excludeEmptyProperties** - Exclude event properties with value null or empty (Also checks GDC, MDC, MDLC).
+  > Introduced in NLog 4.7.7
 * **EscapeUnicode** - escape non-ascii characters? Boolean. Default `true`.
   > Introduced in NLog 4.4.7
 * **MaxRecursionLimit** - How far should the JSON serializer follow object references before backing off. Integer. Default `0` (0 = No object reflection)
