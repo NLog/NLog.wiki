@@ -1,4 +1,4 @@
-Increments specified performance counter on each write. 
+PerformanceCounterTarget updates specified performance counter on each write. 
 
 Supported in .NET and Mono.
 
