@@ -49,7 +49,7 @@ See also [Memory Simple Example.cs](https://github.com/NLog/NLog/blob/43eca98367
 
 ### Reading from existing target
 
-```
+```c#
 var target = LogManager.Configuration.FindTargetByName<MemoryTarget>("target1");
 var logEvents = target.Logs;
 ```
