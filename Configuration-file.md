@@ -187,7 +187,7 @@ A rule is mapped to a logger by matching the rule `name` pattern to a logger nam
 <a name="example-rules" />
 <a name="blackhole" />
 
-When using `NLog.LogManager.GetCurrentClassLogger()` then the logger name will have the format "NameSpace.ClassName". This makes it very convieent to setup filtering for all classes within a namespace:
+When using `NLog.LogManager.GetCurrentClassLogger()` then the logger name will have the format "NameSpace.ClassName". This makes it very convenient to setup filtering for all classes within a namespace:
 
 ```xml
 <logger name="Name.Space.*" writeTo="target1" />
