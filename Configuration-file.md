@@ -184,6 +184,36 @@ A rule is mapped to a logger by matching the rule `name` pattern to a logger nam
  * `*` - matches 0 or more characters
  * `?` - matches exactly 1 character
 
+<a name="example-rules" />
+<a name="blackhole" />
+
+When using `NLog.LogManager.GetCurrentClassLogger()` then the logger name will have the format "NameSpace.ClassName". This makes it very convieent to setup filtering for all classes within a namespace:
+
+```xml
+<logger name="Name.Space.*" writeTo="target1" />
+```
+
+By using logger-name filtering then one can also redirect output for a single ClassName-logger:
+
+```xml
+<logger name="Name.Space.Class1" writeTo="target2" /> <!-- Add final=true to stop output to target1 -->
+<logger name="Name.Space.*" writeTo="target1" />
+```
+
+One can also reduce the logging from a single ClassName-logger:
+
+```xml
+<logger name="Name.Space.Class2" maxlevel="Warn" final="true" /> <!-- Blackhole that stops all but Error + Fatal -->
+<logger name="Name.Space.*" writeTo="target1" />
+```
+
+One can also completely block a single ClassName-logger:
+
+```xml
+<logger name="Name.Space.Class2" maxlevel="Off" final="true" /> <!-- Blackhole that stops everything -->
+<logger name="Name.Space.*" writeTo="target1" />
+```
+
 Until NLog 4.6, are allowed only wildcards (*) at the beginning and/or at the end of the pattern.
 ```xml
 <rules>
@@ -218,30 +248,6 @@ For example: if `minlevel="Warn" level="Info"` is used, the rule will only use `
                
 In case a rule is marked as `final` and contains any level-declaring attributes, the `final` attribute applies only to the specified levels.
 
-<a name="blackhole" />
-
-## BlackHole Logger Level Filter
-It is very common to setup greedy wildcard rules that only uses minlevel like this:
-
-```xml
-<rules>
-     <logger name="*" minlevel="Info" writeTo="console" />
-     <logger name="*" minlevel="Debug" writeTo="logfile" />
-</rules>
-```
-
-But sometimes there can be one (or more) loggers that generates unwanted noise that must be filtered:
-
-```xml
-<rules>
-     <logger name="LoggerNameToIgnore" maxlevel="Off" final="true" />  <!-- Suppress all levels -->
-     <logger name="LoggerNameToReduce" maxlevel="Warn" final="true" /> <!-- Suppress all but Error and Fatal output -->
-
-     <logger name="*" minlevel="Info" writeTo="console" />
-     <logger name="*" minlevel="Debug" writeTo="logfile" />
-</rules>
-```
-
 ## Dynamic Logger Level Filter
 The logging rules provides high performance because of their static nature. The options for configuration has been very limited. But recent changes has now been made to improve this:
 
@@ -257,36 +263,6 @@ The logging rules provides high performance because of their static nature. The 
 - NLog 4.6.4 added support for lookup of Logging Rules using `RuleName` using [Configuration API](Configure-from-code)
 
 - NLog 4.6.7 added support for using NLog Layout like `${gdc:globalLevel}` to dynamically change level attributes at runtime. See also [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
-
-<a name="example-rules" />
-
-## Example rules
-```xml
-<logger name="Name.Space.Class1" minlevel="Debug" writeTo="f1" />
-```
-
-Configures messages from the logger named "Name.Space.Class1" with level `Debug` and higher to be written to the "f1" target. 
-
-A logger can have any name, but in this case it was created by class "Class1" which is in namespace "Name.Space". See `LogManager.GetCurrentClassLogger()`.
-
-```xml
-<logger name="Name.Space.Class1" levels="Debug,Error" writeTo="f1" />
-```
-
-Configures messages from the logger named "Name.Space.Class1" with level `Debug` or `Error` to be written to the "f1" target.
-
-```xml
-<logger name="Name.Space.*" writeTo="f3,f4" />
-```
-
-Configures messages from any class in the "Name.Space" namespace to be written to both "f3" and "f4" targets regardless of level.
-
-```xml
-<logger name="Name.Space.*" minlevel="Debug" maxlevel="Error" final="true" />
-<logger name="*" writeTo="f1" />
-```
-
-Configures to ignore messages from any class in the `Name.Space` namespace with level between `Debug` and `Error` (which is `Debug`, `Info`, `Warn`, `Error`). The first rule selects loggers, but since there is no `writeTo`, these messages are not logged. And, since this rule contains 'final=true', the last rule does not apply to loggers matching the first rule.
 
 <a name="variables" />
 
