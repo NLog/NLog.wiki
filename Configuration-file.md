@@ -141,7 +141,7 @@ The log levels, in descending order, are as follows:
 |Debug|For debugging; executed query, user authenticated, session expired|
 |Trace|For trace debugging; begin method X, end method X|
 
-There is one more level, Off. Since it is the highest value and is not used for entries, it disables logging when used as the minimum log level.
+There is one more level, `Off` that is the highest value. It is not used for LogEvents, but can be used for [filtering in logging rules](#blackhole).
 
 <a name="rules" />
 
@@ -217,6 +217,30 @@ The level-declaring attributes are processed in the following order:
 For example: if `minlevel="Warn" level="Info"` is used, the rule will only use `Info`
                
 In case a rule is marked as `final` and contains any level-declaring attributes, the `final` attribute applies only to the specified levels.
+
+<a name="blackhole" />
+
+## BlackHole Logger Level Filter
+It is very common to setup greedy wildcard rules that only uses minlevel like this:
+
+```xml
+<rules>
+     <logger name="*" minlevel="Info" writeTo="console" />
+     <logger name="*" minlevel="Debug" writeTo="logfile" />
+</rules>
+```
+
+But sometimes there can be one (or more) loggers that generates unwanted noise that must be filtered:
+
+```xml
+<rules>
+     <logger name="LoggerNameToIgnore" maxlevel="Off" final="true" />  <!-- Suppress all levels -->
+     <logger name="LoggerNameToReduce" maxlevel="Warn" final="true" /> <!-- Suppress all but Error and Fatal output -->
+
+     <logger name="*" minlevel="Info" writeTo="console" />
+     <logger name="*" minlevel="Debug" writeTo="logfile" />
+</rules>
+```
 
 ## Dynamic Logger Level Filter
 The logging rules provides high performance because of their static nature. The options for configuration has been very limited. But recent changes has now been made to improve this:
