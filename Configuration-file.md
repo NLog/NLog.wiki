@@ -210,7 +210,7 @@ One can also reduce the logging from a single ClassName-logger:
 One can also completely block a single ClassName-logger:
 
 ```xml
-<logger name="Name.Space.Class2" maxlevel="Off" final="true" /> <!-- Blackhole that stops everything -->
+<logger name="Name.Space.Class3" maxlevel="Off" final="true" /> <!-- Blackhole that stops everything -->
 <logger name="Name.Space.*" writeTo="target1" />
 ```
 
