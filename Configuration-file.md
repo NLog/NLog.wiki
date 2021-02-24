@@ -214,7 +214,7 @@ One can also completely block a single ClassName-logger:
 <logger name="Name.Space.*" writeTo="target1" />
 ```
 
-Until NLog 4.6, are allowed only wildcards (*) at the beginning and/or at the end of the pattern.
+Before NLog 4.6 then one could only use wildcards (*) at the beginning and/or at the end of the pattern:
 ```xml
 <rules>
   <logger name="*" minlevel="Info" writeTo="logconsole" />
@@ -223,6 +223,7 @@ Until NLog 4.6, are allowed only wildcards (*) at the beginning and/or at the en
   <logger name="*.Library.*" minlevel="Warn" writeTo="f3" />
 </rules>
 ```
+
 Since NLog 4.6, wildcards (* and ?) are allowed in any position.
 ```xml
 <rules>
