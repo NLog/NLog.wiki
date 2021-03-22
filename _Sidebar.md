@@ -19,6 +19,7 @@
   * [[Database-target]]
   * [[Mail-target]]
 
+* [Using NLog with NLog.config](Configuration-file)
 * [Using NLog with appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json)
 
 ## Programmatic Configuration
