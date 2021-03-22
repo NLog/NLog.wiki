@@ -27,7 +27,7 @@
 * [Sandcastle documentation](https://nlog-project.org/documentation/)
 
 ## Advanced
-* [Writing custom context](Context)
+* [Extra logging context details](Context)
 * [Advanced Configuration file options](Configuration-file)
 * [Filtering log messages](Filtering-log-messages)
 * [NLog properties with Microsoft Extension Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-properties-with-Microsoft-Extension-Logging)
