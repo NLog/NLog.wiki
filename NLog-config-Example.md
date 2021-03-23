@@ -18,7 +18,7 @@ Save this file as "nlog.config" in the root of your application.
     </targets>
 
     <rules>
-        <logger name="*" minlevel="Info" writeTo="logconsole" />
+        <logger name="*" minlevel="Info" writeTo="console" />
         <logger name="*" minlevel="Debug" writeTo="logfile" />
     </rules>
 </nlog>
