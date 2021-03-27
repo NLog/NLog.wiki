@@ -23,7 +23,7 @@ Install:
 
 - The package [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging)
 - The package [Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection) - or use another DI library.
-- the packages [Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json) (used in Main method `SetBasePath` + `AddJsonFile`)
+- The package [Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json) (used in Main method `SetBasePath` + `AddJsonFile`)
 - Update the NLog package if possible
 
 e.g.
