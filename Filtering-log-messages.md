@@ -66,7 +66,7 @@ LogManager.Configuration = config;
 ```
 
 ## Semi Dynamic Routing Rules
-Routing rules are more efficient, but it was difficult to modify the loglevel filters. Their performance comes from their static nature. This has now changed with NLog 4.6.7, which enables Layout-logic in the LogLevel-filters:
+Routing rules are more efficient, but it was difficult to modify the loglevel filters. Their performance comes from their static nature. But NLog 4.6.8 introduce the ability to get the static performance with support for Layout-logic in the LogLevel-filters:
 ```xml
 <nlog>
    <variable name="myLevel" value="Warn" />
@@ -78,7 +78,7 @@ Routing rules are more efficient, but it was difficult to modify the loglevel fi
 Then NLog 4.6.7 allows you to do this:
 ```c#
 LogManager.Configuration.Variables["myLevel"] = "Debug";
-LogManager.ReconfigExistingLoggers();
+LogManager.ReconfigExistingLoggers(); // Refreshes all LoggingRule Layouts and updates active logger-objects
 ```
 This could be used to create a special activate-debug-mode-method. After changing the loglevel-variable as shown above, then one could schedule a timer to restore default-level to "Warn" after 5 mins.
 
