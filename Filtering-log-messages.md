@@ -66,7 +66,7 @@ LogManager.Configuration = config;
 ```
 
 ## Semi Dynamic Routing Rules
-Routing rules are more efficient, but it was difficult to modify the loglevel filters. Their performance comes from their static nature. NLog 4.6.8 introduced the ability to use Layout-logic in the LogLevel-filters, that can be explictly refreshed.
+Routing rules are more efficient, but it was difficult to modify the loglevel filters. Their performance comes from their static nature. NLog 4.6.7 introduced the ability to use Layout-logic in the LogLevel-filters, that can be explictly refreshed.
 ```xml
 <nlog>
    <variable name="myLevel" value="Warn" />
