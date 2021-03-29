@@ -24,8 +24,8 @@ in csproj:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="NLog.Web.AspNetCore" Version="4.9.3" />
-  <PackageReference Include="NLog" Version="4.7.6" />
+  <PackageReference Include="NLog.Web.AspNetCore" Version="4.9.*" />
+  <PackageReference Include="NLog" Version="4.7.*" />
 </ItemGroup>
 ```
 
