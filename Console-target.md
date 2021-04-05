@@ -14,7 +14,8 @@ There is also the colorful [[ColoredConsole-Target]] that can highlight single w
           header="Layout"
           encoding="Encoding"
           error="Boolean"
-          detectConsoleAvailable="Boolean" />
+          detectConsoleAvailable="Boolean"
+          writeBuffer="Boolean" />
 </targets>
 ```
 Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki/Configuration-file).
