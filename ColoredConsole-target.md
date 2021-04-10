@@ -18,9 +18,9 @@ There is also the simple [[Console-Target]] without any overhead from coloring.
           enableAnsiOutput="Boolean"
           detectConsoleAvailable="Boolean"
           detectOutputRedirected="Boolean">
-    <highlight-row backgroundColor="Enum" condition="Condition" foregroundColor="Enum"/><!-- repeated -->
-    <highlight-word backgroundColor="Enum" foregroundColor="Enum" ignoreCase="Boolean"
-                    regex="String" text="String" wholeWords="Boolean" compileRegex="Boolean"/><!-- repeated -->
+    <highlight-row condition="Condition" backgroundColor="Enum" foregroundColor="Enum"/><!-- repeated -->
+    <highlight-word condition="Condition" backgroundColor="Enum" foregroundColor="Enum"
+                    ignoreCase="Boolean" regex="String" text="String" wholeWords="Boolean" compileRegex="Boolean"/><!-- repeated -->
   </target>
 </targets>
 ```
