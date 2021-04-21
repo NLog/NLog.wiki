@@ -61,7 +61,7 @@ ${event-properties:MyDateTimeValueWithCulture:culture=en-US} -- renders "8/30/20
 ${event-properties:MyDateTimeValueWithCultureAndFormat:format=yyyy-M-dd HH:mm:ss:culture=en-US} -- renders "2015-8-30 11:26:50"
 ```
 
-### Logger WithProperty or SetProperty
+### Logger WithProperty
 
 > Introduced in NLog 4.6.3, where Logger have methods WithProperty and SetProperty.
 
