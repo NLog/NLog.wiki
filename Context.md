@@ -88,6 +88,6 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 
 ### Context for Code or HttpContext
 
-Need other context from code or from the HttpContext (ASP.NET or ASP.NET Core). You could write a custom layout renderer with a single line, see [How to write a custom layout renderer](How-to-write-a-custom-layout-renderer).
+Need other context from code or from the [HttpContext](https://nlog-project.org/config/?tab=layout-renderers&search=package:nlog.web.aspnetcore) (ASP.NET or ASP.NET Core). You could write a custom layout renderer with a single line, see [How to write a custom layout renderer](How-to-write-a-custom-layout-renderer).
 
 
