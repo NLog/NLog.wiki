@@ -65,7 +65,7 @@ Thread Scope names can be rendered with [${ndlc}](NDLC-Layout-Renderer).
 NLog has a huge arsenal of LayoutRenderers that makes it easy to capture additional context information:
 
 - [${gdc}](Gdc-layout-renderer) - `GlobalDiagnosticsContext` for global application properties.
-- [${aspnet-item}](AspNetItem-layout-renderer) - [HttpContext.Items](https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.http.httpcontext.items) dictionary.
+- [${aspnet-item}](AspNetItem-layout-renderer) - Lookup value from [HttpContext.Items](https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.http.httpcontext.items) dictionary.
 - [${threadid}](ThreadId-Layout-Renderer) - ThreadId of the logging thread.
 - [${ActivityId}](Trace-Activity-Id-Layout-Renderer) - CorrelationId
 - [${processId}](ProcessId-Layout-Renderer) - ProcessId of the application.
