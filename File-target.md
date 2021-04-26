@@ -334,7 +334,7 @@ It will generate the following filenames (newest first):
 ```
 
 ### Dynamic vs. Static Archive Logic
-If one tries to mix "Dynamic FileName Archive Logic" (Ex. `fileName="AppLog.${shortdate}.txt"`)  together with "Static FileName Archive Logic" (Ex. `archiveFileName="..."`), then one will get a bad experience.
+If one tries to mix "Dynamic FileName Archive Logic" together with "Static FileName Archive Logic", then one will get a bad experience.
 
 - **Dynamic FileName Archive Logic** - Enabled by using `fileName="AppLog.${shortdate}.log"`. This means it will roll / archive dynamically because of the layout-renderer-logic.
 
