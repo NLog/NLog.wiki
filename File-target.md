@@ -299,12 +299,10 @@ NLog 4.5 makes it easy to setup archive logic to move/cleanup old files with dyn
 
 NLog 4.7 (and newer) adds support for the option `MaxArchiveDays`. It works like `MaxArchiveFiles` but instead inspect the timestamp of the files in the archive. They can be combined. Ex. `maxArchiveDays="30" maxArchiveFiles="90"` (Deletes files older than 30 days or if more than 90 files in archive).
 
-If using NLog older than ver. 4.5 (or have very special needs), then also see [[FileTarget-Archive-Examples]]
-
 ### Static Filename with ArchiveEvery
-If the `fileName` should be static and doesn't include a `${date}` layout, then you can use `archiveEvery="Day"` to ensure that it starts a new logfile every day. If the `fileName` does include `${date}` layout, then you should NOT configure `archiveEvery` (Unless it is `Year` for very special cases).
+NLog also has support for writing to a static fileName-Layout, and then move the file to archive-location and re-create new fresh file. But it only works when not including dynamic layout (Ex. `${date}`) in the fileName-Layout or archiveFileName-Layout. 
 
-If the logfile becomes very large and slow to view, then you can use `archiveAboveSize=` to ensure that it starts a new logfile when filesize reaches a certain limit.
+There several [[FileTarget-Archive-Examples]], but here is one that writes to `AppLog.txt` and archives old files to seperate folder:
 
 ```xml
 <?xml version="1.0" ?>
@@ -314,10 +312,11 @@ If the logfile becomes very large and slow to view, then you can use `archiveAbo
     <targets>
         <target name="file" xsi:type="File"
             layout="${longdate} ${logger} ${message}${exception:format=ToString}" 
-            fileName="${basedir}/logs/logfile.txt" 
+            fileName="${basedir}/logs/AppLog.txt" 
+            archiveFileName="${basedir}/archives/AppLog.{#}.txt"
+            archiveEvery="Day"
             maxArchiveFiles="4"
-            archiveAboveSize="10240"
-            archiveEvery="Day" />
+            archiveAboveSize="10240" />
     </targets>
  
     <rules>
@@ -328,11 +327,23 @@ If the logfile becomes very large and slow to view, then you can use `archiveAbo
 
 It will generate the following filenames (newest first):
 ```
-* logfile.txt
-* logfile.3.txt
-* logfile.2.txt
-* logfile.1.txt
+* AppLog.txt // the current log being written to
+* AppLog.20170321.txt
+* AppLog.20170314.txt
+* AppLog.20170307.txt
 ```
+
+### Dynamic vs. Static Archive Logic
+If one tries to use "Dynamic FileName Archive Logic" together with "Static FileName Archive Logic", then one will get a bad experience.
+
+- **Dynamic FileName Archive Logic** - Enabled by using `fileName="AppLog.${shortdate}.log"`. This means it will roll / archive dynamically because of the layout-renderer-logic.
+
+- **Static FileName Archive Logic** - Enabled by using `archiveEvery="Day"` and `archiveFileName="..."`. This means it will expect the FileName to be static (Ex. `fileName="AppLog.txt"`).
+
+Static-filename-archive-logic are well suited for being used with tail-applications, that monitors a single static-filename. But there might be issues when NLog tries to rename/move the old file to create new file (Ex. when locked by external file-viewer). There also features that only works together with static-filename-archive-logic:
+-  **archiveFileName** - Can move old files into other folder and also rename with datetime/seq-no
+-  **archiveNumbering** - Can control how old files are renamed on archive. Ex `DateAndSequence`
+-  **enableArchiveFileCompression** - Can compress old files
 
 ### Per-level log files
 Single File target can be used to write to multiple files at once. The following configuration will cause log entries for each log level to be written to a separate file, so you will get:
@@ -359,38 +370,38 @@ Single File target can be used to write to multiple files at once. The following
     </rules>
 </nlog>
 ```
-### One log file per day
-The following configuration will create one log file for each day. Log files will be named:
- * 2010-06-05.log
- * 2010-06-06.log
- * 2010-06-07.log
- * 2010-06-08.log
- * ...
+
+### JSON Log-file
+The NLog FileTarget can be combined with the [[JsonLayout]] to create Json-LogFile:
 ```xml
 <?xml version="1.0" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
- 
     <targets>
-        <target name="file" xsi:type="File"
-            layout="${longdate} ${logger} ${message}${exception:format=ToString}" 
-            fileName="${basedir}/${shortdate}.log" />
+        <target name="jsonfile" xsi:type="File" fileName="${basedir}/file.json">
+            <layout xsi:type="JsonLayout">
+                <attribute name="time" layout="${date:format=O}" />
+                <attribute name="message" layout="${message}" />
+                <attribute name="logger" layout="${logger}"/>
+                <attribute name="level" layout="${level}"/>
+            </layout>
+        </target>
     </targets>
  
     <rules>
-        <logger name="*" minlevel="Debug" writeTo="file" />
+        <logger name="*" minlevel="Debug" writeTo="jsonfile" />
     </rules>
 </nlog>
 ```
 
-### Creating comma-separated log file (CSV)
-In order to create comma-separated files (CSV), use the following configuration, which utilizes CsvLayout. The resulting file will have 4 columns and will be formatted according to CSV rules:
+### CSV Log-file
+The NLog FileTarget can be combined with the [[CsvLayout]] to create comma-separated CSV-LogFile. Here is an example of a file with 4 columns:
 ```xml
 <?xml version="1.0" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <targets>
-        <target name="csv" xsi:type="File" fileName="${basedir}/file.csv">
+        <target name="csvfile" xsi:type="File" fileName="${basedir}/file.csv">
             <layout xsi:type="CSVLayout">
                 <column name="time" layout="${longdate}" />
                 <column name="message" layout="${message}" />
@@ -401,7 +412,7 @@ In order to create comma-separated files (CSV), use the following configuration,
     </targets>
  
     <rules>
-        <logger name="*" minlevel="Debug" writeTo="csv" />
+        <logger name="*" minlevel="Debug" writeTo="csvfile" />
     </rules>
 </nlog>
 ```
