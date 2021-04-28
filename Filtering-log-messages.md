@@ -10,12 +10,10 @@ e.g.
   <filters defaultAction="Log">
     <when condition="length('${message}') > 100" action="Ignore" />
   </filters>
-</logger> 
+</logger>
 ```
 
-Note: defaultAction is introduced in NLog 4.6
-
-It is also possible to inject your filter-method as lambda using `NLog.Filters.WhenMethodFilter` (Introduced with NLog 4.6.7)
+Notice the default filter action value is `Neutral`, so filtering will only work when using `action="Ignore"`. NLog 4.6 allows one to specify `defaultAction="Ignore"` where `action="Log"` can be used.
 
 ## Routing
 [Logging Rules](https://github.com/nlog/NLog/wiki/Configuration-file#rules) is the most efficient way to perform filtering using the name of the Logger.
