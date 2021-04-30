@@ -33,7 +33,7 @@ Provides asynchronous, buffered execution of target writes. It activates a concu
 
 * **overflowAction** - Action to be taken when in-memory-queue becomes full (Reached **queueLimit**). This means the background-writer is falling behind, and cannot keep up with the application-threads logging. Default: Discard  
 Possible values:  
-  * Discard - The applciation-thread will discard logevent to avoid becoming blocked or causing out-of-memory issues (**Default**)
+  * Discard - The application-thread will discard logevent to avoid becoming blocked or causing out-of-memory issues (**Default**)
   * Block - The application-thread will block until the background-writer-thread has taken the next batch. Avoids loosing important logevents, but can block all application-threads.
   * Grow - The application-thread will ignore the limit, and will just allocate more memory. Can cause the entire application to experience out-of-memory-issues.
 
