@@ -31,11 +31,11 @@ Provides asynchronous, buffered execution of target writes. It activates a concu
 
 * **fullBatchSizeWriteLimit** - Max number of consecutive full _batchSize_ writes to perform within the same timer event. Integer Default: 5. Introduced in NLog 4.4.2
 
-* **overflowAction** - Action to be taken when the lazy writer thread request queue count exceeds the set limit. Default: Discard  
+* **overflowAction** - Action to be taken when in-memory-queue becomes full (Reached **queueLimit**). This means the background-writer is falling behind and cannot keep up with application-threads logging. Default: Discard  
 Possible values:  
-  * Block - Block until there's more room in the queue.  
-  * Discard - Discard the overflowing item.
-  * Grow - Grow the queue.
+  * Discard - The applciation-thread will discard logevent to avoid becoming blocked or causing out-of-memory issues (**Default**)
+  * Block - The application-thread will block until the background-writer-thread has taken the next batch. Avoids loosing important logevents, but can block all application-threads.
+  * Grow - The application-thread will ignore the limit, and just allocate more memory. Can cause the entire application to experience out-of-memory-issues.
 
 * **optimizeBufferReuse** - Instead of allocating new buffers for every _batchSize_ write, then it reuse the same buffer. This means that the wrapped target no longer can take ownership of the buffers. All targets in the NLog package supports this mode. It is enabled automatically if the wrapped target has enabled _optimizeBufferReuse_.
   > Introduced in NLog 4.4.2
