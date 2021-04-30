@@ -59,8 +59,18 @@ The Event Log has a limit in the number of bytes in a message. From [MSDN](https
 
 ## Example
 ```xml
-<target xsi:type="EventLog"
-            name="eventlog"
-            source="test"
-            layout="${message}${newline}${exception:format=ToString}"/>
+<targets>
+    <target xsi:type="EventLog"
+            name="EventLogTarget"
+            source="MyApplicationName"
+            eventId="${event-properties:EventId:whenEmpty=0}"
+            layout="${message}${newline}${exception:format=ToString}" />
+</targets>
+<rules>
+    <logger name="ApplicationEventLog" writeTo="EventLogTarget" />
+</rules>
+```
+
+```c#
+NLog.LogManager.GetLogger("ApplicationEventLog").WithProperty("EventdId", 42).Error("Kilroy was here");
 ```
