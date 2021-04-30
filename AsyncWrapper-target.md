@@ -31,7 +31,7 @@ Provides asynchronous, buffered execution of target writes. It activates a concu
 
 * **fullBatchSizeWriteLimit** - Max number of consecutive full _batchSize_ writes to perform within the same timer event. Integer Default: 5. Introduced in NLog 4.4.2
 
-* **overflowAction** - Action to be taken when in-memory-queue becomes full (Reached **queueLimit**). This means the background-writer is falling behind and cannot keep up with application-threads logging. Default: Discard  
+* **overflowAction** - Action to be taken when in-memory-queue becomes full (Reached **queueLimit**). This means the background-writer is falling behind and cannot keep up with the application-threads logging. Default: Discard  
 Possible values:  
   * Discard - The applciation-thread will discard logevent to avoid becoming blocked or causing out-of-memory issues (**Default**)
   * Block - The application-thread will block until the background-writer-thread has taken the next batch. Avoids loosing important logevents, but can block all application-threads.
