@@ -26,16 +26,17 @@ namespace MyNamespace
         }
  
         [RequiredParameter] 
-        public string Host { get; set; }
+        public Layout Host { get; set; }
  
         protected override void Write(LogEventInfo logEvent) 
         { 
             string logMessage = this.RenderLogEvent(this.Layout, logEvent); 
+            string hostName = this.RenderLogEvent(this.Host, logEvent); 
             IDictionary<string,object> logProperties = this.GetAllProperties(logEvent);
-            SendTheMessageToRemoteHost(this.Host, logMessage, logProperties); 
+            SendTheMessageToRemoteHost(hostName, logMessage, logProperties); 
         } 
  
-        private void SendTheMessageToRemoteHost(string host, string message, IDictionary<string, object> properties) 
+        private void SendTheMessageToRemoteHost(string hostName, string message, IDictionary<string, object> properties) 
         { 
             // TODO - write me 
         } 
