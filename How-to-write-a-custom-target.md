@@ -35,12 +35,11 @@ namespace MyNamespace
         protected override void Write(LogEventInfo logEvent) 
         { 
             string logMessage = RenderLogEvent(this.Layout, logEvent);
-            string host = RenderLogEvent(this.Host, logEvent);
- 
-            SendTheMessageToRemoteHost(host, logMessage); 
+            string hostName = RenderLogEvent(this.Host, logEvent);
+            SendTheMessageToRemoteHost(hostName, logMessage); 
         } 
  
-        private void SendTheMessageToRemoteHost(string host, string message) 
+        private void SendTheMessageToRemoteHost(string hostName, string message) 
         { 
             // TODO - write me 
         } 
