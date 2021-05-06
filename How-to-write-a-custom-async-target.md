@@ -24,16 +24,17 @@ namespace MyNamespace
         }
  
         [RequiredParameter] 
-        public string Host { get; set; }
+        public Layout Host { get; set; }
  
         protected override Task WriteAsyncTask(LogEventInfo logEvent, CancellationToken token)
         { 
             string logMessage = this.RenderLogEvent(this.Layout, logEvent); 
+            string hostName = this.RenderLogEvent(this.Host, logEvent); 
             IDictionary<string,object> logProperties = this.GetAllProperties(logEvent);
-            return SendTheMessageToRemoteHost(this.Host, logMessage, logProperties); 
+            return SendTheMessageToRemoteHost(hostName, logMessage, logProperties); 
         } 
  
-        private async Task SendTheMessageToRemoteHost(string host, string message, IDictionary<string, object> properties) 
+        private async Task SendTheMessageToRemoteHost(string hostName, string message, IDictionary<string, object> properties) 
         { 
             // TODO - write me 
         } 
