@@ -340,7 +340,7 @@ Do not mix "Dynamic FileName Archive Logic" together with "Static FileName Archi
 
 - **Static FileName Archive Logic** - Enabled by using `archiveEvery="Day"` and `archiveFileName="..."`. This means it will expect the FileName to be static (Ex. `fileName="AppLog.txt"`). Never use dynamic layout (Ex. `${date}`) in `archiveFileName="..."` or `fileName="..."`. Instead use `archiveDateFormat` together with `{#}`.
 
-Static-filename-archive-logic are well suited for being used with tail-applications, that monitors a single static-filename. But there might be issues when NLog tries to rename/move the old file to create new file (Ex. when locked by external file-viewer). There also features that only works together with static-filename-archive-logic:
+Static-filename-archive-logic are well suited for being used with tail-applications, that monitors a single static-filename. But there might be issues when NLog tries to rename/move the old file to create new file (Ex. when locked by external file-viewer). There are certain features that only works together with static-filename-archive-logic:
 -  **archiveFileName** - Can move old files into other folder and also rename with datetime/seq-no
 -  **archiveNumbering** - Can control how old files are renamed on archive. Ex `DateAndSequence`
 -  **enableArchiveFileCompression** - Can compress old files
