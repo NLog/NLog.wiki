@@ -43,7 +43,7 @@ e.g. in the root folder of your application. Contains in this example no targets
   <!-- override productName in includes, so it could be used in d:\nlog-file.config -->
   <variable name="productName" value="myProduct"/> 
                            
-  <include file="D:\nlog-file.config"/>    
+  <include file="D:\nlog-file.config" ignoreErrors="true" />    
    
   <!-- note: will be set after the include are loaded -->
   <variable name="myVar" value="myValue"/> 
