@@ -135,14 +135,13 @@ namespace ASP.NET_Core_5_NLog_Example
 }
 ```
 
-### 4. Configure appsettings.json / appsettings.Development.json
+### 4. Configure appsettings.json
 The Logging configuration specified in `appsettings.json` overrides any call to `SetMinimumLevel`. So either remove `"Default":` or adjust it correctly to your needs.
 
 
 ```json
 {
   "Logging": {
-    "IncludeScopes": false,
     "LogLevel": {
       "Default": "Trace",
       "Microsoft": "Warning",
