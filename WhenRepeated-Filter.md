@@ -7,7 +7,7 @@ Introduced with NLog ver. 4.5
 <rules>
   <logger ... >
     <filters>
-      <whenRepeated layout="Layout" timeoutSeconds="30" action="Enum" />
+      <whenRepeated layout="Layout" timeoutSeconds="30" action="Ignore" />
     </filters>
   </logger>
 </rules>
