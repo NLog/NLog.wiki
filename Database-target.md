@@ -5,7 +5,7 @@ Writes log messages to the database using an ADO.NET provider. The database oper
 You could use this target with various DB providers, e.g. System.Data, Microsoft.Data, Oracle, MySql, SqlLite etc. 
 see [Providers examples](https://github.com/NLog/NLog/wiki/Database-target#dbprovider-examples)
 
-ℹ️ Don't forget to install the needed package for your DB provider!
+ℹ️ Don't forget to install the needed nuget-package for your DB provider!
 
 ## Configuration Syntax
 ```xml
