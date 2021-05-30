@@ -42,5 +42,6 @@ If using `Deterministic` builds then it will generate symbol information with re
   <PropertyGroup>
     <Deterministic>true</Deterministic>
     <PathMap>$(SolutionDir)=./</PathMap>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 ```
