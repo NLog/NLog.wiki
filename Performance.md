@@ -1,21 +1,21 @@
-NLog is written with performance in mind, and is optimized to have minimal impact on the actual code-execution. It can can easily handle 1.000.000 messages/sec, but if you use NLog in ways not intended, then you might not get the expected performance.
+NLog has been created with performance in mind, and is optimized to have minimal impact on the actual application-code. It can can easily handle 1.000.000 messages/sec, but if using NLog in ways not intended, then you might not get the expected performance.
 
 ## Logger optimizations
 When using the NLog Logger, then there are some things that affects optimal performance:
 
-- Minimize the number of calls to `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()` by using static readonly variables.
-- Don't use `string.format` and string interpolation (Ex `$"Hello {world}"`) but pass the arguments to the log method. 
-- Avoid having multiple threads writing to the same file, unless using the [AsyncWrapper](AsyncWrapper-target)
-- Consider using "Conditional logging" if the creation of the log-message has an overhead, and logging is not always turned on.
+- Avoid constantly calling `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()` by using static readonly variables.
+- [Defer message-formatting](#Defer-message-formatting) by not using `string.format` and string interpolation (Ex `$"Hello {world}"`) but pass the arguments to the log method.
+- If multiple threads are logging to the same NLog Target (file / console), then it is recommended to apply the [AsyncWrapper](AsyncWrapper-target).
+- [Conditional logging](#Conditional-logging) is recommended when creation of the log-message has an overhead, and logging is not always turned on.
 
-### Deferring message-formatting
+### Defer message-formatting
 
 NLog has a strong focus on being able to defer the message-formatting. When using `<targets async="true">` or [[AsyncWrapper target]] then the formatting and writing can be done by a background-thread. The async message-formatting requires that all parameters are immutable. To ensure that they don't change after having called the Logger (Ex logging an object and disposing the object afterwards should not log a disposed object).
 
 The NLog Logger (During the creation of LogEventInfo) checks whether all parameters are immutable / primitive. If one is complex-object, then message-formatting is not deferred. When having more than 5 parameters then it will skip the performance optimization, because checking the immutable state of the parameters has a cost.
 
 ### Conditional logging
-NLog Logger has very little overhead when LogLevel is not enabled for any targets. But it might be notiecable if running in a tight loop and doing almost nothing, besides calling NLog Logger.
+NLog Logger has very little overhead when LogLevel is not enabled for any targets. But it might be noticeable if running in a tight loop and doing almost nothing, besides calling NLog Logger.
 
 If having a complex logging statement, then one can consider checking if LogLevel is enabled before executing it:
 
