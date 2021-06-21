@@ -16,8 +16,9 @@ NLog.Extensions.Logging.ConfigSettingLayoutRenderer.DefaultConfiguration = confi
 [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) makes it easier to load `appsettings.json` (Since ver. 4.9.3):
 
 ```c#
+// Loads appsetting.json and enables ${configsetting}
 var logger = LogManager.Setup()
-                       .LoadConfigurationFromAppSettings()  // Loads appsetting.json and enables ${configsetting}
+                       .LoadConfigurationFromAppSettings()
                        .GetCurrentClassLogger();
 ```
 
