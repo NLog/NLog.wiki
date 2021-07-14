@@ -1,6 +1,6 @@
-NLog ver. 4.5 makes it very [easy to perform archive of old files](https://github.com/NLog/NLog/wiki/File-target#archive-old-log-files). 
+NLog ver. 4.5 improves dynamic archive mode, so it is [easy to archive old files](https://github.com/NLog/NLog/wiki/File-target#archive-old-log-files).
 
-But there are many [archival options](https://github.com/NLog/NLog/wiki/File-target#archival-options), which allows one to configure the archive logic even further. This can be needed if using NLog older than ver. 4.5.
+These examples shows the [archive options](https://github.com/NLog/NLog/wiki/File-target#archival-options) for the static-archive-mode. One should [Not mix dynamic with static-archive-mode](https://github.com/NLog/NLog/wiki/File-target#dynamic-vs-static-archive-logic).
 
 ### Size-based file archival
 Log files can be automatically archived by moving them to another location after reaching certain size. The following configuration will create logs/logfile.txt which will be archived to archives/log.000000.txt', archives/log.000001.txt', archives/log.000002.txt' and so on once the main log file reaches 10KB.
@@ -90,7 +90,7 @@ the following files being created:
 ```xml
         <target name="file" xsi:type="File"
             ...
-            fileName="file.txt"
+            fileName="logfile.txt"
             archiveFileName="log.{####}.txt"
             archiveNumbering="Rolling"  />
 
@@ -98,7 +98,7 @@ the following files being created:
 
 Example of file names (newest files first):
 
-* file.txt
+* logfile.txt
 * log.0000.txt
 * log.0001.txt
 * log.0002.txt
@@ -107,7 +107,7 @@ Example of file names (newest files first):
 ```xml
         <target name="file" xsi:type="File"
             ...
-            fileName="file.txt"
+            fileName="logfile.txt"
             archiveFileName="log.{####}.txt"
             archiveNumbering="Sequence"  />
 
@@ -115,7 +115,7 @@ Example of file names (newest files first):
 
 Example of file names (newest files first):
 
-* file.txt
+* logfile.txt
 * log.0002.txt
 * log.0001.txt
 * log.0000.txt
@@ -124,7 +124,7 @@ Example of file names (newest files first):
 ```xml
         <target name="file" xsi:type="File"
             ...
-            fileName="file.txt"
+            fileName="logfile.txt"
             archiveFileName="log.{#}.txt"
             archiveNumbering="Date"
             archiveEvery="Day"
@@ -135,7 +135,7 @@ Example of file names (newest files first):
 
 Example of file names (newest files first):
 
-* file.txt
+* logfile.txt
 * log.20150731.txt
 * log.20150730.txt
 
@@ -143,7 +143,7 @@ Example of file names (newest files first):
 ```xml
         <target name="file" xsi:type="File"
             ...
-            fileName="file.txt"
+            fileName="logfile.txt"
             archiveFileName="log.{#}.txt"
             archiveNumbering="DateAndSequence"
             archiveAboveSize="1000"
@@ -154,7 +154,7 @@ Example of file names (newest files first):
 
 Example of file names (newest files first):
 
-* file.txt
+* logfile.txt
 * log.20150730.3.txt
 * log.20150730.2.txt
 * log.20150730.1.txt
