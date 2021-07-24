@@ -1,4 +1,4 @@
-Provides asynchronous, buffered execution of target writes. It activates a concurrent queue that optimizes for multi-threaded writing to the same target. This allows better handling of bursts in logevents. It also activates batch-writing of logevents to make the writing to target even faster.
+Enables asynchronous logging, so the application-thread will only have the overhead of NLog automatically capturing thread-context (Ex. `${threadi}`) and pushing to a concurrent-queue. Background timer-thread will then write pending LogEvents from the concurrent-queue to the wrapped target. It also activates batch-writing of LogEvents for even better performance.
 
 > Platforms Supported: **All**
 
