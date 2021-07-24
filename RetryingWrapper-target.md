@@ -28,3 +28,5 @@ Retries in case of write error.
 When failure occurs, then the retry will perform a synchronous block. To avoid blocking the application-thread in the retry-sleep, then consider using AsyncWrapper like this:
 
 - AsyncWrapper -> RetryWrapper -> Actual Target
+
+The RetryWrapper does not support batching.
