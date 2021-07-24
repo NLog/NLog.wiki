@@ -23,3 +23,8 @@ Retries in case of write error.
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
+
+## Notes
+When failure occurs, then the retry will perform a synchronous block. Maybe consider using AsyncWrapper like this, unless wanting application-thread to block:
+
+- AsyncWrapper -> RetryWrapper -> Actual Target
