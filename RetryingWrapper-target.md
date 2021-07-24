@@ -25,6 +25,6 @@ Retries in case of write error.
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
 
 ## Notes
-When failure occurs, then the retry will perform a synchronous block. Maybe consider using AsyncWrapper like this, unless wanting application-thread to block:
+When failure occurs, then the retry will perform a synchronous block. To avoid blocking the application-thread in the retry-sleep, then consider using AsyncWrapper like this:
 
 - AsyncWrapper -> RetryWrapper -> Actual Target
