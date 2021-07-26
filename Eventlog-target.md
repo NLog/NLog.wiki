@@ -51,7 +51,7 @@ When writing to the Windows EventLog, then the Event-Source must be registered. 
 
   > New-EventLog -LogName Application -Source "MySourceName"
 
-Notice that a single EventLog-source can only exist in a single named EventLog. Windows gives the illusion of multiple EventLogs, but all LogEvents  are stored in the same blob where the EventLog-name is more like a category. The Windows Registry Database controls where the LogEvents from registered EventLog-source should be shown. If having registered an EventLog-source to write into a special EventLog, then it cannot write to another EventLog. If having changed an EventLog-source to write to a different EventLog, then the change will be applied until having restared Windows (or restarted the EventLog-Windows-Service).
+Notice that a single EventLog-source can only exist in a single named EventLog. Windows gives the illusion of multiple EventLogs, but all LogEvents  are stored in the same blob where the EventLog-name is more like a category. The Windows Registry Database controls where the LogEvents from registered EventLog-source should be shown. If having registered an EventLog-source to write into a special EventLog, then it cannot write to another EventLog. If having changed an EventLog-source to write to a different EventLog, then the change will not be applied until having restared Windows (or restarted the EventLog-Windows-Service).
 
 The Event Log has a limit in the number of bytes in a message. From [MSDN](https://msdn.microsoft.com/en-us/library/xzwc042w(v=vs.110).aspx#Anchor_1):
 
