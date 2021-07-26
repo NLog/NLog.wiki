@@ -45,13 +45,13 @@ Read more about using the [[Configuration File]].
 * **MaxKilobytes**  - maximum Event log size in kilobytes. `null` is default (512KB). Value should be multiples of 64 and between 64 and 4194240. Note, this requires admin rights. Introduced in NLog 4.4.10
 
 ## Notes
-To log to the event log, an event source is required to exist. This involves creating the event source.
+When writing to the Windows EventLog, then the Event-Source must be registered. NLog will automatically attempt to register the Event-Source, if the application is running with necessary permissions. Alternative one must explicit perform the Event-Source registration during application install.
+- [Installing Targets](https://github.com/NLog/NLog/wiki/Installing-targets) will only register Event-Source if _source_ is static (Not using layout renderers).
+- Simple PowerShell command to register Event-Source (run PowerShell as Administrator):
 
-When installing/uninstalling, the event source is only created/removed when the _source_ doesn't contain layout renderers.
+  > New-EventLog -LogName Application -Source "MySourceName"
 
-When installing, the event source can only be created when run as an Administrator. Alternatively a simple PowerShell command to create this source is shown below (run PowerShell as Administrator).
-
-    New-EventLog -LogName Application -Source "MySourceName"
+Notice that a single EventLog-source can only exist in a single named EventLog. Windows gives the illusion of multiple EventLogs, but all LogEvents  are stored in the same blob where the EventLog-name is more like a category. The Windows Registry Database controls where the LogEvents from registered EventLog-source should be shown. If having registered an EventLog-source to write into a special EventLog, then it cannot write to another EventLog.
 
 The Event Log has a limit in the number of bytes in a message. From [MSDN](https://msdn.microsoft.com/en-us/library/xzwc042w(v=vs.110).aspx#Anchor_1):
 
