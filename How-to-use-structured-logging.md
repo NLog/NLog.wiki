@@ -172,6 +172,8 @@ This can also be used to output object-fields, as the NLog Object Reflection onl
 
 If more dynamic reflection is required, then one can also just return a `Dictionary<string, object>` instead of returning an Anonymous Type (The performance hit is a little higher).
 
+Note when making an override for an object-type, then the returned object-type must be of a different object-type. Because NLog caches the reflection of the return object-type, and afterwards NLog skips checking for transformation for already cached object-types.
+
 # Advanced
 
 ### I need a custom formatter
