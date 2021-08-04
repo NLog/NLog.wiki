@@ -159,6 +159,37 @@ Example of file names (newest files first):
 * log.20150730.2.txt
 * log.20150730.1.txt
 
+### Archive file in new folder
+NLog also has support for writing to a static fileName-Layout, and then move the file to archive-location and re-create new fresh file. But it only works when not including dynamic layout (Ex. `${date}`) in the fileName-Layout or archiveFileName-Layout. See also [Do not mix dynamic-filename with static archive logic](https://github.com/nlog/NLog/wiki/File-target#dynamic-vs-static-archive-logic)
+
+```xml
+<?xml version="1.0" ?>
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ 
+    <targets>
+        <target name="file" xsi:type="File"
+            layout="${longdate} ${logger} ${message}${exception:format=ToString}" 
+            fileName="${basedir}/logs/AppLog.txt" 
+            archiveFileName="${basedir}/archives/AppLog.{#}.txt"
+            archiveEvery="Day"
+            maxArchiveFiles="4"
+            archiveAboveSize="10240" />
+    </targets>
+ 
+    <rules>
+        <logger name="*" minlevel="Debug" writeTo="file" />
+    </rules>
+</nlog>
+```
+
+It will generate the following filenames (newest first):
+```
+* AppLog.txt // the current log being written to
+* AppLog.20170321.txt
+* AppLog.20170314.txt
+* AppLog.20170307.txt
+```
 
 ### One log file per application instance, remove old logs
 The following configuration will create a dedicated log file for each start of your application. Multiple instances can run in parallel and write to their respective log file. By adding a timestamp to the filename, each filename is unique (up to the second). Up to ten log files (active + nine archive) are kept. The removal of old logs works, when the `archiveFileName` contains a placeholder, `archiveDateFormat` has the same datetime format as in the `name` property, and `archiveNumbering` and `archiveEvery` are enabled. The `$(cached:...)` directive prevents that a new log file name is generated for every log entry. Log files will be named:
