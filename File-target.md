@@ -299,40 +299,6 @@ NLog 4.5 makes it easy to setup archive logic to move/cleanup old files with dyn
 
 NLog 4.7 (and newer) adds support for the option `MaxArchiveDays`. It works like `MaxArchiveFiles` but instead inspect the timestamp of the files in the archive. They can be combined. Ex. `maxArchiveDays="30" maxArchiveFiles="90"` (Deletes files older than 30 days or if more than 90 files in archive).
 
-### Static Filename with ArchiveEvery
-NLog also has support for writing to a static fileName-Layout, and then move the file to archive-location and re-create new fresh file. But it only works when not including dynamic layout (Ex. `${date}`) in the fileName-Layout or archiveFileName-Layout. 
-
-There several [[FileTarget-Archive-Examples]], but here is one that writes to `AppLog.txt` and archives old files to seperate folder:
-
-```xml
-<?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
- 
-    <targets>
-        <target name="file" xsi:type="File"
-            layout="${longdate} ${logger} ${message}${exception:format=ToString}" 
-            fileName="${basedir}/logs/AppLog.txt" 
-            archiveFileName="${basedir}/archives/AppLog.{#}.txt"
-            archiveEvery="Day"
-            maxArchiveFiles="4"
-            archiveAboveSize="10240" />
-    </targets>
- 
-    <rules>
-        <logger name="*" minlevel="Debug" writeTo="file" />
-    </rules>
-</nlog>
-```
-
-It will generate the following filenames (newest first):
-```
-* AppLog.txt // the current log being written to
-* AppLog.20170321.txt
-* AppLog.20170314.txt
-* AppLog.20170307.txt
-```
-
 ### Dynamic vs. Static Archive Logic
 Do not mix "Dynamic FileName Archive Logic" together with "Static FileName Archive Logic" as one will get unexpected archive behavior.
 
@@ -344,6 +310,8 @@ Static-filename-archive-logic are well suited for being used with tail-applicati
 -  **archiveFileName** - Can move old files into other folder and also rename with datetime/seq-no
 -  **archiveNumbering** - Can control how old files are renamed on archive. Ex `DateAndSequence`
 -  **enableArchiveFileCompression** - Can compress old files
+
+There are several [[FileTarget-Archive-Examples]] of how to use Static FileName with ArchiveEvery.
 
 ### Per-level log files
 Single File target can be used to write to multiple files at once. The following configuration will cause log entries for each log level to be written to a separate file, so you will get:
