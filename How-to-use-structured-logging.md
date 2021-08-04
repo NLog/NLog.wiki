@@ -73,10 +73,10 @@ var order = new Order
     Status = OrderStatus.Processing
 };
 
-logger.Info("Test {value1}", order); // object Result:  Test MyProgram.Program+Order
-logger.Info("Test {@value1}", order); // object Result:  Test {"OrderId":2, "Status":"Processing"}
-logger.Info("Test {value1}", new { OrderId = 2, Status = "Processing"}); // anomynous object. Result: Test { OrderId = 2, Status = Processing }
-logger.Info("Test {@value1}", new { OrderId = 2, Status = "Processing"}); // anomynous object. Result:Test {"OrderId":2, "Status":"Processing"}
+logger.Info("Test {value1}", order);  // object Result: Test MyProgram.Program+Order
+logger.Info("Test {@value1}", order); // object Result: Test {"OrderId":2, "Status":"Processing"}
+logger.Info("Test {value1}", new { OrderId = 2, Status = "Processing"});  // anomynous object. Result: Test { OrderId = 2, Status = Processing }
+logger.Info("Test {@value1}", new { OrderId = 2, Status = "Processing"}); // anomynous object. Result: Test {"OrderId":2, "Status":"Processing"}
 
 ```
 
