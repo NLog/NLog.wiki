@@ -172,7 +172,6 @@ NLog also has support for writing to a static fileName-Layout, and then move the
             layout="${longdate} ${logger} ${message}${exception:format=ToString}" 
             fileName="${basedir}/logs/AppLog.txt" 
             archiveFileName="${basedir}/archives/AppLog.{#}.txt"
-            archiveNumbering="DateAndSequence"
             archiveEvery="Day"
             maxArchiveFiles="4"
             archiveAboveSize="10240" />
