@@ -1,7 +1,7 @@
 ## Possible causes
 
 When you get no log output from NLog, then you should check these normal pitfalls:
- 1. NLog cannot find the configuration file.
+ 1. NLog cannot find the configuration file. Ensure to set `Build Action = Content` and `Copy to Output Directory = Copy if newer` in Visual Studio.
  2. Is your configuration file valid XML? 
  3. Logging rules are incorrect or no rules are defined
  4. Forgettting to call `NLog.LogManager.Shutdown()` before application exits, so targets are not flushed correctly.
