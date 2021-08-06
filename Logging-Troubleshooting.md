@@ -1,8 +1,11 @@
 ## Possible causes
 
 When you get no log output from NLog, then you should check these normal pitfalls:
- 1. NLog cannot find the configuration file. This can happen when the `NLog.config` file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Set `Build Action = Content` and `Copy to Output Directory = Copy if newer` to fix this)
-It will also not find it if you configured NLog in your `Web.config`/`App.config`/etc. and some NuGet packages do just that without asking you on install. 
+ 1. NLog cannot find the configuration file.
+    - If `nlog.config` file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Set `Build Action = Content` and `Copy to Output Directory = Copy if newer` to fix this)
+    - If running on Linux, then make sure to use `nlog.config` in all lowercase, because of case-sensitive filenames.
+    - There are nuget-packages that automatically update `Web.config`/`App.config`/etc. which can overwrite the custom NLog-configuration.
+    - Do NOT use the [NLog.Config](https://www.nuget.org/packages/NLog.Config/)-nuget-package, as it can reset `nlog.config` on application-deployment.
  2. Is your configuration file valid XML? 
  3. Logging rules are incorrect or no rules are defined
  4. Forgettting to call `NLog.LogManager.Shutdown()` before application exits, so targets are not flushed correctly.
