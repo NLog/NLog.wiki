@@ -2,10 +2,6 @@
 
 When you get no log output from NLog, then you should check these normal pitfalls:
  1. NLog cannot find the configuration file.
-    - If `nlog.config` file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Set `Build Action = Content` and `Copy to Output Directory = Copy if newer` to fix this)
-    - If running on Linux, then make sure to use `nlog.config` in all lowercase, because of case-sensitive filenames.
-    - There are nuget-packages that automatically update `Web.config`/`App.config`/etc. which can overwrite the custom NLog-configuration.
-    - Do NOT use the [NLog.Config](https://www.nuget.org/packages/NLog.Config/)-nuget-package, as it can reset `nlog.config` on application-deployment.
  2. Is your configuration file valid XML? 
  3. Logging rules are incorrect or no rules are defined
  4. Forgettting to call `NLog.LogManager.Shutdown()` before application exits, so targets are not flushed correctly.
@@ -17,6 +13,10 @@ When you get no log output from NLog, then you should check these normal pitfall
 When the checkpoints listed above doesn't resolve the issue, then one can try these troubleshooting steps:
 
  1. The first step is to make sure that NLog finds your config file. It is recommended to use NLog.config located in the same directory as your application, but NLog does scan multiple file locations (See also [NLog Configuration](Configuration-file)). Once you've made sure that the configuration file is there, proceed to the next step.
+    - If `nlog.config` file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Set `Build Action = Content` and `Copy to Output Directory = Copy if newer` to fix this)
+    - If running on Linux, then make sure to use `nlog.config` in all lowercase, because of case-sensitive filenames.
+    - There are nuget-packages that automatically update `Web.config`/`App.config`/etc. which can overwrite the custom NLog-configuration.
+    - Do NOT use the [NLog.Config](https://www.nuget.org/packages/NLog.Config/)-nuget-package, as it can reset `nlog.config` on application-deployment.
  2. If not having issues with finding `NLog.config`, then include the xml-attribute `throwConfigExceptions="true"` for the `NLog.config`. This will ensure NLog will "explode" when something is wrong with loading the NLog.config (Also invalid XML):
 ```xml
 <nlog throwConfigExceptions="true">
