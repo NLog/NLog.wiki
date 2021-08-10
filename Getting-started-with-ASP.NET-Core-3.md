@@ -103,6 +103,7 @@ Update the program.cs
 ```c#
 using System;
 using NLog.Web;
+using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Hosting;
@@ -128,12 +129,9 @@ public static void Main(string[] args)
     }
 }
 
-public static IHostBuilder CreateHostBuilder(string[] args) =>
+public static IWebHostBuilderCreateHostBuilder(string[] args) =>
     Host.CreateDefaultBuilder(args)
-      .ConfigureWebHostDefaults(webBuilder =>
-      {
-          webBuilder.UseStartup<Startup>();
-      })
+      .UseStartup<Startup>()
       .ConfigureLogging(logging =>
       {
           logging.ClearProviders();
