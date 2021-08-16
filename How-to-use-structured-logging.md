@@ -176,15 +176,16 @@ Note when making an override for an object-type, then the returned object-type m
 
 # Advanced
 
-### I need a custom formatter
+### How to override parameter value formatter
 
 Create a new class that `NLog.IValueFormatter` and set ` NLog.Config.ConfigurationItemFactory.Default.ValueFormatter`
 
-### I like to use Json.NET for creating JSON.
+### How to override JSON formatter
+You can override the builtin NLog JSON converter with a different implementation.
 
 You need a custom `NLog.IJsonConverter` and set `NLog.Config.ConfigurationItemFactory.Default.JsonConverter`
 
-e.g.
+Example of using JSON.NET that supports JSON.NET object annotations like `[JsonIgnore]`:
 
 ```c#
     internal class JsonNetSerializer : NLog.IJsonConverter
