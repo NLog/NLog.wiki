@@ -13,7 +13,8 @@ Calls the specified web service on each log message.
           protocol="Enum"
           namespace="String"
           methodName="String"
-          preAuthenticate="Boolean">
+          preAuthenticate="Boolean"
+          userAgent="Layout">
     <parameter name="String" layout="Layout" type="System.Type"/><!-- repeated -->
     <header name="String" layout="Layout"/><!-- repeated -->
   </target>
@@ -76,6 +77,8 @@ Possible values:
   * NoProxy - Disables use of proxy (fast)
 
 * **ProxyAddress** - User defined proxy address, include port separated by a colon (Introduced with NLog 4.5) 
+
+* **UserAgent** - User defined Http-Header 'User-Agent' for the web-request (Introduced with NLog 4.7.11) 
 
 ## Remarks
 The web service must implement a method that accepts a number of string parameters.
