@@ -1,4 +1,4 @@
-Mock target - useful for testing. 
+Mock target for unit-testing. If looking for output to `System.Diagnostics.Debug` then use [[DebugSystem-target]].
 
 > Platforms Supported: **All**
 
