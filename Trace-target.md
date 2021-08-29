@@ -23,3 +23,9 @@ Sends log messages through System.Diagnostics.Trace.
 ### Performance Options
 * **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
   > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
+
+## Notes
+Alternative targets for diagnostic output:
+- [[DebugSystem-target]] for output to `System.Diagnostics.Debug`
+- [[Debugger-target]] for output to `System.Diagnostics.Debugger.Log`
+- [[OutputDebugString-target]] for output to `OutputDebugString`
