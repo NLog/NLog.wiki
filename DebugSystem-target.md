@@ -22,4 +22,4 @@ Sends log messages through System.Diagnostics.Debug.
 Alternative targets for diagnostic output:
 - [[Trace-target]] for output to `System.Diagnostics.Trace`
 - [[Debugger-target]] for output to `System.Diagnostics.Debugger.Log`
-- [[OutputDebugString-target]] for output to `OutputDebugString`
+- [[OutputDebugString-target]] for output to `OutputDebugString` Win32 API
