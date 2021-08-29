@@ -17,3 +17,9 @@ Sends log messages through System.Diagnostics.Debug.
 * **layout** - Layout used to format log messages. Layout Required
 * **header** - Layout used to format header-output when initializing. Layout
 * **footer** - Layout used to format footer-output when closing. Layout
+
+## Notes
+Alternative targets for diagnostic output:
+- [[Trace-target]] for output to `System.Diagnostics.Trace`
+- [[Debugger-target]] for output to `System.Diagnostics.Debugger.Log`
+- [[OutputDebugString-target]] for output to `OutputDebugString`
