@@ -5,21 +5,21 @@ Value from the appsettings.json or other configuration in .NET Core
 ## Register Configuration
 When calling `UseNLog()` from `NLog.Web.AspNetCore` or `NLog.Extensions.Hosting` then it will automatically register hosting environment configuration with `ConfigSettingLayoutRenderer`.
 
-To manual register the Microsoft Extension `IConfiguration` with `${configsetting}`:
-
-```c#
-IConfigurationRoot config = new ConfigurationBuilder()
-    .AddJsonFile(path: "AppSettings.json").Build();
-NLog.Extensions.Logging.ConfigSettingLayoutRenderer.DefaultConfiguration = config;
-```
-
-[NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) makes it easier to load `appsettings.json` (Since ver. 4.9.3):
+But to make `${configsetting}` work during startup, before Host has been built, then [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) makes it easier to load `appsettings.json` (Since ver. 4.9.3):
 
 ```c#
 // Loads appsetting.json and enables ${configsetting}
 var logger = LogManager.Setup()
                        .LoadConfigurationFromAppSettings()
                        .GetCurrentClassLogger();
+```
+
+To manual register the Microsoft Extension `IConfiguration` with `${configsetting}`:
+
+```c#
+IConfigurationRoot config = new ConfigurationBuilder()
+    .AddJsonFile(path: "AppSettings.json").Build();
+NLog.Extensions.Logging.ConfigSettingLayoutRenderer.DefaultConfiguration = config;
 ```
 
 ## Configuration Syntax
