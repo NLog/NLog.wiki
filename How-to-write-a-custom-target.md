@@ -1,4 +1,15 @@
-It’s really easy. Create a class that inherits from `NLog.Targets.TargetWithLayout` and override the `Write()` method. In the body of the method invoke `this.Layout.Render()` to get the message text, then send the text to the destination media.
+It’s really easy:
+
+1. Create a class that inherits from `NLog.Targets.TargetWithLayout`
+2. Override the `Write()` method.
+3. In the body of the method invoke `this.Layout.Render()` to get the message text, then send the text to the destination media.
+
+Don't forget to [register your custom target](Register-your-custom-component)!
+
+> See also the updated [How to write a custom target for structured logging](How-to-write-a-custom-target-for-structured-logging)
+
+> See also the updated [How to write a custom async target](How-to-write-a-custom-async-target)
+
 
 ### Example
 This is a skeleton target that writes messages to the specified host. Compile using:
@@ -24,12 +35,12 @@ namespace MyNamespace
  
         protected override void Write(LogEventInfo logEvent) 
         { 
-            string logMessage = this.Layout.Render(logEvent); 
- 
-            SendTheMessageToRemoteHost(this.Host, logMessage); 
+            string logMessage = RenderLogEvent(this.Layout, logEvent);
+            string hostName = RenderLogEvent(this.Host, logEvent);
+            SendTheMessageToRemoteHost(hostName, logMessage);
         } 
  
-        private void SendTheMessageToRemoteHost(string host, string message) 
+        private void SendTheMessageToRemoteHost(string hostName, string message) 
         { 
             // TODO - write me 
         } 
@@ -38,57 +49,32 @@ namespace MyNamespace
 ```
 
 ### How to pass configuration options to the target?
-Consider the above example. There’s a property called “Host” that does just that. Having a public property that sets the required configuration parameters is enough for NLog to use it. Each attribute that you put in the `<target />` definition gets passed to the appropriate public property. NLog takes care of the appropriate conversions necessary so that you can use integer, string, datetime, boolean parameters.
+In the example above then one can see how the `Host`-property is used. Having a public property that sets the required configuration parameters is enough for NLog to use it.
 
-## How to write a custom layout renderer?
-Create a class that inherits from `NLog.LayoutRenderers.LayoutRenderer`, set the `[LayoutRenderer("your-name"]` on the class and override the `Append(StringBuilder builder, LogEventInfo logEvent)` method. 
-Invoke in this method `builder.Append(..)` to render your custom layout renderer.
+Each attribute that you put in the `<target />` definition gets passed to the appropriate public property. NLog takes care of the appropriate conversions necessary so that you can use integer, string, datetime, boolean parameters. Check also [[Properties-constraints-for-custom-extensions]]
 
-### Example
-We create a `${hello-world}` layout renderer, which renders..."hello world!".
+## How to handle object lifetime
+When needing to create interfaces to external framework or start background-threads, then it is recommended to override `InitializeTarget` and close/release resources again in `CloseTarget`.
 
 ```c#
-[LayoutRenderer("hello-world")]
-public class HelloWorldLayoutRenderer : LayoutRenderer
+namespace MyNamespace
 {
-    protected override void Append(StringBuilder builder, LogEventInfo logEvent)
+    [Target("MyFirst")]
+    public sealed class MyFirstTarget: TargetWithLayout
     {
-        builder.Append("hello world!");
+        protected override void InitializeTarget()
+        {
+            base.InitializeTarget();
+            // TODO Custom Init Logic
+        }
+
+        protected override void CloseTarget()
+        {
+            // TODO Custom Close Logic
+            base.CloseTarget();
+        }
     }
 }
-
-
 ```
 
-### How to pass configuration options to the layout render?
-Just create public properties on the Layout Renderer. The properties could be decorated with the `[RequiredParameter]` and `[DefaultParameter]` attributes. The `[DefaultParameter]` is can be passed to the layout renderer without using the name. For example:
-
-```c#
-[LayoutRenderer("hello-world")]
-public class HelloWorldLayoutRenderer : LayoutRenderer
-{
-        /// <summary>
-        /// I'm not required or default
-        /// </summary>
-        public string Config1 { get; set; }
-
-        /// <summary>
-        /// I'm required
-        /// </summary>
-        [RequiredParameter]
-        public string Config2 { get; set; }
-
-        /// <summary>
-        /// I'm the default parameter. You can set me as required also.
-        /// </summary>
-        [DefaultParameter]
-        public bool Caps {get;set;}
-
-```
-
-Example usages
-
-- `${hello-world}` - raises exception: required parameter Config2 isn't set
-- `${hello-world:Config2=abc}` - OK, Config2 property set
-- `${hello-world:true:config2=abc}` - default parameter (Caps) set to `true`
-- `${hello-world:true:config2=abc:config1=yes}` - all the three properties set.
+It is possible for the same target object to be initialized and closed many times during the lifetime of the application. It is recommended not to use the constructor to start background-threads or initialize interfaces, but merely focus on setting up initial state without starting anything. It is possible to override the Dispose-method, but this method will only be called at the end of application-lifetime.
