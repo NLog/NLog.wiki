@@ -1,9 +1,6 @@
 It’s really easy. Create a class that inherits from `NLog.Targets.TargetWithLayout` and override the `Write()` method. In the body of the method invoke `this.Layout.Render()` to get the message text, then send the text to the destination media.
 
-
-
-
-###Example
+### Example
 This is a skeleton target that writes messages to the specified host. Compile using:
 
 `csc.exe /t:library /out:MyAssembly.dll /r:NLog.dll MyFirstTarget.cs`
@@ -40,14 +37,14 @@ namespace MyNamespace
 }
 ```
 
-###How to pass configuration options to the target?
+### How to pass configuration options to the target?
 Consider the above example. There’s a property called “Host” that does just that. Having a public property that sets the required configuration parameters is enough for NLog to use it. Each attribute that you put in the `<target />` definition gets passed to the appropriate public property. NLog takes care of the appropriate conversions necessary so that you can use integer, string, datetime, boolean parameters.
 
-##How to write a custom layout renderer?
+## How to write a custom layout renderer?
 Create a class that inherits from `NLog.LayoutRenderers.LayoutRenderer`, set the `[LayoutRenderer("your-name"]` on the class and override the `Append(StringBuilder builder, LogEventInfo logEvent)` method. 
 Invoke in this method `builder.Append(..)` to render your custom layout renderer.
 
-###Example
+### Example
 We create a `${hello-world}` layout renderer, which renders..."hello world!".
 
 ```c#
@@ -63,12 +60,8 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
 
 ```
 
-###How to pass configuration options to the layout render?
-Just create public properties on the Layout Renderer. The properties could be decorated with the `[RequiredParameter]` and `[DefaultParameter]` attributes. The `[DefaultParameter]` is can be passed to the layout renderer without using the name.
-
-
-
-for example:
+### How to pass configuration options to the layout render?
+Just create public properties on the Layout Renderer. The properties could be decorated with the `[RequiredParameter]` and `[DefaultParameter]` attributes. The `[DefaultParameter]` is can be passed to the layout renderer without using the name. For example:
 
 ```c#
 [LayoutRenderer("hello-world")]
