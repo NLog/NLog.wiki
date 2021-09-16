@@ -77,6 +77,8 @@ NLog.GlobalDiagnosticsContext.Set("CompanyName", "SuperPower");
 
 This removes the need to know the exact NLog-target names in the NLog.config, so it decouples the logic even further and makes it more resilient. This will also work excellent together with `autoReload="true"`, as you don't have to re-apply the same settings again, as it will happen automatically.
 
+This can also be used for [adjusting logging rules](https://github.com/NLog/NLog/wiki/Filtering-log-messages#semi-dynamic-routing-rules) dynamically at runtime.
+
 But if you really want to get your hands dirty, then here you go:
 
 ```c#
