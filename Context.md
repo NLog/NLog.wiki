@@ -32,11 +32,6 @@ logger.WithProperty("myProperty", "myValue").Info("Hello"); // NLog 4.6.3+
 
 LogEvent Properties can be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](All-Event-Properties-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeAllProperties=true`.
 
-In the config you need:
-```
-${event-properties:myProperty}
-```
-
 ### MappedDiagnosticsLogicalContext
 Handles thread context properties for a scope. Ex. assigning RequestId for the method-call-scope:
 ```c#
