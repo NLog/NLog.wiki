@@ -1,6 +1,6 @@
 _Since NLog 4.4 there are two ways to create a custom layout renderer._
 
-_You could write a custom layout with one lambda function - it will be registered intermediately, or you could write a class which is easier to share across projects and could have options._
+_You could write a custom layout with one lambda function - it will be registered intermediately, or you could write a class which can be reused across projects along with configuration options._
 
 ## Lambda Function
 Introduced in NLog 4.4
@@ -54,6 +54,7 @@ NLog.LogManager.Setup().SetupExtensions(s =>
 );
 ```
 
+
 ## Class
 Create a class that inherits from `NLog.LayoutRenderers.LayoutRenderer`, set the `[LayoutRenderer("your-name")]` on the class and override the `Append(StringBuilder builder, LogEventInfo logEvent)` method. 
 Invoke in this method `builder.Append(..)` to render your custom layout renderer.
@@ -72,14 +73,10 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
         builder.Append("hello world!");
     }
 }
-
-
 ```
 
 ### How to pass configuration options to the layout render?
 Just create public properties on the Layout Renderer. The properties could be decorated with the `[RequiredParameter]` and `[DefaultParameter]` attributes. The `[DefaultParameter]` can be passed to the layout renderer without using the name.
-
-
 
 for example:
 
@@ -90,25 +87,56 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
         /// <summary>
         /// I'm not required or default
         /// </summary>
-        public string Config1 { get; set; }
+        public bool OtherOption { get; set; }
 
         /// <summary>
-        /// I'm required
+        /// I'm required, and will fail to initialize when not specified
         /// </summary>
         [RequiredParameter]
-        public string Config2 { get; set; }
+        public string RequiredOption { get; set; }
 
         /// <summary>
-        /// I'm the default parameter. You can set me as required also.
+        /// I'm the default parameter, and can be assigned without specifying option-name
         /// </summary>
         [DefaultParameter]
-        public bool Caps {get;set;}
-
+        public string DefaultPlanet { get; set; }
 ```
 
 Example usages
 
-- `${hello-world}` - raises exception: required parameter Config2 isn't set
-- `${hello-world:Config2=abc}` - OK, Config2 property set
-- `${hello-world:true:config2=abc}` - default parameter (Caps) set to `true`
-- `${hello-world:true:config2=abc:config1=yes}` - all the three properties set
+- `${hello-world}` - raises exception: required parameter `RequiredOption` isn't set
+- `${hello-world:RequiredOption=abc}` - OK, `RequiredOption` property set
+- `${hello-world:Earth:RequiredOption=abc}` - Default parameter `DefaultPlanet` set to `Earth`
+- `${hello-world:Earth:RequiredOption=abc:OtherOption=true}` - All 3 properties set
+
+### How to optimize performance for the layout renderer
+NLog will automatically capture relevant context state, when using [[AsyncWrapper-target]] to perform actual writing on background-thread (to avoid logging objects after they have been disposed). The following class-attributes can used for the LayoutRenderer that enables additional performance:
+
+- **[ThreadAgnostic]**
+
+  LayoutRenderer does not capture state from the application-thread logging. Ex. `${threadid}` cannot be `[ThreadAgnostic]`.
+
+  For LayoutRenderer marked as `[ThreadAgnostic]` then NLog can skip the overhead of capturing state.
+
+- **[ThreadSafe]**
+  > Introduced with NLog 4.5.3
+
+  LayoutRenderer will render correct output regardless of the number of application-threads running inside.
+
+  For LayoutRenderer marked as `[ThreadSafe]` then NLog will skip using "global" locks when capturing state, thus application-threads will
+  not experience lock-congestion inside NLog.
+
+```c#
+using NLog.Config;
+
+[LayoutRenderer("hello-world")]
+[ThreadSafe]
+[ThreadAgnostic]
+public class HelloWorldLayoutRenderer : LayoutRenderer
+{
+    protected override void Append(StringBuilder builder, LogEventInfo logEvent)
+    {
+        builder.Append("hello world!");
+    }
+}
+```
