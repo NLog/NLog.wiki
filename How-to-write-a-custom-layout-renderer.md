@@ -118,6 +118,8 @@ NLog will automatically capture relevant context state, when using [[AsyncWrappe
 
   For LayoutRenderer marked as `[ThreadAgnostic]` then NLog can skip the overhead of capturing state.
 
+  If just a single LayoutRenderer in a Layout is not marked as `[ThreadAgnostic]`, then NLog introduces the overhead of state capture.
+
 - **[ThreadSafe]**
   > Introduced with NLog 4.5.3
 
@@ -125,6 +127,10 @@ NLog will automatically capture relevant context state, when using [[AsyncWrappe
 
   For LayoutRenderer marked as `[ThreadSafe]` then NLog will skip using "global" locks when capturing state, thus application-threads will
   not experience lock-congestion inside NLog.
+
+  If just a single LayoutRenderer in a Layout is not marked as `[ThreadSafe]`, then NLog introduces the overhead of "global" lock when doing state capture.
+
+**Example of class-attributes for LayoutRenderer:**
 
 ```c#
 using NLog.Config;
