@@ -132,21 +132,10 @@ Each collection item is represented by `<parameter />` element with the followin
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd"
-      autoReload="true"
-      throwExceptions="true"
-      internalLogLevel="Warn" internalLogFile="c:\temp\nlog-internal.log">
+<nlog throwConfigExceptions="true">
 
   <targets>
-
-
-    <target name="log4view" xsi:type="NLogViewer" address="tcp://127.0.0.1:878" 
-                 KeepConnection="false" OnConnectionOverflow="Block" MaxConnections="5" />
-  
-    <target xsi:type="ColoredConsole" name="console" layout="${longdate} ${logger} ${uppercase:${level}} ${message}" />
+    <target name="log4view" xsi:type="NLogViewer" address="udp://127.0.0.1:5001" />
   </targets>
 
   <rules>
@@ -155,4 +144,28 @@ Each collection item is represented by `<parameter />` element with the followin
 </nlog>
 ```
 
-note: ignore the XSD errors.
+Available Log4J-XML viewers:
+- [Sentinel](https://github.com/yarseyah/sentinel) - Avoid using TCP since not complete.
+- [Log2Console](https://github.com/Statyk7/log2console)
+- [Logazmic](https://github.com/ihtfw/Logazmic)
+- [Loginator](https://github.com/dabeku/Loginator)
+- [Logbert](https://github.com/couchcoding/Logbert)
+
+Notice that most Log4J-XML viewers will drop messages and stall when NLog sends messages at full speed. One can consider to throttle NLog like this:
+
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<nlog throwConfigExceptions="true">
+
+  <targets>
+    <target name="throttle_log4view" type="AsyncWrapper" timeToSleepBetweenBatches="100" batchSize="1" overflowAction="Block">
+      <target name="log4view" type="NLogViewer" address="tcp://127.0.0.1:5001" newline="true" />
+    </target>
+  </targets>
+
+  <rules>
+    <logger name="*" minlevel="Trace" writeTo="throttle_log4view" />
+  </rules>
+</nlog>
+```
