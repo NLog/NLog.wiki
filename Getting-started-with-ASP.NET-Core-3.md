@@ -129,16 +129,18 @@ public static void Main(string[] args)
     }
 }
 
-public static IWebHostBuilderCreateHostBuilder(string[] args) =>
+public static IHostBuilder CreateHostBuilder(string[] args) =>
     Host.CreateDefaultBuilder(args)
-      .UseStartup<Startup>()
-      .ConfigureLogging(logging =>
-      {
-          logging.ClearProviders();
-          logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
-      })
-      .UseNLog();  // NLog: Setup NLog for Dependency injection
-
+        .ConfigureWebHostDefaults(webBuilder =>
+        {
+            webBuilder.UseStartup<Startup>();
+        })
+        .ConfigureLogging(logging =>
+        {
+            logging.ClearProviders();
+            logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
+        })
+        .UseNLog();  // NLog: Setup NLog for Dependency injection
 ```
 
 ### 5. Configure appsettings.json
