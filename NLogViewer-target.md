@@ -1,4 +1,4 @@
-Sends log messages to the remote instance of NLog Viewer. For example, [Log4View](http://www.log4view.com/log4view/)
+Sends log messages to the remote instance of Log4J XML Viewer.
 
 > Platforms Supported: **All**
 
