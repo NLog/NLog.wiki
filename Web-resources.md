@@ -1,7 +1,7 @@
 ## Articles and tutorials about NLog
 
+* [Configure NLog for ASP.NET MVC in 3 Steps](https://jamilhallal.blogspot.com/2017/02/configure-nlog-for-aspnet-mvc-in-3-steps.html) by Jamil Hallal
 * [ASP.Net Logging Using NLog](http://rickyrosario.com/blog/asp-net-logging-using-nlog/) by Ricky Rosario (**Link Broken**)
-* [Configure NLog for ASP.NET MVC in 3 Steps](https://weblogs.asp.net/jhallal/configure-nlog-for-asp-net-mvc) by Jamil Hallal
 * [Using NLog to Track Events](http://blogs.popart.com/2008/09/using-nlog-to-track-events/) by Andrew Hay (**Link Broken**)
 * [Ninject (Part 2): Customizing your infrastructure for logging](http://flanders.co.nz/2008/04/18/ninject-part-2-customizing-your-infrastructure-for-logging/) by Ivan Porto Carrero
 * [Tracing and logging in .NET](http://www.hieu.co.uk/blog/index.php/2009/02/11/tracing-and-logging-in-net/) by Hieu Pham (**Link Broken**)
