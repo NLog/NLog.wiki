@@ -1,4 +1,4 @@
-Outputs log messages through the [OutputDebugString](https://msdn.microsoft.com/da-dk/library/windows/desktop/aa363362.aspx) Win32 API. That can be monitored using [DebugView](https://docs.microsoft.com/en-us/sysinternals/downloads/debugview).
+Outputs log messages through the [OutputDebugString](https://msdn.microsoft.com/da-dk/library/windows/desktop/aa363362.aspx) Win32 API. That can be monitored using [DebugView](https://docs.microsoft.com/en-us/sysinternals/downloads/debugview) or [Harvester](https://github.com/cbaxter/Harvester)
 
 > Platforms Supported: **All**
 
