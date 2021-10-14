@@ -276,7 +276,7 @@ The file target supports that multiple applications are concurrently writing to 
 It is recommended to enable [asynchronous logging](#Batch-write-and-asynchronous-logging) as it will reduce the overhead from file locking coordination.
 
 ### Archive old log files
-NLog 4.5 makes it easy to setup archive logic to move/cleanup old files with dynamic fileName-Layout. You just need to configure `maxArchiveFiles` and it will automatically perform cleanup.
+NLog 4.5 makes it easy to setup archive logic to cleanup old files when using dynamic fileName-Layout. You just need to configure `maxArchiveFiles` and it will automatically perform cleanup.
 
 ```xml
 <?xml version="1.0" ?>
