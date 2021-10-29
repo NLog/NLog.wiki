@@ -424,7 +424,7 @@ Install package: https://www.nuget.org/packages/MySql.Data/
 ```xml
 dbProvider="MySql.Data.MySqlClient.MySqlConnection, MySql.Data"
 ```
-or if using packages: https://www.nuget.org/packages/MySqlConnector/ and MySqlConnector.Logging.NLog
+or if using packages: https://www.nuget.org/packages/MySqlConnector/ and https://www.nuget.org/packages/MySqlConnector.Logging.NLog/
 ```xml
 dbProvider="MySqlConnector.MySqlConnection, MySqlConnector"
 ```
