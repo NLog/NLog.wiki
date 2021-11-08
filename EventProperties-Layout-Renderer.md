@@ -63,7 +63,7 @@ ${event-properties:MyDateTimeValueWithCultureAndFormat:format=yyyy-M-dd HH:mm:ss
 
 ### Logger WithProperty
 
-> Introduced in NLog 4.6.3, where Logger have methods WithProperty and SetProperty.
+> Introduced in NLog 4.6.3, where Logger have the method `WithProperty`.
 
 As an alternative to updating a thread-state using [MDLC](MDLC-Layout-Renderer) or [NDLC](NDLC-Layout-Renderer), then one can enrich the Logger to automatically inject one (or more) log-event properties for all log-events being written by that Logger.
 
@@ -75,12 +75,6 @@ var newLogger = logger.WithProperty("myProperty", myValue);
 newLogger.Info("hello");
 newLogger.Info("again"); // will also have "myProperty"
 logger.Info("hi");       // is not affected
-
-// SetProperty will modify the current Logger, so all log calls will have that property
-// SetProperty should be avoided, as it will have unexpected side-effects when multiple threads
-logger.SetProperty("myProperty", myValue); 
-logger.Info("hello");
-logger.Info("again"); // will also have "myProperty"
 ```
 
 ### Objectpath
