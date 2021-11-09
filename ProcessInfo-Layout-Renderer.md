@@ -1,4 +1,4 @@
-The information about the running process. 
+The information about the running process returned by [Process.GetCurrentProcess()](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process.getcurrentprocess)
 
 > Platforms Supported: **Limited** (Not supported on Silverlight + NetStandard1.3)
 
@@ -11,11 +11,11 @@ ${processinfo:property=Enum:format=string}
 ### Rendering Options
 * **property** - Property to retrieve. Default: **Id**  
   Possible values:  
-  * _ExitCode_ - Exit Code.
-  * _ExitTime_ - Exit Time.
+  * _ExitCode_ - Exit Code (Not available for current process).
+  * _ExitTime_ - Exit Time (Not available for current process).
   * _Handle_ - Process Handle.
   * _HandleCount_ - Handle Count.
-  * _HasExited_ - Whether process has exited.
+  * _HasExited_ - Whether process has exited (Not available for current process).
   * _Id_ - Process ID.
   * _MachineName_ - Machine name.
   * _MainWindowHandle_ - Handle of the main window.
