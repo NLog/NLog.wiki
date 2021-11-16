@@ -23,7 +23,9 @@ Read more about using the [Configuration File](Configuration-file).
 * **name** - Name of the target.
 
 ### Connection Options
-* **endpointConfigurationName** - Name of the endpoint configuration in WCF configuration file.  
+* **endpointConfigurationName** - Name of the endpoint configuration in WCF configuration file
+  > Only supported on .NET Framework platform with `app.config`. Trying to enable on .NET Core fails with:
+  > System.PlatformNotSupportedException: Configuration files are not supported.
 
 * **endpointAddress** - Endpoint address. Required.
 
