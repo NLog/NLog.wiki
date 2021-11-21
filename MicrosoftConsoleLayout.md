@@ -21,3 +21,10 @@ This would write:
 info: Microsoft.Hosting.Lifetime[0]
       Application started. Press CTRL-C to shut down.
 ```
+
+## Parameters
+
+- **TimestampFormat** - Override the format to output the LogEvent Timestamp. Default `(null)` means skip timestamp.
+  > Introduced with NLog.Extensions.Logging ver. 5.0
+- **UseUtcTimestamp** - Configure whether to use UTC timezone for the LogEvent Timestamp.
+  > Introduced with NLog.Extensions.Logging ver. 5.0
