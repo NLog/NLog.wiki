@@ -1,1 +1,40 @@
-ScopeContext Properties are stored in the thread execution context.
+ScopeContext Properties are stored in the thread execution context. Similar to "Mapped Diagnostic Context" (MDC) in Log4j.
+
+> Platforms Supported: **All** (NetStandard and Net46 uses AsyncLocal, but older platforms uses `Remoting.Messaging.CallContext`)
+
+It enables one to assign one or more named properties to the active scope (Ex. a request CorrelationId). Then all logger-events created within the scoped logical context, can automatically capture the scope-properties without needing to specify it with each LogEvent. The specified scope properties will automatically flow together with async Tasks.
+
+See also [NLog Context](Context).
+
+## Configuration Syntax
+```
+${scopeproperty:item=String}
+```
+
+## Parameters
+* **item** - Name of the item. Lookup is case-insensitive. _Required._
+* **format** - Format string for conversion into string. Possible to use `@` for Json.
+* **culture** - Format provider for conversion into string.
+
+## Example
+```c#
+using (var scope = NLog.ScopeContext.PushProperty("PropertyName", "PropertyValue")) 
+using (var scope = NLog.ScopeContext.PushProperty("PropertyName2", "OtherPropertyValue")) 
+{
+    // "PropertyName" items are present in current context. Render using ${scopeproperty:PropertyName}
+}
+// "PropertyName" items has been removed from current context
+```
+
+### .NET Core logging
+
+When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `BeginScope` and [more advanced options](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-properties-with-Microsoft-Extension-Logging):
+
+```c#
+//note: render userId via ${scopeproperty:userid}
+using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
+{
+   _logger.LogDebug("Start process {ProccessName}, "Main");
+}
+
+```
