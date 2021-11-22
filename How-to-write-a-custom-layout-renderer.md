@@ -121,7 +121,7 @@ NLog will automatically capture relevant context state, when using [[AsyncWrappe
   If just a single LayoutRenderer in a Layout is not marked as `[ThreadAgnostic]`, then NLog introduces the overhead of state capture.
 
 - **[ThreadSafe]**
-  > Introduced with NLog 4.5.3
+  > Introduced with NLog 4.5.3, and made obsolete with NLog 5.0 that expects all to be threadsafe.
 
   LayoutRenderer will render correct output regardless of the number of application-threads running inside.
 
