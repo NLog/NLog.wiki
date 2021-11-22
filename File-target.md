@@ -75,7 +75,7 @@ Possible values:
 This FileName string is a layout which may include instances of layout renderers. This lets you use a single target to write to multiple files.  
 The following value makes NLog write logging events to files based on the log level in the directory where the application runs. `${basedir}/${level}.log` All Debug messages will go to `Debug.log`, all Info messages will go to `Info.log` and so on. You can combine as many of the layout renderers as you want to produce an arbitrary log file name. See also [Filename Directory](#filename-directory)
 
-* **enableFileDelete** - Indicates whether to enable log file(s) to be deleted. [Boolean](Data-types) Default: True  
+* **enableFileDelete** - Indicates whether to enable log file(s) to be deleted. The FileTarget will periodically verify if the file has been deleted and must be recreated. When using _ConcurrentWrites=true_, then FileSystem watchers are activated for monitoring. [Boolean](Data-types) Default: True  
 
 * **createDirs** - Indicates whether to create directories if they don't exist. [Boolean](Data-types) Default: True  
 Setting this to false may improve performance a bit, but you'll receive an error when attempting to write to a directory that's not present.
