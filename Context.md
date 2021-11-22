@@ -5,10 +5,10 @@ Besides the information included with the log message, then there are several op
 - [${exception}](Exception-layout-renderer) - Exception object included with the LogEvent.
 - [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - Can added explicitly or extracted from the log-message and parameters using [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging).
 - [${activityid}](Trace-Activity-Id-Layout-Renderer) - `System.Diagnostics.Trace.CorrelationManager.ActivityId` allows you to assign and capture correlation-id / request-id. Alternative one can use [${aspnet-TraceIdentifier}](https://github.com/NLog/NLog/wiki/AspNetTraceIdentifier-Layout-Renderer)
-- [${mdlc}](MDLC-Layout-Renderer) - `MappedDiagnosticsLogicalContext` - Provide context properties for the current thread with async Task-support
-  > Replaces `${mdc}`
-- [${ndlc}](NDLC-Layout-Renderer) - `NestedDiagnosticsLogicalContext` - Provide scope detail for the current thread with async Task-support 
-  > Replaces `${ndc}`
+- [${scopeproperty}](ScopeProperty-Layout-Renderer) - Provide context properties for the current thread with async Task-support
+  > Replaces the legacy [${mdlc}](MDLC-Layout-Renderer) and [${mdc}](MDC-Layout-Renderer) from before NLog 5.0
+- [${scopenested}](ScopeNested-Layout-Renderer) - Provide nested scope details for the current thread with async Task-support 
+  > Replaces the legacy [${ndlc}](NDLC-Layout-Renderer) and [${ndc}](NDC-Layout-Renderer) from before NLog 5.0
 
 ### LogEvent Properties
 See [Structured logging](How-to-use-structured-logging) for more details of using the log-message to inject additional properties:
@@ -32,29 +32,29 @@ logger.WithProperty("myProperty", "myValue").Info("Hello"); // NLog 4.6.3+
 
 LogEvent Properties can be rendered with `${event-properties:item=myProperty}`, [${all-event-properties}](All-Event-Properties-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeAllProperties=true`.
 
-### MappedDiagnosticsLogicalContext
+### ScopeContext Properties
 Handles thread context properties for a scope. Ex. assigning RequestId for the method-call-scope:
 ```c#
-using (NLog.MappedDiagnosticsLogicalContext.SetScoped("myRequestId", Guid.NewGuid()))
+using (NLog.ScopeContext.PushProperty("myRequestId", Guid.NewGuid()))
 {
    logger.Info("myLogEvent");
 }
 ```
-Thread Context Properties can be rendered with [${mdlc:item=myRequestId}](MDLC-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeMdlc=true`.
+Thread Context Properties can be rendered with [${scopeproperty:item=myRequestId}](ScopeProperty-Layout-Renderer) or [JsonLayout](JsonLayout) with `IncludeScopeProperties=true`.
 
-> Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update NLog MDLC with provided properties.
+> Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update NLog ScopeContext with provided properties.
 
-### NestedDiagnosticsLogicalContext
+### ScopeContext Nested States
 Handles thread context naming of a scope. Ex. assigning MethodName for the method-call-scope:
 ```c#
-using (NLog.NestedDiagnosticsLogicalContext.Push("myMethodName"))
+using (NLog.ScopeContext.PushNestedState("myMethodName"))
 {
    logger.Info("myLogEvent");
 }
 ```
-Thread Scope names can be rendered with [${ndlc}](NDLC-Layout-Renderer).
+Thread Scope names can be rendered with [${scopenested}](ScopeNested-Layout-Renderer).
 
-> Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update NLog NDLC with provided scope-name.
+> Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update NLog ScopeContext with provided scope-name.
 
 ### LayoutRenderers
 NLog has a huge arsenal of LayoutRenderers that makes it easy to capture additional context information:
@@ -72,17 +72,13 @@ NLog has a huge arsenal of LayoutRenderers that makes it easy to capture additio
 When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `BeginScope` and [more advanced options](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-properties-with-Microsoft-Extension-Logging):
 
 ```c#
-//note: render userId via ${mdlc:userid}
+//note: render userId via ${scopeproperty:userid}
 using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
 {
    _logger.LogDebug("Start process {ProccessName}, "Main");
 }
-
 ```
-
 
 ### Context for Code or HttpContext
 
 Need other context from code or from the [HttpContext](https://nlog-project.org/config/?tab=layout-renderers&search=package:nlog.web.aspnetcore) (ASP.NET or ASP.NET Core). You could write a custom layout renderer with a single line, see [How to write a custom layout renderer](How-to-write-a-custom-layout-renderer).
-
-
