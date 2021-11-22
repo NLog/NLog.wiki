@@ -1,6 +1,6 @@
 Writes log messages to one or more files. 
 
-> Platforms Supported: **All** ( ⚠️ UWP should use `concurrentWrites=false`)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
@@ -52,13 +52,13 @@ Read more about using the [Configuration File](Configuration-file).
 * **forceManaged** - Indicates that the file target should only use managed methods. This disables some of the options.
 
 ### Layout Options
-* **layout** - Text to be rendered. [Layout](Layouts) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Text to be rendered. [Layout](Layouts) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
 * **header** - Header. [Layout](Layouts)  
 
 * **footer** - Footer. [Layout](Layouts)
 
-* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default` (`UTF-8` on silverlight)
+* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Default: `Utf-8` (Before NLog 5.0 the default was `Encoding.Default`)
 
 * **writeBom** - Indicates whether to write BOM (byte order mark) in created files. [Boolean](Data-types) Default: False. Introduced in NLog 4.5
 
@@ -101,8 +101,6 @@ Possible values:
   * System - System file.
   * Temporary - File is temporary (should be kept in cache and not written to disk if possible).
   * WriteThrough - The system writes through any intermediate cache and goes directly to disk.
-    > This parameter is not supported in:
-    > * Silverlight 4.0
 
 ### Archival Options
 * **deleteOldFileOnStartup** - Indicates whether to delete old log file on startup. [Boolean](Data-types) Default: False. This option works only when the "FileName" parameter denotes a single file.
@@ -113,9 +111,9 @@ Possible values:
 * **maxArchiveFiles** - Maximum number of archive files that should be kept. If _maxArchiveFiles_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0
 
 * **maxArchiveDays** - Maximum age of archive files that should be kept. Has no effect when _archiveNumbering_ is `Rolling`. If _maxArchiveDays_ is less or equal to 0, old files aren't deleted [Integer](Data-types#integer) Default: 0
-  > Introduced with NLog 4.7
+  > Introduced with NLog 4.7 but not supporting `archiveNumbering="Rolling"`, or `archiveNumbering="Sequence"` with custom `archiveFileName`-path
 
-  > Not supported for `archiveNumbering="Rolling"`, or `archiveNumbering="Sequence"` with custom `archiveFileName`-path.
+  > NLog 5.0 added support for `archiveNumbering="Sequence"` with custom `archiveFileName`-path
 
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
 It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
@@ -164,16 +162,14 @@ Possible values:
 * **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
 
 ### Performance Tuning Options
-* **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. Changing this property to true will improve performance a lot, but will also keep the file handle locked. Consider setting _openFileCacheTimeout_ = 30 when enabling this, as it will allow archive operations and react to log file being deleted. [Boolean](Data-types) Default: False 
+* **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. Changing this property to true will improve performance a lot, but will also keep the file handle locked. Consider setting _openFileCacheTimeout_ = 30 when enabling this, as it will allow archive operations and react to log file being deleted. [Boolean](Data-types) Default: True (Before NLog 5.0 the default was `false`)
 
-* **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#Multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special technique that lets it keep the files open from multiple processes. If only single process (and single AppDomain) application is logging, then it is faster to set to _concurrentWrites_ = False.  [Boolean](Data-types) Default: True. Note: in UWP this setting should be `false`
+* **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#Multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special synchronization techniques that lets it keep the files open from multiple processes. The special synchronization cost performance and not compatible with platforms like UWP / Xamarin. Default: False (Before NLog 5.0 the default was `true`)
 
 * **openFileCacheTimeout** - Maximum number of seconds that files are kept open. If this number is negative the files are not automatically closed after a period of inactivity. [Integer](Data-types#integer) Default: -1  
 
 * **openFileCacheSize** - Number of files to be kept open. Setting this to a higher value may improve performance in a situation where a single File target is writing to many files (such as splitting by level or by logger). [Integer](Data-types#integer) Default: 5  
 The files are managed on a LRU (least recently used) basis, which flushes the files that have not been used for the longest period of time should the cache become full. As a rule of thumb, you shouldn't set this parameter to a very high value. A number like 10-15 shouldn't be exceeded, because you'd be keeping a large number of files open which consumes system resources.
-
-* **optimizeBufferReuse** - Instead of allocating new buffers for every file write and for each layout rendering of log message, then it reuse the same buffers. [Boolean](Data-types) Default: True. Introduced in NLog 4.4.2
 
 * **networkWrites** - Indicates whether concurrent writes to the log file by multiple processes on different network hosts. [Boolean](Data-types) Default: False  
 This effectively prevents files from being kept open.
