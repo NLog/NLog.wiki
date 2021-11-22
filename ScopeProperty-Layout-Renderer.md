@@ -20,8 +20,8 @@ ${scopeproperty:item=String}
 
 ## Example
 ```c#
-using (var scope1 = NLog.ScopeContext.PushProperty("PropertyName", "PropertyValue")) 
-using (var scope2 = NLog.ScopeContext.PushProperty("PropertyName2", "OtherPropertyValue")) 
+using (NLog.ScopeContext.PushProperty("PropertyName", "PropertyValue")) 
+using (NLog.ScopeContext.PushProperty("PropertyName2", "OtherPropertyValue")) 
 {
     // "PropertyName" items are present in current context. Render using ${scopeproperty:PropertyName}
 }
@@ -31,7 +31,7 @@ using (var scope2 = NLog.ScopeContext.PushProperty("PropertyName2", "OtherProper
 The NLog `Logger` can also be used for updating the ScopeContext:
 ```c#
 var logger = NLog.LogManager.GetCurrentClassLogger();
-using (var scope = logger.PushScopeProperty("PropertyName", "PropertyValue")) 
+using (logger.PushScopeProperty("PropertyName", "PropertyValue")) 
 {
 }
 ```
