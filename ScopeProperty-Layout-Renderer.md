@@ -1,0 +1,1 @@
+ScopeContext Properties are stored in the thread execution context.
