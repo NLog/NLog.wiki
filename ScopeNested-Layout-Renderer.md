@@ -1,0 +1,1 @@
+ScopeContext Nested States are stored in the thread execution context.
