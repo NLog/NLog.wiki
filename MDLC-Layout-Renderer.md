@@ -4,6 +4,8 @@ Mapped Diagnostic Logical Context (MDLC) acts like a dictionary of named propert
 
 > Introduced with NLog 4.1 (NLog 4.1.1 add support for any `Object` type, not just `String`)
 
+> NLog 5.0 introduces [ScopeContext](ScopeProperty-Layout-Renderer) that unifies MDLC + MDC into a single context.
+
 It enables one to assign one or more named properties to the active scope (Ex. a request CorrelationId). Then all logger-events created within the scoped logical context, can automatically capture the scope-properties without needing to specify it with each LogEvent. The specified scope properties will automatically flow together with async Tasks.
 
 See also [NLog Context](Context).
