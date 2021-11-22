@@ -3,6 +3,8 @@ of strings and provides methods to output them in layouts.
 
 > Platforms Supported: **All** 
 
+> NLog 5.0 introduces [ScopeContext](ScopeProperty-Layout-Renderer) that unifies NDLC + NDC into a single context.
+
 NDC is considered legacy, and instead is recommended to use [[NDLC|NDLC-Layout-Renderer]] that includes support for async Tasks. See also [NLog Context](Context)
 
 ## Configuration Syntax
