@@ -22,3 +22,8 @@ Retries in case of write error.
 
 * **enableBatchWrite** - Allow batch writes, and only introduced retry delay once before retrying the batch items one at a time.
   > Introduced with NLog 5.0
+
+## Notes
+When failure occurs, then the retry will perform a synchronous delay. To avoid blocking the application-thread in the retry-sleep, then consider using AsyncWrapper like this:
+
+- AsyncWrapper -> RetryWrapper -> Actual Target
