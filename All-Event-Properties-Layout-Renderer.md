@@ -24,8 +24,9 @@ ${all-event-properties:format=String:separator=String:includeCallerInformation=B
   * Default value: `false`
 * **includeEmptyValues** - include empty values? A value is empty when null or in case of a string, null or empty string. Introduced in NLog 4.6.4.
   * Default value: `false`
-* **exclude** - LogEvent property-key-names to exclude from output. List of keys can be passed as comma separated values, e.g.: `Key1,Key2` Introduced in NLog 4.6.8
-  * Default value: caller-member-properties on Net45
+* **exclude** - LogEvent property-key-names to exclude from output. List of keys can be passed as comma separated values, e.g.: `Key1,Key2`
+  > Introduced in NLog 4.6.8
+* **includeScopeProperties** - Include [ScopeContext Properties](ScopeProperty-Layout-Renderer) together with LogEvent Properties.
 
 ## Examples
 
