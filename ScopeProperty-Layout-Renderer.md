@@ -2,6 +2,8 @@ ScopeContext Properties are stored in the thread execution context. Similar to "
 
 > Platforms Supported: **All** (NetStandard and Net46 uses AsyncLocal, but older platforms uses `Remoting.Messaging.CallContext`)
 
+> Introduced with NLog 5.0 that merges [MDC](MDC-Layout-Renderer) + [MDLC](MDLC-Layout-Renderer) + [NDC](NDC-Layout-Renderer) + [NDLC](NDLC-Layout-Renderer) into a single ScopeContext.
+
 It enables one to assign one or more named properties to the active scope (Ex. a request CorrelationId). Then all logger-events created within the scoped logical context, can automatically capture the scope-properties without needing to specify it with each LogEvent. The specified scope properties will automatically flow together with async Tasks.
 
 See also [NLog Context](Context).
