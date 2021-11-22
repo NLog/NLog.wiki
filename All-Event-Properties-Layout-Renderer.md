@@ -27,6 +27,7 @@ ${all-event-properties:format=String:separator=String:includeCallerInformation=B
 * **exclude** - LogEvent property-key-names to exclude from output. List of keys can be passed as comma separated values, e.g.: `Key1,Key2`
   > Introduced in NLog 4.6.8
 * **includeScopeProperties** - Include [ScopeContext Properties](ScopeProperty-Layout-Renderer) together with LogEvent Properties.
+  > Introduced in NLog 5.0
 
 ## Examples
 
