@@ -13,6 +13,7 @@ ${event-properties:item=String:culture=String:format=String:objectpath=String}
 
 ### Parameters
 * **item** - Name of the item. Required.
+* **ignoreCase** - Name lookup should be case-insensitive. Default `true`. Introduced in NLog 5.0
 * **objectpath** - property path if the value is an object. Nested properties are supported. Examples: `Id`, `Details.Title`. Introduced in NLog 4.6.3
 
 ### Rendering Options
