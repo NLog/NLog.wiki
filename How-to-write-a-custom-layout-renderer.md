@@ -136,7 +136,6 @@ NLog will automatically capture relevant context state, when using [[AsyncWrappe
 using NLog.Config;
 
 [LayoutRenderer("hello-world")]
-[ThreadSafe]
 [ThreadAgnostic]
 public class HelloWorldLayoutRenderer : LayoutRenderer
 {
