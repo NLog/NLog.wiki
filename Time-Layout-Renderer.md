@@ -14,3 +14,5 @@ ${time:universalTime=Boolean:invariant=Boolean}
 * **universalTime** - Indicates whether to output UTC time instead of local time. Boolean Default: False
 * **invariant** - Indicates whether to output in invariant time format, and not lookup of current cultureinfo. Boolean Default: False
   > Introduced with NLog 4.5.2
+* **culture** - Culture used for time format. Default _InvariantCulture_
+  > Introduced with NLog 5.0
