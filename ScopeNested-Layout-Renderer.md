@@ -19,3 +19,31 @@ ${scopenested:bottomFrames=Integer:topFrames=Integer:separator=String}
 * **separator** - Separator to be used for concatenating nested diagnostics context output. `string`. Default ` ` (space)
 * **format** - Format string for conversion into string. Possible to use `@` for Json-Array.
 * **culture** - Format provider for conversion into string.
+
+## Examples
+
+```c#
+using (NLog.ScopeContext.PushNestedState("Outer Scope"))
+{
+   Logger.Info("Hello Outer");
+   await InnerOperationAsync();
+}
+
+static async Task InnerOperationAsync()
+{
+    using (NLog.ScopeContext.PushNestedState("Inner Scope"))
+    {
+        Logger.Info("Hello Inner");
+        await Task.Yield();
+    }
+}
+```
+
+The NLog `Logger` can also be used to update ScopeContext:
+
+```c#
+var logger = NLog.LogManager.GetCurrentClassLogger();
+using (logger.PushScopeNested("Outer Scope"))
+{
+}
+```
