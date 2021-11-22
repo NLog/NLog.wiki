@@ -1,1 +1,21 @@
-ScopeContext Nested States are stored in the thread execution context.
+ScopeContext Nested States are stored in the thread execution context. Similar to "Nested Diagnostic Context" (NDC) in Log4j.
+
+> Platforms Supported: **All** (NetStandard and Net46 uses AsyncLocal, but older platforms uses `Remoting.Messaging.CallContext`)
+
+> Introduced with NLog 5.0 that merges [MDC](MDC-Layout-Renderer) + [MDLC](MDLC-Layout-Renderer) + [NDC](NDC-Layout-Renderer) + [NDLC](NDLC-Layout-Renderer) into an unified ScopeContext.
+
+It enables one to assign a scope-name to the active scope (Ex. a request method-name). Then all logger-events created within the scoped logical context, can automatically capture the scope-name without needing to specify it with each LogEvent. The specified scope states will automatically flow together with async Tasks.
+
+See also [NLog Context](Context).
+
+## Configuration Syntax
+```
+${scopenested:bottomFrames=Integer:topFrames=Integer:separator=String}
+```
+
+## Parameters
+* **bottomFrames** - Number of bottom stack frames to be rendered. `-1` is no limit. `Integer`. Default `-1`.
+* **topFrames** - Number of top stack frames to be rendered. `-1` is no limit. `Integer`.  Default `-1`
+* **separator** - Separator to be used for concatenating nested diagnostics context output. `string`. Default ` ` (space)
+* **format** - Format string for conversion into string. Possible to use `@` for Json-Array.
+* **culture** - Format provider for conversion into string.
