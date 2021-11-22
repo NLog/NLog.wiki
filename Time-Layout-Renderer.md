@@ -2,6 +2,8 @@ The time in a 24-hour, sortable format HH:mm:ss.mmmm.
 
 > Platforms Supported: **All** 
 
+> See also [${processtime}](ProcessTime-Layout-Renderer), [${date}](Date-Layout-Renderer), [${longdate}](Longdate-Layout-Renderer), [${shortdate}](Shortdate-Layout-Renderer)
+
 ## Configuration Syntax
 ```
 ${time:universalTime=Boolean:invariant=Boolean}
