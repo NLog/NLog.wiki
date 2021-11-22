@@ -33,17 +33,27 @@ Read more about using the [[Configuration File]].
 * **name** - Name of the target.
 
 ### Layout Options
-* **onOverflow** - Action that should be taken if the message is larger than maxMessageSize.  
+* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
+  > Introduced with NLog 5.0
+  * _Discard_ - Discard the entire message (Default)
+  * _Grow_ - Ignore limit and grow the queue.
+  * _Block_ - Block until queue is below limit.
+
+* **onOverflow** - Action that should be taken if the message is larger than _maxMessageSize_.
 Possible values:
   * _Discard_ - Discard the entire message.
   * _Error_ - Report an error.
-  * _Split_ - Split the message into smaller pieces.
+  * _Split_ - Split the message into smaller pieces (Default)
 
 * **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: False
 
 * **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
 
 * **maxMessageSize** - Maximum message size in bytes. [Integer](Data-types) Default: 65000
+
+* **maxQueueSize** - Maximum queue size. Not used for UDP. Will removes messages if too many. 0 is no max. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
+  > NLog 5.0.0 enabled queue-support for UDP.
 
 * **encoding** - Encoding to be used. [Encoding](Data-types) Default: utf-8
 
@@ -60,18 +70,16 @@ Possible values:
 
 * **keepConnection** - Indicates whether to keep connection open whenever possible. Not used for stateless protocols (= http, https) [Boolean](Data-types) Default: `True`
 
-* **maxConnections** - Maximum current connections. 0 = no maximum. `Integer` Default: `0`. Not used if _keepConnection_ is `true`. Introduced in NLog 4.2.1
+* **maxConnections** - Maximum current connections when _keepConnection_ = false. 0 = no limit. `Integer` Default: `100` (Before NLog 5.0 the default was 0) 
+  > Introduced in NLog 4.2.1
 
-* **onConnectionOverflow** - Action that should be taken if the will be more connections than _maxConnections_ .
+* **onConnectionOverflow** - Action that should be taken when open connections are higher than limit _maxConnections_.
   > Introduced in NLog 4.2.1.
 
-  Possible values:
-  * _AllowNewConnnection_ - Just allow it. (default)
-  * _Block_ - Block until there's more room in the queue.
-  * _DiscardMessage_ - Discard the connection item.
-
-* **maxQueueSize** - Maximum queue size. Not used for UDP. Will removes messages if too many. 0 is no max. `Integer`. Default: 0
-  > NLog 4.6.7 enabled queue for http/https and NLog 4.7.1 enabled this setting for http/https.
+  Possible enum values:
+  * _Discard_ - Discard new messages when reaching limit (Default) (Before NLog 5.0 it was enum value _DiscardMessage_)
+  * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
+  * _Block_ - Block until pending connections has beeen freed. 
 
 * **KeepAliveTimeSeconds** - Idle time before first TCP keep-alive probe is sent. Faster detection of stale TCP connections. Currently only implemented for TCP. `Integer`. Default: 0 (Disabled)
   > Introduced in NLog 4.6
