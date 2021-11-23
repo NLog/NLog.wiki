@@ -114,48 +114,4 @@ public void UpdateConfig()
 ```
 
 ## LogFactory Initial Setup
-NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
-
-Faster and more secure startup by not loading random assemblies with `NLog` as filename-prefix:
-
-```c#
-NLog.LogManager.Setup().SetupExtensions(s =>
-   s.AutoLoadAssemblies(false)
-);
-```
-
-To register a custom LayoutRenderer:
-
-```c#
-NLog.LogManager.Setup().SetupExtensions(s =>
-   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
-);
-```
-
-To register a custom Target:
-
-```c#
-NLog.LogManager.Setup().SetupExtensions(s =>
-   s.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
-);
-```
-
-To setup the NLog Internal Logging:
-
-```c#
-NLog.LogManager.Setup().SetupInternalLogger(s =>
-   s.SetMinimumLogLevel(LogLevel.Warn).LogToFile("C:\\Hello.txt")
-);
-```
-
-To setup custom reflection of object-types:
-
-```c#
-LogManager.Setup().SetupSerialization(s =>
-   s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
-      Type = ex.GetType().ToString(),
-      Message = ex.Message,
-      Status = ex.Status,
-   })
-);
-```
+NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types. [Examples of using LogManager.Setup()](Fluent-Configuration-API).
