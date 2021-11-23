@@ -1,8 +1,8 @@
 Writes log messages to the database using an ADO.NET provider. The database operation is always executed outside of a transaction.
 
-> Platforms Supported: **Limited** (Not available for Silverlight + Xamarin Android/iOS)
+> Platforms Supported: **All** (Since NLog 5.0 then nuget-package [NLog.Database](https://www.nuget.org/packages/NLog.Database) is required)
 
-You could use this target with various DB providers, e.g. System.Data, Microsoft.Data, Oracle, MySql, SqlLite etc. 
+You can use this target with various DB providers, e.g. System.Data, Microsoft.Data, Oracle, MySql, SqlLite etc. 
 see [Providers examples](https://github.com/NLog/NLog/wiki/Database-target#dbprovider-examples)
 
 ℹ️ Don't forget to install the needed nuget-package for your DB provider!
