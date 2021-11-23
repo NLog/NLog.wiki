@@ -17,10 +17,6 @@ Read more about using the [[Configuration File]].
 ### Layout Options
 * **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
 
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-
 * **MaxLogsCount** Max count, will remove first if over this threshold. Default: `0` (No limit).
   > Introduced with NLog v4.6
 
