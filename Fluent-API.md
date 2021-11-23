@@ -1,3 +1,5 @@
+> ⚠️ Marked obsolete with NLog 5.0. Replaced with [[Fluent-Logger-API]]
+
 ## Fluent API
 
 Writing info message via fluent API.
