@@ -23,10 +23,6 @@ Read more about using the [[Configuration File]].
 * **layout** - Text to be rendered. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
 * **header** - Header. [Layout](Data-types)
 
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-
 ### Examples
 From [stackoverflow](https://stackoverflow.com/a/260576/767425) 
 ```xml
