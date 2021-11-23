@@ -13,7 +13,7 @@ ${gdc:item=String}
 
 ## Parameters
 ### Rendering Options
-* **item** - Name of the item. Required. **Note**: case sensitive! 
+* **item** - Name of the item. Required. **Note** Before NLog 5.0 it was case-sensitive.
 
 ## Example
 ### Simple Properties
