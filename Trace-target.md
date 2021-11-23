@@ -20,10 +20,6 @@ Sends log messages through System.Diagnostics.Trace.
 * **EnableTraceFail** - Use `Trace.Fail` for LogLevel.Fatal, instead of `Trace.Error`. Default: 'False'
   > Introduced with NLog 4.7, avoids `Enviroment.FailFast` that can happen for default trace listener.
 
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-
 ## Notes
 Alternative targets for diagnostic output:
 - [[DebugSystem-target]] for output to `System.Diagnostics.Debug`
