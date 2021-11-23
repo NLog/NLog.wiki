@@ -11,7 +11,7 @@ NLog 5.0 removed the Fluent-namespace, and introduced `LogEventBuilder` that ski
 - `ForFatalEvent` - Builds LogEvent with Fatal-LogLevel
 - `ForExceptionEvent` - Builds LogEvent with Exception and Error-LogLevel
 
-When the fluent building is complete, then `Log()` will capture available [callsite information](Callsite-layout-renderer) with help from [Caller Member Attributes](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information), and then writes the actual LogEvent to any configured NLog targets.
+To complete the fluent builder then call `Log()` to capture available [callsite information](Callsite-layout-renderer) with help from [Caller Member Attributes](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information), and then writes the actual LogEvent to any configured NLog targets.
 
 ## Examples
 
