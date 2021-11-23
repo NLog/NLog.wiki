@@ -106,7 +106,3 @@ The network address can be:
   * udp6://host:port - force UDP/IPv6 (not supported on Silverlight and on Windows Phone 7.0)
   * http://host:port/pageName - HTTP using POST verb
   * https://host:port/pageName - HTTPS using POST verb
-
-### Performance Tuning Options
-* _optimizeBufferReuse_ - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
