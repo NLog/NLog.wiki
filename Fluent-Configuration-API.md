@@ -1,8 +1,8 @@
 The NLog LogFactory has support for fluent setup of the NLog configuration.
 
 - `SetupLogFactory` - LogFactory specific options. Introduced with NLog 5.0
-- `SetupExtensions` - Registration of NLog extensions before loading configuration. Introduced with NLog 4.7
 - `SetupInternalLogger` - InternalLogger specific options. Introduced with NLog 4.7
+- `SetupExtensions` - Registration of NLog extensions before loading configuration. Introduced with NLog 4.7
 - `SetupSerialization` - Override default log output for specific object types. Introduced with NLog 4.7
 - `LoadConfigurationFromFile` - Explicit load NLog config from xml file. Introduced with NLog 4.7
 - `LoadConfigurationFromXml` - Explicit load NLog config from xml content. Introduced with NLog 4.7
@@ -11,7 +11,35 @@ The NLog LogFactory has support for fluent setup of the NLog configuration.
 ## Examples with SetupLogFactory
 Explicit configure the global NLog TimeSource:
 ```c#
-NLog.LogManager.Setup().SetupLogFactory(fac => fac.SetTimeSourcAccurateUtc());
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetTimeSourcAccurateUtc()
+);
+```
+Explicit activate exceptions on configuration errors:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetThrowConfigExceptions(true)
+);
+```
+Explicit configure the global LogLevel threshold:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetGlobalThreshold(LogLevel.Info)
+);
+```
+
+### Example with SetupInternalLogger
+Write internal warnings and errors to console output:
+```c#
+NLog.LogManager.Setup().SetupExtensions(intern =>
+   intern.SetMinimumLogLevel(LogLevel.Warn).LogToConsole(true)
+);
+```
+Register event handler to be called on warnings and errors:
+```c#
+NLog.LogManager.Setup().SetupExtensions(intern =>
+   intern.SetMinimumLogLevel(LogLevel.Warn).AddLogSubscription((sender, evt) => ReportEvent(evt.Message))
+);
 ```
 
 ### Example with SetupExtensions
@@ -20,10 +48,67 @@ To register a custom LayoutRenderer:
 NLog.LogManager.Setup().SetupExtensions(ext =>
    ext.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
 );
+```
 To register a custom Target:
-
+```c#
 NLog.LogManager.Setup().SetupExtensions(ext =>
    ext.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
 );
+```
 
+### Example with SetupSerialization
+Override the defautlt object reflection for `System.Net.WebException`:
+```c#
+NLog.LogManager.Setup().SetupSerialization(s =>
+   s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
+      Type = ex.GetType().ToString(),
+      Message = ex.Message,
+      StackTrace = ex.StackTrace,
+      Source = ex.Source,
+      InnerException = ex.InnerException,
+      Status = ex.Status,
+      Response = ex.Response.ToString(),  // Call your custom method to render stream as string
+   })
+);
+```
+Skip default object reflection for `ReadOnlyMemory<byte>`:
+```c#
+NLog.LogManager.Setup().SetupSerialization(s =>
+   s.RegisterObjectTransformation<ReadOnlyMemory<byte>>(obj => obj.Length)
+);
+```
 
+### Example with LoadConfigurationFromFile
+Ensure NLog config has been loaded, and fail with exception when not:
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromFile(optional: false);
+```
+
+### Example with LoadConfigurationFromXml
+Load NLog config from custom location (like assembly resource):
+```c#
+var fileXmlContent = File.ReadAllText(xmlFilePath);
+NLog.LogManager.Setup().LoadConfigurationFromXml(fileXmlContent);
+```
+
+### Example with LoadConfiguration
+Build NLog config that writes everything to console:
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().WriteToConsole()
+});
+```
+Build NLog config that writes to file and console:
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
+   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "App_${shortdate}.txt");
+});
+```
+Build NLog config that restricts output from noisy logger:
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger("Microsoft.*").WriteToNil(finalMinLevel: LogLevel.Warn);
+   builder.ForLogger().WriteToConsole();
+});
+```
