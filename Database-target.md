@@ -116,10 +116,6 @@ Each collection item is represented by \<parameter /> element with the following
   * _culture_ - culture for parsing the value, analogous as "format". Introduced in NLog 4.6
   * _allowDbNull_ - empty value will be translate into DbNull. Requires database column to allow NULL values. Introduced in NLog 4.7.4. Empty values are `null` for nullable types and `null` and `''` for strings. 
 
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-
 ### Installation Options
 See  [Installing targets](Installing-targets).
 
