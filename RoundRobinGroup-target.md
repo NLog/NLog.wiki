@@ -17,7 +17,3 @@ Distributes log events to targets in a round-robin fashion.
 ## Parameters
 ### General Options
 * **name** - Name of the target.
-
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
