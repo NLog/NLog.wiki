@@ -1,3 +1,29 @@
+## Resolve Dependency Injection Interface during initialization
+NLog 5.0 makes it possible to resolve interfaces using dependency injection during initialization. This allows you to load targets using NLog config file, before dependency injection provider is available.
+
+The custom NLog target can then override `InitializeTarget` to resolve the necessary dependencies:
+```c#
+protected override void InitializeTarget()
+{
+   var wantedDependency = base.ResolveService<IWantedDependency>();
+   base.InitializeTarget();
+}
+```
+
+If the custom NLog target requests a dependency, that is unavailable, then NLog will perform re-initialization of the NLog when the dependency becomes available. Service interfaces can registered like this:
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext => RegisterSingletonService<IWantedDependency>(wantedInstance));
+```
+
+It is also possible to connect with an external `IServiceProvider` for resolving dependencies:
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext => RegisterServiceProvider(serviceProvider));
+```
+
+## Resolve Dependency Injection Interface during object creation
+
 NLog allows one to override the default method for creating new objects when loading configuration from `NLog.config`.
 
 ```C#
@@ -21,6 +47,7 @@ ConfigurationItemFactory.Default.CreateInstance.CreateInstance = type =>
    return defaultConstructor(type);
 };
 ```
+
 
 ## Initialize NLog configuration with Dependency Injection Provider
 The combination of dynamic logging configuration and dependency injection can give a catch22. You want to have logging up and running early, but this will fail if dependent on custom objects that requires a dependency injection provider is fully loaded.
