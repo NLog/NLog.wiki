@@ -21,7 +21,6 @@ Filtering using filter (Introduced with NLog 4.6.4):
 </targets>
 ```
 
-
 ## Parameters
 ### General Options
 * **name** - Name of the target.
@@ -30,11 +29,6 @@ Filtering using filter (Introduced with NLog 4.6.4):
 * **condition** - [Condition Expression](When-Filter). Log events who meet this condition will be forwarded to the wrapped target. Condition Required, unless having specified a **filter**.
 * **filter** - Filter expression. For complex filtering logic like [[WhenRepeated-Filter]].
   > Introduced with NLog 4.6.4
-
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-
 
 ## Examples
 
