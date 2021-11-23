@@ -19,10 +19,6 @@ Read more about using the [[Configuration File]].
 ### Layout Options
 * **layout** - Layout used to format log messages. Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
 
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-
 ## Notes
 Alternative targets for diagnostic output:
 - [[Trace-target]] for output to `System.Diagnostics.Trace`
