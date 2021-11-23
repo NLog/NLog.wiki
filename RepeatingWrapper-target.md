@@ -16,7 +16,3 @@ Repeats each log event the specified number of times.
 
 ### Repeating Options
 * **repeatCount** - Number of times to repeat each log message. Integer Default: 3
-
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
