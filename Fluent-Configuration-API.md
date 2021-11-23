@@ -1,4 +1,4 @@
-The NLog LogFactory has support for fluent setup of the NLog configuration.
+The NLog LogFactory has support for fluent setup of the initial NLog configuration.
 
 - `SetupLogFactory` - LogFactory specific options. Introduced with NLog 5.0
 - `SetupInternalLogger` - InternalLogger specific options. Introduced with NLog 4.7
