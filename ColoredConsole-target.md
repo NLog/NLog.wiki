@@ -51,10 +51,6 @@ Read more about using the [[Configuration File]].
 * **autoFlush** - Performs explicit flush after every console write. Useful if having redirected to custom console-stream that doesn't has autoflush enabled. Boolean. Default = False.
   > Introduced in NLog 4.6.3
 
-### Performance Options
-* **OptimizeBufferReuse** - Reduce logging overhead, by allowing buffer reuse. Default: `True`
-  > Introduced with NLog v4.4.2. Default became `True` with NLog v4.5
-
 ### Highlighting Rules
 * **useDefaultRowHighlightingRules** - Indicates whether to use default row highlighting rules. [Boolean](Data-types) Default: True
 The default rules are using these [Colors](#Colors) :
