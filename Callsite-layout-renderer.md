@@ -15,10 +15,10 @@ ${callsite:className=Boolean:fileName=Boolean:includeSourcePath=Boolean:methodNa
 * **fileName** - Indicates whether to render the source file name and line number.Boolean Default: `False`
 * **includeSourcePath** - Indicates whether to include source file path.Boolean Default: `True`
 * **methodName** - Indicates whether to render the method name.Boolean Default: `True`
-* **cleanNamesOfAnonymousDelegates** - Indicates whether the method name will be cleaned up if it is detected as an anonymous delegate. Boolean Default: `False`
-  > Introduced with NLog v4.3.9
-* **cleanNamesOfAsyncContinuations** - Indicates whether the method and class names will be cleaned up if it is detected as an async continuation. Boolean Default: `False`
-  > Introduced with NLog v4.5
+* **cleanNamesOfAnonymousDelegates** - Indicates whether the method name will be cleaned up if it is detected as an anonymous delegate. Boolean Default: `True`
+  > Introduced with NLog v4.3.9.  Before NLog 5.0 the default value was `False`.
+* **cleanNamesOfAsyncContinuations** - Indicates whether the method and class names will be cleaned up if it is detected as an async continuation. Boolean Default: `True`
+  > Introduced with NLog v4.5. Before NLog 5.0 the default value was `False`.
 * **skipFrames** - The number of frames to skip. Integer Default: `0`
 * **captureStackTrace** - Logger should capture StackTrace, if it was not provided manually. Default: _true_
   > Introduced with NLog 4.7.1
