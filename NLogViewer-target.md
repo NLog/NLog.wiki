@@ -24,8 +24,7 @@ Sends log messages to the remote instance of Log4J XML Viewer.
           appInfo="String"
           ndcItemSeparator="String"
           includeNdc="Boolean"
-          includeNLogData="Boolean"
-          includeMdc="Boolean">
+          includeNLogData="Boolean">
     <parameter layout="Layout" name="String"/><!-- repeated -->
   </target>
 </targets>
@@ -95,30 +94,26 @@ The network address can be:
 
 * **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. [Boolean](Data-types)
 
-* **IncludeAllProperties** -  Indicates whether to include contents of all the log-event properties. 
-  > Introduced in NLog 4.5
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
+  > Before NLog 5.0 option was named **IncludeAllProperties**
+* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
+  > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
 
-* **includeNLogData** - Indicates whether to include NLog-specific extensions to log4j schema. [Boolean](Data-types)
+* **includeNLogData** - Indicates whether to include NLog-specific extensions to log4j schema. Default: `true`.
 
 * **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
 
 * **loggerName** - Logger field. By default it's the output of `${logger}`
   > Introduced in NLog 4.5
 
-* **includeNdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|NDC-Layout-Renderer]] stack. [Boolean](Data-types)
+* **IncludeScopeNested**  - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]] as NDC. Default: `false`.
+  > Before NLog 5.0 option was named **IncludeNdlc**
 
-* **ndcItemSeparator** - NDC item separator.
+* **ScopeNestedSeparator**  - NDC item separator. Default:
+  > Before NLog 5.0 option was named **NdlcItemSeparator**
 
-* **includeNdlc** - Indicates whether to include contents of the async [[NestedDiagnosticsLogicalContext|NDLC-Layout-Renderer]] stack. [Boolean](Data-types)
-  > Introduced in NLog 4.5
-
-* **ndlcItemSeparator** - NDLC item separator.
-  > Introduced in NLog 4.5
-
-* **includeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. [Boolean](Data-types)
-
-* **includeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. [Boolean](Data-types)
-  > Introduced in NLog 4.4.8
+* **includeNdc** - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]]. Default: `false`.
+* **ndcItemSeparator** - NDC item separator. Default: 
 
 * **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a named parameter. [Collection](Data-types) 
 Each collection item is represented by `<parameter />` element with the following attributes:
