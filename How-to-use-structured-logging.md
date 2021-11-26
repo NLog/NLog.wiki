@@ -89,7 +89,7 @@ When formatting the log message, then it will automatically serialize the parame
     </target>
 ```
 
-NLog Layouts with option `includeAllProperties="true"`, that will write the properties captured by structured logging:
+NLog Layouts with option `includeEventProperties="true"` (Before NLog 5.0 it was `includeAllProperties="true"`) will output captured properties from structured logging:
 
 - [Json Layout](JsonLayout)
 - [Log4JXml Layout](Log4JXmlEventLayout)
