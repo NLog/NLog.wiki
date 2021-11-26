@@ -55,7 +55,7 @@ For targets and layout renderers there is also support for XML elements.
 E.g. the [JSON layout](JsonLayout):
 
 ```xml
-<target name="jsonFile" xsi:type="File" fileName="${logFileNamePrefix}.json" includeAllProperties="Boolean" excludeProperties="Comma-separated list (string)"   >
+<target name="jsonFile" xsi:type="File" fileName="${logFileNamePrefix}.json">
       <layout xsi:type="JsonLayout">
               <attribute name="time" layout="${longdate}" />
               <attribute name="level" layout="${level:upperCase=true}"/>
