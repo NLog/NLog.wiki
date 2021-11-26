@@ -1,6 +1,6 @@
 ScopeContext Properties are stored in the thread execution context. Similar to "Mapped Diagnostic Context" (MDC) in Log4j.
 
-> Platforms Supported: **All** (NetStandard and Net46 uses AsyncLocal, but older platforms uses `Remoting.Messaging.CallContext`)
+> Platforms Supported: **All** (AsyncLocal is used for NetStandard and Net46, but older platforms uses `Remoting.Messaging.CallContext`)
 
 > Introduced with NLog 5.0 that merges [MDC](MDC-Layout-Renderer) + [MDLC](MDLC-Layout-Renderer) + [NDC](NDC-Layout-Renderer) + [NDLC](NDLC-Layout-Renderer) into an unified ScopeContext.
 
