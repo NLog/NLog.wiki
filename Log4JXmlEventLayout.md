@@ -6,7 +6,7 @@ A specialized layout that renders Log4j-compatible XML events.
 ```xml
 <targets>
   <target xsi:type="SomeTarget">
-    <layout xsi:type="Log4JXmlEventLayout" includeAllProperties="true">
+    <layout xsi:type="Log4JXmlEventLayout" includeEventProperties="true">
        <parameter name="processId" value="${processid}" />
     </layout>
   </target>
@@ -16,16 +16,20 @@ A specialized layout that renders Log4j-compatible XML events.
 ## Parameters
 * **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
   > Introduced in NLog 5.0
-* **includeAllProperties** - Indicates whether to include contents of all the log-event properties. Boolean
-  > Introduced in NLog 4.4.9
-* **includeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. Boolean
-  > Introduced in NLog 4.4.9. .NET 4.0 or 4.5 required.
-* **includeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. Boolean
-  > Introduced in NLog 4.4.9
-* **includeNdlc** - Indicates whether to include contents of the async [[NestedDiagnosticsLogicalContext|NDLC-Layout-Renderer]] stack. Boolean
-  > Introduced in NLog 4.5
-* **includeNdc** - Indicates whether to include contents of the [[NestedDiagnosticsContext|NDC-Layout-Renderer]] stack. Boolean
-  > Introduced in NLog 4.5
+
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
+  > Before NLog 5.0 option was named **IncludeAllProperties**
+* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
+  > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
+
+* **IncludeScopeNested**  - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]] as NDC. Default: `false`.
+  > Before NLog 5.0 option was named **IncludeNdlc**
+
+* **ScopeNestedSeparator**  - NDC item separator. Default:
+  > Before NLog 5.0 option was named **NdlcItemSeparator**
+
+* **includeNdc** - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]]. Default: `false`.
+* **ndcItemSeparator** - NDC item separator. Default: 
 * **includeSourceInfo** - Indicates whether to include source info (file name and line number) [Boolean](Data-types)  
   > Introduced in NLog 4.6.5
 * **includeCallSite** - Indicates whether to include call site (class and method name) [Boolean](Data-types)
@@ -37,7 +41,6 @@ A specialized layout that renders Log4j-compatible XML events.
    Collection Each collection item is represented by `<parameter /`> element with the following attributes:
   * **layout** - Layout that should be use to calcuate the value for the parameter. Layout Required.
   * **name** - Viewer parameter name. Required.
-
 
 
 ## Remarks
