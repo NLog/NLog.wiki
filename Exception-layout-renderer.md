@@ -10,7 +10,8 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
 
 ## Parameters
 ### Rendering Options
-* **format** - Format of the output. Default: `message`. Must be a comma-separated list of exception properties:
+* **format** - Format of the output. Default: `ToString,Data`. Must be a comma-separated list of exception properties:
+  > Notice before NLog 5.0, then default was just `mesage`.
   - _Message_ - Serialize `Exception.Message`
   - _Type_ - Serialize `Exception.GetType().FullName`
   - _ShortType_ - Serialize `Exception.GetType().Name`
