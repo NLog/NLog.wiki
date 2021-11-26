@@ -19,7 +19,7 @@ ${stacktrace:format=Enum:topFrames=Integer:skipFrames=Integer:separator=String}
 * **separator** - Stack frame separator string. Default: =>. To set new line use `&#13;&#10;`
 * **captureStackTrace** - Logger should capture StackTrace, if it was not provided manually. Default: _true_
   > Introduced with NLog 4.7.1
-* **reverse** - Inverts the order of the stacktrace. Default: `false`
+* **reverse** - Whether to output the stacktrace in reverse order. Default: `false`
   > Introduced with NLog 5.0
 
 ## Examples
