@@ -6,7 +6,7 @@ A specialized layout that renders to XML.
 
 ```xml
 <target name="xmlFile" xsi:type="File" fileName="${logFileNamePrefix}.xml" >
-      <layout xsi:type="XmlLayout" includeAllProperties="false" elementName='logevent'>
+      <layout xsi:type="XmlLayout" includeEventProperties="false" elementName='logevent'>
               <attribute name="time" layout="${longdate}" />
               <attribute name="level" layout="${level:upperCase=true}"/>
               <element name="message" value="${message}" />
@@ -36,10 +36,11 @@ This would write:
 
 * **MaxRecursionLimit** - How far should the XML serializer follow object references before backing off. Integer. Default `1` (`0` = No object reflection)
 
-* **IncludeMdc** - Indicates whether to include contents of the [[MappedDiagnosticsContext|MDC-Layout-Renderer]] dictionary. `Boolean`
-* **IncludeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. `Boolean`
-* **IncludeAllProperties** - Include all events properties of a logevent? Default: `false`.
-* **ExcludeProperties** - Comma separated string with names which properties to exclude. Only used when includeAllProperties is true. Case sensitive. Default empty When a name contains a comma, single quote the value. E.g. 'value,withquote',value2. 
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
+  > Before NLog 5.0 option was named **IncludeAllProperties**
+* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
+  > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
+* **ExcludeProperties** - Comma separated string with names which properties to exclude. Only used when IncludeEventProperties is true. Case sensitive. Default empty When a name contains a comma, single quote the value. E.g. 'value,withquote',value2. 
 
 * **PropertiesElementName** -  Element name to use when rendering properties. Support string-format where {0} means property-key-name.  Skips closing element tag when having configured PropertiesElementValueAttribute
 * **PropertiesElementKeyAttribute** - Attribute name to use when rendering property-key. When `null` (or empty) then key-attribute is not included. Will replace newlines in attribute-value with  `&#13;&#10;`
@@ -93,7 +94,7 @@ This would write:
 ### LogEventInfo Properties Default Output
 **XmlLayout**
 ```xml
-<layout xsi:type="XmlLayout" includeAllProperties="true">
+<layout xsi:type="XmlLayout" includeEventProperties="true">
 </layout>
 ```
 **Xml Output**
@@ -106,7 +107,7 @@ This would write:
 ### LogEventInfo Properties with element-name override
 **XmlLayout**
 ```xml
-<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementName="myparm">
+<layout xsi:type="XmlLayout" includeEventProperties="true" propertiesElementName="myparm">
 </layout>
 ```
 **Xml Output**
@@ -119,7 +120,7 @@ This would write:
 ### LogEventInfo Properties with element-name as property-name
 **XmlLayout**
 ```xml
-<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementKeyAttribute="" propertiesElementName="{0}">
+<layout xsi:type="XmlLayout" includeEventProperties="true" propertiesElementKeyAttribute="" propertiesElementName="{0}">
 </layout>
 ```
 **Xml Output**
@@ -132,7 +133,7 @@ This would write:
 ### LogEventInfo Properties Value as attribute:
 **XmlLayout**
 ```xml
-<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesElementValueAttribute="value">
+<layout xsi:type="XmlLayout" includeEventProperties="true" propertiesElementValueAttribute="value">
 </layout>
 ```
 **Xml Output**
@@ -145,7 +146,7 @@ This would write:
 ### LogEventInfo Properties Dictionary-object Default Output
 **XmlLayout**
 ```xml
-<layout xsi:type="XmlLayout" includeAllProperties="true">
+<layout xsi:type="XmlLayout" includeEventProperties="true">
 </layout>
 ```
 **Xml Output**
@@ -158,7 +159,7 @@ This would write:
 ### LogEventInfo Properties List-object Default Output
 **XmlLayout**
 ```xml
-<layout xsi:type="XmlLayout" includeAllProperties="true">
+<layout xsi:type="XmlLayout" includeEventProperties="true">
 </layout>
 ```
 **Xml Output**
@@ -171,7 +172,7 @@ This would write:
 ### LogEventInfo Properties List-object with element-name override
 **XmlLayout**
 ```xml
-<layout xsi:type="XmlLayout" includeAllProperties="true" propertiesCollectionItemName="element">
+<layout xsi:type="XmlLayout" includeEventProperties="true" propertiesCollectionItemName="element">
 </layout>
 ```
 **Xml Output**
