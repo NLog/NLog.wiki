@@ -32,7 +32,7 @@ Sends log messages to the remote instance of Log4J XML Viewer.
 ```
 Read more about using the [Configuration File](Configuration-file).
 
-This target inherits from the [Network Target](Network-target), and so it has also all the properties of the Network Target available. 
+This target inherits from the [Network Target](Network-target), and so it has also all the properties of the Network Target available. Using the [[Log4JXmlEventLayout]] to produce Log4J XML output.
 
 ## Parameters
 ### General Options
