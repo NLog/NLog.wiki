@@ -15,6 +15,7 @@ A specialized layout that renders Log4j-compatible XML events.
 
 ## Parameters
 * **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
+  > Introduced in NLog 5.0
 * **includeAllProperties** - Indicates whether to include contents of all the log-event properties. Boolean
   > Introduced in NLog 4.4.9
 * **includeMdlc** - Indicates whether to include contents of the async [[MappedDiagnosticsLogicalContext|MDLC-Layout-Renderer]] dictionary. Boolean
