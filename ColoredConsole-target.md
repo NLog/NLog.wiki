@@ -1,6 +1,6 @@
 Writes log messages to the console with customizable coloring.
 
-> Platforms Supported: **Limited** (Not available for Silverlight + NetStandard1.3)
+> Platforms Supported: **Limited** (Not available for NetStandard1.3)
 
 There is also the simple [[Console-Target]] without any overhead from coloring.
 
@@ -29,7 +29,8 @@ Read more about using the [[Configuration File]].
 ### General Options
 * **name** - Name of the target.
 
-* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default` (`UTF-8` on silverlight). Starting for NLog 4.0.
+* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default`.
+  > Introduced with NLog 4.0
 
 ### Layout Options
 * **layout** - Text to be rendered. [Layout](Layout) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
