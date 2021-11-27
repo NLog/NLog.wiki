@@ -110,7 +110,8 @@ using Microsoft.Extensions.Hosting;
 
 public static void Main(string[] args)
 {
-    var logger = NLog.Web.NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
+    var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
+
     try
     {
         logger.Debug("init main");
