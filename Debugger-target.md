@@ -20,7 +20,7 @@ Read more about using the [[Configuration File]].
 
 ### Layout Options
 * **footer** - Footer. [Layout](Data-types)  
-* **layout** - Text to be rendered. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Text to be rendered. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 * **header** - Header. [Layout](Data-types)
 
 ### Examples
