@@ -159,6 +159,7 @@ Possible values:
 
 * **enableArchiveFileCompression** - Indicates whether to compress the archive files into the zip files. [Boolean](Data-types) Default: False
   > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40
+  > Before NLog ver. 5.0 then the filename inside the zip-file would be original filename, instead of archive-filename.
 
 * **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
 
