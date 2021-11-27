@@ -17,7 +17,7 @@ Read more about using the [[configuration file]].
 
 ### Layout Options
 * **addComments** - Indicates whether to add `<!-- -->` comments around all written texts. [Boolean](Data types)
-* **layout** - Layout used to format log messages. [Layout](Layout) Required. Default:  `{longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Layout used to format log messages. [Layout](Layout) Required. Default:  `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
 ## Examples
 This target is usable when using classic ASP (not ASP.NET). In order to use this target, put the following code in the [configuration file](Configuration file) which is loaded into the web server process:
