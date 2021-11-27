@@ -516,7 +516,7 @@ Nested layout renderers doesn't need escaping. Also the backslash doesn't need a
 Examples:
 
 - `${appdomain:format={1\}{0\}}` (escape of `}`)
-- `${rot13:inner=${ndc:topFrames=3:separator=x}}` (no escaping needed)
+- `${rot13:inner=${scopenested:topFrames=3:separator=x}}` (no escaping needed)
 - `${when:when=1 == 1:Inner=Test\: Hello}` (escape of `:`)
 
 <a name="troubleshooting-logging" />
