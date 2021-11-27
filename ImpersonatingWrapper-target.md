@@ -1,6 +1,6 @@
 Impersonates another user for the duration of the write. 
 
-> Platforms Supported: **Limited** (Not supported for Silverlight + Xamarin Android/iOS + NetStandard)
+> Platforms Supported: **All** - Requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/)
 
 ## Configuration Syntax
 ```xml
