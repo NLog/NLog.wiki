@@ -20,7 +20,6 @@ The following open source software projects are using or supporting NLog:
 * Gibraltar - https://nlog-project.org/2009/11/01/gibraltar-adapter-for-nlog-released.html
 * TradeBullet - http://www.tradebullet.com
 * LiteStock - http://www.lightweightlabs.com
-* Silverlight Map Server - http://www.itacasoft.com/silverlightmapserver
 * ReflectInsight by ReflectSoftware - http://www.reflectsoftware.com/ 
 * Nemo Documents - http://www.nemo-docs.com
 * Misk.com - https://www.misk.com/
