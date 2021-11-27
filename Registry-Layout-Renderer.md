@@ -1,6 +1,6 @@
 A value from the Registry. 
 
-> Platforms Supported: **Limited** (Not supported on Silverlight, Xamarin Android/iOS + NetCore)
+> Platforms Supported: **All** - Requires nuget-package [NLog.WindowsRegistry](https://www.nuget.org/packages/NLog.WindowsRegistry/)
 
 ## Configuration Syntax
 ```
