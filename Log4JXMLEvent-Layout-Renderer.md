@@ -1,6 +1,6 @@
 XML event description compatible with log4j, Chainsaw and NLogViewer. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
