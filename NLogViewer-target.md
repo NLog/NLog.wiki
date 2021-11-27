@@ -40,7 +40,7 @@ This target inherits from the [Network Target](Network-target), and so it has al
 ### Layout Options
 * **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: False
 
-* **layout** - Instance of Log4JXmlEventLayout that is used to format log messages. [Layout](Data-types) Default: ${longdate}|${level:uppercase=true}|${logger}|${message}
+* **layout** - Instance of Log4JXmlEventLayout that is used to format log messages. [Layout](Data-types) Default: [[Log4JXmlEventLayout]]
 
 * **onOverflow** - Action that should be taken if the message is larger than maxMessageSize.  
 Possible values:
