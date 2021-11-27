@@ -14,28 +14,38 @@ Filter events in the config.
 ```
 
 ## Parameters
-* **defaultAction** - default action when no match. Introduced in NLog 4.6. Default `Neutral`.
-   Options:
+* **defaultAction** - default filter action when no match. Default `Ignore`.
+  > Introduced with NLog 4.6. Before NLog 5.0 the default was `Neutral`.
 
-   * Ignore: don't log
-   * Log: log
-   * IgnoreFinal: ignore and don't go to next rule
-   * LogFinal: log and don't go to next rule
-   * Neutral: no decision
+  * `Ignore` - The message should not be logged.
+  * `IgnoreFinal` - The message should not be logged and ignore any following logging-rules.
+  * `Log` - The message should be logged.
+  * `LogFinal` - The message should be logged and ignore any following logging-rules.
+  * `Neutral` - No decision
+
+* **filterdefaultaction** - Alternative name for `defaultAction` to match actual API.
+  > Introduced with NLog 5.0
 
 ### Filtering Options
 * **condition** - Condition expression. Condition Required. See section Conditions below.
 * **action** - Action to be taken when filter matches. Required.  
 Possible values:
   * `Ignore` - The message should not be logged.
-  * `IgnoreFinal` - The message should not be logged and processing should be finished.
+  * `IgnoreFinal` - The message should not be logged and ignore any following logging-rules.
   * `Log` - The message should be logged.
-  * `LogFinal` - The message should be logged and processing should be finished.
+  * `LogFinal` - The message should be logged and ignore any following logging-rules.
   * `Neutral` - The filter doesn't want to decide whether to log or discard the message.
 
 
 ## Conditions 
 Conditions are expressions used with the `<when>` filter. They consist of one or more tests. They are used in the filter to determine if an action will be taken.
+
+### Predefined Tokens
+- `message` - LogEvent formatted message
+- `logger` - Logger name
+- `level` - LogLevel object
+- `exception` - Exception object (Introduced with NLog 5.0)
+- `${layout}` - All available layout-options (except stacktrace).
 
 ### Condition Language
 The filter expressions are written in a special mini-language. The language consists of:
@@ -111,23 +121,12 @@ Here are several examples with conditions:
 ```xml
 <rules>
     <logger name="*" writeTo="file">
-        <filters>
+        <filters defaultAction="Log">
+            <when condition="exception != null" action="Log" />
             <when condition="length('${message}') > 100" action="Ignore" />
             <when condition="equals('${logger}','MyApps.SomeClass')" action="Ignore" />
             <when condition="(level >= LogLevel.Debug and contains('${message}','PleaseDontLogThis')) or level==LogLevel.Warn" action="Ignore" />
             <when condition="not starts-with('${message}','PleaseLogThis')" action="Ignore" />
-        </filters>
-    </logger>
-</rules>
-```
-
-Ignore all `Microsoft.*` logs but log `Microsoft.AspNetCore.Hosting.Internal.WebHost`. `Log` -> `Ignore` order is important.
-```xml
-<rules>
-    <logger name="*" writeTo="file">
-        <filters>
-            <when condition="equals(logger, 'Microsoft.AspNetCore.Hosting.Internal.WebHost')" action="Log" />
-            <when condition="starts-with(logger, 'Microsoft')" action="Ignore" />
         </filters>
     </logger>
 </rules>
