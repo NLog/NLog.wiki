@@ -1,20 +1,5 @@
 Log messages may be filtered via either _routing_ or _filtering_.
 
-## Filters
-
-With the use of `<filters>` you may ignore (blacklist) and/or allow (whitelist) events. See the [`<when>` filter](When-filter).
-
-e.g.
-```xml
-<logger name="*" writeTo="file">
-  <filters defaultAction="Log">
-    <when condition="length('${message}') > 100" action="Ignore" />
-  </filters>
-</logger>
-```
-
-Notice the default filter action value is `Neutral`, so filtering will only work when using `action="Ignore"`. NLog 4.6 allows one to specify `defaultAction="Ignore"` where `action="Log"` can be used.
-
 ## Routing
 [Logging Rules](https://github.com/nlog/NLog/wiki/Configuration-file#rules) is the most efficient way to perform filtering using the name of the Logger.
 
@@ -29,19 +14,24 @@ By not specifying `writeTo=` then it act like a blackhole with almost no overhea
 </rules>
 ```
 
-Compared to the `<filters>` this is more efficient and could be easier to write. 
+## Filters
 
-#### Example in C#
+With the use of `<filters>` then you can inspect the actual log-events and decide to ignore (blacklist) and/or allow (whitelist) the events. See also [`<when>` filter](When-filter).
 
+e.g.
 ```xml
 <logger name="*" writeTo="file">
   <filters defaultAction="Log">
     <when condition="length('${message}') > 100" action="Ignore" />
   </filters>
-</logger> 
+</logger>
 ```
 
-Could be written in C# like this:
+The `defaultAction`-option was introduced with NLog 4.6. Before NLog 5.0 then the default value was `Neutral`.
+
+#### Example in C#
+
+The above configuration can be implemented directly in C# like this:
 
 ```C#
 var config = LogManager.Configuration;
@@ -61,6 +51,14 @@ config.LoggingRules.Add(loggingRule);
 
 // apply config
 LogManager.Configuration = config;
+```
+
+With NLog 5.0 then one can also do this:
+
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().FilterDynamicIgnore(evt => evt.FormattedMessage?.Length > 100).WriteToFile("log.txt");
+});
 ```
 
 ## Semi Dynamic Routing Rules
