@@ -1,6 +1,6 @@
 High precision timer, based on the value returned from QueryPerformanceCounter() optionally converted to seconds. 
 
-> Platforms Supported: **Limited** (Not supported on Silverlight + Xamarin Android/iOS + NetStandard)
+> Platforms Supported: **Limited** (Only for .NetFramework and deprecated with NLog 5.0)
 
 ## Configuration Syntax
 ```
