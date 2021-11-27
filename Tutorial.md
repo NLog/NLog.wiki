@@ -100,7 +100,7 @@ NLog is also supported by many logging abstractions like [Microsoft Extension Lo
 NLog allows you to customize how log messages are written to a NLog target. This shows the default `SimpleLayout` used by most NLog targets:
 
 ```xml
-<target name="logfile" xsi:type="File" fileName="file.txt" layout="${longdate}|${level:uppercase=true}|${logger}|${message}" />
+<target name="logfile" xsi:type="File" fileName="file.txt" layout="`${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`" />
 ```
 
 This can be configured to include extra context information (Ex `${threadid}`):
