@@ -66,7 +66,7 @@ ${event-properties:MyDateTimeValueWithCultureAndFormat:format=yyyy-M-dd HH:mm:ss
 
 > Introduced in NLog 4.6.3, where Logger have the method `WithProperty`.
 
-As an alternative to updating a thread-state using [MDLC](MDLC-Layout-Renderer) or [NDLC](NDLC-Layout-Renderer), then one can enrich the Logger to automatically inject one (or more) log-event properties for all log-events being written by that Logger.
+The Logger can be enriched, so it automatically injects one (or more) log-event properties for all log-events being written by the Logger. This can work as an alternative to [ScopeContext properties](ScopeProperty-Layout-Renderer).
 
 Examples:
 
