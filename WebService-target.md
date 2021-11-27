@@ -40,7 +40,7 @@ Calls the specified web service on each log message.
   > NLog 4.6 allows override of Http-header `SoapAction` for Protocol `Soap11 `
  
 ### Web Service Options
-* **url** - Web service URL. System.Uri
+* **url** - Web service URI. Layout Required.
 
 * **encoding** - Encoding. Encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx)
 
