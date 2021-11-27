@@ -1,6 +1,6 @@
 The performance counter.
    
-> Platforms Supported: **Limited** (Not supported on Silverlight + Xamarin Android/iOS + NetCore)
+> Platforms Supported: **All** (Requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/))
 
 ## Configuration Syntax
 ```
