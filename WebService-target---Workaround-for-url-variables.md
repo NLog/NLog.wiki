@@ -1,3 +1,5 @@
+> ⚠️ NLog 5.0 now supports Layout for the `Url`-parameter, so this work-around is no longer needed.
+
 # Given config
 *a target configured as in: https://github.com/NLog/NLog/wiki/Webservice-Target-for-Splunk
 # Workaround
