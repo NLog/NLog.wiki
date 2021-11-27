@@ -1,7 +1,6 @@
 Thread identity information (name and authentication information). 
 
-> Platforms Supported: **Limited** (Not supported on Silverlight or NetStandard1.3+1.5)
-
+> Platforms Supported: **Limited** (Not supported on NetStandard1.3+1.5)
 
 ### Note .NET Core 3
 
@@ -19,3 +18,6 @@ ${identity:authType=Boolean:separator=String:name=Boolean
 * **separator** - Separator to be used when concatenating parts of identity information. Default: :
 * **name** - Indicates whether to render Thread.CurrentPrincipal.Identity.Name.Boolean Default: True
 * **isAuthenticated** - Indicates whether to render Thread.CurrentPrincipal.Identity.IsAuthenticated.Boolean Default: True
+
+## Notes
+[${environment-user}](Environment-User-Layout-Renderer) is an alternative that depends on [Environment.UserName](https://docs.microsoft.com/en-us/dotnet/api/system.environment.username), which is compatible with NetCore2 on both Windows/Linux (with less overhead).
