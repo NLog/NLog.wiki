@@ -17,7 +17,7 @@ Read more about using the [[Configuration File]].
 ### Layout Options
 * **formatMessage** - Indicates whether to perform layout calculation. [Boolean](Data-types) Default: False
 
-* **layout** - Layout used to format log messages. [Boolean](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Layout used to format log messages. [Boolean](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
 ## Example
 This example is useful for testing the performance of the NLog engine. Logging rule without any `writeTo=` option is much faster way to do filtering (Zero allocation).
