@@ -21,7 +21,7 @@ Read more about using the [Configuration File](Configuration-file).
 * **name** - Name of the target.
 ###Layout Options
 
-* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: ${longdate}|${level:uppercase=true}|${logger}|${message}
+* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
 ### Form Options
 * **append** - Indicates whether log text should be appended to the text of the control instead of overwriting it. [Boolean](Data-types) Default: True
