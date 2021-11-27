@@ -1,6 +1,6 @@
 Allow one to to take an entire batch of logevents and group-by ex. request-identifier. Splitting the batch into individual emails / reports.
 
-> Platforms Supported: **All**
+> Platforms Supported: **All** (Introduced with NLog 5.0)
 
 ## Configuration Syntax
 
