@@ -23,7 +23,6 @@ ${assembly-version:name=string:type=Enum:format=string}
 
     Notes:
     - UWP earlier than .NET Standard 1.5 uses Assembly instead unless a value is given for the `name` parameter
-    - Silverlight always uses Assembly
 
   * **Informational** - Additional version information. Value for `AssemblyInformationalVersion` attribute.
 
