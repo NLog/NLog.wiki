@@ -28,7 +28,6 @@ ${assembly-version:name=string:type=Enum:format=string}
 
     Notes:
     - UWP earlier than .NET Standard 1.5 uses Assembly instead unless a value is given for the `name` parameter
-    - Silverlight always uses Assembly
 
 ### Rendering Options
 * _format_ - Custom format of the assembly version output. Default: `major.minor.build.revision`
