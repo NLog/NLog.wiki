@@ -1,6 +1,7 @@
 Matches when the calculated layout is NOT equal to the specified substring. This filter is deprecated in favour of \<when /> which is based on contitions. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **All**
+
 ## Configuration Syntax
 ```
 <rules>
