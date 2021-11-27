@@ -15,7 +15,7 @@ Read more about using the [[Configuration File]].
 * **name** - Name of the target.
 
 ### Layout Options
-* **layout** - Layout used to format log messages. Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Layout used to format log messages. Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
 ## Notes
 Alternative targets for diagnostic output:
