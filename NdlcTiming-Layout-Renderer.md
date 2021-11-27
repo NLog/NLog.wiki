@@ -1,6 +1,6 @@
 [NDLC](NDLC-Layout-Renderer) allows one to give a scope name for an operation that can be async. When the scope begins then it automatically captures a timestamp. This can be used to show duration of the active scope.
 
-> Platforms Supported: **Limited** (Not supported on Silverlight)
+> Platforms Supported: **All**
 
 > Introduced in NLog 4.5
 
