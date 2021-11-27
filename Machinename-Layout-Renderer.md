@@ -1,6 +1,6 @@
 The NetBIOS Machine name that the process is running on. 
 
-> Platforms Supported: **Limited** (Not supported on Silverlight)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
