@@ -1,6 +1,6 @@
 Value from the App Settings configuration (app.config / web.config)
 
-> Platforms Supported: **Limited** (Not supported on Silverlight, Xamarin Android/iOS, NetCore)
+> Platforms Supported: **Limited** (.NetFramework only and not .NetStandard)
 
 > NLog 4.6 has this included in the core NLog.dll for NetFramework (Not for NetCore that has [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer))
 
