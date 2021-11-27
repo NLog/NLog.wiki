@@ -1,6 +1,6 @@
 The environment variable like Path, TMP, PROCESSOR_ARCHITECTURE etc.
 
-> Platforms Supported: **Limited** (Not supported on Silverlight)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
