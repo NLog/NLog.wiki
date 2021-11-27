@@ -47,7 +47,7 @@ Possible values:
 
 * **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: False
 
-* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
 * **maxMessageSize** - Maximum message size in bytes. [Integer](Data-types) Default: 65000
 
