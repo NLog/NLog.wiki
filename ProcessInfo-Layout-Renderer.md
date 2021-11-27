@@ -1,6 +1,6 @@
 The information about the running process returned by [Process.GetCurrentProcess()](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process.getcurrentprocess)
 
-> Platforms Supported: **Limited** (Not supported on Silverlight + NetStandard1.3)
+> Platforms Supported: **Limited** (Not supported on NetStandard1.3)
 
 ## Configuration Syntax
 ```
