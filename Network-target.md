@@ -98,11 +98,11 @@ Possible values:
 
 * **address** - Network address. [Layout](Data-types)  
 The network address can be:
-  * tcp://host:port - TCP (auto select IPv4/IPv6) (not supported on Windows Phone 7.0)
-  * tcp4://host:port - force TCP/IPv4 (not supported on Windows Phone 7.0)
-  * tcp6://host:port - force TCP/IPv6 (not supported on Windows Phone 7.0)
-  * udp://host:port - UDP (auto select IPv4/IPv6, not supported on Silverlight and on Windows Phone 7.0)
-  * udp4://host:port - force UDP/IPv4 (not supported on Silverlight and on Windows Phone 7.0)
-  * udp6://host:port - force UDP/IPv6 (not supported on Silverlight and on Windows Phone 7.0)
+  * tcp://host:port - TCP (auto select IPv4/IPv6)
+  * tcp4://host:port - force TCP/IPv4
+  * tcp6://host:port - force TCP/IPv6
+  * udp://host:port - UDP (auto select IPv4/IPv6)
+  * udp4://host:port - force UDP/IPv4 
+  * udp6://host:port - force UDP/IPv6
   * http://host:port/pageName - HTTP using POST verb
   * https://host:port/pageName - HTTPS using POST verb
