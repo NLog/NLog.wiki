@@ -13,11 +13,8 @@ Supported types for Targets, Layouts and Layout renderers:
 - `Uri`
 - NLog types: `Layout`, `SimpleLayout` & `ConditionExpression`
 - Types which has an implicit conversion from `string`
-- Types which are using `TypeDescriptor` from `string` (not Silverlight)
+- Types which are using `TypeDescriptor` from `string`
 - Collections, introduced in NLog 4.4. See section [Collection types](#user-content-collection-types])
-
-
-
 
 ## Collection types
 Introduced in NLog 4.4, collection types could be used.
