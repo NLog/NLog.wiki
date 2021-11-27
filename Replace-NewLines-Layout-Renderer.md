@@ -14,20 +14,18 @@ Replaces a new lines in the output of another layout with a string.
 
 ## Examples
 
-Examples are using the MDC:
-
 ```c#
-MappedDiagnosticsContext.Set("foo", "bar" + System.Environment.NewLine + "123");
+logger.Info("foo {0}",  "bar" + System.Environment.NewLine + "123");
 ```
 
 ### To space
 ```
-${replace-newlines:${mdc:foo}}
+${replace-newlines:${message}}
 ```
-Will result in "bar 123"
+Will result in "foo bar 123"
 
 ### To other char
 ```
-${replace-newlines:replacement=|:${mdc:foo}}
+${replace-newlines:replacement=|:${message}}
 ```
-Will result in "bar|123"
+Will result in "foo bar|123"
