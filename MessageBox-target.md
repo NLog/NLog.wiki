@@ -1,6 +1,6 @@
 Pops up log messages as message boxes. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono.
+> Platforms Supported: **.NetFramework + NET5.0-windows** - Requires nuget-package [NLog.Windows.Forms](https://www.nuget.org/packages/NLog.Windows.Forms/)
 
 ## Configuration Syntax
 ```xml
