@@ -29,7 +29,7 @@ NLog.LogManager.Setup().SetupExtensions(s =>s.RegisterAssembly("MyAssembly"));
 
 ## Register NLog extensions from delegate at runtime
 
-Register manually your extension. Do this before loading the NLog config, so in the beginning of e.g. `main()`, or `app_start`.
+Register manually your extension. Do this before loading the NLog config (Creating the first Logger-object), so in the beginning of e.g. `main()`, or `app_start`.
 
 ### LogFactory SetupExtensions
 NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
