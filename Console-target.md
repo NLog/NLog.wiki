@@ -33,7 +33,7 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 * **WriteBuffer** - Instead of calling `Console.WriteLine` then it writes buffer directly to `Console.Write`. When combined with AsyncWrapper it will allow batching and double output performance. Useful when redirecting console in cloud-function. Default: `False`.
   > Introduced with NLog v4.6.8
 
-* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default` (`UTF-8` on silverlight).
+* **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default`.
   > Introduced in NLog 4.0.
 
 * **error** - Indicates whether to send the log messages to the standard error instead of the standard output. [Boolean](data-types) Default: `false`
