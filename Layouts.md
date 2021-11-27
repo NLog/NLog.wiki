@@ -4,7 +4,7 @@ Layouts are one of the attributes of most [targets](Targets). The layout attribu
 
 If a target has the layout attribute, you may define a custom layout. If you do not specify a layout, the default layout is used. The default layout is:
 ```
-${longdate}|${level:uppercase=true}|${logger}|${message}
+`${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 ```
 
 ## Pre-Defined Layouts
