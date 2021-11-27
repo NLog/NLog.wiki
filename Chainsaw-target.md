@@ -19,9 +19,7 @@ Sends log messages to the remote instance of Chainsaw application from log4j.
           includeCallSite="Boolean"
           appInfo="String"
           ndcItemSeparator="String"
-          includeNdc="Boolean"
-          includeNLogData="Boolean"
-          includeMdc="Boolean">
+          includeNdc="Boolean">
     <parameter layout="Layout" name="String"/><!-- repeated -->
   </target>
 </targets>
@@ -48,21 +46,15 @@ encoding - Encoding to be used. [Encoding](Data-types) Default: utf-8
 
 ### Connection Options
 * **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Compact Framework 1.0
-> * NLog v1.0 for .NET Compact Framework 2.0
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
 
 * **address** - Network address. [Layout](Layout)
 The network address can be:
-  * tcp://host:port - TCP (auto select IPv4/IPv6) (not supported on Windows Phone 7.0)
-  * tcp4://host:port - force TCP/IPv4 (not supported on Windows Phone 7.0)
-  * tcp6://host:port - force TCP/IPv6 (not supported on Windows Phone 7.0)
-  * udp://host:port - UDP (auto select IPv4/IPv6, not supported on Silverlight and on Windows Phone 7.0)
-  * udp4://host:port - force UDP/IPv4 (not supported on Silverlight and on Windows Phone 7.0)
-  * udp6://host:port - force UDP/IPv6 (not supported on Silverlight and on Windows Phone 7.0)
+  * tcp://host:port - TCP (auto select IPv4/IPv6)
+  * tcp4://host:port - force TCP/IPv4 
+  * tcp6://host:port - force TCP/IPv6
+  * udp://host:port - UDP (auto select IPv4/IPv6)
+  * udp4://host:port - force UDP/IPv4
+  * udp6://host:port - force UDP/IPv6
   * http://host:port/pageName - HTTP using POST verb
   * https://host:port/pageName - HTTPS using POST verb
 For SOAP-based webservice support over HTTP use WebService target.
@@ -70,38 +62,26 @@ For SOAP-based webservice support over HTTP use WebService target.
 * **keepConnection** - Indicates whether to keep connection open whenever possible. [Boolean](Data-types) Default: True
 
 ### Payload Options
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
+  > Before NLog 5.0 option was named **IncludeAllProperties**
+
+* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
+  > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
+
 * **includeSourceInfo** - Indicates whether to include source info (file name and line number) in the information sent over the network. [Boolean](Data-types)  
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Compact Framework 1.0
-> * NLog v1.0 for .NET Compact Framework 2.0
-> * NLog v2.0 for .NET Compact Framework 2.0
-> * NLog v2.0 for .NET Compact Framework 3.5
-> * NLog v2.0 for Silverlight 2.0
-> * NLog v2.0 for Silverlight 3.0
-> * NLog v2.0 for Silverlight 4.0
-> * NLog v2.0 for Silverlight for Windows Phone 7
-> * NLog v2.0 for Silverlight for Windows Phone 7.1
 
 * **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. [Boolean](Data-types)  
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Compact Framework 1.0
-> * NLog v1.0 for .NET Compact Framework 2.0
-> * NLog v2.0 for .NET Compact Framework 2.0
-> * NLog v2.0 for .NET Compact Framework 3.5
 
 * **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
 
-* **ndcItemSeparator** - NDC item separator.
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Compact Framework 1.0
-> * NLog v1.0 for .NET Compact Framework 2.0
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
+* **IncludeScopeNested**  - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]] as NDC. Default: `false`.
+  > Before NLog 5.0 option was named **IncludeNdlc**
 
-* **includeNdc** - Indicates whether to include NestedDiagnosticsContext stack contents. [Boolean](Data-types)
+* **ScopeNestedSeparator**  - NDC item separator. Default:
+  > Before NLog 5.0 option was named **NdlcItemSeparator**
 
-* **includeMdc** - Indicates whether to include MappedDiagnosticsContext dictionary contents. [Boolean](Data-types)
+* **includeNdc** - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]]. Default: `false`.
+* **ndcItemSeparator** - NDC item separator. Default: 
 
 * **includeNLogData** - Indicates whether to include NLog-specific extensions to log4j schema. [Boolean](Data-types)
 
