@@ -25,7 +25,7 @@ Read more about using the [[Configuration File]].
 * **name** - Name of the target.
 
 ### Layout Options
-* **layout** - Layout used to format log messages. [Layout](Layouts) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`. Note: max size of 16384 characters (limitation of the `EventLog` API)
+* **layout** - Layout used to format log messages. [Layout](Layouts) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`. Note: max size of 16384 characters (limitation of the `EventLog` API)
 
 ### Event Log Options
 * **machineName** - Name of the machine on which Event Log service is running. Default: `.`  
