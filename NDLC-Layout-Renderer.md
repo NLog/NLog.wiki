@@ -1,6 +1,6 @@
 Nested Diagnostics Logical Context (NDLC) acts like a stack of string, that are stored in an Async-Local structure (Similar to "Thread Context" in Log4j). It is the async version of [[NDC Layout Renderer|NDC-Layout-Renderer]]
 
-> Platforms Supported: **Limited** (Not supported on Silverlight)
+> Platforms Supported: **All**
 
 > Introduced in NLog 4.4.1
 
