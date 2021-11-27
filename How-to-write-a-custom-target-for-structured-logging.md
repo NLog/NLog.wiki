@@ -58,13 +58,13 @@ Users can easily configure additional context information:
 
 Without needing to inject the details upfront when doing the logging. It is automatically captured by the NLog engine.
 
-### Include MDLC
-[MappedDiagnosticsLogicalContext](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) can be used to provide context-specific details (Ex. request-correlationid).
+### Include ScopeContext
+[ScopeContext Properties](https://github.com/NLog/NLog/wiki/ScopeProperty-Layout-Renderer) can be used to provide context-specific details (Ex. request-correlationid).
 
-To automatically capture properties injected into MDLC:
+To automatically capture properties injected into ScopeContext (Before NLog 5.0 it was called [IncludeMDLC](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer))
 
 ```xml
-<target type="MyFirst" name="first" includeMdlc="true">
+<target type="MyFirst" name="first" includeScopeProperties="true">
    ...
 </target>
 ```
