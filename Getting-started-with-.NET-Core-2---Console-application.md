@@ -100,36 +100,15 @@ Ensure to configure your project-file to copy NLog.config to the output director
  }
 ```
 
-#### 3.2 Setup the Dependency injector (DI) container
-```c#
-private static IServiceProvider BuildDi(IConfiguration config)
-{
-   return new ServiceCollection()
-      .AddTransient<Runner>() // Runner is the custom class
-      .AddLogging(loggingBuilder =>
-      {
-            // configure Logging with NLog
-            loggingBuilder.ClearProviders();
-            loggingBuilder.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
-            loggingBuilder.AddNLog(config);
-      })
-      .BuildServiceProvider();
-}
-```
+#### 3.2 Setup Microsoft Logging with Dependency Injection
 
-#### 3.3 Add required usings
 ```c#
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NLog;
 using NLog.Extensions.Logging;
-```
-#### 3.4 Update your `main()`
 
-First create the DI container, then get your `Runner` and start running!
-
-```c#
 static void Main(string[] args)
 {
    var logger = LogManager.GetCurrentClassLogger();
@@ -140,15 +119,21 @@ static void Main(string[] args)
          .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
          .Build();
 
-      var servicesProvider = BuildDi(config);
-      using (servicesProvider as IDisposable)
-      {
-         var runner = servicesProvider.GetRequiredService<Runner>();
-         runner.DoAction("Action1");
+      using var servicesProvider = new ServiceCollection()
+          .AddTransient<Runner>() // Runner is the custom class
+          .AddLogging(loggingBuilder =>
+          {
+            // configure Logging with NLog
+            loggingBuilder.ClearProviders();
+            loggingBuilder.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
+            loggingBuilder.AddNLog(config);
+          }).BuildServiceProvider();
 
-         Console.WriteLine("Press ANY key to exit");
-         Console.ReadKey();
-      }
+      var runner = servicesProvider.GetRequiredService<Runner>();
+      runner.DoAction("Action1");
+
+      Console.WriteLine("Press ANY key to exit");
+      Console.ReadKey();
    }
    catch (Exception ex)
    {
