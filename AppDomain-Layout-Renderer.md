@@ -1,6 +1,6 @@
 Render the application domain name.
 
-> Platforms Supported: **Limited** (Not supported on Silverlight or NetStandard1.3+1.5)
+> Platforms Supported: **All** (Fake AppDomain used for NetStandard)
 
 ## Configuration Syntax
 ```
