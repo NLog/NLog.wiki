@@ -60,7 +60,8 @@ Read more about using the [Configuration File](Configuration-file).
 
 * **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Default: `Utf-8` (Before NLog 5.0 the default was `Encoding.Default`)
 
-* **writeBom** - Indicates whether to write BOM (byte order mark) in created files. [Boolean](Data-types) Default: False. Introduced in NLog 4.5
+* **writeBom** - Indicates whether to write BOM (byte order mark) in created files. [Boolean](Data-types) Default: false.
+  > Introduced with NLog 4.5. Before NLog 5.0 it would not enabled automatically when encoding UTF16 or UTF32.
 
 * **lineEnding** - Line ending mode.  
 Possible values:
