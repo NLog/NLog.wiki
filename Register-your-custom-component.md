@@ -1,17 +1,16 @@
 Before you could use your custom layout, layout renderer, target or condition, you have to register it. You have the following options:
 
-## Separate DLL and auto register (non .NET Core)
-⚠️ NLog 5.0 no longer automatically scans all assemblies to register NLog extensions. This avoids an overhead during startup, and because it didn't work with `<packagereference>`.
+## Include assembly-name in type for NLog extensions
+Using fully qualified name when specifying the type for a config-item. Introduced with NLog 5.0
 
-Introduced in NLog 4.0, and not working yet for .NET Core. Also from the GAC this won't work.
+```xml
+<nlog> 
+  <targets> 
+    <target name="mytarget" type="CustomTarget, MyAssembly" />
+  </targets> 
+```
 
-Name your assembly "NLog*.dll", like “NLog.CustomTarget.dll”. When the assembly is in the same folder as nlog.dll, it will be autoloaded when the configuration changes. You could hot-swap those NLog extensions. 
-
-
-
-## Separate DLL and `<extensions>`
-
-This works for .NET Core and the GAC. 
+## Register NLog extensions from assembly in NLog config
 
 Include your assembly with the `<extensions>` syntax. Use the assembly name (not the filename)
 
@@ -22,7 +21,13 @@ Include your assembly with the `<extensions>` syntax. Use the assembly name (not
   </extensions> 
 ```
 
-## Manual register
+## Register NLog extensions from assembly at runtime
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>s.RegisterAssembly("MyAssembly"));
+```
+
+## Register NLog extensions from delegate at runtime
 
 Register manually your extension. Do this a soon as possible, e.g. `main()`, or `app_start`.
 
@@ -80,5 +85,9 @@ ConfigurationItemFactory.Default.Layouts
 
 ```
 
+## Automatic loading NLog extensions from assemblies with NLog prefix
+⚠️ NLog 5.0 no longer automatically scans all assemblies to register NLog extensions. This avoids an overhead during startup, and because it doesn't work with `<packagereference>`. To explicit enable the automatic scanning, then one can specify `autoLoadAssemblies="true"` in `<nlog>`.
 
- 
+Introduced in NLog 4.0, where it automatically scans all assemblies starting with "NLog", and attempt to register any available NLog extensions types.
+
+Name your assembly "NLog*.dll", like “NLog.CustomTarget.dll”. When the assembly is in the same folder as nlog.dll, it will be autoloaded when the configuration changes. You could hot-swap those NLog extensions. 
