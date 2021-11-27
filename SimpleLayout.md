@@ -1,6 +1,6 @@
 Represents a string with embedded placeholders that can render contextual information. 
 
-Supported in .NET, Silverlight, Compact Framework and Mono
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```xml
