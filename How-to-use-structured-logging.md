@@ -117,8 +117,7 @@ NLog 4.5 extends the following NLog LayoutRenderers with support for serializing
 * [${event-properties}](EventProperties-Layout-Renderer)
 * [${exception}](Exception-Layout-Renderer)
 * [${gdc}](Gdc-Layout-Renderer) - Global Context
-* [${mdc}](Mdc-Layout-Renderer) - Thread Context
-* [${mdlc}](Mdlc-Layout-Renderer) - Async Context
+* [${scopeproperty}](ScopeProperty-Layout-Renderer) - Thread Context (Before NLog 5.0 it was [${mdc}](Mdc-Layout-Renderer) + [${mdlc}](Mdlc-Layout-Renderer))
 
 In code you can use `LogEventInfo.Properties`. If having special interest in format-options for the captured parameters then one can use `LogEventInfo.MessageTemplateParameters`
 
