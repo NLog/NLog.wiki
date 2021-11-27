@@ -453,7 +453,7 @@ Configuration file example:
     <add assembly="MyAssembly"/> 
   </extensions> 
   <targets> 
-    <target name="a1" type="MyFirst" host="localhost"/> 
+    <target name="a1" type="MyTarget" host="localhost"/> 
   </targets> 
   <rules> 
     <logger name="*" minlevel="Info" appendTo="a1"/> 
@@ -461,7 +461,19 @@ Configuration file example:
 </nlog>
 ```
 
-Starting from NLog 4.0 assemblies with the name "NLog*.dll", like “NLog.CustomTarget.dll” are now loaded automatically. This assembly should be in the same folder as `NLog.dll`.
+With NLog 5.0 it is also possible to specify fully qualified type-name, instead of needing to update `<extensions>`-section. This makes the snippets more isolated:
+```xml
+<nlog> 
+  <targets> 
+    <target name="a1" type="MyTarget, MyAssembly" host="localhost"/> 
+  </targets> 
+  <rules> 
+    <logger name="*" minlevel="Info" appendTo="a1"/> 
+  </rules> 
+</nlog>
+```
+
+NLog 5.0 no longer automatically scans and loads extensions from assemblies with NLog-prefix. Because it introduced overhead during startup, and failed to work with `<packagereference>`.  See also [[Register-your-custom-component]]
 
 <a name="automatic-reconfiguration" />
 
