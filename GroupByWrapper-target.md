@@ -19,17 +19,17 @@ Allow one to to take an entire batch of logevents and group-by ex. request-ident
 
 ## Example
 
+Creates a buffer of the last 50 LogEvents, and flushes when receiving LogEvent with LogLevel.Error. Then groups the LogEvents by their individual request (Using ${activity} other correlationid). Then generates output only containing the LogEvents matching the failed request.
+
 ```xml
   <target name="String" xsi:type="AutoFlushWrapper" condition="level >= LogLevel.Error" flushOnConditionOnly="true">
-     <target xsi:type="BufferingWrapper" bufferSize="50" overflowAction="Discard">
-         <target xsi:type="myTargetType" ...target properties... />
-     </target>
+    <target name="String" xsi:type="BufferingWrapper" bufferSize="50" overflowAction="Discard">
+      <target name="String" xsi:type="GroupByWrapper" key="${ActivityId}">
+        <target name="String" xsi:type="PostFilteringWrapper" defaultFilter="Ignore">
+           <when exists="level >= LogLevel.Error" filter="Log"/>
+           <target xsi:type="myTargetType" ...target properties... />
+        </target>
+      </target>
+    </target>
   </target>
-```
-
-```xml
-<targets>
-  <target xsi:type="BufferingWrapper" name="Buffer" 
-
-</targets>
 ```
