@@ -1,6 +1,6 @@
 Write the `System.Diagnostics` trace correlation id. 
 
-> Platforms Supported: **Limited** (Not supported on Silverlight + NetStandard1.3+1.5)
+> Platforms Supported: **Limited** (Not supported NetStandard1.3+1.5)
 
 > Introduced in NLog v4.1.
 
