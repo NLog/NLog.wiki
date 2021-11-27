@@ -289,7 +289,7 @@ The value of a variable can be inserted into an attribute value via the `${varna
 </nlog>
 ```
 
-With this syntax, a variable must be defined before use. Otherwise configuration initialization will fail.
+With this syntax, a variable must be defined before use. Otherwise configuration initialization will fail. Note [${gdc}](Gdc-Layout-Renderer) can be used used as an alternative to configuration variables, as they work independent of loading / unloading / reloading different NLog configurations.
 
 NLog Config variables can operate in two modes:
 
@@ -302,9 +302,8 @@ Dynamic mode only works for properties of the type NLog `Layout`, and provides t
 
 * Variables can be changed, deleted and created from the [Configuration API](Configure-from-code)
 * A default value can be configured for a variable, e.g. `${var:password:default=unknown}`
-* By default, variables are reset when the configuration reloads. In order to take the variables from current
-configuration, add `keepVariablesOnReload="true"` to the `nlog` element (introduced in NLog 4.4).
-* By default, variables are reset when loading new configuration. So it is impossible to load a new LoggingConfiguration and override a NLog Config Variable at the same time. NLog targets that only applies settings during initialization will fail to acquire the wanted variable value. Instead it is recommended to use [${gdc}](Gdc-Layout-Renderer) for setting up global context before loading NLog Config. See also [Configuration API](Configure-from-code#update-config-in-code)
+* By default all variables assigned at runtime are kept even after configuration reloads. Unless having configured `keepVariablesOnReload="false"`.
+  > NLog 4.4 introduced `keepVariablesOnReload` and before NLog 5.0 the default value was `false`
 
 NLog 5.0 extends NLog config variables to also handle complex Layout types like JsonLayout + CsvLayout. Ex:
 
