@@ -1,7 +1,7 @@
 Before you could use your custom layout, layout renderer, target or condition, you have to register it. You have the following options:
 
 ## Separate DLL and auto register (non .NET Core)
-⚠️ Auto registering is removed in NLog 5.
+⚠️ NLog 5.0 no longer automatically scans all assemblies to register NLog extensions. This avoids an overhead during startup, and because it didn't work with `<packagereference>`.
 
 Introduced in NLog 4.0, and not working yet for .NET Core. Also from the GAC this won't work.
 
