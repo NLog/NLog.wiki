@@ -25,7 +25,7 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 * **name** - Name of the target.
 
 ### Layout Options
-* **layout** - Text to be rendered. [Layout](Layouts) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Text to be rendered. [Layout](Layouts) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 * **footer** - Footer. [Layout](Layouts)  
 * **header** - Header. [Layout](Layouts)
 
