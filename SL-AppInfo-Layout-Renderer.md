@@ -1,6 +1,6 @@
 Information about Silverlight application. 
 
-Supported in Silverlight.
+Supported in Silverlight (Deprecated with NLog 5.0)
 
 ## Configuration Syntax
 ```
