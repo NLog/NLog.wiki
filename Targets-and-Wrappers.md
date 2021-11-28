@@ -5,4 +5,4 @@ Targets are used for writing to the wanted output-destination. NLog has two kind
 
 See available [NLog Config Targets](https://nlog-project.org/config/?tab=targets). And it is also possible to create own custom targets. For more information, see: [[Extending NLog]]
 
-[NLog Nuget Packages](/NLog/packages-and-status.md)
+[NLog Nuget Packages](/NLog/NLog/packages-and-status.md)
