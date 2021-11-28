@@ -1,4 +1,4 @@
-## Use
+## Description
 Targets are used for writing to the wanted output-destination. NLog has two kinds of targets; those that actual write, and `Wrapper` targets that handles routing behavior for LogEvents.
 
 `Wrapper` targets can provide [AsyncWrapper](AsyncWrapper-target), [FallbackGroup](FallbackGroup-target), [RetryingWrapper](RetryingWrapper-target), etc.
