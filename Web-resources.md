@@ -1,5 +1,6 @@
 ## Articles and tutorials about NLog
 
+* [How to use NLog for .NET Core and ASP.NET Core Logging](https://github.com/akovac35/Logging.Samples) by Aleksander Kovac
 * [Configure NLog for ASP.NET MVC in 3 Steps](https://jamilhallal.blogspot.com/2017/02/configure-nlog-for-aspnet-mvc-in-3-steps.html) by Jamil Hallal
 * [ASP.Net Logging Using NLog](http://rickyrosario.com/blog/asp-net-logging-using-nlog/) by Ricky Rosario (**Link Broken**)
 * [Using NLog to Track Events](http://blogs.popart.com/2008/09/using-nlog-to-track-events/) by Andrew Hay (**Link Broken**)
