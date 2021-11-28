@@ -3,6 +3,6 @@ Targets are used for writing to the wanted output-destination. NLog has two kind
 
 `Wrapper` targets can provide [AsyncWrapper](AsyncWrapper-target), [FallbackGroup](FallbackGroup-target), [RetryingWrapper](RetryingWrapper-target), etc.
 
-See available [NLog Config Targets](https://nlog-project.org/config/?tab=targets). And it is also possible to create own custom targets. For more information, see: [[Extending NLog]]
+See available [NLog Config Targets](https://nlog-project.org/config/?tab=targets). If needing to create a new custom target then see [[Extending NLog]]
 
 [Nuget Packages from NLog](https://github.com/NLog/NLog/blob/dev/packages-and-status.md)
