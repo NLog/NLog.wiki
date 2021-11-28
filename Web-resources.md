@@ -16,6 +16,7 @@
 * [Aspect-Oriented Instrumentation with PostSharp, NLog, and SQLite](http://blog.beckshome.com/2010/04/lightweight-aspect-oriented-instrumentation-with-postsharp-nlog-and-sqlite/) by Thomas Beck
 * [Logging messages to a Syslog server using NLog](http://blog.graffen.dk/post/logging-messages-to-a-syslog-server-using-nlog) by Graffen (**Link Broken**)
 * [Procmon Call Stack or Symbols and SysInternals tools](http://zine.net.pl/blogs/mgrzeg/archive/2011/09/16/procmon-call-stack-czyli-symbole-a-narz-dzia-sysinternals.aspx) by Michał Grzegorzewski (in Polish)
+* [Introduction to NLog](https://www.codeproject.com/Articles/10631/Introduction-to-NLog) by Jaroslaw Kowalski (Original author of NLog)
 * [How to NLog (2.1 & 3.1) with VisualStudio 2013](https://www.codeproject.com/Articles/749612/How-to-NLog-with-VisualStudio) By Noctis on CodeProject
 * [How to NLog (4.2) with Visual Studio 2015](https://www.codeproject.com/Tips/1052902/How-to-NLog-with-Visual-Studio) By Noctis on CodeProject
 * [NLog Tutorial for .NET Logging](https://medium.stackify.com/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-1d5b7753afd2) by Stackify.com
