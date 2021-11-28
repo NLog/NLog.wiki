@@ -1,6 +1,13 @@
 ## Articles and tutorials about NLog
 
+* [Introduction to NLog](https://www.codeproject.com/Articles/10631/Introduction-to-NLog) by Jaroslaw Kowalski (Original author of NLog)
+* [NLog Tutorial for .NET Logging](https://medium.stackify.com/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-1d5b7753afd2) by Stackify.com
+* [NLog Tutorial - Guide for logging](https://blog.elmah.io/nlog-tutorial-the-essential-guide-for-logging-from-csharp/) by Elmah.io
 * [How to use NLog for .NET Core and ASP.NET Core Logging](https://github.com/akovac35/Logging.Samples) by Aleksander Kovac
+* [ASP.NET Core logging with NLog and PostgreSQL](https://damienbod.com/2017/03/29/net-core-asp-net-core-logging-with-nlog-and-postgresql/)
+* [NET Core logging to MySQL using NLog](https://damienbod.com/2017/03/03/net-core-logging-to-mysql-using-nlog/)
+* [ASP.NET Core logging with NLog and Microsoft SQL Server](https://damienbod.com/2016/08/17/asp-net-core-logging-with-nlog-and-microsoft-sql-server/)
+* [ASP.NET Core logging with NLog and Elasticsearch](https://damienbod.com/2016/08/20/asp-net-core-logging-with-nlog-and-elasticsearch/)
 * [Configure NLog for ASP.NET MVC in 3 Steps](https://jamilhallal.blogspot.com/2017/02/configure-nlog-for-aspnet-mvc-in-3-steps.html) by Jamil Hallal
 * [ASP.Net Logging Using NLog](http://rickyrosario.com/blog/asp-net-logging-using-nlog/) by Ricky Rosario (**Link Broken**)
 * [Using NLog to Track Events](http://blogs.popart.com/2008/09/using-nlog-to-track-events/) by Andrew Hay (**Link Broken**)
@@ -16,11 +23,8 @@
 * [Aspect-Oriented Instrumentation with PostSharp, NLog, and SQLite](http://blog.beckshome.com/2010/04/lightweight-aspect-oriented-instrumentation-with-postsharp-nlog-and-sqlite/) by Thomas Beck
 * [Logging messages to a Syslog server using NLog](http://blog.graffen.dk/post/logging-messages-to-a-syslog-server-using-nlog) by Graffen (**Link Broken**)
 * [Procmon Call Stack or Symbols and SysInternals tools](http://zine.net.pl/blogs/mgrzeg/archive/2011/09/16/procmon-call-stack-czyli-symbole-a-narz-dzia-sysinternals.aspx) by Michał Grzegorzewski (in Polish)
-* [Introduction to NLog](https://www.codeproject.com/Articles/10631/Introduction-to-NLog) by Jaroslaw Kowalski (Original author of NLog)
 * [How to NLog (2.1 & 3.1) with VisualStudio 2013](https://www.codeproject.com/Articles/749612/How-to-NLog-with-VisualStudio) By Noctis on CodeProject
 * [How to NLog (4.2) with Visual Studio 2015](https://www.codeproject.com/Tips/1052902/How-to-NLog-with-Visual-Studio) By Noctis on CodeProject
-* [NLog Tutorial for .NET Logging](https://medium.stackify.com/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-1d5b7753afd2) by Stackify.com
-* [NLog Tutorial - Guide for logging](https://blog.elmah.io/nlog-tutorial-the-essential-guide-for-logging-from-csharp/) by Elmah.io
 * [NLog vs log4net performance comparison](https://medium.com/@imanushin/net-logging-performance-comparison-20c83aa84333) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/456488/))
 * [Typical logging mistakes](https://medium.com/@imanushin/typical-logging-mistakes-4771fdf0f2d8) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/458436/)). Article is about he most common logging errors (which lead to application performance degradation).
 
