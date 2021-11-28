@@ -139,7 +139,7 @@ Each collection item is represented by `<parameter />` element with the followin
 </nlog>
 ```
 
-Available Log4J-XML viewers:
+Available Log4J-XML viewers (See also [LogViewer Tools](Tools))
 - [Sentinel](https://github.com/yarseyah/sentinel) - Avoid using TCP since not complete.
 - [Log2Console](https://github.com/Statyk7/log2console)
 - [Logazmic](https://github.com/ihtfw/Logazmic)
