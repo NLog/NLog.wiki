@@ -1,4 +1,4 @@
-Renders contents of the specified file. 
+Renders contents of the specified file. Example if having a flat file containing a special setting value.
 
 > Platforms Supported: **All**
 
@@ -11,3 +11,6 @@ ${file-contents:encoding=Encoding:fileName=Layout}
 ### File Options
 * **encoding** - Encoding used in the file.Encoding
 * **fileName** - Name of the file.Layout
+
+## Notes
+If the file content doesn't change, then adding the option `:cached=true` will give a performance boost.
