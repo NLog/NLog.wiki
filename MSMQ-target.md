@@ -1,6 +1,6 @@
 Writes log message to the specified message queue handled by MSMQ. 
 
-> Platforms Supported: **Limited** (.NetFramework only and requires nuget-package [NLog.MSMQ](https://www.nuget.org/packages/NLog.MSMQ/))
+> Platforms Supported: **Limited** - .NET Framework only and requires nuget-package [NLog.MSMQ](https://www.nuget.org/packages/NLog.MSMQ/)
 
 ## Configuration Syntax
 ```xml
@@ -43,6 +43,6 @@ To write to a private queue on a local machine use .\private$\QueueName. For oth
 
 ## Notes
 The MSMQ target requires that:
-* NLog.extended.dll be along side the NLog.dll at runtime.
+* Installing Nuget-package [NLog.MSMQ](https://www.nuget.org/packages/NLog.MSMQ/) (Before NLog 5.0 it was [NLog.Extended](https://www.nuget.org/packages/NLog.Extended/))
 * The machine doing the logging have MSMQ installed with the Active Directory Domain Services Integration option. If the option is not installed, the target will throw an exception.
 * The queue being written to is NOT transactional.
