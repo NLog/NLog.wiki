@@ -1,6 +1,6 @@
 Log text a Rich Text Box control in an existing or new form. 
 
-Supported in .NET
+> Platforms Supported: **.NetFramework + NETCore3.1 + NET5.0** - Requires nuget-package [NLog.Windows.Forms](https://www.nuget.org/packages/NLog.Windows.Forms/)
 
 ## Configuration Syntax
 ```xml
@@ -36,49 +36,25 @@ Read more about using the [[Configuration File]].
 
 ### Form Options
 * **height** - Initial height of the form with rich text box.  
-This parameter is ignored when logging to existing form control.   
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
+  > This parameter is ignored when logging to existing form control.   
 
 * **autoScroll** - Indicates whether scroll bar will be moved automatically to show most recent log entries.  
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
 
 * **maxLines** - Maximum number of lines the rich text box will store (or 0 to disable this feature).  
-After exceeding the maximum number, first line will be deleted.  
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
+  > After exceeding the maximum number, first line will be deleted.  
 
 * **showMinimized** - Indicates whether the created form will be initially minimized.  
-This parameter is ignored when logging to existing form control.  
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
+  > This parameter is ignored when logging to existing form control.  
 
 * **toolWindow** - Indicates whether the created window will be a tool window. Default: True  
-This parameter is ignored when logging to existing form control. Tool windows have thin border, and do not show up in the task bar.  
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
+  > This parameter is ignored when logging to existing form control. Tool windows have thin border, and do not show up in the task bar.  
 
 * **controlName** - Name of RichTextBox to which Nlog will write.
 
 * **formName** - Name of the Form on which the control is located. If there is no open form of a specified name then NLog will create a new one.
 
 * **width** - Initial width of the form with rich text box.  
-This parameter is ignored when logging to existing form control.  
-> This parameter is not supported in:
-> * NLog v1.0 for .NET Framework 1.0
-> * NLog v1.0 for .NET Framework 1.1
-> * NLog v1.0 for .NET Framework 2.0
+  > This parameter is ignored when logging to existing form control.  
 
 ### Highlighting Options
 * **wordColoringRules** - The word highlighting rules. Collection  
