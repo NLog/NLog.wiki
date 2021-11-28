@@ -1,7 +1,7 @@
 Before you could use your custom layout, layout renderer, target or condition, you have to register it. You have the following options:
 
 ## Include assembly-name in type for NLog extensions
-Using fully qualified name when specifying the type for a config-item. Introduced with NLog 5.0
+NLog 5.0 introduces the ability to use fully qualified name when specifying the type for a config-item.
 
 ```xml
 <nlog> 
