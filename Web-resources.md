@@ -18,8 +18,8 @@
 * [Procmon Call Stack or Symbols and SysInternals tools](http://zine.net.pl/blogs/mgrzeg/archive/2011/09/16/procmon-call-stack-czyli-symbole-a-narz-dzia-sysinternals.aspx) by Michał Grzegorzewski (in Polish)
 * [How to NLog (2.1 & 3.1) with VisualStudio 2013](https://www.codeproject.com/Articles/749612/How-to-NLog-with-VisualStudio) By Noctis on CodeProject
 * [How to NLog (4.2) with Visual Studio 2015](https://www.codeproject.com/Tips/1052902/How-to-NLog-with-Visual-Studio) By Noctis on CodeProject
-* [NLog Tutorial for .NET Logging – Best Practices](https://stackify.com/nlog-guide-dotnet-logging/) by Stackify.com
-* [NLog Tutorial - The essential guide for logging](https://blog.elmah.io/nlog-tutorial-the-essential-guide-for-logging-from-csharp/) by Elmah.io
+* [NLog Tutorial for .NET Logging](https://medium.stackify.com/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-1d5b7753afd2) by Stackify.com
+* [NLog Tutorial - Guide for logging](https://blog.elmah.io/nlog-tutorial-the-essential-guide-for-logging-from-csharp/) by Elmah.io
 * [NLog vs log4net performance comparison](https://medium.com/@imanushin/net-logging-performance-comparison-20c83aa84333) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/456488/))
 * [Typical logging mistakes](https://medium.com/@imanushin/typical-logging-mistakes-4771fdf0f2d8) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/458436/)). Article is about he most common logging errors (which lead to application performance degradation).
 
