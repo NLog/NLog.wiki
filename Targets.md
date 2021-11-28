@@ -10,4 +10,4 @@ List of NLog targets can found here: https://nlog-project.org/config/?tab=target
 [Nuget Packages from NLog](https://github.com/NLog/NLog/blob/dev/packages-and-status.md)
 
 ## Writing your own target
-NLog supports custom target. For more information, see: [[Extending NLog|Extending-NLog]]
+NLog can be extended with custom new targets. For more information, see: [[Extending NLog|Extending-NLog]]
