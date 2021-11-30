@@ -1,4 +1,4 @@
-ASP.NET Item variable from `HttpContext.Items` dictionary.
+ASP.NET Item variable from `HttpContext.Items` dictionary. Useful for storing state per request basis.
 
 > Platforms Supported: **All**
 
