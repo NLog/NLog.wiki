@@ -3,12 +3,13 @@ Besides the information included with the log message, then there are several op
 - [${logger}](Logger-Layout-Renderer) - Name of the Logger-object used for writing LogEvent.
 - [${level}](Level-Layout-Renderer) - LogEvent Level of importance / severity.
 - [${exception}](Exception-layout-renderer) - Exception object included with the LogEvent.
-- [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - Can added explicitly or extracted from the log-message and parameters using [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging).
+- [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - From [Structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging) or explicity added to `LogEventInfo.Properties`.
 - [${activityid}](Trace-Activity-Id-Layout-Renderer) - `System.Diagnostics.Trace.CorrelationManager.ActivityId` allows you to assign and capture correlation-id / request-id. Alternative one can use [${aspnet-TraceIdentifier}](https://github.com/NLog/NLog/wiki/AspNetTraceIdentifier-Layout-Renderer)
 - [${scopeproperty}](ScopeProperty-Layout-Renderer) - Provide context properties for the current thread with async Task-support
   > Replaces the legacy [${mdlc}](MDLC-Layout-Renderer) and [${mdc}](MDC-Layout-Renderer) from before NLog 5.0
 - [${scopenested}](ScopeNested-Layout-Renderer) - Provide nested scope details for the current thread with async Task-support 
   > Replaces the legacy [${ndlc}](NDLC-Layout-Renderer) and [${ndc}](NDC-Layout-Renderer) from before NLog 5.0
+> [${aspnet-item}](AspNetItem-layout-renderer) - ASP.NET Item variable from HttpContext.Items dictionary.
 
 ### LogEvent Properties
 See [Structured logging](How-to-use-structured-logging) for more details of using the log-message to inject additional properties:
