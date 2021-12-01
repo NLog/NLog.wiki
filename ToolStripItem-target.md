@@ -23,8 +23,8 @@ Read more about using the [Configuration File](Configuration-file).
 * **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
 ### Form Options
 
-* **itemName** - name of the ToolStripItem to which NLog will log write log text. [Layout](Data-types) Required
+* **itemName** - Layout that resolves to the name of the ToolStripItem to which NLog will log write log text. [Layout](Data-types) Required
 
-* **toolStripName** - Name of ToolStrip that contains the ToolStripItem to which NLog will log write log text. [Layout](Data-types) Required.
+* **toolStripName** - Layout that resolves to the name of ToolStrip that contains the ToolStripItem to which NLog will log write log text. [Layout](Data-types) Required.
 
-* **formName** - Name of the Form on which the ToolStrip is located. [Layout](Data-types) 
+* **formName** - Layout that resolves to the name of the Form on which the ToolStrip is located. [Layout](Data-types) 
