@@ -1,0 +1,30 @@
+Logs text to Windows.Forms.ToolStripMenuItem property control of specified Name. 
+
+Supported in .NET
+
+## Configuration Syntax
+```xml
+<targets>
+  <target xsi:type="ToolStripMenuItem"
+          name="String"
+          layout="Layout"
+          itemName="Layout"
+          toolStripName="Layout"
+          formName="Layout" />
+</targets>
+```
+Read more about using the [Configuration File](Configuration-file).
+
+## Parameters
+### General Options
+* **name** - Name of the target.
+### Layout Options
+
+* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+### Form Options
+
+* **itemName** - name of the ToolStripItem to which NLog will log write log text. [Layout](Data-types) Required
+
+* **toolStripName** - Name of ToolStrip that contains the ToolStripItem to which NLog will log write log text. [Layout](Data-types) Required.
+
+* **formName** - Name of the Form on which the ToolStrip is located. [Layout](Data-types) 
