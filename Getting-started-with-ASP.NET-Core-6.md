@@ -206,7 +206,7 @@ When starting the ASP.NET Core website, we get two files:
 2020-12-29 16:47:02.5291||DEBUG|ASP.NET_Core_6_NLog_Example.Program|init main 
 2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Application started. Press Ctrl+C to shut down. 
 2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Hosting environment: Development 
-2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Content root path: D:\nlog\NLog.Web\examples\ASP.NET Core 5\ASP.NET Core 5 NLog Example 
+2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Content root path: D:\nlog\NLog.Web\examples\ASP.NET Core 6\ASP.NET Core 6 NLog Example 
 2020-12-29 16:47:03.5943|1|DEBUG|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|NLog injected into HomeController 
 2020-12-29 16:47:03.5943||INFO|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|Hello, this is the index!  
 ```
