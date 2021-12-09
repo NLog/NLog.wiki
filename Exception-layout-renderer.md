@@ -43,11 +43,6 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
 ## Examples
 
 ### Log only message
-Only message of the top exception
-```
-${exception}
-```
-or
 ```
 ${exception:format=message}
 ```
@@ -70,12 +65,6 @@ throw ex;
 
 ```
 ${exception:format=toString,Data}
-```
-
-### Log exception data with newline
-
-```
-${exception:format=data:exceptionDataSeparator=\r\n}
 ```
 
 ## Custom Exception Serialization
