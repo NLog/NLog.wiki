@@ -1,6 +1,6 @@
 Logs text to Windows.Forms.ToolStripMenuItem property control of specified Name. 
 
-Supported in .NET
+> Platforms Supported: **.NetFramework + NETCore3.1 + NET5.0** - Requires nuget-package [NLog.Windows.Forms](https://www.nuget.org/packages/NLog.Windows.Forms/)
 
 ## Configuration Syntax
 ```xml
@@ -20,7 +20,7 @@ Read more about using the [Configuration File](Configuration-file).
 * **name** - Name of the target.
 ### Layout Options
 
-* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 ### Form Options
 
 * **itemName** - Layout that resolves to the name of the ToolStripItem to which NLog will log write log text. [Layout](Data-types) Required
