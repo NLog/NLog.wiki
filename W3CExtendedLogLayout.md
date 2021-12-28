@@ -24,3 +24,11 @@ Note default fields will be printed, when no fields has been specified. Same beh
 * **directive**
   * **name** - Required. The name of the W3C Extended Directive Header
   * **layout** - The [layout](Layouts) value of the W3C Extended Directive Header
+
+## Notes
+Available W3C log-parsers:
+
+- https://github.com/jibedoubleve/log-reader
+- https://support.microsoft.com/en-us/topic/log-parser-2-2-and-asp-net-37531636-1cf5-dc52-f12a-6a9252155631
+- https://techcommunity.microsoft.com/t5/exchange-team-blog/introducing-log-parser-studio/ba-p/601131
+- https://www.finalanalytics.com/products/httplogbrowser
