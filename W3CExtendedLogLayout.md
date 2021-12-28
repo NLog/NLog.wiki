@@ -22,5 +22,5 @@ Note default fields will be printed, when no fields has been specified. Same beh
   * **layout** - The [layout](Layouts) value of the W3C Extended Field
 
 * **directive**
-  * **name** - Required. The name of the W3C Extended Header Directive
-  * **layout** - The [layout](Layouts) value of the W3C Extended Header Directive
+  * **name** - Required. The name of the W3C Extended Directive Header
+  * **layout** - The [layout](Layouts) value of the W3C Extended Directive Header
