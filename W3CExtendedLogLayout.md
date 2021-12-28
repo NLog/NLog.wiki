@@ -5,7 +5,7 @@ A specialized layout that renders to W3C Extended Log Format (ELF)
 > Introduced with NLog.Web 5.0
 
 ```xml
-<target name="jsonFile" xsi:type="File" fileName="log-file.json" >
+<target name="w3cFile" xsi:type="File" fileName="log-file.json" >
       <layout xsi:type="W3CExtendedLogLayout">
               <directive name="Software" layout="My Web Server" />         <!-- Optional - Can be repeated -->
               <field name="cs-method" layout="${aspnet-request-method}" /> <!-- Optional - Can be repeated -->
