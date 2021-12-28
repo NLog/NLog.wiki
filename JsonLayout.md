@@ -5,7 +5,7 @@ A specialized layout that renders to JSON.
 > Introduced with NLog 4.0
 
 ```xml
-<target name="jsonFile" xsi:type="File" fileName="${logFileNamePrefix}.json" >
+<target name="jsonFile" xsi:type="File" fileName="log-file.json" >
       <layout xsi:type="JsonLayout" includeEventProperties="Boolean" excludeProperties="Comma-separated list (string)">
               <attribute name="time" layout="${longdate}" />
               <attribute name="level" layout="${level:upperCase=true}"/>
