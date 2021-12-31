@@ -13,7 +13,7 @@ Explains how to setup NLog as logging provider for .NET Core and Microsoft Exten
 
 Demonstrated with a Console application. Example project can also be found on [GitHub](https://github.com/NLog/NLog.Extensions.Logging/tree/master/examples/NetCore2/ConsoleExample).
 
-Notice that NLog can be used on .NET Core without help from Microsoft Extension Logging and NLog.Extension.Logging. See [NLog Tutorial for .NET Framework](https://github.com/NLog/NLog/wiki/Tutorial).
+Notice that NLog can be used on .NET Core without help from Microsoft Extension Logging and NLog.Extension.Hosting. See [NLog Tutorial for .NET Framework](https://github.com/NLog/NLog/wiki/Tutorial).
 
 ### 0. Create a new .NET Core console project
 
