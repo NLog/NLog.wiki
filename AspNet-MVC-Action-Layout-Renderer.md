@@ -1,4 +1,4 @@
-ASP.NET MVC Action by lookup of `action`-value in HttpContext.Current.GetRouteData
+ASP.NET MVC Action-Name by lookup of `action`-value in HttpContext.Current.GetRouteData
 
 > Platforms Supported: **All**
 
