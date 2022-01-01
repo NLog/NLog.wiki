@@ -8,7 +8,7 @@ ASP.NET Request Form key/value pairs.
 ```
 ${aspnet-request-form:include=String[]:exclude=String[]:outputFormat=Enum
     :itemSeparator=Layout:valueSeparator=Layout
-    :singleAsArray=Boolean:valuesOnly=Boolean}
+    :valuesOnly=Boolean}
 ```
 
 ## Parameters
@@ -23,7 +23,6 @@ ${aspnet-request-form:include=String[]:exclude=String[]:outputFormat=Enum
   - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
 * **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
 * **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
-* **singleAsArray** Single item in array? If false, then a single item will be a single object. Only used when OutputFormat is `Json`. Default: `true`. 
 * **valuesOnly** Only render the values of the key/value pairs. Default: `false`.
 
 
