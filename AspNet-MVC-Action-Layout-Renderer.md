@@ -11,3 +11,5 @@ ${aspnet-mvc-action}
 
 ## Remarks
 Use this layout renderer to insert the Action Method from MVC Pipeline.
+
+See also [[AspNetRequest-RouteParameters-Layout-Renderer]] for lookup of other Route-Parameter Values.
