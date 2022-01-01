@@ -8,7 +8,7 @@ ASP.NET Request Query String key/value pairs.
 ```
 ${aspnet-request-querystring:queryStringKeys=String[]:outputFormat:Enum
     :itemSeparator=String:valueSeparator=String
-    :singleAsArray=Boolean:valuesOnly=Boolean}
+    :valuesOnly=Boolean}
 ```
 
 ## Parameters
@@ -22,7 +22,6 @@ ${aspnet-request-querystring:queryStringKeys=String[]:outputFormat:Enum
   - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
 * **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
 * **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
-* **singleAsArray** Single item in array? If false, then a single item will be a single object. Only used when OutputFormat is `Json`. Default: `true`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
 * **ValuesOnly** Only render the values of the key/value pairs. Default: `false`. Introduced in NLog.Web / NLog.Web.AspNetCore 4.6
 
 
@@ -72,9 +71,9 @@ Will print:
 [{"key1":"value1","id":"d4b20a34-6231-4201-83a6-c72599e41164"}]
 ```
 
-### Log single query string key/value pair in JSON output format with SingleAsArray=false
+### Log single query string key/value pair as JSON dictionary:
 ```
-${aspnet-request-querystring:QueryStringKeys=key1:OutputFormat=JSON:SingleAsArray=false}
+${aspnet-request-querystring:QueryStringKeys=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
