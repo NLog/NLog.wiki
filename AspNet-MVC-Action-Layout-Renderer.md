@@ -1,8 +1,8 @@
-Introduced in NLog.Web 4.3
+ASP.NET MVC Action by lookup of `action`-value in HttpContext.Current.GetRouteData
 
-ASP.NET MVC Action Renderer. 
+> Platforms Supported: **All**
 
-Supported in .NET, .NET Core and Mono
+> Introduced in NLog.Web 4.3
 
 ## Configuration Syntax
 ```
