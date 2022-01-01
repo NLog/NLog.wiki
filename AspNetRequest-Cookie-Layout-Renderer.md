@@ -8,7 +8,7 @@ ASP.NET Request Cookie key/value pairs.
 ```
 ${aspnet-request-cookie:cookieNames=String[]:outputFormat=Enum
     :itemSeparator=String:valueSeparator=String
-    :singleAsArray=Boolean:valuesOnly=Boolean}
+    :valuesOnly=Boolean}
 ```
 
 ## Parameters
@@ -75,9 +75,9 @@ Will print:
 [{"key1":"value1","id":"d4b20a34-6231-4201-83a6-c72599e41164"}]
 ```
 
-### Log single cookie in JSON output format with SingleAsArray=false
+### Log single cookie as JSON dictionary output format
 ```
-${aspnet-request-cookie:CookieNames=key1:OutputFormat=JSON:SingleAsArray=false}
+${aspnet-request-cookie:CookieNames=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
