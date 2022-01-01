@@ -8,7 +8,7 @@ ASP.NET Request Headers key/value pairs.
 ```
 ${aspnet-request-headers:headerNames=String[]:outputFormat=Enum
     :itemSeparator=String:valueSeparator=String
-    :singleAsArray=Boolean:valuesOnly=Boolean}
+    :valuesOnly=Boolean}
 ```
 
 ## Parameters
@@ -24,7 +24,6 @@ ${aspnet-request-headers:headerNames=String[]:outputFormat=Enum
   - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
 * **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
 * **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`. 
-* **singleAsArray** Single item in array? If false, then a single item will be a single object. Only used when OutputFormat is `Json`. Default: `true`.
 * **ValuesOnly** Only render the values of the key/value pairs. Default: `false`. 
 
 ## Remarks
@@ -74,9 +73,9 @@ Will print:
 [{"key1":"value1","id":"d4b20a34-6231-4201-83a6-c72599e41164"}]
 ```
 
-### Log single header in JSON output format with SingleAsArray=false
+### Log single header as JSON dictionary:
 ```
-${aspnet-request-headers:HeaderNames=key1:OutputFormat=JSON:SingleAsArray=false}
+${aspnet-request-headers:HeaderNames=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
