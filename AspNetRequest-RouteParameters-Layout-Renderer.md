@@ -19,8 +19,8 @@ ${aspnet-request-routeparameters:RouteParameterKeys=String[]:outputFormat=Enum
 ### Formatting options
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
   - `Flat` - Key-value-pair as standard string
-  - `JsonArray` - Key-value-pair in JSON-array (Introduced with NLog 5.0, replaces now obsolete `Json`)
-  - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
+  - `JsonArray` - Key-value-pair in JSON-array
+  - `JsonDictionary` - Key-value-pair as JSON-dictionary
 * **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
 * **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`. 
 * **ValuesOnly** Only render the values of the key/value pairs. Default: `false`. 
