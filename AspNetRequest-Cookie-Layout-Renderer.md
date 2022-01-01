@@ -19,7 +19,7 @@ ${aspnet-request-cookie:cookieNames=String[]:outputFormat=Enum
   > Introduced with NLog.Web + NLog.Web.AspNetCore ver. 4.9
 
 ### Formatting options
-* **outputFormat** - Renders as flat string or as JSON (Default: `Flat`)
+* **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
   - `Flat` - Key-value-pair as standard string
   - `JsonArray` - Key-value-pair in JSON-array (Introduced with NLog 5.0, replaces now obsolete `Json`)
   - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
