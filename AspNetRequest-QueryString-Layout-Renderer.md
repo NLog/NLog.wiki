@@ -16,7 +16,10 @@ ${aspnet-request-querystring:queryStringKeys=String[]:outputFormat:Enum
 * **queryStringKeys** - Query String key(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`. Became optional in NLog.Web 4.3.1, where no value will log all key/value pairs.
 
 ### Formatting options
-* **outputFormat** - Renders as flat string or JSON array. Possible values: `Flat`, `Json`. Default: `Flat`.
+* **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
+  - `Flat` - Key-value-pair as standard string
+  - `JsonArray` - Key-value-pair in JSON-array (Introduced with NLog 5.0, replaces now obsolete `Json`)
+  - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
 * **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
 * **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
 * **singleAsArray** Single item in array? If false, then a single item will be a single object. Only used when OutputFormat is `Json`. Default: `true`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
