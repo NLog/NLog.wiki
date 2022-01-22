@@ -24,6 +24,4 @@ This would write:
 * **Items**
   * **type** - Required. The type of `Layout` (Ex. `SimpleLayout`, `JsonLayout`, etc.)
 * **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Disabled by default.
-   > Introduced in NLog 4.1
 * **renderEmptyObject** - Gets or sets the option to render the empty object value `{}`, default `true`.
-   > Introduced in NLog 4.3.7
