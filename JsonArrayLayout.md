@@ -1,4 +1,4 @@
-A specialized layout that renders to JSON-Array
+A specialized layout that renders to JSON-Array. See also [[JsonLayout]]
 
 > Platforms Supported: **All**
 
