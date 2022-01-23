@@ -9,7 +9,7 @@ ASP.NET Request URL
 ${aspnet-request-url:IncludeHost=boolean:IncludePort=boolean:IncludeQueryString=boolean:IncludeScheme=boolean}
 ```
 
-## Parameters__
+## Parameters
 * **IncludeHost** - Include the host name? Default is `true`.
 * **IncludePort** - Include the port number? Default is `false`.
 * **IncludeQueryString** - include the querystring. Default is `false`.
