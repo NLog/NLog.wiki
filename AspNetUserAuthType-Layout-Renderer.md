@@ -1,4 +1,4 @@
-Renders ASP.NET HttpContext User.Identity.AuthenticationType
+ASP.NET HttpContext User.Identity.AuthenticationType
 
 > Platforms Supported: **All** 
 
