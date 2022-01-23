@@ -1,4 +1,4 @@
-ASP.NET User variable. 
+Renders ASP.NET User.Identity.AuthenticationType
 
 > Platforms Supported: **All** 
 
