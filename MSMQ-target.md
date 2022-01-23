@@ -20,16 +20,15 @@ Writes log message to the specified message queue handled by MSMQ.
 Read more about using the [[Configuration File]].
 
 ## Parameters
-### General Options
 * **name** - Name of the target.
-###Layout Options
+
 * **useXmlEncoding** - Indicates whether to use the XML format when serializing message. [Boolean](Data-types) Default: False
 
 * **encoding** - Encoding to be used when writing text to the queue. [Encoding](Data-types)
 
 * **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
 
-### Queue Options
+**Queue Options:**
 * **queue** - Name of the queue to write to. [Layout](Data-types) **Required**.  
 To write to a private queue on a local machine use .\private$\QueueName. For other available queue names, consult MSMQ documentation.
 
