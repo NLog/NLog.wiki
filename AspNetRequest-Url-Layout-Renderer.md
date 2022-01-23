@@ -1,4 +1,4 @@
-ASP.NET Request URL.
+ASP.NET Request URL
 
 > Platforms Supported: **All**
 
@@ -6,13 +6,17 @@ ASP.NET Request URL.
 
 ## Configuration Syntax
 ```
-${aspnet-request-url:IncludeHost=boolean:IncludePort=boolean:IncludeQueryString=boolean}
+${aspnet-request-url:IncludeHost=boolean:IncludePort=boolean:IncludeQueryString=boolean:IncludeScheme=boolean}
 ```
 
-## Parameters
-* **IncludeHost** - include the host name? Default is `true`.
-* **IncludePort** - include the port number? Default is `false`.
+## Parameters__
+* **IncludeHost** - Include the host name? Default is `true`.
+* **IncludePort** - Include the port number? Default is `false`.
 * **IncludeQueryString** - include the querystring. Default is `false`.
+* **IncludeScheme** - Includes the sheme? (Ex. `http://` or `https://`). Default is `true`.
+  > Introduced in NLog.Web.AspNetCore v4.4.1 and NLog.Web v4.5.1.
+* **IncludePath** - Include the path?. Default is `true`.
+  > Introduced in NLog.Web.AspNetCore v5.0 and NLog.Web v5.0.
 
 ## Examples
 
@@ -21,24 +25,6 @@ ${aspnet-request-url:IncludeQueryString=true} - produces http://www.exmaple.com/
 ${aspnet-request-url:IncludeQueryString=false} - produces http://www.exmaple.com/
 ${aspnet-request-url:IncludePort=true} - produces http://www.exmaple.com:80/
 ${aspnet-request-url:IncludePort=false} - produces http://www.exmaple.com/
-${aspnet-request-url:IncludePort=true:IncludeQueryString=true} - produces http://www.exmaple.com:80/?t=1    
-```
-
-Introduced in NLog.Web.AspNetCore 4.4.1 & NLog.Web 4.5.1. 
-
-IncludeScheme Parameter
-
-## Configuration Syntax
-```
-${aspnet-request-url:IncludeHost=boolean:IncludePort=boolean:IncludeQueryString=boolean:IncludeScheme=boolean}
-```
-
-## Parameters
-* **IncludeScheme** - include the scheme. Default is `true`.
-
-## Examples
-
-```
-${aspnet-request-url:IncludeScheme=true} - produces http://www.exmaple.com
+${aspnet-request-url:IncludePort=true:IncludeQueryString=true} - produces http://www.exmaple.com:80/?t=1
 ${aspnet-request-url:IncludeScheme=false} - produces www.exmaple.com 
 ```
