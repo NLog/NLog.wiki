@@ -1,4 +1,4 @@
-Renders ASP.NET User.Identity.Name
+Renders ASP.NET HttpContext User.Identity.Name
 
 > Platforms Supported: **All** 
 
