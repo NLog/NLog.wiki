@@ -17,6 +17,8 @@ ${aspnet-request-url:IncludeHost=boolean:IncludePort=boolean:IncludeQueryString=
   > Introduced in NLog.Web.AspNetCore v4.4.1 and NLog.Web v4.5.1.
 * **IncludePath** - Include the path?. Default is `true`.
   > Introduced in NLog.Web.AspNetCore v5.0 and NLog.Web v5.0.
+* **UseRawTarget** - Extract the path from IHttpRequestFeature.RawTarget? Default is `false`.
+  > Introduced in NLog.Web.AspNetCore v4.9.2 (Not supported for NLog.Web)
 
 ## Examples
 
