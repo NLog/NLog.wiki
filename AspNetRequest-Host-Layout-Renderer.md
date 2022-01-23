@@ -1,4 +1,4 @@
-ASP.NET Host Renderer. 
+ASP.NET Request DNS name of the remote client
 
 > Platforms Supported: **All** ([ASP.NET Core](https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.http.httprequest.host) + [ASP.NET](https://docs.microsoft.com/en-us/dotnet/api/system.web.httprequest.userhostname?view=netframework-4.7.2))
 
