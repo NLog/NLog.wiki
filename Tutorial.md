@@ -166,7 +166,7 @@ namespace MyNamespace
 ```
 
 #### 2. Logger should handle string formatting
-Avoid performing string allocation or string concatenation upfront, but instead let the Logger do the formatting. This will allow NLog to defer the formatting and reduce overhead.
+Avoid performing string allocation or string concatenation upfront, but instead let the Logger do the formatting. This will allow NLog to defer the formatting and improve [[performance]].
 
 [Structured logging](How-to-use-structured-logging) is recommended, e.g.
 
