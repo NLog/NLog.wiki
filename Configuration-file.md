@@ -25,7 +25,7 @@ Please note that most concepts of configuring (XML or from API) are described he
 <a name="configuration-file-locations" />
 
 # File locations
-At startup, NLog searches for its configuration in various files as described below. It loads the first nlog configuration found. Search ends when the first nlog configuration is found. NLog fails if no configuration is found.
+At startup, NLog searches for its configuration in various files as described below. It loads the first nlog configuration found. Search ends when the first nlog configuration is found. NLog will not perform any logging when configuration is  not found.
 
 For a stand-alone *.exe application, files are searched as follows:
 * standard application configuration file (usually applicationname.exe.config)
