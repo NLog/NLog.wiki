@@ -26,7 +26,7 @@ NLog has a special [Callsite](Callsite-layout-renderer) feature, that allows it 
 When creating a custom wrapper around the NLog Logger-interface, then the callsite logic will think the custom wrapper is the origin of the log-statement. To avoid this then the custom wrapper should only call this NLog Logger method:
 
 ```c#
-class MyLogger
+public class MyLogger
 {
    private readonly NLog.Logger Logger;
 
