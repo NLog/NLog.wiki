@@ -45,7 +45,9 @@ NLog [[Internal Logging]] is very useful for troubleshooting. To be alerted abou
 During troubleshooting sessions then one might use `internalLogLevel="Trace"`, but make sure to turn it off again when issue has been resolved. The InternalLogger is not written for performance, and will give a significant performance hit.
 
 ## Automatic Extension Loading
-NLog will at initial startup scan for assemblies that contains extensions for NLog, this will automatically trigger loading of debugging symbols. This will be give the experience that NLog slows down the application startup.
+NLog 4.0 automatically scans for assemblies that contains extensions for NLog at initial startup. This will automatically trigger loading of debugging symbols. This will be give the experience that NLog slows down the application startup.
+
+NLog 5.0 no longer scans for assemblies at startup because of the startup overhead, and also because it didn't work with the new csproj `<packagereference>`.
 
 #### Configure NLog to NOT scan for assemblies
 Executing this statement before loading NLog Config or creating NLog Logger will skip assembly scan:
