@@ -28,13 +28,13 @@ Starting of NLog 4.0 it’s possible to only include the `Trace` and `Debug` cal
 Instead of:
 
 ```c#
-Logger.Trace("entering method {0}", methodname);
+Logger.Debug("entering method {0}", methodname);
 ```
 
 Use:
 
 ```c#
-Logger.ConditionalTrace("entering method {0}", methodname);
+Logger.ConditionalDebug("entering method {0}", methodname);
 ```
 
 This call will be removed by the .Net compiler if the DEBUG conditional compilation symbol is not set – default for release build.
