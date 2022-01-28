@@ -35,7 +35,7 @@ public class MyLogger
       Logger = NLog.LogManager.GetLogger(name);
    }
 
-   public void WriteMessage(string eventID, string message)
+   public void WriteMessage(string message)
    {
       Logger.Log(typeof(MyLogger), LogEventInfo.Create(NLog.LogLevel.Info, null, message));
    }
