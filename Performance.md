@@ -47,7 +47,7 @@ During troubleshooting sessions then one might use `internalLogLevel="Trace"`, b
 ## Automatic Extension Loading
 NLog 4.0 automatically scans for assemblies that contains extensions for NLog at initial startup. This will automatically trigger loading of debugging symbols. This will be give the experience that NLog slows down the application startup.
 
-NLog 5.0 no longer scans for assemblies at startup because of the startup overhead, and also because it didn't work with the new csproj `<packagereference>`.
+NLog 5.0 no longer scans for assemblies at startup because of the startup overhead, and also because it doesn't work with the new csproj `<packagereference>`.
 
 #### Configure NLog to NOT scan for assemblies
 Executing this statement before loading NLog Config or creating NLog Logger will skip assembly scan:
