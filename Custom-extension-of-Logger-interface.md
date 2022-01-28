@@ -1,7 +1,7 @@
 ## Introduction
 There can be different reasons for extending the NLog logging interface:
 
-* Extend logging interface to automatically add relevant [context properties](EventProperties-Layout-Renderer) when logging.
+* Extend logging interface to automatically add relevant [context](Context) when logging.
 * Create an abstract interface to avoid direct NLog dependency.
 
 ## Abstract Interface Libraries
