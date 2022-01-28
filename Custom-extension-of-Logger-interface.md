@@ -26,7 +26,20 @@ NLog has a special [Callsite](Callsite-layout-renderer) feature, that allows it 
 When creating a custom wrapper around the NLog Logger-interface, then the callsite logic will think the custom wrapper is the origin of the log-statement. To avoid this then the custom wrapper should only call this NLog Logger method:
 
 ```c#
-Logger.Log(Type wrapperType, LogEventInfo logEvent)
+class MyLogger
+{
+   private readonly NLog.Logger Logger;
+
+   public MyLogger(string name)
+   {
+      Logger = NLog.LogManager.GetLogger(name);
+   }
+
+   public void WriteMessage(string eventID, string message)
+   {
+      Logger.Log(typeof(MyLogger), LogEventInfo.Create(NLog.LogLevel.Info, null, message));
+   }
+}
 ```
 
 The custom wrapper should provide its own Type as wrapperType, and then the callsite logic will not see the custom wrapper as being the origin of the log-statement. If extending the NLog Logger-interface without providing the correct `wrapperType`, then [Callsite](Callsite-layout-renderer) will stop working.
