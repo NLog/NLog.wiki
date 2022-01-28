@@ -9,7 +9,7 @@ There already exists several libraries that implements an abstract interface:
 
 * [Microsoft.System.Diagnostics.Trace](https://msdn.microsoft.com/en-us/library/system.diagnostics.trace.aspx) ([Setup NLogTraceListener](NLog-Trace-Listener-for-System-Diagnostics-Trace))
 * [Common Logging](https://net-commons.github.io/common-logging/) (But seems obsolete)
-* [LibLog](https://github.com/damianh/LibLog/wiki) - Useful for shared libraries (But now obsolete)
+* [LibLog](https://github.com/damianh/LibLog/wiki) - Useful for shared libraries (But have become obsolete)
 * [Microsoft.Extensions.Logging](https://github.com/aspnet/Logging)
 
 ## Extended logging interface
