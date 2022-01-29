@@ -35,7 +35,8 @@ public class MyLogger
 
    public void WriteMessage(string message)
    {
-      Logger.Log(typeof(MyLogger), NLog.LogEventInfo.Create(NLog.LogLevel.Info, null, message));
+      NLog.LogEventInfo logEvent = NLog.LogEventInfo.Create(NLog.LogLevel.Info, null, message);
+      Logger.Log(typeof(MyLogger), logEvent);
    }
 }
 ```
@@ -59,7 +60,7 @@ public class MyLogger
         [CallerFilePath] string callerFilePath = "",
         [CallerLineNumber] int callerLineNumber = 0)
    {
-      NLog.LogEventInfo logEvent = NLog.LogEventInfo.Create(NLog.LogLevel.Info, null, message); 
+      NLog.LogEventInfo logEvent = NLog.LogEventInfo.Create(NLog.LogLevel.Info, null, message);
       logEvent.SetCallerInfo(null, callerMemberName, callerFilePath, callerLineNumber);
       Logger.Log(typeof(MyLogger), logEvent);
    }
