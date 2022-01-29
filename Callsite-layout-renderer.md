@@ -24,11 +24,9 @@ ${callsite:className=Boolean:fileName=Boolean:includeSourcePath=Boolean:methodNa
   > Introduced with NLog 4.7.1
 
 ## Notes
-Please also note that this infers heavy performance hit when doing lots of logging, as it has to capture full StackTrace for every log message.
+The Callsite-LayoutRenderer infers a heavy performance hit when doing lots of logging, as it has to capture full StackTrace for every log message. NLog 5.0 makes it possible to skip the StackTrace-capture, when using `LogEventInfo.SetCallerInfo(...)` with input from [Caller Information](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information)-attributes.
 
-Please note that the method name won't work well with async methods before NLog 4.3 - it will always show `MoveNext`. 
-
-If using a [wrapper with NLog Logger](https://github.com/NLog/NLog/wiki/Custom-extension-of-Logger-interface#custom-wrapper-and-callsite), then make sure to provide the `typeof(OwnWrapper)` as input, when calling NLog Logger:
+If using [Custom wrapper for NLog Logger](https://github.com/NLog/NLog/wiki/Custom-extension-of-Logger-interface#custom-wrapper-and-callsite), then make sure to provide the `typeof(OwnWrapper)` as input, when calling NLog Logger:
 
 ```c#
 Logger.Log(Type wrapperType, LogEventInfo logEvent)
