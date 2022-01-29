@@ -137,3 +137,10 @@ You could get colors by prefixing the message in your config (Ex. `Layout="${lev
 See [Stackoverflow](https://stackoverflow.com/a/54004318/201303)
 
 Or use [The Visual Studio extension VSColorOutput](https://marketplace.visualstudio.com/items?itemName=MikeWard-AnnArbor.VSColorOutput) (VS2015-2019). Then you could also use the [regular Console target](https://github.com/NLog/NLog/wiki/Console-target).
+
+### Missing colors for dotnet watch run
+When running application using `dotnet watch run` then one might experience that console colors are missing.
+
+This can be fixed by changing `launchSettings.json` and removing the entry `launchBrowser` and the colors should return.
+
+See also: https://github.com/dotnet/aspnetcore/issues/25317
