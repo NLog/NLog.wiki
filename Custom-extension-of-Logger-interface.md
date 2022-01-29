@@ -21,8 +21,6 @@ There are two ways to extend the NLog Logger.
 ## Custom Wrapper and callsite
 NLog has a special [Callsite](Callsite-layout-renderer) feature, that allows it to automatically capture the location in source code that performed the logging. This feature has a huge overhead (logging becomes 20 times slower, together with lots of bonus allocations), because the capture of StackTrace and scanning for source location is expensive.
 
-.NET 4.5 introduces the support for [CallerFilePath](https://msdn.microsoft.com/en-us/library/system.runtime.compilerservices.callerfilepathattribute.aspx), which has smaller overhead, but it is currently only supported by [NLog Fluent-API](Fluent-API), that uses "magic" strings to store as [context properties](EventProperties-Layout-Renderer). Official support for this is still missing in the official Logger-interface.
-
 When creating a custom wrapper around the NLog Logger-interface, then the callsite logic will think the custom wrapper is the origin of the log-statement. To avoid this then the custom wrapper should only call this NLog Logger method:
 
 ```c#
@@ -37,9 +35,33 @@ public class MyLogger
 
    public void WriteMessage(string message)
    {
-      Logger.Log(typeof(MyLogger), LogEventInfo.Create(NLog.LogLevel.Info, null, message));
+      Logger.Log(typeof(MyLogger), NLog.LogEventInfo.Create(NLog.LogLevel.Info, null, message));
    }
 }
 ```
 
 The custom wrapper should provide its own Type as wrapperType, and then the callsite logic will not see the custom wrapper as being the origin of the log-statement. If extending the NLog Logger-interface without providing the correct `wrapperType`, then [Callsite](Callsite-layout-renderer) will stop working.
+
+Note NLog 5.0 adds full support for using [Caller Information](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information) that was introduced with .NET 4.5. When having called `LogEventInfo.SetCallerInfo(...)` then StackTrace capture is not needed for the [Callsite](Callsite-layout-renderer) feature.
+
+```c#
+public class MyLogger
+{
+   private readonly NLog.Logger Logger;
+
+   public MyLogger(string name)
+   {
+      Logger = NLog.LogManager.GetLogger(name);
+   }
+
+   public void WriteMessage(string message,
+        [CallerMemberName] string callerMemberName = "",
+        [CallerFilePath] string callerFilePath = "",
+        [CallerLineNumber] int callerLineNumber = 0)
+   {
+      NLog.LogEventInfo logEvent = NLog.LogEventInfo.Create(NLog.LogLevel.Info, null, message); 
+      logEvent.SetCallerInfo(null, callerMemberName, callerFilePath, callerLineNumber);
+      Logger.Log(typeof(MyLogger), logEvent);
+   }
+}
+```
