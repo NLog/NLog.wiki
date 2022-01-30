@@ -12,7 +12,7 @@ The following open source software projects are using or supporting NLog:
 * MassTransit - http://masstransit-project.com/
 * Topshelf - http://topshelf-project.com/
 * ReflectInsight Extensions - https://insightextensions.codeplex.com/
-* Fop2DD - https://fop2dd.codeplex.com/
+* Fop2DD - https://github.com/KeenSystemsNL/Fop2DD
 * Ember Media Manager - http://embermediamanager.org/
 * ArchiSteamFarm - https://github.com/JustArchiNET/ArchiSteamFarm
 
