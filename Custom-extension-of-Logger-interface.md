@@ -2,7 +2,7 @@
 There can be different reasons for extending the NLog logging interface:
 
 * Extend logging interface to automatically add relevant [context](Context) when logging.
-* Create an abstract interface to avoid direct NLog dependency.
+* Create an abstract interface to avoid direct NLog dependency in source-code.
 
 ## Abstract Interface Libraries
 There already exists several libraries that implements an abstract interface:
