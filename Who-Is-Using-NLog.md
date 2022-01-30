@@ -4,7 +4,7 @@ NLog is being used in a number of software projects, both commercial and open so
 The following open source software projects are using or supporting NLog:
 * Logging - https://github.com/akovac35/Logging
 * SimplePM (programming contests management system) - https://github.com/SirkadirovTeam/SimplePM_Server
-* Castle Project/Windsor Container - http://www.castleproject.org/container/facilities/v1rc3/logging/index.html
+* Castle Project/Windsor Container - https://github.com/castleproject/Core/blob/master/docs/logging.md
 * Ninject - http://ninject.org/
 * Common Infrastructure Libraries for .NET - http://netcommon.sourceforge.net/
 * EasyLOB - http://www.easylob.com
