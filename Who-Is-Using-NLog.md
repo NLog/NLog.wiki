@@ -17,6 +17,8 @@ The following open source software projects are using or supporting NLog:
 * ArchiSteamFarm - https://github.com/JustArchiNET/ArchiSteamFarm
 * Sonarr - https://github.com/Sonarr/Sonarr
 * Jackett - https://github.com/Jackett/Jackett
+* VisualPinball.Engine - https://github.com/freezy/VisualPinball.Engine
+* Lively - https://github.com/rocksdanister/lively
 
 ## Commercial software
 * Gibraltar - https://nlog-project.org/2009/11/01/gibraltar-adapter-for-nlog-released.html
