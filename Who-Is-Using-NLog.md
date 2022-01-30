@@ -11,6 +11,7 @@ The following open source software projects are using or supporting NLog:
 * TeamCity Configuration Monitor - http://teamcityconfmonitor.codeplex.com/
 * MassTransit - http://masstransit-project.com/
 * Topshelf - http://topshelf-project.com/
+* ServiceStack - https://docs.servicestack.net/logging
 * ReflectInsight Extensions - https://insightextensions.codeplex.com/
 * Fop2DD - https://github.com/KeenSystemsNL/Fop2DD
 * Ember Media Manager - http://embermediamanager.org/
