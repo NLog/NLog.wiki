@@ -151,6 +151,8 @@ Then one can extract specific details from `shopItem`-property:
 ```
 
 ### Customize Object Reflection
+To avoid object reflection for a custom type, then just implement the [IFormattable](https://docs.microsoft.com/en-us/dotnet/api/system.iformattable)-interface, and NLog will call ToString() instead of doing reflection of properties.
+
 NLog 4.7 allows you to transform large (or dangerous) objects into a more reduced/safe object:
 
 ```c#
