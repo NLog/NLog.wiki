@@ -1,4 +1,4 @@
-NLog has been created with performance in mind, and is optimized to have minimal impact on the actual application-code. It can can easily handle 1.000.000 messages/sec, but if using NLog in ways not intended, then you might not get the expected performance.
+NLog has been created with performance in mind, and is optimized to have minimal impact on the actual application-code. It can easily handle 1.000.000 messages/sec, but if using NLog in ways not intended, then you might not get the expected performance.
 
 ## Logger optimizations
 When using the NLog Logger, then there are some things that affects optimal performance:
