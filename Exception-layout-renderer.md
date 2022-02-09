@@ -27,7 +27,7 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
 
 * **innerFormat** - Format of the output of inner exceptions. Must be a comma-separated list of exception properties (As shown above). This parameter value is case-insensitive. 
 
-* **maxInnerExceptionLevel** - Maximum number of inner exceptions to include in the output. By default inner exceptions are not enabled for compatibility with NLog 1.0.Integer. Default: 0
+* **maxInnerExceptionLevel** - Maximum number of inner exceptions to include in the output. By default inner exceptions are not enabled for compatibility with NLog 1.0. Note that the format _@_ serializes InnerException like any other property. Integer. Default: 0
 
 * **separator** - Separator used to concatenate parts specified in the Format. Default: single space
 * **innerExceptionSeparator** - Separator between inner exceptions. Default: new line
@@ -66,6 +66,14 @@ throw ex;
 ```
 ${exception:format=toString,Data}
 ```
+
+### Log exception as JSON
+the _@_ format recursively serializes the entire exception hierarchy; combining it with _maxInnerExceptionLevel_ and _innerExceptionSeparator_ won't do what you want. To get the entire exception hierarchy including innerexceptions as nested objects, just specify `:format=@`.
+
+```
+${exception:format=@}
+```
+
 
 ## Custom Exception Serialization
 NLog 4.7 allows you to override the object reflection for certain object-types. This can be useful for objects with dangerous properties or complex properties.
