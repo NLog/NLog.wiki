@@ -1,6 +1,6 @@
 Thread Windows identity information (username). 
 
-> Platforms Supported: **All** (Requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/))
+> Platforms Supported: **All** - Requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/)
 
 ## Configuration Syntax
 ```
