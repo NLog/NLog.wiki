@@ -123,10 +123,11 @@ Here are several examples with conditions:
     <logger name="*" writeTo="file">
         <filters defaultAction="Log">
             <when condition="exception != null" action="Log" />
-            <when condition="length('${message}') > 100" action="Ignore" />
-            <when condition="equals('${logger}','MyApps.SomeClass')" action="Ignore" />
-            <when condition="(level >= LogLevel.Debug and contains('${message}','PleaseDontLogThis')) or level==LogLevel.Warn" action="Ignore" />
-            <when condition="not starts-with('${message}','PleaseLogThis')" action="Ignore" />
+            <when condition="length(message) > 100" action="Ignore" />
+            <when condition="length('${OnHasProperties:True}') > 0" action="Ignore" />
+            <when condition="logger == 'MyApps.SomeClass'" action="Ignore" />
+            <when condition="(level >= LogLevel.Debug and contains(message, 'PleaseDontLogThis')) or level==LogLevel.Warn" action="Ignore" />
+            <when condition="not starts-with(message, 'PleaseLogThis')" action="Ignore" />
             <when condition="contains(message, '&quot;Bob&quot;')" action="Ignore" />  <!-- "Bob" -->
         </filters>
     </logger>
