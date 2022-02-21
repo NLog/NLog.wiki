@@ -127,6 +127,7 @@ Here are several examples with conditions:
             <when condition="equals('${logger}','MyApps.SomeClass')" action="Ignore" />
             <when condition="(level >= LogLevel.Debug and contains('${message}','PleaseDontLogThis')) or level==LogLevel.Warn" action="Ignore" />
             <when condition="not starts-with('${message}','PleaseLogThis')" action="Ignore" />
+            <when condition="contains(message, `&quot;Bob&quot;`)" action="Ignore" />  <!-- "Bob" -->
         </filters>
     </logger>
 </rules>
