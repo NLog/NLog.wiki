@@ -57,6 +57,7 @@ Internal logging can be configured through code by setting the following propert
 
 For best diagnostic output then make sure to enable NLog InternalLogger, before creating the first NLog Logger-object.
 
+## Example with internal logging from code
 ```csharp
 using NLog;
  
