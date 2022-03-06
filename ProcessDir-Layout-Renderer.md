@@ -12,9 +12,10 @@ The current process executable directory of the application.
 
 # Parameters
 
-**dir:** Name of the directory to be Path.Combine()'d with the process directory.
+## Advanced Options
+* **dir:** Name of the directory to be Path.Combine()'d with the process directory.
 
-**file:** Name of the file to be Path.Combine()'d with the process directory.
+* **file:** Name of the file to be Path.Combine()'d with the process directory.
 
 # Remarks
 This is the same as using `${basedir:processDir=true}`.
