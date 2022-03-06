@@ -92,7 +92,7 @@ Read more about using the [[Configuration File]].
 Possible values:
   * _Basic_ - Basic - username and password.
   * _None_ - No authentication.
-  * _Ntlm_ - NTLM Authentication.
+  * _Ntlm_ - NTLM Authentication using network credentials of user currently logged on (Same as `SmtpClient.UseDefaultCredentials = true`)
 
 * **smtpServer** - SMTP Server to be used for sending. [Layout](Data-types) Required.
 
