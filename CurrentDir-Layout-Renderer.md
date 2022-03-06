@@ -12,8 +12,9 @@ The current working directory of the application.
 
 # Parameters
 
-**dir:** Name of the directory to be Path.Combine()'d with the current directory.
+### Advanced Options
+* **dir:** Name of the directory to be Path.Combine()'d with the current directory.
 
-**file:** Name of the file to be Path.Combine()'d with the current directory.
+* **file:** Name of the file to be Path.Combine()'d with the current directory.
 
 See also: [FileTarget FileName Directory](https://github.com/NLog/NLog/wiki/File-target#filename-directory)
