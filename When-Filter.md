@@ -66,7 +66,7 @@ The following condition functions are available:
 * `contains(s1,s2)` Determines whether the second string is a substring of the first one. Returns: `true` when the second string is a substring of the first string, `false` otherwise.
 * `ends-with(s1,s2)` Determines whether the second string is a suffix of the first one. Returns: `true` when the second string is a prefix of the first string, `false` otherwise.
 * `equals(o1,o2)` Compares two objects for equality. Returns: `true` when two objects are equal, `false` otherwise.
-  > Notice that `'o1' == 'o2'` will be faster and reduces memory allocations.
+  > Notice that `'o1' == 'o2'` or `'o1' != 'o2'` will be faster and reduces memory allocations.
 * `length(s)` Returns the length of a string.
 * `starts-with(s1,s2)` Determines whether the second string is a prefix of the first one. Returns: `true` when the second string is a prefix of the first string, `false` otherwise.
 * `regex-matches(input, pattern, options)` Introduced in NLog 4.5. Indicates whether the regular expression `pattern` finds a match in the specified `input` string. `options` is an optional comma separated list of values from the [RegexOptions](https://docs.microsoft.com/fr-fr/dotnet/api/system.text.regularexpressions.regexoptions?view=netstandard-2.0) enumeration.  
