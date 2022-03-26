@@ -22,9 +22,10 @@ Include your assembly with the `<extensions>` syntax. Use the assembly name (not
 ```
 
 ## Register NLog extensions from assembly at runtime
+Provide the name of the assembly, which contains the NLog extension types:
 
 ```c#
-NLog.LogManager.Setup().SetupExtensions(s =>s.RegisterAssembly("MyAssembly"));
+NLog.LogManager.Setup().SetupExtensions(s =>s.RegisterAssembly("MyAssemblyName"));
 ```
 
 ## Register NLog extensions from delegate at runtime
