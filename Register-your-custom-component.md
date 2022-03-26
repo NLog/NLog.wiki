@@ -17,7 +17,7 @@ Include your assembly with the `<extensions>` syntax. Use the assembly name (not
 ```xml
 <nlog> 
   <extensions> 
-    <add assembly="MyAssembly"/> 
+    <add assembly="MyAssemblyName"/> 
   </extensions> 
 ```
 
