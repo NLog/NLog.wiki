@@ -6,7 +6,7 @@ NLog 5.0 introduces the ability to use fully qualified name when specifying the 
 ```xml
 <nlog> 
   <targets> 
-    <target name="mytarget" type="CustomTarget, MyAssembly" />
+    <target name="mytarget" type="CustomTarget, MyAssemblyName" />
   </targets> 
 ```
 
