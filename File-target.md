@@ -300,9 +300,9 @@ NLog 4.7 (and newer) adds support for the option `MaxArchiveDays`. It works like
 ### Dynamic vs. Static Archive Logic
 Do not mix "Dynamic FileName Archive Logic" together with "Static FileName Archive Logic" as one will get unexpected archive behavior.
 
-- **Dynamic FileName Archive Logic** - Enabled by using `fileName="${logdir}/AppLog.${shortdate}.log"`. This means it will roll / archive dynamically because of the layout-renderer-logic in `${date}` (Changes on day-change). Never use it together with `archiveFileName="..."` or `archiveEvery="Day"`.
+- **Dynamic FileName Archive Logic** - Enabled by using `fileName="${basedir}/AppLog.${shortdate}.log"`. This means it will roll / archive dynamically because of the layout-renderer-logic in `${date}` (Changes on day-change). Never use it together with `archiveFileName="..."` or `archiveEvery="Day"`.
 
-- **Static FileName Archive Logic** - Enabled by using `archiveEvery="Day"` and `archiveFileName="..."`. This means it will expect the FileName to be static (Ex. `fileName="${logdir}/AppLog.txt"`). Never use dynamic layout (Ex. `${date}`) in `archiveFileName="..."` or `fileName="..."`. Instead use `archiveDateFormat` together with `{#}`.
+- **Static FileName Archive Logic** - Enabled by using `archiveEvery="Day"` and `archiveFileName="..."`. This means it will expect the FileName to be static (Ex. `fileName="${basedir}/AppLog.txt"`). Never use dynamic layout (Ex. `${date}`) in `archiveFileName="..."` or `fileName="..."`. Instead use `archiveDateFormat` together with `{#}`.
 
 Static-filename-archive-logic are well suited for being used with tail-applications, that monitors a single static-filename. But there might be issues when NLog tries to rename/move the old file to create new file (Ex. when locked by external file-viewer). There are certain features that only works together with static-filename-archive-logic:
 -  **archiveFileName** - Can move old files into other folder and also rename with datetime/seq-no
