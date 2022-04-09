@@ -17,6 +17,7 @@ The following open source software projects are using or supporting NLog:
 * Ember Media Manager - http://embermediamanager.org/
 * ArchiSteamFarm - https://github.com/JustArchiNET/ArchiSteamFarm
 * Sonarr - https://github.com/Sonarr/Sonarr
+* Radarr - https://github.com/Radarr/Radarr
 * Jackett - https://github.com/Jackett/Jackett
 
 ## Commercial software
