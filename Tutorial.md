@@ -85,12 +85,12 @@ public static class Program
 The Logger can write messages with different LogLevels, which is used by the logging-rules (See `minLevel` in configuration example above) so only relevant messages are redirected to the wanted targets. The LogLevel identifies how important/detailed the message is. NLog can route log messages based primarily on their logger name and log level.
 
 NLog supports the following [log levels](Configuration-file#log-levels):
-* `Trace` - very detailed logs, which may include high-volume information such as protocol payloads. This log level is typically only enabled during development
-* `Debug` - debugging information, less detailed than trace, typically not enabled in production environment.
-* `Info` - information messages, which are normally enabled in production environment
-* `Warn` - warning messages, typically for non-critical issues, which can be recovered or which are temporary failures
-* `Error` - error messages - most of the time these are `Exceptions`
-* `Fatal` - very serious errors!
+* `Trace` - Most verbose level. Example to investigate protocol payloads during development. Seldom enabled in production.
+* `Debug` - Internal events of interest when debugging the application behavior in production.
+* `Info` - Information about highlight of progress or lifetime events of the application.
+* `Warn` - Warnings about validation issues or temporary failures that can be recovered.
+* `Error` - Errors where functionality has failed or `Exception` have been caught.
+* `Fatal` - Most critical level. Application is about to abort.
 
 The logger is not tied to a specific target. The messages written to one logger can reach multiple targets based on the [[logging-rules configuration|Configuration-file#rules]]. Maintaining this separation lets you keep logging statements in your code and easily change how and where the logs are written, just by updating the configuration in one place. See also [Filtering log messages](Filtering-log-messages).
 
