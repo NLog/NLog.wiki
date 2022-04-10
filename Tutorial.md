@@ -88,7 +88,7 @@ The [log levels](Configuration-file#log-levels) ordered by severity:
 
 |LogLevel|Severity| Typical Use|
 |--------|--------|------------|
-|Trace|Most verbose level. Mostly for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
+|Trace|Most verbose level. Used for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
 |Debug|Debugging the application behavior from internal events of interest.|Ex. Executed query, User authenticated, Session expired|
 |Info|Information about highlight of progress or lifetime events of the application.| |
 |Warn|Warnings about validation issues or temporary failures that can be recovered.| |
