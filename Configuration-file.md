@@ -130,16 +130,16 @@ NLog provides many predefined [Targets](Targets). It’s actually very easy to c
 
 Each log entry has a level. And each logger is configured to include or ignore certain levels. A common configuration is to specify the minimum level where that level and higher levels are included. For example, if the minimum level is Info, then Info, Warn, Error and Fatal are logged, but Debug and Trace are ignored.
 
-The log levels, in descending order, are as follows:
+The log levels ordered by severity:
 
-|Level|Typical Use|
-------|-------
-|Fatal|Something bad happened; application is going down|
-|Error|Something failed; application may or may not continue|
-|Warn|Something unexpected; application will continue|
-|Info|Normal behavior like mail sent, user updated profile etc.|
-|Debug|For debugging; executed query, user authenticated, session expired|
-|Trace|For trace debugging; begin method X, end method X|
+|LogLevel|Severity| Typical Use|
+|--------|--------|------------|
+|Trace|Most verbose level. Mostly for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
+|Debug|Debugging the application behavior from internal events of interest.|Ex. Executed query, User authenticated, Session expired|
+|Info|Information about highlight of progress or lifetime events of the application.| |
+|Warn|Warnings about validation issues or temporary failures that can be recovered.| |
+|Error|Errors where functionality has failed or Exception have been caught.| |
+|Fatal|Most critical level. Application is about to abort.| |
 
 There is one more level, `Off` that is the highest value. It is not used for LogEvents, but can be used for [filtering in logging rules](#blackhole).
 
