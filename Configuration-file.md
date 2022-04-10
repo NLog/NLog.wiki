@@ -132,16 +132,16 @@ Each log entry has a level. And each logger is configured to include or ignore c
 
 The log levels ordered by severity:
 
-|LogLevel|Severity| Typical Use|
-|--------|--------|------------|
-|Trace|Most verbose level. Used for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
-|Debug|Debugging the application behavior from internal events of interest.|Ex. Executed query, User authenticated, Session expired|
-|Info|Information about highlight of progress or lifetime events of the application.| |
-|Warn|Warnings about validation issues or temporary failures that can be recovered.| |
-|Error|Errors where functionality has failed or Exception have been caught.| |
-|Fatal|Most critical level. Application is about to abort.| |
+|LogLevel|Ordinal|Severity| Typical Use|
+|--------|-------|--------|------------|
+|Trace|0|Most verbose level. Used for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
+|Debug|1|Debugging the application behavior from internal events of interest.|Ex. Executed query, User authenticated, Session expired|
+|Info|2|Information about highlight of progress or lifetime events of the application.| |
+|Warn|3|Warnings about validation issues or temporary failures that can be recovered.| |
+|Error|4|Errors where functionality has failed or Exception have been caught.| |
+|Fatal|5|Most critical level. Application is about to abort.| |
 
-There is one more level, `Off` that is the highest value. It is not used for LogEvents, but can be used for [filtering in logging rules](#blackhole).
+There is one more level, `Off` has the highest ordinal value. It is not used for LogEvents, but can be used for [filtering in logging rules](#blackhole).
 
 <a name="rules" />
 
