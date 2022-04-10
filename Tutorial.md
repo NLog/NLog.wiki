@@ -84,13 +84,16 @@ public static class Program
 
 The Logger can write messages with different LogLevels, which is used by the logging-rules (See `minLevel` in configuration example above) so only relevant messages are redirected to the wanted targets. The LogLevel identifies how important/detailed the message is. NLog can route log messages based primarily on their logger name and log level.
 
-NLog supports the following [log levels](Configuration-file#log-levels):
-* `Trace` - Most verbose level. Example to investigate protocol payloads during development. Seldom enabled in production.
-* `Debug` - Internal events of interest when debugging the application behavior in production.
-* `Info` - Information about highlight of progress or lifetime events of the application.
-* `Warn` - Warnings about validation issues or temporary failures that can be recovered.
-* `Error` - Errors where functionality has failed or `Exception` have been caught.
-* `Fatal` - Most critical level. Application is about to abort.
+The [log levels](Configuration-file#log-levels) ordered by severity:
+
+|LogLevel|Severity| Typical Use|
+|--------|--------|------------|
+|Trace|Most verbose level. Mostly for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
+|Debug|Debugging the application behavior from internal events of interest.|Ex. Executed query, User authenticated, Session expired|
+|Info|Information about highlight of progress or lifetime events of the application.| |
+|Warn|Warnings about validation issues or temporary failures that can be recovered.| |
+|Error|Errors where functionality has failed or Exception have been caught.| |
+|Fatal|Most critical level. Application is about to abort.| |
 
 The logger is not tied to a specific target. The messages written to one logger can reach multiple targets based on the [[logging-rules configuration|Configuration-file#rules]]. Maintaining this separation lets you keep logging statements in your code and easily change how and where the logs are written, just by updating the configuration in one place. See also [Filtering log messages](Filtering-log-messages).
 
