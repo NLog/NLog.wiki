@@ -90,7 +90,7 @@ The [log levels](Configuration-file#log-levels) ordered by severity:
 |--------|--------|------------|
 |Trace|Most verbose level. Used for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
 |Debug|Debugging the application behavior from internal events of interest.|Ex. Executed query, User authenticated, Session expired|
-|Info|Information about highlight of progress or lifetime events of the application.| |
+|Info|Information that highlights progress or application lifetime events.| |
 |Warn|Warnings about validation issues or temporary failures that can be recovered.| |
 |Error|Errors where functionality has failed or Exception have been caught.| |
 |Fatal|Most critical level. Application is about to abort.| |
