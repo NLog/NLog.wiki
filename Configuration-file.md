@@ -136,7 +136,7 @@ The log levels ordered by severity:
 |--------|-------|--------|------------|
 |Trace|0|Most verbose level. Used for development and seldom enabled in production.|Ex. Request-payload, Response-payload, Begin-method-X or End-method-X|
 |Debug|1|Debugging the application behavior from internal events of interest.|Ex. Executed query, User authenticated, Session expired|
-|Info|2|Information about highlight of progress or lifetime events of the application.| |
+|Info|2|Information that highlights progress or application lifetime events.| |
 |Warn|3|Warnings about validation issues or temporary failures that can be recovered.| |
 |Error|4|Errors where functionality has failed or Exception have been caught.| |
 |Fatal|5|Most critical level. Application is about to abort.| |
