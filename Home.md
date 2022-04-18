@@ -1,5 +1,3 @@
-[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
-
 ![NLog](https://nlog-project.org/images/NLog.png)
 
 Welcome to the NLog documentation! Just start with one of the [tutorials](Tutorial) to log messages within minutes!
