@@ -34,6 +34,9 @@ ${log4jxmlevent:ndcItemSeparator=String:includeSourceInfo=Boolean:includeCallSit
 * **includeNdc** - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]]. Default: `false`.
 * **ndcItemSeparator** - NDC item separator. Default: 
 
+* **WriteThrowableCData** - Write Exception as CDATA in log4j:throwable xml-element (Not supported by all viewers). Default: false
+  > Introduced in NLog 5.0
+
 * **indentXml** - Indicates whether to enable XmlWriterSettings.Indent for XML indentation. Default: `false`.
 
 * **includeNLogData** - Indicates whether to include NLog-specific extensions to log4j schema. Default: `false`.
