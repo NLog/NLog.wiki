@@ -2,6 +2,8 @@ A specialized layout that renders Log4j-compatible XML events.
 
 > Platforms Supported: **All**
 
+Notice that [[NLogViewer-target]] works as a combined solution for sending Log4j-XML events over TCP / UDP / HTTP.
+
 ## Configuration Syntax
 ```xml
 <targets>
