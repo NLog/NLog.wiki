@@ -1,13 +1,12 @@
 * **What is NLog?**
   - NLog is a free and open source library which helps to write log messages. 
 
-* **Why should I use a log library? I can just do `file.WriteLine()`**
-  - Beside writing to files, you can write to many different targets, like databases, event viewer, trace etc. 
-  - The output is templatable with many predefined template values. 
+* **Why should I use NLog? I can just do `file.WriteLine()` or `Console.WriteLine()`**
+  - Beside writing to files or console, then NLog can also write to many other targets, like database, email, event viewer, trace etc. 
+  - Includes several standard output formats like Json / Csv / Xml or simple plain text and supports [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
+  - The output can be customized to include extra context like `${threadid}` with help from [Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers).
+  - NLog can use background threads for asynchronous output writing, so application threads are less impacted by logging.
   - With a simple configuration file you can decide at runtime (after deployment), what to log and where! No need to restart the program or recycle the app pool!
-
-* **Why should I use NLog?**
-  - NLog is fully written in C#, has many years of experience and is easy to extend!
 
 * **Is it free?**
   - Yes, it's licensed under the BSD license, so you can use it in commercial (closed source) programs without problems. 
