@@ -32,7 +32,7 @@ Save this file as "nlog.config" in the root of your application.
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       autoReload="true"
       internalLogLevel="Warn"
-      internalLogFile="${basedir}/nlog-internal.txt">
+      internalLogFile="${basedir}/logs/nlog-internal.txt">
 
   <variable name="gmailUsername" value="${trim-whitespace:${file-contents:${basedir}/gmailusername.txt}}" />
   <variable name="gmailPassword" value="${trim-whitespace:${file-contents:${basedir}/gmailpassword.txt}}" />
