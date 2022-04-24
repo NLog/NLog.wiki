@@ -19,6 +19,9 @@ Notice that [[NLogViewer-target]] works as a combined solution for sending Log4j
 * **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
   > Introduced in NLog 5.0
 
+* **loggerName** - Logger field. By default it's the output of `${logger}`
+  > Introduced in NLog 5.0
+
 * **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
   > Before NLog 5.0 option was named **IncludeAllProperties**
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
