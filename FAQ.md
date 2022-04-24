@@ -3,7 +3,7 @@
 
 * **Why should I use NLog? I can just do `file.WriteLine()` or `Console.WriteLine()`**
   - Beside writing to files or console, then NLog can also write to many other targets, like database, email, event viewer, trace etc. 
-  - Includes several standard output formats like Json / Csv / Xml or simple plain text and supports [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
+  - Output can be written in standard formats like Json / Csv / Xml or simple plain text with support for [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
   - The output can be customized to include extra context like `${threadid}` with help from [Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers).
   - NLog can use background threads for asynchronous output writing, so application threads are less impacted by logging.
   - With a simple configuration file you can decide at runtime (after deployment), what to log and where! No need to restart the program or recycle the app pool!
