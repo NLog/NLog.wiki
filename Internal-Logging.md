@@ -9,6 +9,7 @@ When you configure NLog using [Configuration File](Configuration-file), you can 
     *  NLog 4.6+: Environment Variables are also supported: e.g. `%appdata%` or `%HOME%`
     *  NLog 4.6+: Supports renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}`
     *  NLog 4.7.1+: Supports renderer (without options): `${processdir}`
+    *  NLog 5.0+: Supports renderers (without options): `${commonApplicationDataDir}`,  `${userApplicationDataDir}`, `${userLocalApplicationDataDir}`
 * `internalLogToConsole="false|true"` – sends internal logging messages to the console.
 * `internalLogToConsoleError="false|true"` – sends internal logging messages to the console error output (stderr).
 * `internalLogToTrace="false|true"` – sends internal logging messages to `System.Diagnostics.Trace` (introduced in NLog 4.3)
