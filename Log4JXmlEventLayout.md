@@ -40,6 +40,9 @@ Notice that [[NLogViewer-target]] works as a combined solution for sending Log4j
 * **includeCallSite** - Indicates whether to include call site (class and method name) [Boolean](Data-types)
   > Introduced in NLog 4.6.5
 
+* **WriteThrowableCData** - Write Exception as CDATA in log4j:throwable xml-element (Not supported by all viewers). Default: false
+  > Introduced in NLog 5.0
+
 * **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a named parameter.
    > Introduced in NLog 4.6.4
 
