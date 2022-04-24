@@ -20,7 +20,7 @@
   
 
 * **I can't see anything?!**
-  - NLog not working as expected? Check the [troubleshooting guide](https://github.com/NLog/NLog/wiki/Logging-troubleshooting). If you think it's a bug, please check [contributing.md](https://github.com/NLog/NLog/blob/master/CONTRIBUTING.md#bug-reports]) and [create a GitHub issue](https://github.com/NLog/NLog/issues/new)!
+  - NLog not working as expected? Check the [troubleshooting guide](https://github.com/NLog/NLog/wiki/Logging-troubleshooting). If you think it's a bug, please check [contributing.md](https://github.com/NLog/NLog/blob/master/CONTRIBUTING.md#bug-reports]) and [create a GitHub issue](https://github.com/NLog/NLog/issues/new/choose)!
 
 * **I'm missing important stuff!**
   - You can send a feature request, but do you know you can [extend NLog with a few lines of code](https://nlog-project.org/2015/06/30/extending-nlog-is-easy.html)?
