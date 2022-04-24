@@ -146,7 +146,7 @@ Available Log4J-XML viewers (See also [LogViewer Tools](Tools))
 - [Loginator](https://github.com/dabeku/Loginator)
 - [Logbert](https://github.com/couchcoding/Logbert)
 - [LogViewer](https://sourceforge.net/projects/styort-logviewer/)
-- [Lilith][(https://github.com/huxi/lilith)
+- [Lilith](https://github.com/huxi/lilith)
 
 Notice that most Log4J-XML viewers will drop messages and stall when NLog sends messages at full speed. One can consider to throttle NLog like this:
 
