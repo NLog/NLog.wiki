@@ -14,7 +14,7 @@ This layout renderer is broken down to separate layout renders who are more ASP.
 * [${aspnet-Request-UserAgent}](https://github.com/NLog/NLog/wiki/AspNetRequest-UserAgent-Layout-Renderer) - ASP.NET Request useragent.
 * [${aspnet-Request-Url}](https://github.com/NLog/NLog/wiki/AspNetRequest-Url-Layout-Renderer) - ASP.NET Request URL.
 * [${aspnet-Request-Headers}](https://github.com/NLog/NLog/wiki/AspNetRequest-Headers-Layout-Renderer) - ASP.NET Request Headers.
-* [${aspnet-user-identity}](https://github.com/NLog/NLog/wiki/AspNetUserIdentity-layout-renderer) - ASP.NET User Identity (Similar to `AUTH_USER` / `REMOTE_USER` / `LOGON_USER`)
+* [${aspnet-User-Identity}](https://github.com/NLog/NLog/wiki/AspNetUserIdentity-layout-renderer) - ASP.NET User Identity (Similar to `AUTH_USER` / `REMOTE_USER` / `LOGON_USER`)
 
 ## Configuration Syntax
 ```
