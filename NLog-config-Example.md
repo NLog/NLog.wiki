@@ -1,4 +1,4 @@
-Save this file as "nlog.config" in the root of your application.
+Save this file as "nlog.config" in the root of your application (Add to project with `Copy if newer`)
 
 ## Simple config example:
 
