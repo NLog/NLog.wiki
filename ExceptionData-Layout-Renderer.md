@@ -1,4 +1,4 @@
-Exception information provided together with the LogEvent. See also [How to properly log exceptions](How-to-log-exceptions).
+Lookup item in [Exception.Data](https://docs.microsoft.com/dotnet/api/system.exception.data)-Dictionary from Exception provided together with the LogEvent. See also [How to properly log exceptions](How-to-log-exceptions).
 
 > Platforms Supported: **All** (Introduced with NLog 5.0)
 
