@@ -90,9 +90,9 @@ The network address can be:
 * **maxQueueSize** - Maximum queue size. Only used for TCP (not http/https/udp). Will removes messages when if too many. 0 is no max. `Integer`. Default: 0
 
 ### Payload Options
-* **includeSourceInfo** - Indicates whether to include source info (file name and line number) in the information sent over the network. [Boolean](Data-types)  
+* **includeSourceInfo** - Indicates whether to include source info (file name and line number) in the information sent over the network. Default: `false`.
 
-* **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. [Boolean](Data-types)
+* **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. Default: `false`.
 
 * **includeNLogData** - Indicates whether to include NLog-specific extensions to log4j schema. Default: `true`.
 
