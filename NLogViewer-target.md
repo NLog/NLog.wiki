@@ -94,17 +94,12 @@ The network address can be:
 
 * **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. [Boolean](Data-types)
 
+* **includeNLogData** - Indicates whether to include NLog-specific extensions to log4j schema. Default: `true`.
+
 * **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
   > Before NLog 5.0 option was named **IncludeAllProperties**
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
   > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
-
-* **includeNLogData** - Indicates whether to include NLog-specific extensions to log4j schema. Default: `true`.
-
-* **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
-
-* **loggerName** - Logger field. By default it's the output of `${logger}`
-  > Introduced in NLog 4.5
 
 * **IncludeScopeNested**  - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]] as NDC. Default: `false`.
   > Before NLog 5.0 option was named **IncludeNdlc**
@@ -113,7 +108,15 @@ The network address can be:
   > Before NLog 5.0 option was named **NdlcItemSeparator**
 
 * **includeNdc** - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]]. Default: `false`.
+
 * **ndcItemSeparator** - NDC item separator. Default: 
+
+* **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
+
+* **loggerName** - Logger field. By default it's the output of `${logger}`
+  > Introduced in NLog 4.5
+
+* **WriteThrowableCData** - Write Exception as CDATA in log4j:throwable xml-element (Not supported by all viewers). Default: `false`
 
 * **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a named parameter. [Collection](Data-types) 
 Each collection item is represented by `<parameter />` element with the following attributes:
