@@ -2,7 +2,7 @@ ASP.NET HttpContext User.Identity.Name
 
 > Platforms Supported: **All** 
 
-Similar the `AUTH_USER` / `REMOTE_USER` / `LOGON_USER` in Server Variables.
+Similar to `AUTH_USER` / `REMOTE_USER` / `LOGON_USER` in Server Variables.
 
 ## Configuration Syntax
 ```
