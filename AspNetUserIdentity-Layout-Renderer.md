@@ -2,6 +2,8 @@ ASP.NET HttpContext User.Identity.Name
 
 > Platforms Supported: **All** 
 
+Similar the `AUTH_USER` in Server Variables.
+
 ## Configuration Syntax
 ```
 ${aspnet-user-identity}
