@@ -22,8 +22,8 @@ Notice that [[NLogViewer-target]] works as a combined solution for sending Log4j
 * **loggerName** - Logger field. By default it's the output of `${logger}`
   > Introduced in NLog 5.0
 
-* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
-  > Before NLog 5.0 option was named **IncludeAllProperties**
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `true`.
+  > Before NLog 5.0 option was named **IncludeAllProperties** with Default: `false`
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
   > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
 
