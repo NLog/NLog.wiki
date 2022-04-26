@@ -20,8 +20,8 @@ ${log4jxmlevent:ndcItemSeparator=String:includeSourceInfo=Boolean:includeCallSit
 
 * **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. Boolean
 
-* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
-  > Before NLog 5.0 option was named **IncludeAllProperties**
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `true`.
+  > Before NLog 5.0 option was named **IncludeAllProperties** with Default: `false`
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
   > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
 
