@@ -54,7 +54,7 @@ Possible values:
   * **GZip** - GZip with optimal compression
   * **GZipFast** - GZip with fastest compression
 
-* **compressMinBytes** - Use compression only when message size in bytes is higher. Default: `0`
+* **compressMinBytes** - Use compression only when message size is higher than limit to reduce overhead in cpu-usage and additional headers. Default: `0`
   > Introduced with NLog 5.0
 
 * **maxMessageSize** - Maximum message size in bytes. [Integer](Data-types) Default: 65000
