@@ -22,9 +22,9 @@ Notice that [[NLogViewer-target]] works as a combined solution for sending Log4j
 * **loggerName** - Logger field. By default it's the output of `${logger}`
   > Introduced in NLog 5.0
 
-* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `true`.
+* **IncludeEventProperties**  - Include all events properties of a logevent as `log4j:data` ? Default: `true`.
   > Before NLog 5.0 option was named **IncludeAllProperties** with Default: `false`
-* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
+* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] as `log4j:data`. Default: `false`.
   > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
 
 * **IncludeScopeNested**  - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]] as NDC. Default: `false`.
@@ -46,13 +46,10 @@ Notice that [[NLogViewer-target]] works as a combined solution for sending Log4j
 * **WriteThrowableCData** - Write Exception as CDATA in log4j:throwable xml-element (Not supported by all viewers). Default: `false`.
   > Introduced in NLog 5.0
 
-* **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a named parameter.
+* **parameter** - Additional context properties that should be included as `log4j:data`
    > Introduced in NLog 4.6.4
-
-   Collection Each collection item is represented by `<parameter /`> element with the following attributes:
-  * **layout** - Layout that should be use to calcuate the value for the parameter. Layout Required.
-  * **name** - Viewer parameter name. Required.
-
+  * **name** - Name of Parameter. Required.
+  * **layout** - The [layout](Layouts) for the Parameter-Value. Required.
 
 ## Remarks
 This layout is not meant to be used explicitly. Instead you can use ${log4jxmlevent} layout renderer.
