@@ -4,9 +4,8 @@ XML event description compatible with log4j, Chainsaw and NLogViewer.
 
 ## Configuration Syntax
 ```
-${log4jxmlevent:ndcItemSeparator=String:includeSourceInfo=Boolean:includeCallSite=Boolean
-               :includeMdc=Boolean:includeMdlc=Boolean:appInfo=String:includeNdc=Boolean
-               :indentXml=Boolean:includeEventProperties=Boolean:includeNLogData=Boolean}
+${log4jxmlevent:includeEventProperties=Boolean:includeSourceInfo=Boolean:includeCallSite=Boolean
+               :includeNdc=Boolean:ndcItemSeparator=String:appInfo=String:indentXml=Boolean}
 ```
 
 ## Parameters
