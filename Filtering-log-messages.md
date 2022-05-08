@@ -61,6 +61,18 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 });
 ```
 
+## Global Threshold
+`LogManager.GlobalThreshold` can be assigned a LogLevel, and then only LogEvents with same severity (or higher) will be logged.
+
+`LogManager.GlobalThreshold` overrules configuration made of logging rules. If a logging rules says `minLevel="Debug"` then `LogManager.GlobalThreshold = LogLevel.Error` will win.
+
+```csharp
+if (IsProduction)
+   NLog.LogManager.GlobalThreshold = NLog.LogLevel.Info;
+else
+   NLog.LogManager.GlobalThreshold = NLog.LogLevel.Trace;  // No global filter
+```
+
 ## Semi Dynamic Routing Rules
 Routing rules are more efficient, but it was difficult to modify the loglevel filters. Their performance comes from their static nature. NLog 4.6.7 introduced the ability to use Layout-logic in the LogLevel-filters, that can be explictly refreshed.
 ```xml
