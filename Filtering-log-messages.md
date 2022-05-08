@@ -66,7 +66,7 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 ## Global Threshold
 `LogManager.GlobalThreshold` can be assigned a LogLevel, and then only LogEvents with same severity (or higher) will be logged.
 
-`LogManager.GlobalThreshold` will overrule the logging rules configuration. If logging rules says `minLevel="Debug"` then `LogManager.GlobalThreshold = LogLevel.Error` will still win.
+`LogManager.GlobalThreshold` will overrule the configuration of logging rules. If logging rules says `minLevel="Debug"` then `LogManager.GlobalThreshold = LogLevel.Error` will still win.
 
 ```csharp
 if (IsProduction)
