@@ -29,6 +29,8 @@ e.g.
 
 The `defaultAction`-option was introduced with NLog 4.6. Before NLog 5.0 then the default value was `Neutral`.
 
+Note filters has a small performance penalty, because NLog LogEventInfo objects will be allocated even if discarded by filter-result.
+
 #### Example in C#
 
 The above configuration can be implemented directly in C# like this:
