@@ -73,7 +73,7 @@ class Program
   </rules>
 </nlog>
 ```
- 6. Last resort when all other steps fail then you can try to enable `LogManager.ThrowExceptions`. It is only intended for unit-testing, and it can have unwanted side-effects like unwanted application crashes. So make sure to turn it off again when doing troubleshooting:
+ 6. Last resort when all other steps fail then you can try to enable `LogManager.ThrowExceptions`. It is only intended for unit-testing, and it can have unwanted side-effects like unwanted application crashes. So make sure to turn it off again when done with troubleshooting:
 ```csharp
 class Program
 {
