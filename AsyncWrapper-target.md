@@ -37,7 +37,7 @@ Possible values:
   * Block - The application-thread will block until the background-writer-thread has taken the next batch. Avoids loosing important logevents, but can block all application-threads.
   * Grow - The application-thread will ignore the `queueLimit`, and will just allocate more memory. Can cause the entire application to experience out-of-memory-issues.
 
-* **ForceLockingQueue** - Force thread synchronization with monitor-lock, instead of using .NET ConcurrentQueue. Legacy NetFramework application will by default use monitor-lock (Default=true). NetCore2 will by default use of the .NET lock-free ConcurrentQueue for improved concurrency (Default=false).
+* **ForceLockingQueue** - Force thread synchronization with monitor-lock, instead of using .NET ConcurrentQueue. Legacy NetFramework application will by default use monitor-lock (Default=true). .NET Standard 2.0 will by default use of the .NET lock-free ConcurrentQueue for improved concurrency (Default=false).
   > Introduced in NLog 4.6
 
 ## Remarks
