@@ -16,6 +16,10 @@ Read more about using the [[Configuration File]].
 
 ### Layout Options
 * **layout** - Layout used to format log messages. Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
+* **footer** - Footer. [Layout](Data-types)  
+  > Introduced with NLog 5.0
+* **header** - Header. [Layout](Data-types)
+  > Introduced with NLog 5.0
 
 ## Notes
 Alternative targets for diagnostic output:
