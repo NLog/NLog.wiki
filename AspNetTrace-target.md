@@ -1,4 +1,4 @@
-Writes log messages to the ASP.NET trace.
+Writes log messages to the ASP.NET Trace using [TraceContext](http://msdn.microsoft.com/en-us/library/y13fw6we) from HttpContext.
 
 Supported in .NET and Mono
 
