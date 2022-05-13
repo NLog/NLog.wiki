@@ -1,6 +1,6 @@
-The performance counter.
+Retrieve value from Windows Performance Counter.
    
-> Platforms Supported: **All** (Requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/))
+> Platforms Supported: **Limited** Windows only and requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/)
 
 ## Configuration Syntax
 ```
