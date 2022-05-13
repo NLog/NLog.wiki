@@ -19,9 +19,9 @@ Read more about using the [[Configuration File]].
 * **name** - Name of the target.
 
 ### Layout Options
-* **footer** - Footer. [Layout](Data-types)  
 * **layout** - Text to be rendered. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
-* **header** - Header. [Layout](Data-types)
+* **header** - Layout used to format header-output when initializing. Layout
+* **footer** - Layout used to format footer-output when closing. Layout
 
 ### Examples
 From [stackoverflow](https://stackoverflow.com/a/260576/767425) 
