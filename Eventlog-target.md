@@ -1,6 +1,6 @@
 Writes log message to the Event Log. 
 
-> Platforms Supported: **Limited** (Only available for Net35, Net40, Net45 and NetStandard 2.0. Note: NetStandard 2.0 must use [NLog.WindowsEventLog package](https://www.nuget.org/packages/NLog.WindowsEventLog))
+> Platforms Supported: **Limited** Requires Windows and .NET Standard / .NET Core must install [NLog.WindowsEventLog package](https://www.nuget.org/packages/NLog.WindowsEventLog)-nuget-package.
 
 ## Configuration Syntax
 ```xml
