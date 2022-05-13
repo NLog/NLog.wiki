@@ -30,7 +30,7 @@ Value of true causes the buffer to expand until BufferGrowLimit is hit, false ca
 
 ## Remarks
 Typically this target is used in cooperation with PostFilteringTargetWrapper to provide verbose logging for failing requests and normal or no logging for successful requests. We need to make the decision of the final filtering rule to apply after all logs for a page have been generated. To use this target, you need to add an entry in the httpModules section of web.config: 
-```
+```xml
 <?xml version="1.0" ?>
  <configuration>
   <system.web>
