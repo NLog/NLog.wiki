@@ -1,6 +1,6 @@
-PerformanceCounterTarget updates specified performance counter on each write. 
+PerformanceCounterTarget updates specified Windows Performance Counter on each write. 
 
-Supported in .NET and Mono.
+> Platforms Supported: **Limited** Windows only and requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/)
 
 ## Configuration Syntax
 ```xml
