@@ -12,7 +12,7 @@ Besides `SimpleLayout` there also exists JsonLayout, XmlLayout, CsvLayout, etc. 
 ## Target Configuration with Layout
 NLog Layout are often used (and it is also encouraged) as datatype for NLog Target configuration properties. Forexample the NLog FileTarget has FileName-property. This enables use of LayoutRenderers for specifying relative directory-path, or to find specifc log-directory-path from configuration-files (Ex. [${appsetting}](AppSetting-Layout-Renderer) or [${configsetting}](ConfigSetting-Layout-Renderer))
 
-This allows one to keep environment specific configuration away from the pure NLog-configuration, and it instead lookup settings from deployed configuration-files or [environment-variables](Environment-layout-renderer) using NLog LayoutRenderers.
+This allows one to keep environment specific configuration away from the pure NLog-configuration, and it instead lookup settings from deployed configuration-files or machine [environment-variables](Environment-layout-renderer) using NLog LayoutRenderers.
 
 Example `${configsetting:Options.ConnectionString}` can lookup value from `appsettings.json`:
 
