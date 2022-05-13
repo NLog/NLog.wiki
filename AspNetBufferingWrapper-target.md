@@ -1,6 +1,6 @@
 Buffers log events for the duration of ASP.NET request and sends them down to the wrapped target at the end of a request. 
 
-> Platforms Supported: **Limited** - .NET Framework only
+> Platforms Supported: **Limited** - .NET Framework only and requires nuget-package [NLog.Web](https://www.nuget.org/packages/NLog.Web/)
 
 ## Configuration Syntax
 ```xml
