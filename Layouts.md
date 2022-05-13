@@ -2,7 +2,7 @@ NLog Layout allows converting a LogEvent into a formatted string, which is highl
 
 The default Layout for NLog Target is this:
 ```
-`${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
+${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}
 ```
 
 Many more LayoutRenderers can be found here: https://nlog-project.org/config/?tab=layout-renderers
