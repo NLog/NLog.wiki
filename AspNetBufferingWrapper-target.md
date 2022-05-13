@@ -1,8 +1,6 @@
 Buffers log events for the duration of ASP.NET request and sends them down to the wrapped target at the end of a request. 
 
-Supported in .NET and Mono
-
-Not ported to .NET Core (yet)
+> Platforms Supported: **Limited** - .NET Framework only
 
 ## Configuration Syntax
 ```xml
