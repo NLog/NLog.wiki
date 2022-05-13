@@ -19,6 +19,10 @@ Sends log messages through System.Diagnostics.Trace.
   > Introduced with NLog 4.5, fixes the issue with output being prefixed with exe-filename. And helps Azure Streaming log.
 * **EnableTraceFail** - Use `Trace.Fail` for LogLevel.Fatal, instead of `Trace.Error`. Default: 'False'
   > Introduced with NLog 4.7, avoids `Enviroment.FailFast` that can happen for default trace listener.
+* **header** - Layout used to format header-output when initializing. Layout
+  > Introduced with NLog 5.0
+* **footer** - Layout used to format footer-output when closing. Layout
+  > Introduced with NLog 5.0
 
 ## Notes
 Alternative targets for diagnostic output:
