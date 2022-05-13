@@ -1,6 +1,6 @@
 Writes log messages to the ASP.NET Trace using [TraceContext](http://msdn.microsoft.com/en-us/library/y13fw6we) from HttpContext.
 
-> Platforms Supported: **Limited** - .NET Framework only
+> Platforms Supported: **Limited** - .NET Framework only and requires nuget-package [NLog.Web](https://www.nuget.org/packages/NLog.Web/)
 
 ## Configuration Syntax
 ```xml
