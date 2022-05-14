@@ -2,6 +2,8 @@ Sends log messages to the remote instance of Chainsaw application from log4j.
 
 > Platforms Supported: **All**
 
+This target inherits from the [Network Target](Network-target), and so it has also all the properties of the Network Target available. Using the [[Log4JXmlEventLayout]] to produce Log4J XML output.
+
 ## Configuration Syntax
 ```xml
 <targets>
