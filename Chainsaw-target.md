@@ -114,7 +114,6 @@ For SOAP-based webservice support over HTTP use WebService target.
 
 * **WriteThrowableCData** - Write Exception as CDATA in log4j:throwable xml-element (Not supported by all viewers). Default: `false`
 
-* **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a named parameter. [Collection](Data-types)  
-Each collection item is represented by <parameter /> element with the following attributes:
-  * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Layout) Required.
-  * _name_ - Viewer parameter name. Required.
+* **parameter** - Additional context properties that should be included.
+  * **name** - Name of Parameter. Required.
+  * **layout** - The [layout](Layouts) for the Parameter-Value. Required.
