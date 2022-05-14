@@ -88,8 +88,8 @@ For SOAP-based webservice support over HTTP use WebService target.
 * **maxQueueSize** - Maximum queue size. Only used for TCP (not http/https/udp). Will removes messages when if too many. 0 is no max. `Integer`. Default: 0
 
 ### Payload Options
-* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
-  > Before NLog 5.0 option was named **IncludeAllProperties**
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `true`.
+  > Before NLog 5.0 option was named **IncludeAllProperties** and had default `false`.
 
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
   > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
