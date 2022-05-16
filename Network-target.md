@@ -65,7 +65,7 @@ Possible values:
   * _Error_ - Report an error.
   * _Split_ - Split the message into smaller pieces (Default)
 
-* **maxQueueSize** - Maximum queue size. Will removes messages if too many. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+* **maxQueueSize** - Maximum queue size. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
   > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
   > NLog 5.0.0 enabled queue-support for UDP.
 
