@@ -77,15 +77,23 @@ For SOAP-based webservice support over HTTP use WebService target.
 * **maxConnections** - Maximum current connections. 0 = no maximum. `Integer` Default: `16`. Not used if _keepConnection_ is `true`.
   > Introduced with NLog v4.2.1. Default became `16` with NLog v4.5 (Before `0`)
 
-* **onConnectionOverflow** - Action that should be taken if the will be more connections than _maxConnections_. 
+* **onConnectionOverflow** - Action that should be taken when open connections are higher than limit _maxConnections_.
   > Introduced with NLog v4.2.1. Default became `Block` with NLog v4.5 (Before `AllowNewConnnection`)
   
-  Possible values:
-  * _AllowNewConnnection_ - Just allow it. 
-  * _Block_ - Block until there's more room in the queue. (default)
-  * _DiscardMessage_ - Discard the connection item.
+  Possible enum values:
+  * _Discard_ - Discard new messages when reaching limit (Default) (Before NLog 5.0 it was enum value _DiscardMessage_)
+  * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
+  * _Block_ - Block until pending connections has beeen freed. 
 
-* **maxQueueSize** - Maximum queue size. Only used for TCP (not http/https/udp). Will removes messages when if too many. 0 is no max. `Integer`. Default: 0
+* **maxQueueSize** - Maximum queue size. Not used for UDP. Will removes messages if too many. 0 is no max. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
+  > NLog 5.0.0 enabled queue-support for UDP.
+
+* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
+  > Introduced with NLog 5.0
+  * _Discard_ - Discard the entire message (Default)
+  * _Grow_ - Ignore limit and grow the queue.
+  * _Block_ - Block until queue is below limit.
 
 ### Payload Options
 * **IncludeEventProperties**  - Include all events properties of a logevent? Default: `true`.
