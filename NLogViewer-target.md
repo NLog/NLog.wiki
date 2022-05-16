@@ -59,16 +59,6 @@ Possible values:
   * _Error_ - Report an error.
   * _Split_ - Split the message into smaller pieces (Default)
 
-* **maxQueueSize** - Maximum queue size. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
-  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
-  > NLog 5.0.0 enabled queue-support for UDP.
-
-* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
-  > Introduced with NLog 5.0
-  * _Discard_ - Discard the entire message (Default)
-  * _Grow_ - Ignore limit and grow the queue.
-  * _Block_ - Block until queue is below limit.
-
 ### Connection Options
 * **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5
 
@@ -96,6 +86,16 @@ The network address can be:
   * _AllowNewConnnection_ - Just allow it. 
   * _Block_ - Block until there's more room in the queue. (default)
   * _DiscardMessage_ - Discard the connection item.
+
+* **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
+  > NLog 5.0.0 enabled queue-support for UDP.
+
+* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
+  > Introduced with NLog 5.0
+  * _Discard_ - Discard the entire message (Default)
+  * _Grow_ - Ignore limit and grow the queue.
+  * _Block_ - Block until queue is below limit.
 
 ### Payload Options
 * **includeSourceInfo** - Indicates whether to include source info (file name and line number) in the information sent over the network. Default: `false`.
