@@ -39,16 +39,9 @@ Read more about using the [[Configuration File]].
 ### Layout Options
 * **layout** - Instance of Log4JXmlEventLayout that is used to format log messages. [Layout](Layout) Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
-* **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: False
-
-* **onOverflow** - Action that should be taken if the message is larger than maxMessageSize.  
-Possible values:
-  * Discard - Discard the entire message.
-  * Error - Report an error.
-  * Split - Split the message into smaller pieces.
-
-* **maxMessageSize** - Maximum message size in bytes. [Integer](Data-types) Default: 65000
 * **encoding** - Encoding to be used. [Encoding](Data-types) Default: utf-8
+
+* **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: False
 
 * **lineEnding** - Line Ending to be used if _newLine_ is set to true. `LineEndingMode` Default: `CRLF`. Not used if _newLine_ is `false`. Introduced in 4.3.8.
 Possible values:
@@ -56,6 +49,24 @@ Possible values:
   * _CR_ - Carriage Return.
   * _LF_ - Line Feed.
   * _None_ - No end of line characters.
+
+* **maxMessageSize** - Maximum message size in bytes. [Integer](Data-types) Default: 65000
+
+* **onOverflow** - Action that should be taken if the message-size is larger than _maxMessageSize_.
+Possible values:
+  * _Discard_ - Discard the entire message.
+  * _Error_ - Report an error.
+  * _Split_ - Split the message into smaller pieces (Default)
+
+* **maxQueueSize** - Maximum queue size. Not used for UDP. Will removes messages if too many. 0 is no max. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
+  > NLog 5.0.0 enabled queue-support for UDP.
+
+* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
+  > Introduced with NLog 5.0
+  * _Discard_ - Discard the entire message (Default)
+  * _Grow_ - Ignore limit and grow the queue.
+  * _Block_ - Block until queue is below limit.
 
 ### Connection Options
 * **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5
