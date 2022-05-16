@@ -96,7 +96,7 @@ For SOAP-based webservice support over HTTP use WebService target.
   * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
   * _Block_ - Block until pending connections has beeen freed. 
 
-* **maxQueueSize** - Maximum queue size. Not used for UDP. Will removes messages if too many. 0 is no max. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+* **maxQueueSize** - Maximum queue size. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
   > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
   > NLog 5.0.0 enabled queue-support for UDP.
 
