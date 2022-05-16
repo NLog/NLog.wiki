@@ -65,17 +65,18 @@ Possible values:
   * _Error_ - Report an error.
   * _Split_ - Split the message into smaller pieces (Default)
 
-* **maxQueueSize** - Maximum queue size. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
-  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
-  > NLog 5.0.0 enabled queue-support for UDP.
-
-* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
-  > Introduced with NLog 5.0
-  * _Discard_ - Discard the entire message (Default)
-  * _Grow_ - Ignore limit and grow the queue.
-  * _Block_ - Block until queue is below limit.
-
 ### Connection Options
+* **address** - Network address. [Layout](Data-types)  
+The network address can be:
+  * tcp://host:port - TCP (auto select IPv4/IPv6)
+  * tcp4://host:port - force TCP/IPv4
+  * tcp6://host:port - force TCP/IPv6
+  * udp://host:port - UDP (auto select IPv4/IPv6)
+  * udp4://host:port - force UDP/IPv4 
+  * udp6://host:port - force UDP/IPv6
+  * http://host:port/pageName - HTTP using POST verb
+  * https://host:port/pageName - HTTPS using POST verb
+
 * **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5  
 
 * **keepConnection** - Indicates whether to keep connection open whenever possible. Not used for stateless protocols (= http, https) [Boolean](Data-types) Default: `True`
@@ -89,7 +90,17 @@ Possible values:
   Possible enum values:
   * _Discard_ - Discard new messages when reaching limit (Default) (Before NLog 5.0 it was enum value _DiscardMessage_)
   * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
-  * _Block_ - Block until pending connections has beeen freed. 
+  * _Block_ - Block until pending connections has beeen freed.
+
+* **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
+  > NLog 5.0.0 enabled queue-support for UDP.
+
+* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
+  > Introduced with NLog 5.0
+  * _Discard_ - Discard the entire message (Default)
+  * _Grow_ - Ignore limit and grow the queue.
+  * _Block_ - Block until queue is below limit.
 
 * **KeepAliveTimeSeconds** - Idle time before first TCP keep-alive probe is sent. Faster detection of stale TCP connections. Currently only implemented for TCP. `Integer`. Default: 0 (Disabled)
   > Introduced in NLog 4.6
@@ -105,14 +116,3 @@ Possible values:
   * *Tls* -  TLS 1.0
   * *Tls11* -  TLS 1.1
   * *Tls12* -  TLS 1.2
-
-* **address** - Network address. [Layout](Data-types)  
-The network address can be:
-  * tcp://host:port - TCP (auto select IPv4/IPv6)
-  * tcp4://host:port - force TCP/IPv4
-  * tcp6://host:port - force TCP/IPv6
-  * udp://host:port - UDP (auto select IPv4/IPv6)
-  * udp4://host:port - force UDP/IPv4 
-  * udp6://host:port - force UDP/IPv6
-  * http://host:port/pageName - HTTP using POST verb
-  * https://host:port/pageName - HTTPS using POST verb
