@@ -58,16 +58,6 @@ Possible values:
   * _Error_ - Report an error.
   * _Split_ - Split the message into smaller pieces (Default)
 
-* **maxQueueSize** - Maximum queue size. Will removes messages if too many. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
-  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
-  > NLog 5.0.0 enabled queue-support for UDP.
-
-* **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
-  > Introduced with NLog 5.0
-  * _Discard_ - Discard the entire message (Default)
-  * _Grow_ - Ignore limit and grow the queue.
-  * _Block_ - Block until queue is below limit.
-
 ### Connection Options
 * **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5
 
@@ -96,7 +86,7 @@ For SOAP-based webservice support over HTTP use WebService target.
   * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
   * _Block_ - Block until pending connections has beeen freed. 
 
-* **maxQueueSize** - Maximum queue size. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+* **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
   > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
   > NLog 5.0.0 enabled queue-support for UDP.
 
