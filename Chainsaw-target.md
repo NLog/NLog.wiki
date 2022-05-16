@@ -37,7 +37,7 @@ Read more about using the [[Configuration File]].
 * **name** - Name of the target.
 
 ### Layout Options
-* **layout** - Instance of Log4JXmlEventLayout that is used to format log messages. [Layout](Layout) Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
+* **layout** - Instance of Log4JXmlEventLayout that is used to format log messages. [Layout](Data-types) Default: [[Log4JXmlEventLayout]]
 
 * **encoding** - Encoding to be used. [Encoding](Data-types) Default: utf-8
 
