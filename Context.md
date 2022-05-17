@@ -12,6 +12,8 @@ Besides the information included with the log message, then there are several op
 - [${activity:TraceId}](https://github.com/NLog/NLog.DiagnosticSource) - Using System.Diagnostics.Activity.Current for OpenTelemetry spans.
 - [${aspnet-item}](AspNetItem-layout-renderer) - ASP.NET Item variable from HttpContext.Items dictionary.
 
+[More LayoutRenderers](https://nlog-project.org/config/?tab=layout-renderers)
+
 ### LogEvent Properties
 See [Structured logging](How-to-use-structured-logging) for more details of using the log-message to inject additional properties:
 
@@ -57,17 +59,6 @@ using (NLog.ScopeContext.PushNestedState("myMethodName"))
 Thread Scope names can be rendered with [${scopenested}](ScopeNested-Layout-Renderer).
 
 > Note when using Microsoft Extension Logging `ILogger.BeginScope` with NLog.Extension.Logging, then it will automatically update NLog ScopeContext with provided scope-name.
-
-### LayoutRenderers
-NLog has a huge arsenal of LayoutRenderers that makes it easy to capture additional context information:
-
-- [${gdc}](Gdc-layout-renderer) - `GlobalDiagnosticsContext` for global application properties.
-- [${aspnet-item}](AspNetItem-layout-renderer) - Lookup value from [HttpContext.Items](https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.http.httpcontext.items) dictionary.
-- [${threadid}](ThreadId-Layout-Renderer) - ThreadId of the logging thread.
-- [${ActivityId}](Trace-Activity-Id-Layout-Renderer) - CorrelationId
-- [${processId}](ProcessId-Layout-Renderer) - ProcessId of the application.
-- [${machinename}](Machinename-Layout-Renderer) - MachineName of the application.
-- [More LayoutRenderers](https://nlog-project.org/config/?tab=layout-renderers)
 
 ### .NET Core logging
 
