@@ -1,6 +1,6 @@
 Render the posted body, e.g. FORM or Ajax POST 
 
-### ⚠️ Not supported with NLog Web.AspNetCore v5, because it was not threadsafe and introduced unpredictable behavior.
+### ⚠️ Not supported with NLog Web.AspNetCore v5, because it was not threadsafe and introduced [unpredictable behavior](https://github.com/NLog/NLog.Web/pull/754).
 
 > Platforms Supported: **All**. Note the special requirement for ASP.NET Core 3
 
