@@ -1,4 +1,4 @@
-Before you could use your custom layout, layout renderer, target or condition, you have to register it. You have the following options:
+[NLog extensions](Extending-NLog) must be registered before they can be used in NLog configuration. This can be done in different ways:
 
 ## Include assembly-name in type for NLog extensions
 NLog 5.0 introduces the ability to use fully qualified name when specifying the type for a config-item.
