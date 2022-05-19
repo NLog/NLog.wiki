@@ -11,6 +11,6 @@ ${message:exceptionSeparator=String:withException=Boolean:raw=Boolean}
 ### Layout Options
 * **exceptionSeparator** - String that separates message from the exception.
 * **withException** - Indicates whether to log exception along with message. Boolean
-* **raw** - Render the unformatted input message without using input parameters (Message-Template for structured logging). Boolean
+* **raw** - Render the unformatted input message without using input parameters (Message-Template for [structured logging](How-to-use-structured-logging)). Boolean
   > Introduced with NLog 4.5
 
