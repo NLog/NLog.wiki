@@ -65,7 +65,7 @@ Don't forget to [[register your custom component|Register-your-custom-component]
 We create a `${hello-world}` layout renderer, which renders..."hello world!".
 
 ```c#
-[LayoutRenderer("hello-world")]
+[LayoutRenderer("hello-world")] // Note: Since NLog 5 your could add multiple times the [LayoutRenderer] attribute for aliases.
 public class HelloWorldLayoutRenderer : LayoutRenderer
 {
     protected override void Append(StringBuilder builder, LogEventInfo logEvent)
