@@ -22,7 +22,7 @@ using NLog.Targets;
  
 namespace MyNamespace 
 { 
-    [Target("MyFirst")] 
+    [Target("MyFirst")] // Note: Since NLog 5 your could add multiple times the [Target] attribute for aliases.
     public sealed class MyFirstTarget: TargetWithLayout 
     { 
         public MyFirstTarget()
