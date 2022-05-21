@@ -3,7 +3,7 @@ NLog integrates with Visual Studio® (including Express Editions)
 ## Intellisense(TM)
 
 NLog supports Intellisense when editing XML configuration files. All you need to do is add two namespace declarations to the `<nlog>` tag:
-```
+```xml
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" 
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"> 
   <!-- configuration goes here --> 
