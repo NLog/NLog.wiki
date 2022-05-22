@@ -155,3 +155,5 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
 ```
 
 The symbol type-name can then be used when wanting to use the LayoutRenderer in NLog SimpleLayout.
+
+Notice NLog 5.0 automatically ignores dashes `-` in symbol typename, so no extra alias is needed for this: Ex. `${helloworld}`
