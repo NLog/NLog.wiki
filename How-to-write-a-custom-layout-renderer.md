@@ -149,7 +149,7 @@ NLog 5.0 enables you to have multiple symbol type-names for a single class. Befo
 
 ```c#
 [LayoutRenderer("hello-world")]   // ${hello-world}
-[LayoutRenderer("hello-earth")]   // ${hello-earch}
+[LayoutRenderer("hello-earth")]   // ${hello-earth}
 public class HelloWorldLayoutRenderer : LayoutRenderer
 {
 ```
