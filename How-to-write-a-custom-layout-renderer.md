@@ -152,5 +152,4 @@ NLog 5.0 enables you to have multiple symbol type-names for a single class. Befo
 [LayoutRenderer("hello-earth")]   // ${hello-earch}
 public class HelloWorldLayoutRenderer : LayoutRenderer
 {
-}
 ```
