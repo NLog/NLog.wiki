@@ -89,4 +89,4 @@ public sealed class MyFirstTarget: TargetWithLayout
 {
 ```
 
-The symbol type-name can then be used when wanting to use the target in the NLog Configuration File.
+The symbol type-name can then be used when wanting to use the target in the NLog Configuration File. `<target type="MyFirst" name="..." />`
