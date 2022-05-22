@@ -153,3 +153,5 @@ NLog 5.0 enables you to have multiple symbol type-names for a single class. Befo
 public class HelloWorldLayoutRenderer : LayoutRenderer
 {
 ```
+
+The symbol type-name can then be used when wanting to use the LayoutRenderer in NLog SimpleLayout.
