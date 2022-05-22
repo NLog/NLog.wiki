@@ -27,23 +27,6 @@ LayoutRenderer.Register("message-length", (logEvent) => logEvent.FormattedMessag
 LayoutRenderer.Register("targetCount",(logEvent, config) => config.AllTargets.Count);
 ```
 
-
-### Http context
-Need the http context (e.g. Request, Session etc) for ASP.NET or ASP.NET Core?
-
-Include the NLog.Web (ASP.NET) or NLog.Web.AspNetCore  package;
-
-And usage:
-
-```c#
-using NLog.Web.LayoutRenderers; 
-
-
-AspNetLayoutRendererBase.Register("SessionItem1", 
-      (logEventInfo, httpContext, loggingConfiguration)
-           => httpContext.Session["SessionItem"]); // usage ${SessionItem1}
-```
-
 ### Fluent setup
 
 NLog 4.7 introduces a fluent registration API using `LogManager.Setup()`
@@ -54,6 +37,20 @@ NLog.LogManager.Setup().SetupExtensions(s =>
 );
 ```
 
+### ASP.NET HttpContext
+Need the HTTP-context (e.g. Request, Session etc) for ASP.NET or ASP.NET Core?
+
+Include the [NLog.Web](https://www.nuget.org/packages/NLog.Web/) (ASP.NET Classic) or [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) nuget-package.
+
+And usage:
+
+```c#
+using NLog.Web.LayoutRenderers; 
+
+AspNetLayoutRendererBase.Register("SessionItem1", 
+      (logEventInfo, httpContext, loggingConfiguration)
+           => httpContext.Session["SessionItem"]); // usage ${SessionItem1}
+```
 
 ## Class
 Create a class that inherits from `NLog.LayoutRenderers.LayoutRenderer`, set the `[LayoutRenderer("your-name")]` on the class and override the `Append(StringBuilder builder, LogEventInfo logEvent)` method. 
@@ -65,7 +62,7 @@ Don't forget to [[register your custom component|Register-your-custom-component]
 We create a `${hello-world}` layout renderer, which renders..."hello world!".
 
 ```c#
-[LayoutRenderer("hello-world")] // Note: Since NLog 5 your could add multiple times the [LayoutRenderer] attribute for aliases.
+[LayoutRenderer("hello-world")]
 public class HelloWorldLayoutRenderer : LayoutRenderer
 {
     protected override void Append(StringBuilder builder, LogEventInfo logEvent)
@@ -74,6 +71,7 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
     }
 }
 ```
+
 
 ### How to pass configuration options to the layout render?
 Just create public properties on the Layout Renderer. The properties could be decorated with the `[RequiredParameter]` and `[DefaultParameter]` attributes. The `[DefaultParameter]` can be passed to the layout renderer without using the name.
@@ -143,5 +141,16 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
     {
         builder.Append("hello world!");
     }
+}
+```
+
+### Symbol TypeName Alias
+NLog 5.0 enables you to have multiple symbol type-names for a single class. Before one had to inherit from the same class to provide additional type-names.
+
+```c#
+[LayoutRenderer("hello-world")]   // ${hello-world}
+[LayoutRenderer("hello-earth")]   // ${hello-earch}
+public class HelloWorldLayoutRenderer : LayoutRenderer
+{
 }
 ```
