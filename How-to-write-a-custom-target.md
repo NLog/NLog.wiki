@@ -89,4 +89,6 @@ public sealed class MyFirstTarget: TargetWithLayout
 {
 ```
 
-The symbol type-name can then be used when wanting to use the target in the NLog Configuration File. `<target type="MyFirst" name="..." />`
+The symbol type-name can then be used when wanting to use the target in the NLog Configuration File. Ex. `<target type="MyFirst" name="..." />`
+
+Notice NLog 5.0 automatically ignores dashes `-` in symbol typename, so no extra alias is needed for this: Ex. `<target type="My-First" name="..." />`
