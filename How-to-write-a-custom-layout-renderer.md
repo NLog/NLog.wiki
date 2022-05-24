@@ -144,8 +144,8 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
 }
 ```
 
-### Symbol TypeName Alias
-NLog 5.0 enables you to have multiple symbol type-names for a single class. Before one had to inherit from the same class to provide additional type-names.
+### Multiple type-alias attributes
+NLog 5.0 enables you to have multiple type-aliases for a single class. Before one had to inherit from the same class to provide additional type-names.
 
 ```c#
 [LayoutRenderer("hello-world")]   // ${hello-world}
