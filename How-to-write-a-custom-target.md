@@ -79,7 +79,7 @@ namespace MyNamespace
 
 It is possible for the same target object to be initialized and closed many times during the lifetime of the application. It is recommended not to use the constructor to start background-threads or initialize interfaces, but merely focus on setting up initial state without starting anything. It is possible to override the Dispose-method, but this method will only be called at the end of application-lifetime.
 
-### Symbol TypeName Alias
+### Multiple type-alias attributes
 NLog 5.0 enables you to have multiple symbol type-names for a single class. Before one had to inherit from the same class to provide additional type-names.
 
 ```c#
