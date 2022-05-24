@@ -80,7 +80,7 @@ namespace MyNamespace
 It is possible for the same target object to be initialized and closed many times during the lifetime of the application. It is recommended not to use the constructor to start background-threads or initialize interfaces, but merely focus on setting up initial state without starting anything. It is possible to override the Dispose-method, but this method will only be called at the end of application-lifetime.
 
 ### Multiple type-alias attributes
-NLog 5.0 enables you to have multiple symbol type-names for a single class. Before one had to inherit from the same class to provide additional type-names.
+NLog 5.0 enables you to have multiple type-aliases for a single class. Before one had to inherit from the same class to provide additional type-aliases.
 
 ```c#
 [Target("MyFirst")]
@@ -89,6 +89,6 @@ public sealed class MyFirstTarget: TargetWithLayout
 {
 ```
 
-The symbol type-name can then be used when wanting to use the target in the NLog Configuration File. Ex. `<target type="MyFirst" name="..." />`
+The type-alias can then be used when wanting to use the target in the NLog Configuration File. Ex. `<target type="MyFirst" name="..." />`
 
-Notice NLog 5.0 automatically ignores dashes `-` in symbol typename, so no extra alias is needed for this: Ex. `<target type="My-First" name="..." />`
+Notice NLog 5.0 automatically ignores dashes `-` in type-aliases, so no extra alias is needed for this: Ex. `<target type="My-First" name="..." />`
