@@ -140,8 +140,7 @@ NLog v4.5 supports sending custom JSON document using a single nameless paramete
 <target type="WebService"
    name="ws"
    url="http://localhost:1234/logme/jsonpost"
-   protocol="JsonPost"
-   encoding="UTF-8">
+   protocol="JsonPost">
    <parameter name="">
       <layout xsi:type="JsonLayout">
          <attribute name='logger' layout='${logger}' />
