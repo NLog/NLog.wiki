@@ -95,7 +95,7 @@ The web service must implement a method that accepts a number of string paramete
                 name='ws'
                 url='http://localhost:1234/logme/post'
                 protocol='HttpPost'
-                encoding='UTF-8'   >
+                encoding='UTF-8'>
             <parameter name='param1' type='System.String' layout='${message}'/> 
             <parameter name='param2' type='System.String' layout='${level}'/>
         </target>
@@ -131,4 +131,23 @@ public class LogMeController : ApiController
         //do something
     }
 }
+```
+
+## Example with JSON document
+NLog v4.5 supports sending custom JSON document using a single nameless parameter, instead individual named parameters:
+
+```xml
+<target type="WebService"
+   name="ws"
+   url="http://localhost:1234/logme/jsonpost"
+   protocol="JsonPost"
+   encoding="UTF-8">
+   <parameter name="">
+      <layout xsi:type="JsonLayout">
+         <attribute name='logger' layout='${logger}' />
+         <attribute name='level' layout='${level}' />
+         <attribute name="message" layout="${message}" />
+      </layout>
+   </parameter>
+</target>
 ```
