@@ -1,4 +1,4 @@
-ASP.NET Header Content-Length (Ex. `1234`)
+ASP.NET Response Header Content-Length (Ex. `1234`)
 
 > Platforms Supported: **All**
 
