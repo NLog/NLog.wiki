@@ -1,6 +1,6 @@
 Sends log messages to a NLog Receiver Service (using WCF or Web Services).
 
-> Platforms Supported: **All** - Requires nuget-package [NLog.Wcf](https://www.nuget.org/packages/NLog.Wcf/)
+> Platforms Supported: **All** - Requires nuget-package [NLog.Wcf](https://www.nuget.org/packages/NLog.Wcf/) with NLog 5.0
 
 ## Configuration Syntax
 ```xml
