@@ -22,10 +22,11 @@ The actual Performance Counter is created by [[Installing target|Installing targ
 Read more about using the [[Configuration File]].
 
 ## Parameters
-### General Options
-* **counterName** - Name of the counter.
 
-### Performance Counter Options
+* **counterName** - Name of the performance counter. Required.
+
+* **categoryName** - Name of the performance counter category. Required.
+
 * **instanceName** - Performance counter instance name.
 
 * **counterHelp** - Counter help text.  
@@ -62,9 +63,5 @@ Possible values:
   * Timer100NsInverse
 
 * **autoCreate** - Indicates whether performance counter should be automatically created.
-
-* **categoryName** - Name of the performance counter category. Required.
-
-* **counterName** - Name of the performance counter. Required.
 
 * **incrementValue** - Introduced in NLog 4.2. The value by which to increment the counter. Layout. Default: 1.
