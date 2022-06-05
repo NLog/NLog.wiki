@@ -2,6 +2,8 @@ XML event description compatible with log4j, Chainsaw and NLogViewer.
 
 > Platforms Supported: **All**
 
+Notice that [[Chainsaw-target]] works as a combined solution for sending Log4j-XML events over TCP / UDP / HTTP.
+
 ## Configuration Syntax
 ```
 ${log4jxmlevent:includeEventProperties=Boolean:includeSourceInfo=Boolean:includeCallSite=Boolean
