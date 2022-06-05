@@ -1,4 +1,4 @@
-Sends log messages to the remote instance of Log4J Viewer applications (Like Chainsaw).
+Sends log messages to the remote instance of Log4J XML Viewer applications (Like Chainsaw).
 
 > Platforms Supported: **All**
 
