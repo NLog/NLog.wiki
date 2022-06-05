@@ -1,6 +1,6 @@
 PerformanceCounterTarget updates specified Windows Performance Counter on each write. 
 
-> Platforms Supported: **Limited** Windows only and requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/)
+> Platforms Supported: **Limited** Windows only and requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/) from NLog 5.0
 
 ## Configuration Syntax
 ```xml
