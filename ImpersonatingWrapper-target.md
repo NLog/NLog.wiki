@@ -1,6 +1,6 @@
 Impersonates another user for the duration of the write. 
 
-> Platforms Supported: **All** - Requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/)
+> Platforms Supported: **All** - Requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/) with NLog 5.0
 
 ## Configuration Syntax
 ```xml
