@@ -38,7 +38,8 @@ Read more about using the [[Configuration File]].
 * **footer** - Footer. [Layout](Layout)
 
 ### Output Options
-* **errorStream** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data-types) Default: False
+* **StdErr** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data-types) Default: False
+  > Before NLog v5.0 the property was named `errorStream`.
 
 * **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. Boolean Default: `false`
   > Introduced in NLog 4.3.10 with default: `true`, then NLog 4.4 changed default to `false`.
