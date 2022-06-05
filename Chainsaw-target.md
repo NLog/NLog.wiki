@@ -1,4 +1,4 @@
-Sends log messages to the remote instance of Chainsaw application from log4j. 
+Sends log messages to the remote instance of Log4J Viewer applications (Like Chainsaw).
 
 > Platforms Supported: **All**
 
@@ -126,3 +126,49 @@ For SOAP-based webservice support over HTTP use WebService target.
 * **parameter** - Additional context properties that should be included.
   * **name** - Name of Parameter. Required.
   * **layout** - The [layout](Layouts) for the Parameter-Value. Required.
+
+
+## Example
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<nlog throwConfigExceptions="true">
+
+  <targets>
+    <target name="log4j" xsi:type="Chainsaw" address="udp://127.0.0.1:5001" />
+  </targets>
+
+  <rules>
+    <logger name="*" minlevel="Trace" writeTo="log4j" />
+  </rules>
+</nlog>
+```
+
+Available Log4J-XML viewers (See also [LogViewer Tools](Tools))
+- [Sentinel](https://github.com/yarseyah/sentinel) - Avoid using TCP since not complete.
+- [Log2Console](https://github.com/Statyk7/log2console)
+- [Logazmic](https://github.com/ihtfw/Logazmic)
+- [Loginator](https://github.com/dabeku/Loginator)
+- [Logbert](https://github.com/couchcoding/Logbert)
+- [LogViewer](https://sourceforge.net/projects/styort-logviewer/)
+- [Lilith](https://github.com/huxi/lilith)
+- [OtrosLogViewer](https://github.com/otros-systems/otroslogviewer)
+
+Notice that most Log4J-XML viewers will drop messages and stall when NLog sends messages at full speed. One can consider to throttle NLog like this:
+
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<nlog throwConfigExceptions="true">
+
+  <targets>
+    <target name="throttle_log4j" type="AsyncWrapper" timeToSleepBetweenBatches="100" batchSize="1" overflowAction="Block">
+      <target name="log4j" type="Chainsaw" address="tcp://127.0.0.1:5001" newline="true" />
+    </target>
+  </targets>
+
+  <rules>
+    <logger name="*" minlevel="Trace" writeTo="throttle_log4j" />
+  </rules>
+</nlog>
+```
