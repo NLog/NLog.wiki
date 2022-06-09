@@ -7,7 +7,7 @@ Replaces a new lines in the output of another layout with a string.
 > For general purpose search and replace there is also [${replace}](https://github.com/nlog/NLog/wiki/Replace-Layout-Renderer)
 
 # Configuration Syntax
-`${replace-newlines:replacement=String}`
+`${replace-newlines:inner=Layout:replacement=String}`
 
 ## Parameters
 * **replacement** - Text to replace newlines with. Default is `" "` (space)
