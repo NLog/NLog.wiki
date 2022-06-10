@@ -26,7 +26,7 @@ ${aspnet-response-cookie:cookieNames=String[]:outputFormat=Enum
 * **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
 * **objectSeparator** - Separator between value and key. Default: `;`. Only applies when OutputFormat is `Flat` and Verbose is `True`.
 * **ValuesOnly** - Only render the values of the key/value pairs. Default: `false`.
-* **Verbose** - Include additional cookie-properties in the output (Domain, Path, Expires, Secure, HttpOnly).
+* **Verbose** - Render additional properties of the HttpCookie-object (Domain, Path, Expires, Secure, HttpOnly).
 
 ## Examples
 
