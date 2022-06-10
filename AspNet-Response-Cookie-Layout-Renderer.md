@@ -22,9 +22,11 @@ ${aspnet-response-cookie:cookieNames=String[]:outputFormat=Enum
   - `JsonArray` - Key-value-pair in JSON-array
   - `JsonDictionary` - Key-value-pair as JSON-dictionary.
   
-* **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
-* **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
-* **ValuesOnly** Only render the values of the key/value pairs. Default: `false`.
+* **itemSeparator** - Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
+* **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
+* **objectSeparator** - Separator between value and key. Default: `;`. Only applies when OutputFormat is `Flat` and Verbose is `True`.
+* **ValuesOnly** - Only render the values of the key/value pairs. Default: `false`.
+* **Verbose** - Include additional cookie-properties in the output (Domain, Path, Expires, Secure, HttpOnly).
 
 ## Examples
 
