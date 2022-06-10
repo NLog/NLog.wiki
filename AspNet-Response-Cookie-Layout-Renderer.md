@@ -16,15 +16,14 @@ ${aspnet-response-cookie:cookieNames=String[]:outputFormat=Enum
 * **cookieNames** - Cookie key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`.
 * **exclude** - Cookie key names to exclude, when not having specified _cookieNames_. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`
 
-### Formatting options
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
   - `Flat` - Key-value-pair as standard string
   - `JsonArray` - Key-value-pair in JSON-array
   - `JsonDictionary` - Key-value-pair as JSON-dictionary.
   
 * **itemSeparator** - Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
-* **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
-* **objectSeparator** - Separator between value and key. Default: `;`. Only applies when OutputFormat is `Flat` and Verbose is `True`.
+* **valueSeparator** - Separator between key and value. Default: `=`. Only applies when OutputFormat is `Flat`.
+* **objectSeparator** - Separator between object-collections of key-value-pair-items. Default: `;`. Only applies when OutputFormat is `Flat` and Verbose is `True`.
 * **ValuesOnly** - Only render the values of the key/value pairs. Default: `false`.
 * **Verbose** - Render additional properties of the HttpCookie-object (Domain, Path, Expires, Secure, HttpOnly).
 
