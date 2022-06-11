@@ -1,4 +1,4 @@
-ASP.NET Http Response [HasStarted](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.httpresponse.hasstarted).
+ASP.NET Http Response [HasStarted](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.httpresponse.hasstarted) (as `0` or `1`)
 
 > Platforms Supported: **All**
 
