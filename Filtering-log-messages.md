@@ -43,7 +43,7 @@ var fileTarget = new FileTarget();
 
 // set-up rule with filter
 var loggingRule = new LoggingRule("*", fileTarget);
-loggingRule.DefaultFilterResult = FilterResult.Log;
+loggingRule.FilterDefaultAction = FilterResult.Log;
 loggingRule.Filters.Add(new ConditionBasedFilter()
 {
     Condition = "length('${message}') > 100",
