@@ -6,7 +6,7 @@ Introduced with NLog ver. 4.5
 ```xml
 <rules>
   <logger ... >
-    <filters>
+    <filters defaultAction="Log">
       <whenRepeated layout="Layout" timeoutSeconds="30" action="Ignore" />
     </filters>
   </logger>
