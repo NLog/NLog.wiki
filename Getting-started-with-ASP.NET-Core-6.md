@@ -18,7 +18,7 @@ In Visual Studio 2022. Version 17.0+ is needed
 ### 1. Add dependency in csproj manually or using NuGet
 
 Install the latest:
-- [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) 4.9+
+- [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) v5+
 - Update the [NLog](https://www.nuget.org/packages/NLog/) package if possible
 
 in csproj:
