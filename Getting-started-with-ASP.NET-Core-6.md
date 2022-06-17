@@ -25,8 +25,8 @@ in csproj:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="NLog.Web.AspNetCore" Version="4.*" />
-  <PackageReference Include="NLog" Version="4.*" />
+  <PackageReference Include="NLog.Web.AspNetCore" Version="5.*" />
+  <PackageReference Include="NLog" Version="5.*" />
 </ItemGroup>
 ```
 
@@ -104,7 +104,6 @@ try
 
     // NLog: Setup NLog for Dependency injection
     builder.Logging.ClearProviders();
-    builder.Logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
     builder.Host.UseNLog();
 
     var app = builder.Build();
@@ -143,9 +142,10 @@ finally
 }
 ```
 
-### 4. Configure appsettings.json
-The Logging configuration specified in `appsettings.json` overrides any call to `SetMinimumLevel`. So either remove `"Default":` or adjust it correctly to your needs.
+### 4. Microsoft Logging Filters
+The Microsoft Logging configuration specified in `appsettings.json` is ignored by default when using NLog 5.0. Just make sure that NLog configuration rules are configured correctly.
 
+If one specify `RemoveLoggerFactoryFilter = false` for the NLog Logging Provider options, then it will use the filters specified in appsettings.json. Notice it is also possible to specify the [NLog configuration in the appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json). 
 
 ```json
 {
