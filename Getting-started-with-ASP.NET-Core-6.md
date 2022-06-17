@@ -143,7 +143,7 @@ finally
 ```
 
 ### 4. Microsoft Logging Filters
-The Microsoft Logging configuration specified in `appsettings.json` is ignored by default when using NLog 5.0. Just make sure that NLog configuration rules are configured correctly.
+The Microsoft Logging filters specified in `appsettings.json` are ignored by default when using NLog 5.0. Just make sure that NLog configuration rules are configured correctly.
 
 If one specify `RemoveLoggerFactoryFilter = false` for the NLog Logging Provider options, then it will use the filters specified in appsettings.json. Notice it is also possible to specify the [NLog configuration in the appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json). 
 
