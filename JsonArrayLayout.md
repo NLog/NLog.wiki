@@ -23,5 +23,5 @@ This would write:
 ## Parameters
 * **Items**
   * **type** - Required. The type of `Layout` (Ex. `SimpleLayout`, `JsonLayout`, etc.)
-* **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Disabled by default.
-* **renderEmptyObject** - Gets or sets the option to render the empty array-value `[]`, default `true`.
+* **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Default: `false`.
+* **renderEmptyObject** - When no array-items, then it should still render empty array-value `[]`. Default: `true`.
