@@ -24,17 +24,18 @@ ${assembly-version:name=string:type=Enum:format=string}
     Notes:
     - UWP earlier than .NET Standard 1.5 uses Assembly instead unless a value is given for the `name` parameter
 
-  * **Informational** - Additional version information. Value for `AssemblyInformationalVersion` attribute.
+  * **Informational** - Product Version extracted from `AssemblyInformationalVersion` attribute.
 
     Notes:
     - UWP earlier than .NET Standard 1.5 uses Assembly instead unless a value is given for the `name` parameter
 
-### Rendering Options
 * _format_ - Custom format of the assembly version output. Default: `major.minor.build.revision`
        Supported placeholders are 'major', 'minor', 'build' and 'revision'. The default .NET template for version numbers is 'major.minor.build.revision'. 
        See https://docs.microsoft.com/en-gb/dotnet/api/system.version?view=netframework-4.7.2#remarks for details. 
        Introducted in NLog 4.6
 
+* _default_ - Custom value to output when assembly version cannot be found, is empty or or matches `0.0.0.0`
+  > Introduced with NLog 5.0.2
 
 ## Remarks
  As this layout renderer uses reflection and version information is unlikely to change during application execution, it is recommended to use it in conjunction with the CachedLayoutRendererWrapper.  The entry assembly can't be found in some cases e.g. ASP.NET, unit tests, etc. 
