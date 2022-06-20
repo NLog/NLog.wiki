@@ -36,21 +36,21 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
   * **layout** - The [layout](Layouts) for the JSON-value (Can be a nested JsonLayout)
   * **encode** - Enable or disable JSON encoding for the attribute. Default = true
     > Introduced in NLog 4.1
-  * **escapeUnicode** - Escape unicode-characters (non-ascii) using **\u**. Default = true
+  * **escapeUnicode** - Escape unicode-characters (non-ascii) using **\u**. Default = `true`
     > Introduced in NLog 4.4.7
-  * **IncludeEmptyValue** - Include attribute when Layout output is empty. Default = false
+  * **IncludeEmptyValue** - Include attribute when Layout output is empty. Default = `false`
     > Introduced in NLog 4.5
   * **EscapeForwardSlash** - Should forward slashes also be escaped. Default = false,
     > Introduced in NLog 4.6.8. Before NLog 4.7 it did not inherit value from parent. Before NLog 5.0 the default was true
-* **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Disabled by default.
+* **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Default = `false`.
    > Introduced in NLog 4.1
-* **renderEmptyObject** - Gets or sets the option to render the empty object value `{}`, default `true`.
+* **renderEmptyObject** - When no json-attributes, then it should still render empty object-value `{}`. Default = `true`.
    > Introduced in NLog 4.3.7
-* **IncludeGdc** - Indicates whether to include contents of the [[GlobalDiagnosticsContext|GDC-Layout-Renderer]] (GDC) dictionary. Boolean
+* **IncludeGdc** - Indicates whether to include contents of the [[GlobalDiagnosticsContext|GDC-Layout-Renderer]] (GDC) dictionary.  Default = `false`.
   > Introduced in NLog 4.4.10
-* **IncludeEventProperties**  - Include all events properties of a logevent? Default: `false`.
+* **IncludeEventProperties**  - Include all events properties of a logevent? Default = `false`.
   > Before NLog 5.0 option was named **IncludeAllProperties**
-* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
+* **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default = `false`.
   > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
 * **excludeProperties** - comma separated string with names which properties to exclude. Only used when _includeEventProperties_ is `true`. Case insensitive. Default empty
 When a name contains a comma, single quote the value. E.g. `'value,withquote',value2`.
@@ -61,7 +61,7 @@ When a name contains a comma, single quote the value. E.g. `'value,withquote',va
   > Introduced in NLog 4.4.7
 * **MaxRecursionLimit** - How far should the JSON serializer follow object references before backing off. Integer. Default `1` (0 = No object reflection)
   > Introduced in NLog 4.5. Before NLog 5.0 the default was `0`(No object reflection)
-* **EscapeForwardSlash** - Should forward slashes be escaped? If true, `/` will be converted to `\/`. Default `false`
+* **EscapeForwardSlash** - Should forward slashes be escaped? If true, `/` will be converted to `\/`. Default = `false`.
   > Introduced in NLog 4.6.8. Before NLog 5.0 the default was `true`
 
 
