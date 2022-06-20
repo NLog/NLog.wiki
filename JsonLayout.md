@@ -34,7 +34,7 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
 * **Attribute**
   * **name** - Required. The name of the JSON-key
   * **layout** - The [layout](Layouts) for the JSON-value (Can be a nested JsonLayout)
-  * **encode** - Enable or disable JSON encoding for the attribute. Default = true
+  * **encode** - Enable or disable JSON encoding for the attribute. Default = `true`
     > Introduced in NLog 4.1
   * **escapeUnicode** - Escape unicode-characters (non-ascii) using **\u**. Default = `true`
     > Introduced in NLog 4.4.7
