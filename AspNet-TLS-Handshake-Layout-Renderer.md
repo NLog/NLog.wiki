@@ -1,4 +1,4 @@
-ASP.NET Http Request [Connection Id](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.connectioninfo.id). The unique identifier that represents the connection.
+ASP.NET TLS Handshake Features [ITlsHandshakeFeature](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.connections.features.itlshandshakefeature) of the connection.
 
 > Platforms Supported: **All**
 
@@ -18,4 +18,4 @@ ${aspnet-tls-handshake:property=Protocol}
 - KeyExchangeStrength - Gets the key exchange algorithm strength.
 - Protocol - Gets the [SslProtocols](https://docs.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols).
 
-See also [ITlsHandshakeFeature](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.connections.features.itlshandshakefeature)
+See also 
