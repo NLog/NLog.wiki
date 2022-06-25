@@ -16,6 +16,6 @@ ${aspnet-tls-handshake:property=Protocol}
 - HashStrength - Gets the hash strength.
 - KeyExchangeAlgorithm - Gets the [ExchangeAlgorithmType](https://docs.microsoft.com/en-us/dotnet/api/system.security.authentication.exchangealgorithmtype).
 - KeyExchangeStrength - Gets the key exchange algorithm strength.
-- Protocol - Gets the SslProtocols.
+- Protocol - Gets the [SslProtocols](https://docs.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols).
 
 See also [ITlsHandshakeFeature](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.connections.features.itlshandshakefeature)
