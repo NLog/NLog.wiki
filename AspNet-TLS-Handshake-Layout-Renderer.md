@@ -17,5 +17,3 @@ ${aspnet-tls-handshake:property=Protocol}
 - KeyExchangeAlgorithm - Gets the [ExchangeAlgorithmType](https://docs.microsoft.com/en-us/dotnet/api/system.security.authentication.exchangealgorithmtype).
 - KeyExchangeStrength - Gets the key exchange algorithm strength.
 - Protocol - Gets the [SslProtocols](https://docs.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols).
-
-See also 
