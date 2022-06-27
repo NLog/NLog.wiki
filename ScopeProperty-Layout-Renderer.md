@@ -21,7 +21,6 @@ ${scopeproperty:item=String}
 ## Example
 ```c#
 using (NLog.ScopeContext.PushProperty("PropertyName", "PropertyValue")) 
-using (NLog.ScopeContext.PushProperty("PropertyName2", "OtherPropertyValue")) 
 {
     Logger.Info("Hello World"); // LogEvent can use ${scopeproperty:PropertyName} in target output
 }
