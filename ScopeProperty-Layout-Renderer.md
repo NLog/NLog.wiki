@@ -23,7 +23,7 @@ ${scopeproperty:item=String}
 using (NLog.ScopeContext.PushProperty("PropertyName", "PropertyValue")) 
 using (NLog.ScopeContext.PushProperty("PropertyName2", "OtherPropertyValue")) 
 {
-    // "PropertyName" items are present in current context. Render using ${scopeproperty:PropertyName}
+    Logger.Info("Hello World"); // LogEvent can use ${scopeproperty:PropertyName} in target output
 }
 // "PropertyName" items has been removed from current context
 ```
@@ -33,6 +33,7 @@ The NLog `Logger` can also be used for updating the ScopeContext:
 var logger = NLog.LogManager.GetCurrentClassLogger();
 using (logger.PushScopeProperty("PropertyName", "PropertyValue")) 
 {
+    Logger.Info("Hello World"); // LogEvent can use ${scopeproperty:PropertyName} in target output
 }
 ```
 
