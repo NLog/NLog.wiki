@@ -32,7 +32,7 @@ The NLog `Logger` can also be used for updating the ScopeContext:
 var logger = NLog.LogManager.GetCurrentClassLogger();
 using (logger.PushScopeProperty("PropertyName", "PropertyValue")) 
 {
-    Logger.Info("Hello World"); // LogEvent can use ${scopeproperty:PropertyName} in target output
+    logger.Info("Hello World"); // LogEvent can use ${scopeproperty:PropertyName} in target output
 }
 ```
 
