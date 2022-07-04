@@ -20,3 +20,6 @@ services.AddIdentity<IdentityUser, IdentityRole>()
 ```
 
 See also [Introduction to Identity on ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity) (Configuring `IdentityOptions`)
+
+### User Identity Claims
+For additional details about the user identity, then one can also use [${aspnet-user-claim}](https://github.com/NLog/NLog/wiki/AspNet-User-Claim-layout-renderer)
