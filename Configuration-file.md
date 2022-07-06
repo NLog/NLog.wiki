@@ -34,7 +34,7 @@ For a stand-alone *.exe application, files are searched as follows:
 * NLog.dll.nlog in a directory where NLog.dll is located (only if NLog isn't installed in the GAC)
 
 For an ASP.NET application, files are searched as follows:
-* standard web application file web.config
+* standard web application configuration file web.config
 * web.nlog located in the same directory as web.config
 * NLog.config in application’s directory
 * NLog.dll.nlog in a directory where NLog.dll is located (only if NLog isn't installed in the GAC)
