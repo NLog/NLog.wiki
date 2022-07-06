@@ -6,5 +6,5 @@ Render ASP.NET Server Variable (Ex. APP_POOL_ID)
 
 ## Configuration Syntax
 ```
-${aspnet-request-servervariable}
+${aspnet-request-servervariable:item=APP_POOL_ID}
 ```
