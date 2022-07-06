@@ -1,4 +1,4 @@
-Render ASP.NET Server Variable.
+Render ASP.NET Server Variable (Ex. APP_POOL_ID)
 
 > Platforms Supported: **All**
 
