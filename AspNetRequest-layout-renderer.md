@@ -16,6 +16,7 @@ This layout renderer is broken down to separate layout renders who are more ASP.
 * [${aspnet-Request-Url}](https://github.com/NLog/NLog/wiki/AspNetRequest-Url-Layout-Renderer) - ASP.NET Request URL.
 * [${aspnet-Request-Headers}](https://github.com/NLog/NLog/wiki/AspNetRequest-Headers-Layout-Renderer) - ASP.NET Request Headers.
 * [${aspnet-User-Identity}](https://github.com/NLog/NLog/wiki/AspNetUserIdentity-layout-renderer) - ASP.NET User Identity (Similar to `AUTH_USER` / `REMOTE_USER` / `LOGON_USER`)
+* [${AspNet-Request-ServerVariable}](https://github.com/NLog/NLog/wiki/AspNet-Request-ServerVariable-Layout-Renderer) - ASP.NET Server Variable.
 
 ## Configuration Syntax
 ```
@@ -27,7 +28,8 @@ ${aspnet-request:cookie=String:serverVariable=String:queryString=String
 ### Rendering Options
 * **cookie** - Cookie to be rendered.
 * **header** - Request header. Introduced in NLog.Web 4.2
-* **serverVariable** - ServerVariables item to be rendered. See for possible options: [msdn](https://msdn.microsoft.com/en-us/library/ms524602(v=vs.90).aspx). Not supported in ASP.NET Core. 
+* **serverVariable** - ServerVariables item to be rendered. See for possible options: [msdn](https://msdn.microsoft.com/en-us/library/ms524602(v=vs.90).aspx).
+  > Not supported on ASP.NET Core until NLog.Web.AspNetCore v5.1
 * **queryString** - QueryString variable to be rendered.
 * **item** - Item name. The QueryString, Form, Cookies, or ServerVariables collection variables having the specified name are rendered.
 * **form** - Form variable to be rendered. Note: The Form property is populated when the HTTP request Content-Type value is either "application/x-www-form-urlencoded" or "multipart/form-data". (see [msdn](https://msdn.microsoft.com/en-us/library/system.web.httprequest.form(v=vs.110).aspx))
