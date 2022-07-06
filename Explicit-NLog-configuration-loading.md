@@ -1,5 +1,5 @@
 ## Loading NLog configuration from file
-NLog will automatically [scan for configuration files](https://github.com/NLog/NLog/wiki/Configuration-file#configuration-file-locations), but sometimes the platform requires explicit configuration loading like this:
+NLog will automatically [scan for configuration files](https://github.com/NLog/NLog/wiki/Configuration-file#file-locations), but sometimes the platform requires explicit configuration loading like this:
 
 ```c#
 NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration("nlog.config");
