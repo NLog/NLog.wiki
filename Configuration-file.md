@@ -28,9 +28,9 @@ Please note that most concepts of configuring (XML or from API) are described he
 At startup, NLog searches for its configuration in various files as described below. It loads the first nlog configuration found. Search ends when the first nlog configuration is found. NLog will not perform any logging if configuration is not found.
 
 For a stand-alone *.exe application, files are searched as follows:
-* standard application configuration file (usually applicationname.exe.config)
+* standard application configuration file app.config (Ex. applicationname.exe.config)
 * applicationname.exe.nlog in application’s directory
-* NLog.config in application’s directory (_Name sensitive; using docker dotnet core_)
+* NLog.config in application’s directory
 * NLog.dll.nlog in a directory where NLog.dll is located (only if NLog isn't installed in the GAC)
 
 For an ASP.NET application, files are searched as follows:
