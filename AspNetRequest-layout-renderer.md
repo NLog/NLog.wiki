@@ -5,6 +5,7 @@ ASP.NET Request variable.
 ## ASP.NET Core
 This layout renderer is broken down to separate layout renders who are more ASP.NET Core compatible / future proof:
 
+* [${aspnet-item}](https://github.com/NLog/NLog/wiki/AspNetItem-layout-renderer) - ASP.NET HttpContext Item Value. 
 * [${aspnet-Request-Cookie}](https://github.com/NLog/NLog/wiki/AspNetRequest-Cookie-Layout-Renderer) - ASP.NET Request cookie content. 
 * [${aspnet-Request-Host}](https://github.com/NLog/NLog/wiki/AspNetRequest-Host-Layout-Renderer) - ASP.NET Request host.
 * [${aspnet-Request-Ip}](https://github.com/NLog/NLog/wiki/AspNet-Request-IP-Layout-Renderer) - ASP.NET Request Client IP address
