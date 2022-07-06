@@ -5,7 +5,7 @@ Everything that could be configured from XML file, could be also configured in c
 Please note that most concepts of configuring (XML or from API) are described here with a XML example. 
 
 # Contents
-[File locations](#configuration-file-locations)<br />
+[File locations](#file-locations)<br />
 [NLog config XML](#configuration-file-format)<br />
 [Top-level elements](#top-level-elements)<br />
 [Targets](#targets)<br />
