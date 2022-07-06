@@ -38,7 +38,17 @@ if (nlogConfigFile != null)
 }
 ```
 
+NLog v5 introduces this fluent extension-method:
+
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromAssemblyResource(typeof(App).GetTypeInfo().Assembly);
+```
+
+
+
 ## Xamarin Android
+**⚠️ No longer supported with NLog v5. Instead consider using Xamarin Assembly Resource**
+
 The NLog.dll built for Xamarin Android will automatically scan the `assets` folder for `NLog.config`.
 
 If the file name is different, then use:
