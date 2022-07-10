@@ -19,6 +19,7 @@ The following open source software projects are using or supporting NLog:
 * Sonarr - https://github.com/Sonarr/Sonarr
 * Radarr - https://github.com/Radarr/Radarr
 * Jackett - https://github.com/Jackett/Jackett
+* SCM Backup - https://scm-backup.org/
 
 ## Commercial software
 * Gibraltar - https://nlog-project.org/2009/11/01/gibraltar-adapter-for-nlog-released.html
