@@ -3,6 +3,8 @@ ASP.NET Request using connection transport capable of "inherent keep-alive"
 - `1` - Can inform the client whether connection is still active.
 - `0` = inherent keep-alive not available.
 
+The most common example of this feature is the Long Polling HTTP transport
+
 > Platforms Supported: **All**
 
 > Introduced with NLog.Web.AspNetCore v5.1.0
