@@ -1,4 +1,4 @@
-ASP.NET Request Trailers
+ASP.NET Response Trailers
 
 > Platforms Supported: **All**
 
