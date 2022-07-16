@@ -1,6 +1,6 @@
 ASP.NET Request using connection transport capable of "inherent keep-alive"
 
-- `1` - Transport will automatically inform the client that connection is still present.
+- `1` - Transport supports informing the client whether connection is still present.
 - `0` = inherent keep-alive not available.
 
 > Platforms Supported: **All**
