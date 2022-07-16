@@ -1,4 +1,4 @@
-ASP.NET Request capable of upgrading connection to an opaque, bidirectional stream:
+ASP.NET Request capable of upgrading connection to an opaque, bidirectional stream.
 
 - `1` = Capable / Upgradable
 - `0` = Not available
