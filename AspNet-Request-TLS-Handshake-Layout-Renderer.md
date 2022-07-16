@@ -6,7 +6,7 @@ ASP.NET TLS Handshake Features [ITlsHandshakeFeature](https://docs.microsoft.com
 
 ## Configuration Syntax
 ```
-${aspnet-tls-handshake:property=Protocol}
+${aspnet-request-tls-handshake:property=Protocol}
 ```
 
 ### Property Enum
