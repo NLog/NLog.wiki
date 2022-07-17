@@ -9,17 +9,6 @@
    - Example [NLog.config](https://raw.githubusercontent.com/NLog/NLog/dev/src/NuGet/NLog.Config/content/NLog.config) can be downloaded and just added to your main application project.
    - Set "Copy To Output Directory" to "Copy if newer" for the `NLog.config`.
 
-**Quick install**
-
-⚠️ [NLog.Config](https://www.nuget.org/packages/NLog.Config/) from NuGet only works for .NET Framework projects. Do NOT use this package if using .NET Core or `<PackageReference>`.
-
-[NLog.Config](https://www.nuget.org/packages/NLog.Config/) from NuGet makes it easy to setup both [NLog](https://www.nuget.org/packages/NLog) and [NLog.Schema](https://www.nuget.org/packages/NLog.Schema) packages together with a starter `NLog.config`.
-
-Use the GUI or the following command in the Package Manager Console:
-```
-Install-Package NLog.Config
-```
-
 That's it, you can now compile and run your application and it will be able to use NLog.
 
 ## Tutorial
