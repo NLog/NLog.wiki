@@ -2,7 +2,7 @@ ASP.NET Request [HttpContext.WebSockets.IsWebSocketRequest](https://docs.microso
 
 > Platforms Supported: **All**
 
-> Introduced with NLog.Web.AspNetCore v5.0.1 and NLog.Web v5.0.1
+> Introduced with NLog.Web.AspNetCore v5.1.0 and NLog.Web v5.1.0
 
 ## Configuration Syntax
 ```
