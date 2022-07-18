@@ -33,7 +33,7 @@ For ASP.NET Core 3 you need:
     // needed for  ${aspnet-request-posted-body} with an API Controller.
     // The options default to only logging a maximum of 30KB, since above that the ASP.NET Core framework
     // uses a temporary file on disk instead of a memory buffer.  
-    // Also, only content types starting with ‘text/‘, ending with ‘xml’, ‘html’, ‘json’, or content types
+    // Also, only content types starting with ‘text/‘, or those ending with ‘xml’, ‘html’, ‘json’, or content types
     // that have the word ‘charset’ are logged, since we desire to log strings and not binary content
     // Those can be overridden in the options if necessary.  But typically the default options should be adequate.
     app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>
