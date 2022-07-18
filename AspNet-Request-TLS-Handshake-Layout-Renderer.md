@@ -2,7 +2,7 @@ ASP.NET TLS Handshake Features [ITlsHandshakeFeature](https://docs.microsoft.com
 
 > Platforms Supported: **All**
 
-> Introduced with NLog.Web.AspNetCore v5.0.1
+> Introduced with NLog.Web.AspNetCore v5.1.0
 
 ## Configuration Syntax
 ```
