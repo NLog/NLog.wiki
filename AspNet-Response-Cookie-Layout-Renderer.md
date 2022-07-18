@@ -2,7 +2,7 @@ Renders the Cookie Name and Values stored in the ASP.NET Response Cookies collec
 
 > Platforms Supported: **All**
 
-> Introduced in NLog.Web.AspNetCore v5.0.1 and NLog.Web v5.0.1
+> Introduced in NLog.Web.AspNetCore v5.1.0 and NLog.Web v5.1.0
 
 ## Configuration Syntax
 ```
