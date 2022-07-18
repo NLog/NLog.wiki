@@ -60,7 +60,8 @@ For ASP.NET Core 3 you need:
         app.UseAuthorization();
 
         // needed for  ${aspnet-request-posted-body} with an API Controller.
-        app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>(new NLog.Web.NLogRequestPostedBodyMiddlewareOptions());
+        app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>(
+            new NLog.Web.NLogRequestPostedBodyMiddlewareOptions());
 
         app.UseEndpoints(endpoints =>
         {
