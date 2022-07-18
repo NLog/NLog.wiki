@@ -40,7 +40,7 @@ For ASP.NET Core 3 you need:
         (new NLog.Web.NLogRequestPostedBodyMiddlewareOptions());
      ```
 
-  - Full Example:
+- Full Example:
     ```c#
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
