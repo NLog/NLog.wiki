@@ -91,4 +91,5 @@ For ASP.NET Core 3 you need:
          - The content length is not null and is <= MaxContentLength
          - The content type must match one of the entries in the AllowContentTypes List.  
          - For a match the ContentType must StartsWith the Key, case insensitive, and also have an IndexOf the Value, case insensitive.
+         - An empty string for the Key or for the Value acts as a wildcard match.
          - The method has the HttpContext as the parameter, so a user wishing to override this property should have all the properties required to implement an override.
