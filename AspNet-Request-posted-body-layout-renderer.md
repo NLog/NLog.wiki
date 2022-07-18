@@ -75,7 +75,7 @@ For ASP.NET Core 3 you need:
     - The maximum request posted body that will be captured.  Defaults to 30 KB.  
     - HttpRequest.EnableBuffer() is documented as using memory buffer until 30 KB, then this will use temp files on disk, which could have a performance impact.
 
-  - IList<KeyValuePair<string,string>> AllowContentTypes : 
+  - IList < KeyValuePair < string, string > > AllowContentTypes
     - The Key is the prefix value such as ‘text’.  
     - The Value is the suffix value such as ‘html’.  
     - The default contents of this property are:
@@ -84,7 +84,9 @@ For ASP.NET Core 3 you need:
        - ‘application, ’json’
        - ‘text, ’’
        - ‘’, ’charset’
-   - Predicate<HttpContext> ShouldCapture 
+   - Predicate < HttpContext > ShouldCapture 
        - By default this method returns true if
          - The content length is not null and is <= MaxContentLength
-         - The content type must match one of the entries in the AllowContentTypes List.  For a match the ContentType must StartsWith the Key, case insensitive, and also have an IndexOf the Value, case insensitive.
+         - The content type must match one of the entries in the AllowContentTypes List.  
+         - For a match the ContentType must StartsWith the Key, case insensitive, and also have an IndexOf the Value, case insensitive.
+         - The method has the HttpContext as the parameter, so a user wishing to override this property should have all the properties required to implement an override.
