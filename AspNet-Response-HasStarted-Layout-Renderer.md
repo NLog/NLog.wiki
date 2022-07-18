@@ -2,7 +2,7 @@ ASP.NET Http Response [HasStarted](https://docs.microsoft.com/en-us/dotnet/api/m
 
 > Platforms Supported: **All**
 
-> Introduced with NLog.Web.AspNetCore v5.0.1 and NLog.Web v5.0.1
+> Introduced with NLog.Web.AspNetCore v5.1.0 and NLog.Web v5.1.0 NET46
 
 ## Configuration Syntax
 ```
