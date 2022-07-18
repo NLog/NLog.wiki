@@ -87,4 +87,4 @@ For ASP.NET Core 3 you need:
    - Predicate<HttpContext> ShouldCapture 
        - By default this method returns true if
          - The content length is not null and is <= MaxContentLength
-         - The content type must match one of the entries in the AllowContentTypes List.  For a match the ContentType must start with the Key, case insensitive, and also have an IndexOf the Value, case insensitive.
+         - The content type must match one of the entries in the AllowContentTypes List.  For a match the ContentType must StartsWith the Key, case insensitive, and also have an IndexOf the Value, case insensitive.
