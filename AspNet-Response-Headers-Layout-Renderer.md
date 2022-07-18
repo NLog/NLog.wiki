@@ -2,7 +2,7 @@ ASP.NET Response Headers key/value pairs.
 
 > Platforms Supported: **All**
 
-> Introduced in NLog.Web 5.0.1 and NLog.Web.AspNetCore 5.0.1
+> Introduced in NLog.Web 5.1.0 and NLog.Web.AspNetCore 5.1.0
 
 ## Configuration Syntax
 ```
