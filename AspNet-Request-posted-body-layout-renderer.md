@@ -31,7 +31,12 @@ For ASP.NET Core 3 you need:
 
      ```c#
     // needed for  ${aspnet-request-posted-body} with an API Controller.
-    app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>();
+    // The options default to only logging a maximum of 30KB, since above that the ASP.NET Core framework
+    // uses a temporary file on disk instead of a memory buffer.  
+    // Also, only content types starting with ‘text/‘, ending with ‘xml’, ‘html’, ‘json’, or content types
+    // that have the word ‘charset’ are logged, since we desire to log strings and not binary content
+    // Those can be overridden in the options if necessary.  But typically the default options should be adequate.
+    app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>(new NLog.Web.NLogRequestPostedBodyMiddlewareOptions());
      ```
 
    full example:
@@ -54,7 +59,7 @@ For ASP.NET Core 3 you need:
         app.UseAuthorization();
 
         // needed for  ${aspnet-request-posted-body} with an API Controller.
-        app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>();
+        app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>(new NLog.Web.NLogRequestPostedBodyMiddlewareOptions());
 
         app.UseEndpoints(endpoints =>
         {
