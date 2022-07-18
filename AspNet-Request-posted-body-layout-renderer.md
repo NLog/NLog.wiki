@@ -71,7 +71,9 @@ For ASP.NET Core 3 you need:
         });
     ```
 - Available Properties on NLogRequestPostedBodyMiddlewareOptions
-  - int MaxContentLength : The maximum request posted body that will be captured.  Defaults to 30 KB.  HttpRequest.EnableBuffer() is documented as using memory buffer unlit 30 KB, then this will use temp files on disk, which could have a performance impact.
+  - int MaxContentLength
+    - The maximum request posted body that will be captured.  Defaults to 30 KB.  
+    - HttpRequest.EnableBuffer() is documented as using memory buffer until 30 KB, then this will use temp files on disk, which could have a performance impact.
 
   - IList<KeyValuePair<string,string>> AllowContentTypes : 
     - The Key is the prefix value such as ‘text’.  
