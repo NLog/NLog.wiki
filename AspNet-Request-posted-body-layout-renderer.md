@@ -70,3 +70,19 @@ For ASP.NET Core 3 you need:
                 pattern: "{controller=Home}/{action=Index}/{id?}");
         });
     ```
+- Available Properties on NLogRequestPostedBodyMiddlewareOptions
+  - int MaxContentLength : The maximum request posted body that will be captured.  Defaults to 30 KB.  HttpRequest.EnableBuffer() is documented as using memory buffer unlit 30 KB, then this will use temp files on disk, which could have a performance impact.
+
+  - IList<KeyValuePair<string,string>> AllowContentTypes : 
+    - The Key is the prefix value such as ‘text’.  
+    - The Value is the suffix value such as ‘html’.  
+    - The default contents of this property are:
+       - ‘application’, ’json’
+       - ‘application’, ’xml’
+       - ‘application, ’json’
+       - ‘text, ’’
+       - ‘’, ’charset’
+   - Predicate<HttpContext> ShouldCapture 
+       - By default this method returns true if
+         - The content length is not null and is <= MaxContentLength
+         - The content type must match one of the entries in the AllowContentTypes List.  For a match the ContentType must start with the Key, case insensitive, and also have an IndexOf the Value, case insensitive.
