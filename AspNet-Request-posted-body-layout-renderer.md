@@ -1,7 +1,5 @@
 Render the posted body, e.g. FORM or Ajax POST 
 
-### ⚠️ Not supported with NLog Web.AspNetCore v5, because it was not threadsafe and introduced [unpredictable behavior](https://github.com/NLog/NLog.Web/pull/754).
-
 > Platforms Supported: **All**. Note the special requirement for ASP.NET Core 3
 
 > Introduced in NLog Web.AspNetCore 4.8.1 & NLog.Web 4.8.1
@@ -28,15 +26,12 @@ Default 30720 Bytes = 30 KiB
 
 For ASP.NET Core 3 you need:
 
-- NLog.Web.AspNetCore 4.9.3+
+- NLog.Web.AspNetCore 5.1.0+
 - This code in `Configure` method of `Startup` class:
 
      ```c#
-    // needed for  ${aspnet-request-posted-body} with an API Controller. Must be before app.UseEndpoints
-    app.Use(async (context, next) => {
-        context.Request.EnableBuffering();
-        await next();
-    });
+    // needed for  ${aspnet-request-posted-body} with an API Controller.
+    app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>();
      ```
 
    full example:
@@ -58,11 +53,8 @@ For ASP.NET Core 3 you need:
         app.UseRouting();
         app.UseAuthorization();
 
-        // needed for  ${aspnet-request-posted-body} with an API Controller. Must be before app.UseEndpoints
-        app.Use(async (context, next) => {
-            context.Request.EnableBuffering();
-            await next();
-        });
+        // needed for  ${aspnet-request-posted-body} with an API Controller.
+        app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>();
 
         app.UseEndpoints(endpoints =>
         {
