@@ -36,7 +36,8 @@ For ASP.NET Core 3 you need:
     // Also, only content types starting with ‘text/‘, ending with ‘xml’, ‘html’, ‘json’, or content types
     // that have the word ‘charset’ are logged, since we desire to log strings and not binary content
     // Those can be overridden in the options if necessary.  But typically the default options should be adequate.
-    app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>(new NLog.Web.NLogRequestPostedBodyMiddlewareOptions());
+    app.UseMiddleware<NLog.Web.NLogRequestPostedBodyMiddleware>
+        (new NLog.Web.NLogRequestPostedBodyMiddlewareOptions());
      ```
 
    full example:
