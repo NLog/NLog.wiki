@@ -76,7 +76,7 @@ Render example: `{username:xyz,password:xyz}`
     - The default contents of this property are:
        - `'application', 'json'`
        - `'application', 'xml'`
-       - `'application', 'json'`
+       - `'application', 'html'`
        - `'text', ''`
        - `'', 'charset'`
 
