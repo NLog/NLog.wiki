@@ -1,6 +1,6 @@
 ASP.NET [User Claims](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims) authorization values.
 
-> Platforms Supported: **Limited** (Only supported in ASP.NET Core)
+> Platforms Supported: **All**
 
 > Introduced with NLog.Web.AspNetCore v4.10.0, and with NLog.Web v5.1.0 for NET46
 
