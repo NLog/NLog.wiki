@@ -1,4 +1,4 @@
-ASP.NET Session variable. 
+ASP.NET Item Variable from Session Items Dictionary 
 
 > Platforms Supported: **All**
 
