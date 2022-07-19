@@ -75,9 +75,9 @@ Render example: `{username:xyz,password:xyz}`
     - The Value is the suffix value such as ‘html’.  
     - The default contents of this property are:
        - `'application', 'json'`
-       - `'application’, 'xml'`
-       - `'application, 'json'`
-       - `'text, ''`
+       - `'application', 'xml'`
+       - `'application', 'json'`
+       - `'text', ''`
        - `'', 'charset'`
 
   - `Predicate<HttpContext> ShouldCapture()`
