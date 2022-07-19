@@ -2,7 +2,7 @@ ASP.NET [User Claims](https://docs.microsoft.com/en-us/aspnet/core/security/auth
 
 > Platforms Supported: **Limited** (Only supported in ASP.NET Core)
 
-> Introduced with NLog.Web.AspNetCore v4.10.0
+> Introduced with NLog.Web.AspNetCore v4.10.0, and with NLog.Web v5.1.0 for NET46
 
 ## Configuration Syntax
 ```
