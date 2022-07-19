@@ -2,7 +2,7 @@ Render the posted body, e.g. FORM or Ajax POST
 
 > Platforms Supported: **All**
 
-> Introduced in NLog.Web.AspNetCore v5.1.0 with `NLogRequestPostedBodyMiddleware` and in NLog.Web v5.1.0 with `NLogRequestPostedBodyModule`.
+> Introduced in NLog.Web.AspNetCore v5.1.0 using `NLogRequestPostedBodyMiddleware`, and in NLog.Web v5.1.0 using `NLogRequestPostedBodyModule`.
 
 > ⚠️ All versions before NLog.Web.AspNetCore v5.1.0 should not be used, as `${aspnet-request-posted-body}` caused random failures for the Web-Application.
 
