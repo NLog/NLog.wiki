@@ -74,10 +74,10 @@ Render example: `{username:xyz,password:xyz}`
     - The Key is the prefix value such as ‘text’.  
     - The Value is the suffix value such as ‘html’.  
     - The default contents of this property are:
-       - `'application', 'json'`
-       - `'application', 'xml'`
-       - `'application', 'html'`
-       - `'text', ''`
+       - `'application/', 'json'`
+       - `'application/', 'xml'`
+       - `'application/', 'html'`
+       - `'text/', ''`
        - `'', 'charset'`
 
   - `Predicate<HttpContext> ShouldCapture()`
