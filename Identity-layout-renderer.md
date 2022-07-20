@@ -20,4 +20,6 @@ ${identity:authType=Boolean:separator=String:name=Boolean
 * **isAuthenticated** - Indicates whether to render Thread.CurrentPrincipal.Identity.IsAuthenticated.Boolean Default: True
 
 ## Notes
-[${environment-user}](Environment-User-Layout-Renderer) is an alternative that depends on [Environment.UserName](https://docs.microsoft.com/en-us/dotnet/api/system.environment.username), which is compatible with NetCore2 on both Windows/Linux (with less overhead).
+- [${environment-user}](Environment-User-Layout-Renderer) is an alternative that depends on [Environment.UserName](https://docs.microsoft.com/en-us/dotnet/api/system.environment.username), which is compatible with NetCore2 on both Windows/Linux (with less overhead).
+
+- [${windows-identity}](Windows-Identity-Layout-Renderer) is an alternative that depends on [WindowsIdentity.Getcurrent()](https://docs.microsoft.com/en-us/dotnet/api/system.security.principal.windowsidentity.getcurrent)
