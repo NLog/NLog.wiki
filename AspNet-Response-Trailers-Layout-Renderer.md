@@ -1,6 +1,6 @@
 ASP.NET Response Trailers
 
-> Platforms Supported: **All**
+> Platforms Supported: **Limited** (Only supported in [Asp.NetCore](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.ihttpresponsetrailersfeature))
 
 > Introduced with NLog.Web.AspNetCore v5.1.0
 
