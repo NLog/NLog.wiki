@@ -1,6 +1,6 @@
 ASP.NET Tracking Consent
 
-> Platforms Supported: **All**
+> Platforms Supported: **Limited** (Only supported in [Asp.NetCore](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.itrackingconsentfeature))
 
 > Introduced with NLog.Web.AspNetCore v5.1.0
 
