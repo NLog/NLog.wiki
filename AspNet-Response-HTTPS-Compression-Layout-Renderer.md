@@ -4,7 +4,7 @@ ASP.NET Response HTTPS Compression Mode
 - DoNotCompress (1) - Opts out of compression over HTTPS. Enabling compression on HTTPS requests for remotely manipulable content may expose security problems.
 - Compress (2) - Opts into compression over HTTPS. Enabling compression on HTTPS requests for remotely manipulable content may expose security problems.
 
-> Platforms Supported: **All**
+> Platforms Supported: **Limited** (Only supported in [Asp.NetCore](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.ihttpscompressionfeature))
 
 > Introduced with NLog.Web.AspNetCore v5.1.0
 
