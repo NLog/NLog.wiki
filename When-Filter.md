@@ -126,7 +126,7 @@ Here are several examples with conditions:
         <filters defaultAction="Log">
             <when condition="exception != null" action="Log" />
             <when condition="length(message) > 100" action="Ignore" />
-            <when condition="length('${OnHasProperties:True}') > 0" action="Ignore" />
+            <when condition="'${OnHasProperties:1}' != ''" action="Ignore" />
             <when condition="logger == 'MyApps.SomeClass'" action="Ignore" />
             <when condition="(level >= LogLevel.Debug and contains(message, 'PleaseDontLogThis')) or level==LogLevel.Warn" action="Ignore" />
             <when condition="not starts-with(message, 'PleaseLogThis')" action="Ignore" />
