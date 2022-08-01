@@ -52,9 +52,9 @@ class Program
 
     static void Main()
     {
-        NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
+        NLog.Common.InternalLogger.LogLevel = NLog.LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
-        NLog.Common.InternalLogger.LogFile = "c:\temp\nlog-internal.txt"; // On Linux one can use "/home/nlog-internal.txt"
+        NLog.Common.InternalLogger.LogFile = @"c:\temp\nlog-internal.txt"; // On Linux one can use "/home/nlog-internal.txt"
         Logger logger = LogManager.GetLogger("foo");
         logger.Info("Program started");
         LogManager.Shutdown();  // Remember to flush
