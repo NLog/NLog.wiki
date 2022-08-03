@@ -20,10 +20,14 @@ ${aspnet-request-querystring:queryStringKeys=String[]:outputFormat:Enum
   - `Flat` - Key-value-pair as standard string
   - `JsonArray` - Key-value-pair in JSON-array (Introduced with NLog 5.0, replaces now obsolete `Json`)
   - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
-* **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
-* **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`. Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
-* **ValuesOnly** Only render the values of the key/value pairs. Default: `false`. Introduced in NLog.Web / NLog.Web.AspNetCore 4.6
-
+* **itemSeparator** - Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
+  > Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
+* **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
+  > Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
+* **ValuesOnly** - Only render the values of the key/value pairs. Default: `false`.
+  > Introduced in NLog.Web / NLog.Web.AspNetCore 4.6
+* **LowerCaseKeys** - Convert Keys to lowercase. Default: `false`.
+  > Introduced in NLog.Web / NLog.Web.AspNetCore 5.1.1
 
 ## Remarks
 Use this layout renderer to insert the value of the specified query string parameters stored in the ASP.NET Query String collection.
