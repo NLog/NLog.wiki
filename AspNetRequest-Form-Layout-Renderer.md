@@ -21,10 +21,11 @@ ${aspnet-request-form:include=String[]:exclude=String[]:outputFormat=Enum
   - `Flat` - Key-value-pair as standard string
   - `JsonArray` - Key-value-pair in JSON-array (Introduced with NLog 5.0, replaces now obsolete `Json`)
   - `JsonDictionary` - Key-value-pair as JSON-dictionary. (Introduced with NLog 5.0, replaces now obsolete `singleAsArray`)
-* **itemSeparator** Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
-* **valueSeparator** Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
-* **valuesOnly** Only render the values of the key/value pairs. Default: `false`.
-
+* **itemSeparator** - Separator between items. Default: `,`. Only applies when OutputFormat is `Flat`.
+* **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
+* **valuesOnly** - Only render the values of the key/value pairs. Default: `false`.
+* **LowerCaseKeys** - Convert Keys to lowercase. Default: `false`.
+  > Introduced in NLog.Web / NLog.Web.AspNetCore 5.1.1
 
 ## Remarks
 Use this layout renderer to log the ASP.NET Request Form collection.
