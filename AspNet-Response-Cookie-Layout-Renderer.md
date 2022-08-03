@@ -25,6 +25,8 @@ ${aspnet-response-cookie:cookieNames=String[]:outputFormat=Enum
 * **valueSeparator** - Separator between key and value. Default: `=`. Only applies when OutputFormat is `Flat`.
 * **objectSeparator** - Separator between object-collections of key-value-pair-items. Default: `;`. Only applies when OutputFormat is `Flat` and Verbose is `True`.
 * **ValuesOnly** - Only render the values of the key/value pairs. Default: `false`.
+* **LowerCaseKeys** - Convert Keys to lowercase. Default: `false`.
+  > Introduced in NLog.Web / NLog.Web.AspNetCore 5.1.1
 * **Verbose** - Render additional properties of the HttpCookie-object (Domain, Path, Expires, Secure, HttpOnly).
 
 ## Examples
