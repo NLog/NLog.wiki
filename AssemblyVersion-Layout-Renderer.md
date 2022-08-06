@@ -14,7 +14,7 @@ ${assembly-version:name=string:type=Enum:format=string}
 
 * **Type** - Type of the assembly version value to retrieve. Default: `Assembly`. Introduced in NLog 4.5. For ASP.NET, introduced in NLog.Web / NLog.Web.AspNetCore 4.6.
 
-  Possible values:
+  Possible enum values:
   * **Assembly** - Assembly version. Value for `AssemblyVersion` attribute.
 
     Note: UWP earlier than .NET Standard 1.5 uses value for `ApplicationVersion`
