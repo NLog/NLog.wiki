@@ -32,7 +32,7 @@ ${assembly-version:name=string:type=Enum:format=string}
 * **Format** - Custom format of the assembly version output. Default: `major.minor.build.revision`
        Supported placeholders are 'major', 'minor', 'build' and 'revision'. The default .NET template for version numbers is 'major.minor.build.revision'. 
        See https://docs.microsoft.com/en-gb/dotnet/api/system.version?view=netframework-4.7.2#remarks for details. 
-       Introducted in NLog 4.6
+  > Introduced with NLog 4.6
 
 * **Default** - Custom value to output when assembly version cannot be found, is empty or or matches `0.0.0.0`
   > Introduced with NLog 5.0.2
