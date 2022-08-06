@@ -10,9 +10,9 @@ ${assembly-version:name=string:type=Enum:format=string}
 ```
 ## Parameters
 
-* **name** - Display name of the assembly to retrieve a version from, as determined by its `FullName` property. The assembly will be loaded if needed. If not specified, will use the entry assembly (this did not function correctly for .NET Core until NLog.Web.AspNetCore 4.6). Introduced in NLog 4.3.7.
+* **Name** - Display name of the assembly to retrieve a version from, as determined by its `FullName` property. The assembly will be loaded if needed. If not specified, will use the entry assembly (this did not function correctly for .NET Core until NLog.Web.AspNetCore 4.6). Introduced in NLog 4.3.7.
 
-* **type** - Type of the assembly version value to retrieve. Default: `Assembly`. Introduced in NLog 4.5. For ASP.NET, introduced in NLog.Web / NLog.Web.AspNetCore 4.6.
+* **Type** - Type of the assembly version value to retrieve. Default: `Assembly`. Introduced in NLog 4.5. For ASP.NET, introduced in NLog.Web / NLog.Web.AspNetCore 4.6.
 
   Possible values:
   * **Assembly** - Assembly version. Value for `AssemblyVersion` attribute.
@@ -29,12 +29,12 @@ ${assembly-version:name=string:type=Enum:format=string}
     Notes:
     - UWP earlier than .NET Standard 1.5 uses Assembly instead unless a value is given for the `name` parameter
 
-* _format_ - Custom format of the assembly version output. Default: `major.minor.build.revision`
+* **Format** - Custom format of the assembly version output. Default: `major.minor.build.revision`
        Supported placeholders are 'major', 'minor', 'build' and 'revision'. The default .NET template for version numbers is 'major.minor.build.revision'. 
        See https://docs.microsoft.com/en-gb/dotnet/api/system.version?view=netframework-4.7.2#remarks for details. 
        Introducted in NLog 4.6
 
-* _default_ - Custom value to output when assembly version cannot be found, is empty or or matches `0.0.0.0`
+* **Default** - Custom value to output when assembly version cannot be found, is empty or or matches `0.0.0.0`
   > Introduced with NLog 5.0.2
 
 ## Remarks
