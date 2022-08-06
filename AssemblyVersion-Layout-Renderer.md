@@ -12,7 +12,9 @@ ${assembly-version:name=string:type=Enum:format=string}
 
 * **Name** - Display name of the assembly to retrieve a version from, as determined by its `FullName` property. The assembly will be loaded if needed. If not specified, will use the entry assembly (this did not function correctly for .NET Core until NLog.Web.AspNetCore 4.6). Introduced in NLog 4.3.7.
 
-* **Type** - Type of the assembly version value to retrieve. Default: `Assembly`. Introduced in NLog 4.5. For ASP.NET, introduced in NLog.Web / NLog.Web.AspNetCore 4.6.
+* **Type** - Type of the assembly version value to retrieve. Default: `Assembly`.
+  > Introduced with NLog v4.5.
+  > Introduced for ASP.NET with NLog.Web / NLog.Web.AspNetCore v4.6.
 
   Possible enum values:
   * **Assembly** - Assembly version. Value for `AssemblyVersion` attribute.
