@@ -21,5 +21,7 @@ ${performancecounter:Category=String:Counter=PerformanceCounterType:Instance=Str
 
 ### Rendering Options
 * **Format** - Format string for conversion from float to string.
+  > Introduced with NLog v4.6
 
 * **Culture** - Culture used for rendering. [`Culture`](Data-types)
+  > Introduced with NLog v4.6
