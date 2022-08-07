@@ -15,6 +15,7 @@ ${performancecounter:Category=String:Counter=PerformanceCounterType:Instance=Str
 * **Category** - Name of the counter category. Required.
 * **Counter** - The performance counter type. Default NumberOfItems32. Possible options, see [MSDN](https://msdn.microsoft.com/en-us/library/system.diagnostics.performancecountertype(v=vs.110).aspx). Required.
 * **Instance** - Name of the performance counter instance (e.g. _this.Global_).
+  > NLog 4.6 will automatically use current process as Instance-Id when `Category` = "Process".
 * **IncrementValue** Value to increment the counter. Default 1. Introduced in NLog 4.2
 * **MachineName**  The name of the machine to read the performance counter from.
 
