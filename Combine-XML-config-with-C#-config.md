@@ -46,7 +46,7 @@ class Program
         consoleTarget.Name = "console";
         LogManager.Configuration.AddTarget("console", consoleTarget);
 
-        consoleTarget.Layout = @"${date:format=HH\:mm\:ss} ${logger} ${message} ${exception} ${event-context:item=MyValue}";
+        consoleTarget.Layout = @"${date:format=HH\:mm\:ss} ${logger} ${message} ${exception} ${event-properties:item=MyValue}";
         var rule1 = new LoggingRule("*", LogLevel.Debug, consoleTarget);
         LogManager.Configuration.LoggingRules.Add(rule1);
         LogManager.ReconfigExistingLoggers();
