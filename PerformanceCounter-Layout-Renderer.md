@@ -16,7 +16,7 @@ ${performancecounter:Category=String:Counter=PerformanceCounterType:Instance=Str
 * **Category** - Name of the counter category. Required.
 * **Instance** - Name of the performance counter instance. Optional.
   > NLog 4.6 will automatically use current process as Instance-Id when `Category` = "Process" (Supports multi-instance)
-* **MachineName**  The name of the machine to read the performance counter from.
+* **MachineName**  The name of the machine to read the performance counter from. Optional.
 
 ### Rendering Options
 * **Format** - Format string for conversion from float to string.
