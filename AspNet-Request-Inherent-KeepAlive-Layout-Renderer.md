@@ -5,7 +5,7 @@ ASP.NET Request using connection transport capable of "inherent keep-alive"
 
 The most common example of this feature is the Long Polling HTTP transport
 
-> Platforms Supported: **All**
+> Platforms Supported: **Limited** (Only supported in [Asp.NetCore](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.connections.features.iconnectioninherentkeepalivefeature.hasinherentkeepalive))
 
 > Introduced with NLog.Web.AspNetCore v5.1.0
 
