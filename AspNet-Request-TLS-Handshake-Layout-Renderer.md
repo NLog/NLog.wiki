@@ -1,6 +1,6 @@
 ASP.NET TLS Handshake Features [ITlsHandshakeFeature](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.connections.features.itlshandshakefeature) of the connection.
 
-> Platforms Supported: **All**
+> Platforms Supported: **Limited** (Only supported in [ASP.NET Core](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.connections.features.itlshandshakefeature))
 
 > Introduced with NLog.Web.AspNetCore v5.1.0
 
