@@ -64,4 +64,5 @@ Possible values:
 
 * **autoCreate** - Indicates whether performance counter should be automatically created.
 
-* **incrementValue** - Introduced in NLog 4.2. The value by which to increment the counter. Layout. Default: 1.
+* **incrementValue** - The value by which to increment the counter. Layout. Default: 1.
+  > Introduced in NLog v4.2
