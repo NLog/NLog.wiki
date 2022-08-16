@@ -10,12 +10,20 @@ ${aspnet-request-url:IncludeHost=boolean:IncludePort=boolean:IncludeQueryString=
 ```
 
 ## Parameters
-* **IncludeHost** - Include the host name? Default is `true`.
-* **IncludePort** - Include the port number? Default is `false`.
-* **IncludeQueryString** - include the querystring. Default is `false`.
-* **IncludeScheme** - Includes the sheme? (Ex. `http://` or `https://`). Default is `true`.
+* **Properties** - Controls what parts of the Url to output. Default =` Scheme, Host, Path`
+  > Introduced with NLog v5.1.1
+  * Property Enum Values:
+    - _Scheme_
+    - _Host_
+    - _Port_
+    - _Path_
+    - _Query_
+* **IncludeHost** - Include the host name? Default is `true` (Assigns _Properties_ |= `Host`).
+* **IncludePort** - Include the port number? Default is `false` (Assigns _Properties_ |= `Port`).
+* **IncludeQueryString** - include the querystring. Default is `false` (Assigns _Properties_ |= `Query`).
+* **IncludeScheme** - Includes the sheme? (Ex. `http://` or `https://`) (Assigns _Properties_ |= `Scheme`). Default is `true`.
   > Introduced in NLog.Web.AspNetCore v4.4.1 and NLog.Web v4.5.1.
-* **IncludePath** - Include the path?. Default is `true`.
+* **IncludePath** - Include the path? (Assigns _Properties_ |= `Path`). Default is `true`.
   > Introduced in NLog.Web.AspNetCore v5.0 and NLog.Web v5.0.
 * **UseRawTarget** - Extract the path from IHttpRequestFeature.RawTarget? Default is `false`.
   > Introduced in NLog.Web.AspNetCore v4.9.2 (Not supported for NLog.Web)
