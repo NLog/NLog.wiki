@@ -5,10 +5,9 @@
 
 ---
 
-This tutorial is for ASP.NET Core 3.
+This tutorial is for ASP.NET Core 3.1
 
 - For ASP.NET Core 6, check [Getting started with ASP.NET Core 6](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
-- For ASP.NET Core 5, check [Getting started with ASP.NET Core 5](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-5)
 
 ### 0. Create a new ASP.NET Core project
 
