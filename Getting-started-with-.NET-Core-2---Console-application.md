@@ -1,5 +1,5 @@
 
-⚠️ ASP.NET Core users should use [the ASP.NET Core 2 tutorial](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
+⚠️ ASP.NET Core users should use the [ASP.NET Core tutorial](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
 
 ----
 
