@@ -201,20 +201,20 @@ When starting the ASP.NET Core website, we get two files:
 #### nlog-own-2021-12-01.log
 
 ```
-2020-12-29 16:47:02.5291||DEBUG|ASP.NET_Core_6_NLog_Example.Program|init main |url: |action: 
+2020-12-29 16:47:02.5291|0|DEBUG|ASP.NET_Core_6_NLog_Example.Program|init main |url: |action: 
 2020-12-29 16:47:03.5943|1|DEBUG|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|NLog injected into HomeController |url: https://localhost/|action: Index
-2020-12-29 16:47:03.5943||INFO|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|Hello, this is the index! |url: https://localhost/|action: Index
+2020-12-29 16:47:03.5943|0|INFO|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|Hello, this is the index! |url: https://localhost/|action: Index
 ```
 
 #### nlog-all-2021-12-01.log
 
 ```
-2020-12-29 16:47:02.5291||DEBUG|ASP.NET_Core_6_NLog_Example.Program|init main 
-2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Application started. Press Ctrl+C to shut down. 
-2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Hosting environment: Development 
-2020-12-29 16:47:03.5260||INFO|Microsoft.Hosting.Lifetime|Content root path: D:\nlog\NLog.Web\examples\ASP.NET Core 6\ASP.NET Core 6 NLog Example 
+2020-12-29 16:47:02.5291|0|DEBUG|ASP.NET_Core_6_NLog_Example.Program|init main 
+2020-12-29 16:47:03.5260|0|INFO|Microsoft.Hosting.Lifetime|Application started. Press Ctrl+C to shut down. 
+2020-12-29 16:47:03.5260|0|INFO|Microsoft.Hosting.Lifetime|Hosting environment: Development 
+2020-12-29 16:47:03.5260|0|INFO|Microsoft.Hosting.Lifetime|Content root path: D:\nlog\NLog.Web\examples\ASP.NET Core 6\ASP.NET Core 6 NLog Example 
 2020-12-29 16:47:03.5943|1|DEBUG|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|NLog injected into HomeController 
-2020-12-29 16:47:03.5943||INFO|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|Hello, this is the index!  
+2020-12-29 16:47:03.5943|0|INFO|ASP.NET_Core_6_NLog_Example.Controllers.HomeController|Hello, this is the index!  
 ```
 
 ## Configure NLog Targets for output
