@@ -17,7 +17,7 @@ The NLog Logger (During the creation of LogEventInfo) checks whether all paramet
 ### Layout configuration
 Many NLog LayoutRenderers have little overhead, and allows deferring the layout logic to background-thread when enabled with `<targets async="true">` or [[AsyncWrapper target]].
 
-But if using NLog LayoutRenders that requires context capture of the current application-thread like `${threadid}`, then the application-thread will get extra overhead to perform this context capture. This also happens with most `${aspnet-request}`-layout-renderers as they have to extract values from the active HttpContext. If performance is very important and wants to make most use of the async background-thread, then one should focus on using `${logger}`, `${level}`, `${message}` and `${event-properties}`.
+But if using NLog LayoutRenders that requires context capture of the current application-thread like `${threadid}`, then the application-thread will get extra overhead to perform this context capture. This also happens with most `${aspnet-request}`-layout-renderers as they have to extract values from the active HttpContext. If performance is very important and wants to make most use of the async background-thread, then one should focus on using `${longdate}`, `${logger}`, `${level}`, `${message}` and `${event-properties}`.
 
 One should be careful with using `${callsite}` and `${stacktrace}` that outputs the call-site of the application-thread, because NLog makes the application-thread capture its current StackTrace, which is very expensive. NLog 5.0 introduces a new [fluent Logger-API](Fluent-Logger-API), that support caller-member-attributes, so the overhead from using `${callsite}` is reduced a lot.
 
