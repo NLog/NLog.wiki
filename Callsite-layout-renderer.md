@@ -32,6 +32,12 @@ If using [Custom wrapper for NLog Logger](https://github.com/NLog/NLog/wiki/Cust
 Logger.Log(Type wrapperType, LogEventInfo logEvent)
 ```
 
+Alternative if the custom Logger-wrapper comes from its own dedicated Assembly, then one can exclude the entire Assembly:
+
+```c#
+NLog.LogManager.AddHiddenAssembly(typeof(OwnWrapper).Assembly);
+```
+
 If symbol information is not available, then it will not be able to output source-code filename or line-number. Symbol information from PDB files must be deployed with the application to retrieve and output source-code line-number. For applications compiled in release mode, then inlining can occur and cause "unexpected" line-numbers.
 
 If using `Deterministic` builds then it will generate symbol information with relative paths:
