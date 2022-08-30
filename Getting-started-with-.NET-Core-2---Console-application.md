@@ -163,6 +163,29 @@ In file:
 2017/10/16 23:08:46.479|DEBUG|Doing hard work! Action1 |ConsoleExample.Runner|Action=Action1, EventId_Id=20, EventId_Name=, EventId=20
 ```
 
+## A minimal example
+
+If you need a minimal solution, e.g. for a simple console application, and there is no need to use dependency injection, you can create a Microsoft Extensions Logging compatible logger with a single line of code. For example, this is useful in cases where you call existing libraries that take such a logger as a parameter, and you still want to use the power of NLog.
+
+```c#
+using Microsoft.Extensions.Logging;
+using NLog.Extensions.Logging;
+
+namespace MinimalNLogDemo
+{
+    public class SampleClass
+    {
+        private readonly ILogger<SampleClass> _logger;
+
+        public SampleClass()
+        {
+            _logger = LoggerFactory.Create(builder => builder.AddNLog()).CreateLogger<SampleClass>();
+            _logger.LogInformation("SampleClass has started.");
+        }
+    }
+}
+```
+
 
 ## Configure NLog Targets for output
 
