@@ -28,3 +28,7 @@ info: Microsoft.Hosting.Lifetime[0]
   > Introduced with NLog.Extensions.Logging ver. 5.0
 - **UseUtcTimestamp** - Configure whether to use UTC timezone for the LogEvent Timestamp. Default `false`.
   > Introduced with NLog.Extensions.Logging ver. 5.0
+
+## Notes
+
+- [[MicrosoftConsoleJsonLayout]] is also available and matches Microsoft AddJsonConsole Formatter.
