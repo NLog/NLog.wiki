@@ -171,21 +171,19 @@ If you need a minimal solution, e.g. for a simple console application, and there
 using Microsoft.Extensions.Logging;
 using NLog.Extensions.Logging;
 
-namespace MinimalNLogDemo
+namespace ConsoleExample
 {
-    public class SampleClass
+    internal static class Program
     {
-        private readonly ILogger<SampleClass> _logger;
-
-        public SampleClass()
+        private static void Main()
         {
-            _logger = LoggerFactory.Create(builder => builder.AddNLog()).CreateLogger<SampleClass>();
-            _logger.LogInformation("SampleClass has started.");
+            var loggerFactory = LoggerFactory.Create(builder => builder.AddNLog());
+            var logger = loggerFactory.CreateLogger<Program>();
+            logger.LogInformation("Program has started.");
         }
     }
 }
 ```
-
 
 ## Configure NLog Targets for output
 
