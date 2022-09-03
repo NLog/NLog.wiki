@@ -26,6 +26,14 @@ ${callsite:className=Boolean:fileName=Boolean:includeSourcePath=Boolean:methodNa
 ## Notes
 The Callsite-LayoutRenderer infers a heavy performance hit when doing lots of logging, as it has to capture full StackTrace for every log message. NLog 5.0 makes it possible to skip the StackTrace-capture, when using `LogEventInfo.SetCallerInfo(...)` with input from [Caller Information](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information)-attributes.
 
+NLog 5.0 provides [[Fluent-Logger-API]] for easy capture of caller-information, and provides fast logging when using `${callsite:captureStackTrace=false}`:
+```c#
+_logger.ForInfoEvent()
+       .Message("This is a test fluent message")
+       .Property("Test", "InfoWrite")
+       .Log();
+```
+
 If using [Custom wrapper for NLog Logger](https://github.com/NLog/NLog/wiki/Custom-extension-of-Logger-interface#custom-wrapper-and-callsite), then make sure to provide the `typeof(OwnWrapper)` as input, when calling NLog Logger:
 
 ```c#
