@@ -177,14 +177,15 @@ namespace ConsoleExample
     {
         private static void Main()
         {
-            var loggerFactory = LoggerFactory.Create(builder => builder.AddNLog());
-            var logger = loggerFactory.CreateLogger<Program>();
+            var logger = LoggerFactory.Create(builder => builder.AddNLog()).CreateLogger<Program>();
             logger.LogInformation("Program has started.");
             Console.ReadKey();
         }
     }
 }
 ```
+
+See also: [NLog GetCurrentClassLogger and Microsoft ILogger](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
 
 ## Configure NLog Targets for output
 
