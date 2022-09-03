@@ -126,8 +126,6 @@ The network address can be:
 * **loggerName** - Logger field. By default it's the output of `${logger}`
   > Introduced in NLog 4.5
 
-* **WriteThrowableCData** - Write Exception as CDATA in log4j:throwable xml-element (Not supported by all viewers). Default: `false`
-
 * **parameter** - Additional context properties that should be included.
   * **name** - Name of Parameter. Required.
   * **layout** - The [layout](Layouts) for the Parameter-Value. Required.
