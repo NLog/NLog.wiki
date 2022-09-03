@@ -180,6 +180,7 @@ namespace ConsoleExample
             var loggerFactory = LoggerFactory.Create(builder => builder.AddNLog());
             var logger = loggerFactory.CreateLogger<Program>();
             logger.LogInformation("Program has started.");
+            Console.ReadKey();
         }
     }
 }
