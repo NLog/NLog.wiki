@@ -17,17 +17,20 @@
 * **Just show me a config example**
   - [voilà](https://github.com/NLog/NLog/wiki/NLog-config-Example)
   
+* **Why is NLog not working?!**
+  - Most problems are fixed by following the [troubleshooting guide](https://github.com/NLog/NLog/wiki/Logging-troubleshooting). If you think it's a bug, please check [contributing.md](https://github.com/NLog/NLog/blob/master/.github/CONTRIBUTING.md#bug-reports) and [create a GitHub issue](https://github.com/NLog/NLog/issues/new/choose)!
 
-* **I can't see anything?!**
-  - NLog not working as expected? Check the [troubleshooting guide](https://github.com/NLog/NLog/wiki/Logging-troubleshooting). If you think it's a bug, please check [contributing.md](https://github.com/NLog/NLog/blob/master/.github/CONTRIBUTING.md#bug-reports) and [create a GitHub issue](https://github.com/NLog/NLog/issues/new/choose)!
+* **Is NLog thread safe?**
+  NLog provides thread safety:
+  - Creating new Logger is threadsafe
+  - Writing LogEvents is threadsafe
+  - Updating context containers like GDC / ScopeContext is threadsafe
+  - Adding new LoggingRules or Targets using `LoggingConfiguration.AddRule` and `ReconfigExistingLoggers` is threadsafe
+  - Performing Reload of LoggingConfiguration will cause LogEvents from active loggers to be dropped until reload has completed.
+  - Changing values of existing rules and targets at run-time isn't thread-safe!
 
-* **I'm missing important stuff!**
-  - You can send a feature request, but do you know you can [extend NLog with a few lines of code](https://nlog-project.org/2015/06/30/extending-nlog-is-easy.html)?
-
-* **I'm missing the trace and debug logs in ASP.NET Core 2**
-
+* **Why is trace and debug logs missing in ASP.NET Core?**
   -  [Check your appsettings.json](https://github.com/NLog/NLog.Web/wiki/Missing-trace%5Cdebug-logs-in-ASP.NET-Core-2%3F)
-
 
 * **How do I upgrade to NLog 4.x?** 
   - Check the [4.0 release post](https://nlog-project.org/2015/06/09/nlog-4-has-been-released.html), there are some breaking changes.
