@@ -1,4 +1,4 @@
-A specialized layout that renders like default Microsoft Console Logger and Microsoft AddConsole Formatter.
+A specialized layout that renders like default Microsoft Console Logger with Microsoft AddConsole Formatter.
 
 > Platforms Supported: **All**
 
