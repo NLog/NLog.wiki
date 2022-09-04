@@ -30,7 +30,7 @@ NLog 5.0 provides [[Fluent-Logger-API]] for easy capture of caller-information, 
 ```c#
 _logger.ForInfoEvent()
        .Message("This is a fluent message {0}", "test")
-       .Property("Test", "InfoWrite")
+       .Property("PropertyName", "PropertyValue")
        .Log();
 ```
 
