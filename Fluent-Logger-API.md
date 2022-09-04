@@ -18,8 +18,8 @@ To complete the fluent builder then call `Log()` to capture available [callsite 
 ### Writing Info Message
 ```c#
 _logger.ForInfoEvent()
-       .Message("This is a test fluent message '{0}'.", DateTime.Now.Ticks)
-       .Property("Test", "InfoWrite")
+       .Message("This is a fluent message {0}.", "test")
+       .Property("PropertyName", "PropertyValue")
        .Log();
 ```
 
