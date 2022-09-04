@@ -29,7 +29,7 @@ The Callsite-LayoutRenderer infers a heavy performance hit when doing lots of lo
 NLog 5.0 provides [[Fluent-Logger-API]] for easy capture of caller-information, and provides fast logging when using `${callsite:captureStackTrace=false}`:
 ```c#
 _logger.ForInfoEvent()
-       .Message("This is a test fluent message")
+       .Message("This is a fluent message {0}", test)
        .Property("Test", "InfoWrite")
        .Log();
 ```
