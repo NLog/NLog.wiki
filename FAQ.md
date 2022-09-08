@@ -58,7 +58,7 @@
 * **Which Common Logging version should I use?**
    - As you may have noticed the latest version of Common Logging doesn't match the latest version of NLog -  the latest Common Logging is build to NLog 4.1. But that is not a problem! Since NLog 4.0 the assembly version is fixed to `4.0.0.0` and because follow [semver](https://semver.org), you can use the latest version of NLog with [Common.Logging.NLog41](https://www.nuget.org/packages/Common.Logging.NLog41/). 
     
-* **I'm writing a library who's using NLog. Should I update when NLog has an update?**
+* **When a library depends on NLog, what version of NLog should be used?**
    - If you don't use the latest additions, then you should only update every NLog major version. As mentioned at the Common Logging version, we will keep the assembly version fixed. The end-user don't need `<assemblybinding>`-magic! So in short: your library should target NLog 4.0 and in the future NLog 5.0.
 
 * [Logging is not working - how to troubleshoot?](Logging-troubleshooting)
