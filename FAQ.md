@@ -68,6 +68,6 @@
 * [How do I get the most optimal performance?](performance)
 * [How do I write custom Targets, layouts and layout renderers?](Extending%20NLog)
 * [How to do dependency injection with NLog?](Dependency-injection-with-NLog)
-* [How to load NLog configuration from non standard path](Explicit-NLog-configuration-loading)
+* [How to load NLog configuration from non standard path?](Explicit-NLog-configuration-loading)
 * [How could I combine programmatic configuration with XML configuration?](Combine-XML-config-with-C%23-config)
-* [How to create Logger for sub classes](How-to-create-Logger-for-sub-classes)
+* [How to create Logger for sub classes?](How-to-create-Logger-for-sub-classes)
