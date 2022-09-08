@@ -81,14 +81,16 @@ Routing rules are more efficient, but it was difficult to modify the loglevel fi
 <nlog>
    <variable name="myLevel" value="Warn" />
     <rules>
-      <logger minLevel="${var:myLevel}" />
+      <logger minLevel="${var:myLevel}" writeTo="file" />
     </rules>
 </nlog>
 ```
 Then NLog 4.6.7 allows you to do this:
 ```c#
+#if DEBUG
 LogManager.Configuration.Variables["myLevel"] = "Debug";
 LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates active Logger-objects
+#endif
 ```
 This could be used to create a special activate-debug-mode-method. After changing the loglevel-variable as shown above, then one could schedule a timer to restore default-level to "Warn" after 5 mins.
 
