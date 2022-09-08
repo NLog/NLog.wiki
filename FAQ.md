@@ -61,7 +61,6 @@
 * **When a library depends on NLog, what version of NLog should be used?**
    - If you don't use the latest additions, then you should only update every NLog major version. As mentioned at the Common Logging version, we will keep the assembly version fixed. The end-user don't need `<assemblybinding>`-magic! So in short: your library should target NLog 4.0 and in the future NLog 5.0.
 
-* [Logging is not working - how to troubleshoot?](Logging-troubleshooting)
 * [How to properly log exceptions?](How-to-log-exceptions)
 * [How to log extra Context Information?](Context)
 * [How to configure logging in a component?](Configure-component-logging)
