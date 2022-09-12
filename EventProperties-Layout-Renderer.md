@@ -78,6 +78,15 @@ newLogger.Info("again"); // will also have "myProperty"
 logger.Info("hi");       // is not affected
 ```
 
+### Logger FLuent API
+NLog 5.0 provides [[Fluent-Logger-API]] for building LogEvents:
+```c#
+_logger.ForInfoEvent()
+       .Message("This is a fluent message {0}.", "test")
+       .Property("PropertyName", "PropertyValue")
+       .Log();
+```
+
 ### Objectpath
 Examples with usage of *Objectpath*. NLog 4.6.3+
 
