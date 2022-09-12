@@ -4,7 +4,7 @@ This has the same implementation as `${event-context}`, but the latter is deprec
 
 > Platforms Supported: **All**
 
-To log all properties, use [`${all-event-properties}`](All-Event-Properties-Layout-Renderer).
+To log all properties, use [`${all-event-properties}`](All-Event-Properties-Layout-Renderer). See also [NLog Context](Context).
 
 ## Configuration Syntax
 ```
