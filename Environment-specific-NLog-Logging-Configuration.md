@@ -3,18 +3,7 @@ NLog looks for its logging configuration at [multiple file locations](Configurat
 
 There also exists XML transformation tools, that can take a single XML-file and transform it to an environment-specific result-file.
 
-## Include the NLog configuration file
-If the installer-process cannot decide what NLog configuration-file to deploy, then one can consider using the include-feature of the NLog configuration-file. Then one can have a basic NLog.config with the following contents:
-
-```xml
-<nlog>
-     <include file="nlog_${environment:DOTNET_ENVIRONMENT}.config" />
-</nlog>
-```
-
-It is also possible to setup NLog [Global Diagnostic Context (GDC)](Gdc-Layout-Renderer) and use `${gdc:Environment}` inside the `include="..."`. Make sure to make the setup before creating the first NLog Logger (as it will automatically load the NLog-configuration).
-
-Alternative approach is having a default NLog.config file, that includes environment-specific-overrides like this:
+Alternative approach is having a basic NLog.config file, that includes environment-specific-overrides like this:
 
 ```xml
 <nlog>
@@ -28,13 +17,24 @@ Alternative approach is having a default NLog.config file, that includes environ
 </nlog>
 ```
 
-And then `nlog.local.config` can contain the environment-specific overrides:
+And then deploy `nlog.local.config` that only contains the environment-specific overrides:
 
 ```xml
 <nlog>
     <variable name="flushTimeout" value="30000" />
 </nlog>
 ```
+
+## Include the NLog configuration file
+If the installer-process cannot decide what NLog configuration-file to deploy, then one can consider using the include-feature of the NLog configuration-file. Then one can have a basic NLog.config with the following contents:
+
+```xml
+<nlog>
+     <include file="nlog_${environment:DOTNET_ENVIRONMENT}.config" />
+</nlog>
+```
+
+It is also possible to setup NLog [Global Diagnostic Context (GDC)](Gdc-Layout-Renderer) and use `${gdc:Environment}` inside the `include="..."`. Make sure to make the setup before creating the first NLog Logger (as it will automatically load the NLog-configuration).
 
 ## Setup using LoadConfigurationFromAppSettings
 When using NLog.Web.AspNetCore then it is recommend to setup NLog Logging configuration early like this:
