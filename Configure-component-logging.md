@@ -11,6 +11,8 @@ var pluginLogger = NLog.LogManager.GetLogger(componentName).WithProperty("Compon
 
 Then it is possible to include the component-identifier in the target output. Ex `${event-properties:ComponentName:whenEmpty=Core}`
 
+See also [`${event-properties}`](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)
+
 ## Isolated LogFactory
 But sometimes you want to create a separate logging configuration, just for a particular component, plugin or extension. Instead of using `LogManager` (which is global to an application) then one can use isolated `LogFactory` object-instance that is local to your component/plugin. It allows you to have multiple  `LogFactory`-instances, where each have their own isolated logging configuration.
 
