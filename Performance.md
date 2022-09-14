@@ -15,7 +15,7 @@ NLog has a strong focus on being able to defer the message-formatting. When usin
 The NLog Logger (During the creation of LogEventInfo) checks whether all parameters are immutable / primitive. If one is complex-object, then message-formatting is not deferred. When having more than 5 parameters then it will skip the performance optimization, because checking the immutable state of the parameters has a cost.
 
 ### Layout configuration
-Many NLog LayoutRenderers have little overhead, and allows deferring the layout logic to background-thread when enabled with `<targets async="true">` or [[AsyncWrapper target]].
+Many NLog LayoutRenderers have little overhead, and allows deferring the layout logic to background-thread when enabled with `<targets async="true">` (Activates [[AsyncWrapper target]]).
 
 But if using NLog LayoutRenders that requires context capture of the current application-thread like `${threadid}`, then the application-thread will get extra overhead to perform this context capture. This also happens with most `${aspnet-request}`-layout-renderers as they have to extract values from the active HttpContext. If performance is very important and wants to make most use of the async background-thread, then one should focus on using `${longdate}`, `${logger}`, `${level}`, `${message}` and `${event-properties}`.
 
