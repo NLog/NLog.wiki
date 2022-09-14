@@ -62,7 +62,7 @@ LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates
 See also: [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
 
 ## Conditional Target Configuration
-NLog Targets often uses [[Layouts]] for loading their configuration values. This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
+Instead of maintaining multiple NLog configuration files, then one can often use [[Layouts]] for NLog Target configuration values. This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
 
 - [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json.
 - [${appsetting}](AppSetting-Layout-Renderer) - From app.config with .NET Framework.
