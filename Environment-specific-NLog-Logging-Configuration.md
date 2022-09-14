@@ -20,7 +20,7 @@ logger.Debug("init main");
 ```
 This will automatically make NLog check these additional file-locations:
 - Look for "NLog"-section in the `appsettings.json` file.
-- Look for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or extracted from the machine environment-variables.
+- Look for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
 ## Explict loading NLog configuration
 It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path or download from central location/database.
