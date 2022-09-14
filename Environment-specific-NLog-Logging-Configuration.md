@@ -34,7 +34,7 @@ NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
 See also: [[Explicit-NLog-configuration-loading]]
 
 ## Conditional use of NLog targets
-Instead of maintaining multiple NLog configurationf files, then one can consider just have a single NLog.config with conditional target output.
+Instead of maintaining multiple NLog configuration files, then one can consider just have a single NLog.config with conditional target output.
 
 ```xml
 <nlog>
