@@ -14,6 +14,28 @@ If the installer-process cannot decide what NLog configuration-file to deploy, t
 
 It is also possible to setup NLog [Global Diagnostic Context (GDC)](Gdc-Layout-Renderer) and use `${gdc:Environment}` inside the `include="..."`. Make sure to make the setup before creating the first NLog Logger (as it will automatically load the NLog-configuration).
 
+Alternative approach is having a default NLog.config file, that includes environment-specific-overrides like this:
+
+```xml
+<nlog>
+    <variable name="flushTimeout" value="60000" />
+
+    <include file="nlog.local.config" ignoreErrors="true" />
+
+    <targets>
+       <target timeout="${flushTimeout}" />
+    </targets>
+</nlog>
+```
+
+And then `nlog.local.config` can contain the environment-specific overrides:
+
+```xml
+<nlog>
+    <variable name="flushTimeout" value="30000" />
+</nlog>
+```
+
 ## Setup using LoadConfigurationFromAppSettings
 When using NLog.Web.AspNetCore then it is recommend to setup NLog Logging configuration early like this:
 ```c#
