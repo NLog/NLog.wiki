@@ -63,6 +63,7 @@
 
 * [How to properly log exceptions?](How-to-log-exceptions)
 * [How to log extra Context Information?](Context)
+* [How to handle environment specific configuration?](Environment-specific-NLog-Logging-Configuration)
 * [How to configure logging for Addons and Plugins?](Configure-component-logging)
 * [How to wrap NLog Logger?](Custom-extension-of-Logger-interface)
 * [How do I get the most optimal performance?](performance)
