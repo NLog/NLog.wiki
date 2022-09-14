@@ -1,0 +1,57 @@
+## Deployment of NLog configuration file
+NLog looks for its logging configuration at [multiple file locations](Configuration-file#configuration-file-locations). By making sure the installer-process copies the environment specific NLog configuration-file to the relevant deployment-folder, then NLog will load it automatically.
+
+## Include the NLog configuration file
+If the installer-process cannot decide what NLog configuration-file to deploy, then one can consider using the include-feature of the NLog configuration-file. Then one can have a basic NLog.config with the following contents:
+
+```xml
+<nlog>
+     <include file="nlog_${environment:DOTNET_ENVIRONMENT}.config" />
+</nlog>
+```
+
+It is also possible to setup NLog [Global Diagnostic Context (GDC)](Gdc-Layout-Renderer) and use `${gdc:Environment}` inside the `include="..."`. Make sure to make the setup before creating the first NLog Logger (as it will automatically load the NLog-configuration).
+
+## Setup using LoadConfigurationFromAppSettings
+When using NLog.Web.AspNetCore then it is recommend to setup NLog Logging configuration early like this:
+```c#
+var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
+logger.Debug("init main");
+```
+This will automatically make NLog check these additional file-locations:
+- Look for "NLog"-section in the `appsettings.json` file.
+- Look for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or extracted from the machine environment-variables.
+
+## Explict loading NLog configuration
+It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path or download from central location/database.
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromFile("NLog.LIVE.config");
+```
+Or from some random string:
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
+```
+See also: [[Explicit-NLog-configuration-loading]]
+
+## Conditional use of NLog targets
+Instead of maintaining multiple NLog configurationf files, then one can consider just have a single NLog.config with conditional target output.
+
+```xml
+<nlog>
+   <variable name="myLevel" value="Warn" />
+    <rules>
+      <logger minLevel="${var:myLevel}" writeTo="live_target" />
+    </rules>
+</nlog>
+```
+
+Then depending on the application environment then relevant targets output will be enabled. Ex:
+
+```c#
+#if DEBUG
+LogManager.Configuration.Variables["myLevel"] = "Off";
+LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates active Logger-objects
+#endif
+```
+
+See also: [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
