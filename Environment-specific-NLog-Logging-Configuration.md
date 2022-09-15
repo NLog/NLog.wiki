@@ -1,4 +1,4 @@
-## Deploy NLog Configuration File
+## Deploy NLog configuration file
 NLog looks for its logging configuration at [multiple file locations](Configuration-file#configuration-file-locations). By making sure the installer-process deploys the environment specific NLog configuration-file to the install-folder, then NLog will load it automatically.
 
 There also exists XML transformation tools, that can take a single XML-file and transform it to an environment-specific result-file.
@@ -25,7 +25,7 @@ And then deploy `nlog.local.config` that only contains the environment-specific 
 </nlog>
 ```
 
-## Include NLog Configuration File
+## Include NLog configuration file
 If the installer-process cannot decide what NLog configuration-file to deploy, then one can consider using the include-feature of the NLog configuration-file. Then one can have a basic NLog.config with the following contents:
 
 ```xml
@@ -62,7 +62,7 @@ NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
 ```
 See also: [[Explicit-NLog-configuration-loading]]
 
-## Conditional NLog Target Filter
+## Conditional NLog Target filters
 Instead of maintaining multiple NLog configuration files, then one can consider just have a single NLog.config with conditional target output.
 
 ```xml
@@ -85,7 +85,7 @@ LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates
 
 See also: [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
 
-## Conditional NLog Target Configuration
+## Conditional NLog Target configuration
 Instead of maintaining multiple NLog configuration files, then one can often use [[Layouts]] for NLog Target configuration values. This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
 
 - [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json.
