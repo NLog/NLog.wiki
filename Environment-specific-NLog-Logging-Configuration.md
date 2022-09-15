@@ -1,5 +1,5 @@
 ## Deployment of NLog configuration file
-NLog looks for its logging configuration at [multiple file locations](Configuration-file#configuration-file-locations). By making sure the installer-process copies the environment specific NLog configuration-file to the relevant deployment-folder, then NLog will load it automatically.
+NLog looks for its logging configuration at [multiple file locations](Configuration-file#configuration-file-locations). By making sure the installer-process deploys the environment specific NLog configuration-file to the install-folder, then NLog will load it automatically.
 
 There also exists XML transformation tools, that can take a single XML-file and transform it to an environment-specific result-file.
 
@@ -30,7 +30,7 @@ If the installer-process cannot decide what NLog configuration-file to deploy, t
 
 ```xml
 <nlog>
-     <include file="nlog_${environment:DOTNET_ENVIRONMENT}.config" />
+     <include file="nlog_${environment:DOTNET_ENVIRONMENT}.config" ignoreErrors="true" />
 </nlog>
 ```
 
@@ -47,16 +47,16 @@ This will automatically make NLog check these additional file-locations:
 - Look for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
 ## AppSettings.Json overrides
-NLog configuration can be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
+NLog configuration can be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), that also has support for environment overrides.
 
 Microsoft Extension Configuration System supports overrides, where one can have basic `appsetting.json` and apply environment-specific overrides (Ex. `appsettings.Production.json` or using environment variables)
 
 ## Explict loading NLog configuration
-It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path or download from central location/database.
+It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path:
 ```c#
-NLog.LogManager.Setup().LoadConfigurationFromFile("NLog.LIVE.config");
+NLog.LogManager.Setup().LoadConfigurationFromFile("D:/Config/NLog.LIVE.config");
 ```
-Or from some random string:
+Or load NLog configuration as XML-string, that have been retrieved from remote location/database:
 ```c#
 NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
 ```
@@ -91,4 +91,4 @@ Instead of maintaining multiple NLog configuration files, then one can often use
 - [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json.
 - [${appsetting}](AppSetting-Layout-Renderer) - From app.config with .NET Framework.
 - [${environment}](Environment-Layout-Renderer) - From machine environment variables.
-- [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC).
+- [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC), that can be assigned very early by the application.
