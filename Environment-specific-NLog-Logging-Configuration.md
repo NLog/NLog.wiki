@@ -1,4 +1,4 @@
-## Deployment of NLog configuration file
+## Deploy NLog Configuration File
 NLog looks for its logging configuration at [multiple file locations](Configuration-file#configuration-file-locations). By making sure the installer-process deploys the environment specific NLog configuration-file to the install-folder, then NLog will load it automatically.
 
 There also exists XML transformation tools, that can take a single XML-file and transform it to an environment-specific result-file.
@@ -25,7 +25,7 @@ And then deploy `nlog.local.config` that only contains the environment-specific 
 </nlog>
 ```
 
-## Include the NLog configuration file
+## Include NLog Configuration File
 If the installer-process cannot decide what NLog configuration-file to deploy, then one can consider using the include-feature of the NLog configuration-file. Then one can have a basic NLog.config with the following contents:
 
 ```xml
@@ -36,7 +36,7 @@ If the installer-process cannot decide what NLog configuration-file to deploy, t
 
 It is also possible to setup NLog [Global Diagnostic Context (GDC)](Gdc-Layout-Renderer) and use `${gdc:Environment}` inside the `include="..."`. Make sure to make the setup before creating the first NLog Logger (as it will automatically load the NLog-configuration).
 
-## Setup using LoadConfigurationFromAppSettings
+## Setup with LoadConfigurationFromAppSettings
 When using NLog.Web.AspNetCore then it is recommend to setup NLog Logging configuration early like this:
 ```c#
 var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
@@ -46,12 +46,12 @@ This will automatically make NLog check these additional file-locations:
 - Look for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file.
 - Look for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
-## AppSettings.Json
+## AppSettings.Json NLog configuration
 NLog configuration can be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), that also has support for environment overrides.
 
 Microsoft Extension Configuration System supports overrides, where one can have basic `appsetting.json` and apply environment-specific overrides (Ex. `appsettings.Production.json` or using environment variables)
 
-## Explict loading NLog configuration
+## Explict load NLog configuration
 It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path:
 ```c#
 NLog.LogManager.Setup().LoadConfigurationFromFile("D:/Config/NLog.LIVE.config");
@@ -62,7 +62,7 @@ NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
 ```
 See also: [[Explicit-NLog-configuration-loading]]
 
-## Conditional use of NLog targets
+## Conditional NLog Target Filter
 Instead of maintaining multiple NLog configuration files, then one can consider just have a single NLog.config with conditional target output.
 
 ```xml
@@ -85,7 +85,7 @@ LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates
 
 See also: [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
 
-## Conditional Target Configuration
+## Conditional NLog Target Configuration
 Instead of maintaining multiple NLog configuration files, then one can often use [[Layouts]] for NLog Target configuration values. This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
 
 - [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json.
