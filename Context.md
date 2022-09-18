@@ -69,7 +69,7 @@ When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `Beg
 //note: render userId via ${scopeproperty:userid}
 using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
 {
-   _logger.LogDebug("Start process {OperationName}, "Main");
+   _logger.LogDebug("Start process {OperationName}", "Main");
 }
 ```
 
