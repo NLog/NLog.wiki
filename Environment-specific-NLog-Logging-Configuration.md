@@ -43,8 +43,8 @@ var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurre
 logger.Debug("init main");
 ```
 This will automatically make NLog check these additional file-locations:
-- Look for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file.
-- Look for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
+- Looks for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file.
+- Looks for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
 ## AppSettings.Json NLog configuration
 NLog configuration can be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), that also has support for environment overrides.
