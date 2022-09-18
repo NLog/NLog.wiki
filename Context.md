@@ -11,7 +11,7 @@ Besides the information included with the log message, then there are several op
 - [${scopenested}](ScopeNested-Layout-Renderer) - Provide nested scope details for the current thread with async Task-support 
   > Replaces the legacy [${ndlc}](NDLC-Layout-Renderer) and [${ndc}](NDC-Layout-Renderer) from before NLog 5.0
 - [${activity:TraceId}](https://github.com/NLog/NLog.DiagnosticSource) - Using System.Diagnostics.Activity.Current for OpenTelemetry spans.
-- [${aspnet-item}](AspNetItem-layout-renderer) - ASP.NET Item variable from HttpContext.Items dictionary.
+- [${aspnet-item}](AspNet-HttpContext-Item-Layout-Renderer) - ASP.NET Item variable from HttpContext.Items dictionary.
 
 [More LayoutRenderers](https://nlog-project.org/config/?tab=layout-renderers)
 
