@@ -91,4 +91,4 @@ Instead of maintaining multiple NLog configuration files, then one can often use
 - [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json.
 - [${appsetting}](AppSetting-Layout-Renderer) - From app.config with .NET Framework.
 - [${environment}](Environment-Layout-Renderer) - From machine environment variables.
-- [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC), that can be assigned very early by the application.
+- [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC), that can be assigned at early stage in the application.
