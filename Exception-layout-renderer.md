@@ -40,6 +40,9 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
 * **flattenException** - Automatically flatten [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception) from async operations to extract its inner exceptions. Boolean. Default: `true`
   > Introduced in NLog 4.7.6
 
+## Notes
+If symbol symbol information is not available, then `Exception.ToString()` will not output source-code line-numbers. Symbol information from PDB files must be deployed with the application to retrieve and output source-code line-number. For applications compiled in release mode, then inlining can occur and cause "unexpected" line-numbers.
+
 ## Examples
 
 ### Log only message
