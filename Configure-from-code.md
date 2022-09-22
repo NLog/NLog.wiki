@@ -28,6 +28,8 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 });
 ```
 
+NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types. [Examples of using LogManager.Setup()](Fluent-Configuration-API).
+
 ## Extended Features
 
 ### Passing Custom Values
@@ -120,6 +122,3 @@ public void UpdateConfig()
     LogManager.Configuration = configuration; //apply
 }
 ```
-
-## LogFactory Initial Setup
-NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types. [Examples of using LogManager.Setup()](Fluent-Configuration-API).
