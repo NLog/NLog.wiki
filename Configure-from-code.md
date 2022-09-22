@@ -74,7 +74,7 @@ var jsonLayout = NLog.Layouts.JsonLayout()
 **!! NOTICE !!** Ensure that custom method given to `Layout.FromMethod` is very simple. Deadlock or StackOverflow can occur if performing complex logic that triggers new logevents or acquiring locks.
 
 ### Update config in code
-It is possible to dive into the NLog `LoggingConfiguration` and assign properties directly. But NLog is much happier about using its Layout-logic when possible. Example:
+It is possible to dive into the NLog `LoggingConfiguration` and assign properties directly. But NLog is much happier about using [NLog Layout](Layouts) logic when possible. Example:
 
 ```xml
 <target type="file" name="logfile" filename="${gdc:CompanyName:whenEmpty=Default}_${shortdate}.log" />
