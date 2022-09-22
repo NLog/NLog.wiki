@@ -122,3 +122,5 @@ public void UpdateConfig()
     LogManager.Configuration = configuration; //apply
 }
 ```
+
+Instead of trying to perform patching of NLog-configuration, then it is recommended to make use of [NLog Layouts](Layouts) for Target configuration by forexample using [${gdc}](Gdc-layout-renderer)
