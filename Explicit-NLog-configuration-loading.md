@@ -53,7 +53,7 @@ NLog.LogManager.Setup().LoadConfigurationFromAssemblyResource(typeof(App).GetTyp
 
 With NLog v4 then the NLog.dll built for Xamarin Android would automatically scan the `assets` folder for `NLog.config`.
 
-If the file name is different, then use:
+If the file name is different, then one could use:
 
 ```c#
 LogManager.Configuration = new XmlLoggingConfiguration("assets/someothername.config");
