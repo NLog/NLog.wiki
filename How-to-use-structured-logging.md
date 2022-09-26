@@ -232,7 +232,7 @@ Example of using JSON.NET that supports JSON.NET object annotations like `[JsonI
 
 e.g. logging `"Hello {0} with {Message}"`
 
-For backward compatibility (and performance), then NLog will by default skip full parsing if it detects the first parameter as being positional index. This will ensure repeated positional-placeholders supported by string.Format will continue to work:
+For backward compatibility (and performance), then NLog will by default skip full parsing if it detects the first parameter as being positional index. This will ensure repeated positional-placeholders supported by `string.Format` will continue to work:
 
 ```c#
 string.Format("{1}{0}{2}{0}", Environment.NewLine, "Hello", "World");
