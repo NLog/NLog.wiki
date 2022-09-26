@@ -232,7 +232,11 @@ Example of using JSON.NET that supports JSON.NET object annotations like `[JsonI
 
 e.g. logging `"Hello {0} with {Message}"`
 
-For backward compatibility (and performance), then NLog will by default skip full parsing if it detects the first parameter as being positional index.
+For backward compatibility (and performance), then NLog will by default skip full parsing if it detects the first parameter as being positional index. This will ensure repeated positional-placeholders supported by string.Format will continue to work:
+
+```
+string.Format("{1}{0}{2}{0}", Environment.NewLine, "Hello", World");
+```
 
 When `parseMessageTemplates='true'` then NLog will always parse all parameters, and if one is non-numeric, then all the parameters will be treated as structured parameters. Mixing and numeric and structured parameters is not recommended, as it hurts performance (backtrack) and numeric parameters are most of the time not so descriptive.
 
