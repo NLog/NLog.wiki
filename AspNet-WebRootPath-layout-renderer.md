@@ -10,4 +10,4 @@ ${aspnet-webrootpath}
 ```
 
 ## Remarks
-The web root (wwwroot) is the root directory from which static content is served, while the content root is the application base path.
+The web root (wwwroot) is the root directory from which static content is served, while the content root is the [application base path](AspNet-AppBasePath-layout-renderer).
