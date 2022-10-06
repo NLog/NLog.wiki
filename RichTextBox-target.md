@@ -75,7 +75,7 @@ Each collection item is represented by \<word-coloring /> element with the follo
 
 * **wholeWords** - Indicates whether to match whole words only. Boolean Default: False
 
-* **useDefaultRowColoringRules** - Indicates whether to use default cooring rules.Boolean Default: False
+* **useDefaultRowColoringRules** - Indicates whether to use default coloring rules.Boolean Default: False
 
 * **rowColoringRules** - The row coloring rules. Collection  
 Each collection item is represented by \<row-coloring /> element with the following attributes:  
