@@ -87,3 +87,5 @@ Render example: `{username:xyz,password:xyz}`
          - For a match the ContentType must StartsWith the Key, case insensitive, and also have an IndexOf the Value, case insensitive.
          - An empty string for the Key or for the Value acts as a wildcard match.
          - The method has the HttpContext as the parameter, so a user wishing to override this property should have all the properties required to implement an override.
+
+See also: [HTTP-Request-Logging](https://github.com/NLog/NLog.Web/wiki/HTTP-Request-Logging)
