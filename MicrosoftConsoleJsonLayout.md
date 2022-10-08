@@ -1,4 +1,4 @@
-A custom layout that renders to JSON to simulate Microsoft Logging `AddJsonConsole`.
+A custom [NLog JsonLayout](Jsonlayout)  that renders to JSON to simulate Microsoft Logging `AddJsonConsole`.
 
 > Platforms Supported: **All**
 
