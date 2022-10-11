@@ -6,6 +6,12 @@ NLog supports the .NET Frameworks 3.5 - 4.8 along with ASP.NET Core using Micros
 
 For structured logging, introduced in NLog 4.5, see [How to use structured logging](How-to-use-structured-logging)
 
-Are you missing some targets, layout renderers or renderers in NLog? [Check extending NLog](Extending-NLog) or even better, [contribute to NLog](https://github.com/NLog/NLog#contributing)!
+There are many available output options:
+
+- [NLog Targets](https://nlog-project.org/config/?tab=targets) - Output destinations
+- [NLog Layout-Renderers](https://nlog-project.org/config/?tab=layout-renderers) - Output templates
+- [NLog Layouts](https://nlog-project.org/config/?tab=layouts) - Output formats
+
+Are you missing some targets or layouts in NLog? [Check extending NLog](Extending-NLog) or even better, [contribute to NLog](https://github.com/NLog/NLog#contributing)!
 
 Issues with logging? Check the [Troubleshooting Guide](https://github.com/nlog/nlog/wiki/Logging-troubleshooting)
