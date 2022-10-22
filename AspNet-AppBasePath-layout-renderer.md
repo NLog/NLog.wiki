@@ -10,4 +10,4 @@ ${aspnet-appbasepath}
 ```
 
 ## Remarks
-Application base path is also known as the content root.
+Application base path is also known as the content root, which is different from [wwwroot](https://github.com/NLog/NLog/wiki/AspNet-WebRootPath-layout-renderer)
