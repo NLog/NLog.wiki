@@ -10,4 +10,4 @@ ${aspnet-appbasepath}
 ```
 
 ## Remarks
-Application base path is also known as the content root, while [wwwroot](https://github.com/NLog/NLog/wiki/AspNet-WebRootPath-layout-renderer)-path contains static content.
+Application base path is also known as the content root, while [wwwroot](https://github.com/NLog/NLog/wiki/AspNet-WebRootPath-layout-renderer)-path is root directory for static content.
