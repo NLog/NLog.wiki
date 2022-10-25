@@ -26,16 +26,18 @@ ${level:uppercase=true:truncate=3}
     > Introduced in NLog 4.4.6
   * _Ordinal_ - Render the ordinal (aka number) for the level.
     > Introduced in NLog 4.4.6
+  * _TriLetter_ - Renders LogLevel as 3 letter abbreviations (Trc, Dbg, Inf, Wrn, Err, Ftl)
+    > Introduced in NLog 5.0.5
 
-  | Name  | FullName | FirstCharacter | Ordinal |
-  | ----- | -------- | -------------- | ------- |
-  | Trace | Trace    | T              | 0
-  | Debug | Debug    | D              | 1
-  | Info  | Information | I           | 2
-  | Warn  | Warning  | W              | 3
-  | Error | Error    | E              | 4
-  | Fatal | Fatal    | F              | 5
-  | Off   | Off      | O              | 6
+  | Name  | FullName | TriLetter | FirstCharacter | Ordinal |
+  | ----- | -------- | --------- | -------------- | ------- |
+  | Trace | Trace    | Trc       | T              | 0
+  | Debug | Debug    | Dbg       | D              | 1
+  | Info  | Information | Inf    | I              | 2
+  | Warn  | Warning  | Wrn       | W              | 3
+  | Error | Error    | Err       | E              | 4
+  | Fatal | Fatal    | Ftl       | F              | 5
+  | Off   | Off      | Off       | O              | 6
 
 ## Examples
 ### Basic
