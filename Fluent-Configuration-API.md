@@ -8,6 +8,29 @@ The NLog LogFactory has support for fluent setup of the initial NLog configurati
 - `LoadConfigurationFromXml` - Explicit load NLog config from xml content. Introduced with NLog 4.7
 - `LoadConfiguration` - Explicit build/adjust NLog config. Introduced with NLog 4.7 but heavily improved with NLog 5.0
 
+
+### Example with LoadConfiguration
+Build NLog config that writes everything to console:
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().WriteToConsole()
+});
+```
+Build NLog config that writes to file and console:
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
+   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "App_${shortdate}.txt");
+});
+```
+Build NLog config that restricts output from noisy logger:
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger("Microsoft.*").WriteToNil(finalMinLevel: LogLevel.Warn);
+   builder.ForLogger().WriteToConsole();
+});
+```
+
 ## Examples with SetupLogFactory
 Explicit configure the global NLog TimeSource:
 ```c#
@@ -89,26 +112,4 @@ Load NLog config from custom location (like assembly resource):
 ```c#
 var fileXmlContent = File.ReadAllText(xmlFilePath);
 NLog.LogManager.Setup().LoadConfigurationFromXml(fileXmlContent);
-```
-
-### Example with LoadConfiguration
-Build NLog config that writes everything to console:
-```c#
-NLog.LogManager.Setup().LoadConfiguration(builder => {
-   builder.ForLogger().WriteToConsole()
-});
-```
-Build NLog config that writes to file and console:
-```c#
-NLog.LogManager.Setup().LoadConfiguration(builder => {
-   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
-   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "App_${shortdate}.txt");
-});
-```
-Build NLog config that restricts output from noisy logger:
-```c#
-NLog.LogManager.Setup().LoadConfiguration(builder => {
-   builder.ForLogger("Microsoft.*").WriteToNil(finalMinLevel: LogLevel.Warn);
-   builder.ForLogger().WriteToConsole();
-});
 ```
