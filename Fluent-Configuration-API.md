@@ -31,6 +31,33 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 });
 ```
 
+### Example with LoadConfigurationFromFile
+Ensure NLog config has been loaded, and fail with exception when not:
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromFile(optional: false);
+```
+
+### Example with LoadConfigurationFromXml
+Load NLog config from custom location (like assembly resource):
+```c#
+var fileXmlContent = File.ReadAllText(xmlFilePath);
+NLog.LogManager.Setup().LoadConfigurationFromXml(fileXmlContent);
+```
+
+### Example with SetupExtensions
+To register a custom LayoutRenderer:
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext =>
+   ext.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
+);
+```
+To register a custom Target:
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext =>
+   ext.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
+);
+```
+
 ## Examples with SetupLogFactory
 Explicit configure the global NLog TimeSource:
 ```c#
@@ -65,20 +92,6 @@ NLog.LogManager.Setup().SetupExtensions(intern =>
 );
 ```
 
-### Example with SetupExtensions
-To register a custom LayoutRenderer:
-```c#
-NLog.LogManager.Setup().SetupExtensions(ext =>
-   ext.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
-);
-```
-To register a custom Target:
-```c#
-NLog.LogManager.Setup().SetupExtensions(ext =>
-   ext.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
-);
-```
-
 ### Example with SetupSerialization
 Override the defautlt object reflection for `System.Net.WebException`:
 ```c#
@@ -99,17 +112,4 @@ Skip default object reflection for `ReadOnlyMemory<byte>`:
 NLog.LogManager.Setup().SetupSerialization(s =>
    s.RegisterObjectTransformation<ReadOnlyMemory<byte>>(obj => obj.Length)
 );
-```
-
-### Example with LoadConfigurationFromFile
-Ensure NLog config has been loaded, and fail with exception when not:
-```c#
-NLog.LogManager.Setup().LoadConfigurationFromFile(optional: false);
-```
-
-### Example with LoadConfigurationFromXml
-Load NLog config from custom location (like assembly resource):
-```c#
-var fileXmlContent = File.ReadAllText(xmlFilePath);
-NLog.LogManager.Setup().LoadConfigurationFromXml(fileXmlContent);
 ```
