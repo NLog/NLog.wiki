@@ -28,19 +28,7 @@ Here is an example of a configuration file which enables internal logging to a f
 </nlog>
 ```
 
-## Enabling internal logging using environment variables
-Before NLog 5.0 then environment variables and app.config settings would be automatically be applied on startup. But because of the startup overhead, then this has been disabled. Instead one now have to explicitly activate this behavior:
-```
-NLog.LogFactory.Setup().SetupInternalLogger(b => b.SetupFromEnvironmentVariables())
-```
-
-These aare environment variables which control internal logging:
-* **NLOG_INTERNAL_LOG_LEVEL** - sets the internal logging level. The available values are Trace, Debug, Info, Warn, Error or Fatal - the default is Info which should be appropriate for most cases, to get more detailed logging - set it to Debug or Trace.
-* **NLOG_INTERNAL_LOG_FILE** - if this variable is found in the environment NLog will save internal log to the specified file. The file must be writable by the current user or it will not be created.
-* **NLOG_INTERNAL_LOG_TO_CONSOLE** - if this variable is found in the environment, will outputs internal diagnostic information to the console
-* **NLOG_INTERNAL_LOG_TO_CONSOLE_ERROR** - sets internalLogToConsoleError
-* **NLOG_INTERNAL_LOG_TO_TRACE** - write internal log to `System.Diagnostics.Trace` (introduced in NLog 4.3)
-* **NLOG_INTERNAL_INCLUDE_TIMESTAMP** - sets internalLogIncludeTimestamp (introduced in NLog 4.3)
+If not getting internal logger output, then maybe NLog can't find your nlog.config, see [[Logging-troubleshooting]]. Alternative try to activate Internal Logging programmatically.
 
 ## Enabling internal logging programmatically
 Internal logging can be configured through code by setting the following properties on InternalLogger class:
@@ -58,7 +46,7 @@ Internal logging can be configured through code by setting the following propert
 
 For best diagnostic output then make sure to enable NLog InternalLogger, before creating the first NLog Logger-object.
 
-## Example with internal logging from code
+Here is an example of activating internal logging from code:
 ```csharp
 using NLog;
  
@@ -84,9 +72,19 @@ class Program
 }
 ```
 
-## No internal log at all?
+## Enabling internal logging using environment variables
+Before NLog 5.0 then environment variables and app.config settings would be automatically be applied on startup. But because of the startup overhead, then this has been disabled. Instead one now have to explicitly activate this behavior:
+```
+NLog.LogFactory.Setup().SetupInternalLogger(b => b.SetupFromEnvironmentVariables())
+```
 
-Maybe NLog can't find your nlog.config, see [[Logging-troubleshooting]]
+These aare environment variables which control internal logging:
+* **NLOG_INTERNAL_LOG_LEVEL** - sets the internal logging level. The available values are Trace, Debug, Info, Warn, Error or Fatal - the default is Info which should be appropriate for most cases, to get more detailed logging - set it to Debug or Trace.
+* **NLOG_INTERNAL_LOG_FILE** - if this variable is found in the environment NLog will save internal log to the specified file. The file must be writable by the current user or it will not be created.
+* **NLOG_INTERNAL_LOG_TO_CONSOLE** - if this variable is found in the environment, will outputs internal diagnostic information to the console
+* **NLOG_INTERNAL_LOG_TO_CONSOLE_ERROR** - sets internalLogToConsoleError
+* **NLOG_INTERNAL_LOG_TO_TRACE** - write internal log to `System.Diagnostics.Trace` (introduced in NLog 4.3)
+* **NLOG_INTERNAL_INCLUDE_TIMESTAMP** - sets internalLogIncludeTimestamp (introduced in NLog 4.3)
 
 ## Description of InternalLogger LogLevels
 
