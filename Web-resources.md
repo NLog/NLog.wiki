@@ -1,7 +1,7 @@
 ## Articles and tutorials about NLog
 
 * [Introduction to NLog](https://www.codeproject.com/Articles/10631/Introduction-to-NLog) by Jaroslaw Kowalski (Original author of NLog)
-* [NLog Tutorial for .NET Logging](https://medium.stackify.com/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-1d5b7753afd2) by Stackify.com
+* [[NLog Tutorial for .NET Logging](https://medium.stackify.com/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-1d5b7753afd2](https://medium.com/@Stackify/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-b959b54df011)) by Stackify.com
 * [NLog Tutorial - Guide for logging](https://blog.elmah.io/nlog-tutorial-the-essential-guide-for-logging-from-csharp/) by Elmah.io
 * [How to use NLog for .NET Core and ASP.NET Core Logging](https://github.com/akovac35/Logging.Samples) by Aleksander Kovac
 * [ASP.NET Core logging with NLog and PostgreSQL](https://damienbod.com/2017/03/29/net-core-asp-net-core-logging-with-nlog-and-postgresql/) by Damian Hickey
