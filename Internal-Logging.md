@@ -78,7 +78,7 @@ Before NLog 5.0 then environment variables and app.config settings would be auto
 NLog.LogFactory.Setup().SetupInternalLogger(b => b.SetupFromEnvironmentVariables())
 ```
 
-These aare environment variables which control internal logging:
+These are environment variables which control internal logging:
 * **NLOG_INTERNAL_LOG_LEVEL** - sets the internal logging level. The available values are Trace, Debug, Info, Warn, Error or Fatal - the default is Info which should be appropriate for most cases, to get more detailed logging - set it to Debug or Trace.
 * **NLOG_INTERNAL_LOG_FILE** - if this variable is found in the environment NLog will save internal log to the specified file. The file must be writable by the current user or it will not be created.
 * **NLOG_INTERNAL_LOG_TO_CONSOLE** - if this variable is found in the environment, will outputs internal diagnostic information to the console
