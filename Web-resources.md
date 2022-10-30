@@ -3,11 +3,11 @@
 * [Introduction to NLog](https://www.codeproject.com/Articles/10631/Introduction-to-NLog) by Jaroslaw Kowalski (Original author of NLog)
 * [NLog Tutorial for .NET Logging](https://medium.com/@Stackify/ultimate-nlog-tutorial-for-net-logging-19-best-practices-resources-and-tips-b959b54df011) by Stackify.com
 * [NLog Tutorial - Guide for logging](https://blog.elmah.io/nlog-tutorial-the-essential-guide-for-logging-from-csharp/) by Elmah.io
-* [How to use NLog for .NET Core and ASP.NET Core Logging](https://github.com/akovac35/Logging.Samples) by Aleksander Kovac
 * [ASP.NET Core logging with NLog and PostgreSQL](https://damienbod.com/2017/03/29/net-core-asp-net-core-logging-with-nlog-and-postgresql/) by Damian Hickey
 * [ASP.NET Core logging to MySQL using NLog](https://damienbod.com/2017/03/03/net-core-logging-to-mysql-using-nlog/) by Damian Hickey
 * [ASP.NET Core logging with NLog and Microsoft SQL Server](https://damienbod.com/2016/08/17/asp-net-core-logging-with-nlog-and-microsoft-sql-server/) by Damian Hickey
 * [ASP.NET Core logging with NLog and Elasticsearch](https://damienbod.com/2016/08/20/asp-net-core-logging-with-nlog-and-elasticsearch/) by Damian Hickey
+* [How to use NLog for .NET Core and ASP.NET Core Logging](https://github.com/akovac35/Logging.Samples) by Aleksander Kovac
 * [Configure NLog for ASP.NET MVC in 3 Steps](https://jamilhallal.blogspot.com/2017/02/configure-nlog-for-aspnet-mvc-in-3-steps.html) by Jamil Hallal
 * [ASP.Net Logging Using NLog](http://rickyrosario.com/blog/asp-net-logging-using-nlog/) by Ricky Rosario (**Link Broken**)
 * [Using NLog to Track Events](http://blogs.popart.com/2008/09/using-nlog-to-track-events/) by Andrew Hay (**Link Broken**)
