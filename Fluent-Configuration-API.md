@@ -31,6 +31,33 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 });
 ```
 
+### Example with LoadConfigurationFromAppSettings
+Loads NLog config from appsettings.json (with fallback to NLog.confg) and requires [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore):
+
+```c#
+var logger = LogManager.Setup()
+                       .LoadConfigurationFromAppSettings()
+                       .GetCurrentClassLogger();
+```
+
+See also [NLog configuration with appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json)
+
+### Example with LoadConfigurationFromSection
+Loads NLog config from Microsoft Configuration Section, and requires [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging):
+
+```c#
+var config = new ConfigurationBuilder()
+                .SetBasePath(basePath ?? Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .AddJsonFile($"appsettings.{environment}.json", optional: true)
+                .AddEnvironmentVariables().Build();
+var logger = LogManager.Setup()
+                       .LoadConfigurationFromSection(config)
+                       .GetCurrentClassLogger();
+```
+
+See also [NLog configuration with appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json)
+
 ### Example with LoadConfigurationFromFile
 Ensure NLog config has been loaded, and fail with exception when not:
 ```c#
