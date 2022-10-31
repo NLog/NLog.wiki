@@ -38,7 +38,7 @@ NLog can be configured using XML by adding a `NLog.config` file to your applicat
 </nlog>
 ```
 
-To configure programmatically, then one can do this in code:
+Alternative one can configure programmatically by doing this in code:
 
 ```csharp
 var config = new NLog.Config.LoggingConfiguration();
@@ -53,6 +53,14 @@ config.AddRule(LogLevel.Debug, LogLevel.Fatal, logfile);
             
 // Apply config           
 NLog.LogManager.Configuration = config;
+```
+
+NLog 5.0 introduces a [[Fluent-Configuration-API]] so you can do this instead:
+```csharp
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
+   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "file.txt");
+});
 ```
 
 The [rules](Configuration-file#rules) redirects logger output to the wanted output targets. The rules also provides [filtering options](Filtering-log-messages#routing) to output only relevant logevents. Usually based on logger-name and loglevel (Ex. `name="*" minlevel="Trace"` means everything).
