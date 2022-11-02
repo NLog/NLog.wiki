@@ -18,3 +18,11 @@ ${other:lowercase=Boolean}
 * **lowercase** - Indicates whether lower case conversion should be applied. Boolean Default: True. Required when using as ambient. 
 * **inner** - Wrapped layout. Layout
 * **culture** - Culture used for rendering. Culture
+
+## Examples
+
+```
+${lowercase:${level}}
+${lowercase:Inner=${level}}
+${level:lowercase=true}
+```
