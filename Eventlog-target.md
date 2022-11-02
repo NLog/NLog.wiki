@@ -1,4 +1,4 @@
-Writes log message to the Event Log. 
+Writes log message to the Windows Event Log.
 
 > Platforms Supported: **Limited** Requires Windows and .NET Standard / .NET Core must install [NLog.WindowsEventLog package](https://www.nuget.org/packages/NLog.WindowsEventLog)-nuget-package.
 
