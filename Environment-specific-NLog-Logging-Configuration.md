@@ -49,7 +49,7 @@ This will automatically make NLog check these additional file-locations:
 ## AppSettings.Json NLog configuration
 NLog configuration can be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), that also has support for environment overrides.
 
-Microsoft Extension Configuration System supports overrides of the basic `appsetting.json` and apply environment-specific overrides (Ex. `appsettings.Production.json` or using environment variables)
+Microsoft Extension Configuration System supports overrides of the basic `appsettings.json` and apply environment-specific overrides (Ex. `appsettings.Production.json` or using environment variables)
 
 ## Explict load NLog configuration
 It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path:
