@@ -43,11 +43,13 @@ Read more about using the [[Configuration File]].
 * **MaxKilobytes**  - maximum Event log size in kilobytes. `null` is default (512KB). Value should be multiples of 64 and between 64 and 4194240. Note, this requires admin rights. Introduced in NLog 4.4.10
 
 ## Notes
-When writing to the Windows EventLog, then the Event-Source must be registered. NLog will automatically attempt to register the Event-Source, if the application is running with necessary permissions. Alternative one must explicit perform the Event-Source registration during application install.
-- [Installing Targets](https://github.com/NLog/NLog/wiki/Installing-targets) will only register Event-Source if _source_ is static (Not using layout renderers).
-- Simple PowerShell command to register Event-Source (run PowerShell as Administrator):
-
-  > New-EventLog -LogName Application -Source "MySourceName"
+When writing to the Windows EventLog, the EventLog-Source must be registered. NLog will automatically attempt to register the EventLog-Source if the application is running with necessary permissions. Alternatively, one must explicitly perform the EventLog-Source registration during application install.
+- [Installing Targets](https://github.com/NLog/NLog/wiki/Installing-targets) will only register EventLog-Source if _source_ is static (Not using layout renderers).
+- A simple PowerShell command can be used to register an EventLog-Source (run PowerShell as Administrator):
+    ```PowerShell
+    New-EventLog -LogName Application -Source "MySourceName"
+    ```
+    *NOTE*: It may be necessary to restart the Windows Event Log Service (or, alternatively, reboot the computer) after making a change to the EventLog-Source registration in order for the change to take effect.
 
 Notice a specific EventLog-source can only be registered for writing to a single named EventLog. Windows gives the illusion of multiple EventLogs, but all LogEvents are stored in the same blob where the EventLog-name is more like a category. The Windows Registry Database controls where the LogEvents from registered EventLog-source should be shown. If changing an EventLog-source to write to a different EventLog, then the change will not be applied until having restarted Windows (or restarted the EventLog-Windows-Service).
 
