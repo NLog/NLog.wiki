@@ -17,7 +17,7 @@ ${aspnet-item:item=String:objectpath=String:format=String}
 * **culture** - Culture-specifier for converting the value as string (Optional)
   > Introduced with NLog.Web v5.0
 * **objectpath** - Property path if the value is an object, also supports nested properties (Optional).
-  > Introduced with NLog.Web v5.2 and replaces __EvaluateAsNestedProperties__
+  > Introduced with NLog.Web v5.2 and replaces `EvaluateAsNestedProperties`-option
 
 ## Examples
 
