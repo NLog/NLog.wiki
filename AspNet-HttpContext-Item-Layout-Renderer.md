@@ -8,10 +8,16 @@ ${aspnet-item:variable=String:evaluateAsNestedProperties=boolean}
 ```
 
 ## Parameters
-### Rendering Options
-* **variable** - Variable name.
-* **EvaluateAsNestedProperties** - boolean. Default: `false`. Evaluate the  as nested properties. The dots in the `variable` are special interpreted. See example below.
 
+### Rendering Options
+* **item** - Key for lookup in Items-dictionary (Required)
+  > Introduced with NLog.Web v5.1, and replaces the `Variable`-option
+* **format** - Format-specifier for converting the value as string (Optional)
+  > Introduced with NLog.Web v5.0
+* **culture** - Culture-specifier for converting the value as string (Optional)
+  > Introduced with NLog.Web v5.0
+* **objectpath** - Property path if the value is an object, also supports nested properties (Optional).
+  > Introduced with NLog.Web v5.2 and replaces `EvaluateAsNestedProperties`-option
 
 ## Examples
 
