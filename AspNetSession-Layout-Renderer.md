@@ -9,9 +9,16 @@ ${aspnet-session:variable=String:evaluateAsNestedProperties:boolean:ValueType=St
 
 ## Parameters
 ### Rendering Options
-* **variable** - Session variable name.
-* **EvaluateAsNestedProperties** - boolean. Default: `false`. Evaluate the `variable` as nested properties. The dots in the `variable` are special interpreted. See example below.
-* **ValueType** - Only for ASP.NET Core. Type of the value. `String` (default) or `Int32`. Introduced in NLog.Web.AspNetCore 4.9.3. _Please note: you won't get an error when retrieving a int (set with `Session.SetInt32(..)`) with valuetype `string`, but an incorrect value. We can't unfortunately recognize the type of the value inside the ASP.NET Core session._
+* **item** - Key for lookup in Session-dictionary (Required)
+  > Introduced with NLog.Web v5.1, and replaces the `Variable`-option
+* **format** - Format-specifier for converting the value as string (Optional)
+  > Introduced with NLog.Web v5.0
+* **culture** - Culture-specifier for converting the value as string (Optional)
+  > Introduced with NLog.Web v5.0
+* **objectpath** - Property path if the value is an object, also supports nested properties (Optional).
+  > Introduced with NLog.Web v5.2 and replaces `EvaluateAsNestedProperties`-option
+* **ValueType** - Only for ASP.NET Core. Type of the value. `String` (default) or `Int32`.
+  > Introduced in NLog.Web.AspNetCore 4.9.3. _Please note: you won't get an error when retrieving a int (set with `Session.SetInt32(..)`) with valuetype `string`, but an incorrect value. We can't unfortunately recognize the type of the value inside the ASP.NET Core session._
 
 ## Remarks
 Use this layout renderer to insert the value of the specified variable stored in the ASP.NET Session dictionary.
@@ -22,7 +29,7 @@ Log the username in the session.
 
 In the C# code:
 ```c#
-Session["username"] = "johnDoe";
+Session["username"] = "JohnDoe";
 ```
 
 Config:
@@ -36,16 +43,17 @@ Config:
     </targets>
 
     <rules>
-        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:Variable=Username}" />
+        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:Variable=username}" />
     </rules>
 </nlog>
 ```
 Will print "JohnDoe"
-#### EvaluateAsNestedProperties
+
+#### ObjectPath
 
 In the C# code:
 ```c#
-Session["user"] = new UserInfo { Name= "johnDoe", Id = 100};
+Session["user"] = new UserInfo { Name= "JohnDoe", Id = 100};
 ```
 
 Config:
@@ -59,8 +67,8 @@ Config:
     </targets>
 
     <rules>
-        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:Variable=User.Name:EvaluateAsNestedProperties=true}" />
+        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:Item=user:ObjectPath=Name}" />
     </rules>
 </nlog>
 ```
-Will print "JohnDoe"
+Will print nested property-value "JohnDoe"
