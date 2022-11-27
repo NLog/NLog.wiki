@@ -4,14 +4,20 @@ ASP.NET Item variable from `HttpContext.Items` dictionary. Useful for storing st
 
 ## Configuration Syntax
 ```
-${aspnet-item:variable=String:evaluateAsNestedProperties=boolean}
+${aspnet-item:item=String:objectpath=String:format=String}
 ```
 
 ## Parameters
-### Rendering Options
-* **variable** - Variable name.
-* **EvaluateAsNestedProperties** - boolean. Default: `false`. Evaluate the  as nested properties. The dots in the `variable` are special interpreted. See example below.
 
+### Rendering Options
+* **item** - Key for lookup in Items-dictionary (Required)
+  > Introduced with NLog.Web v5.1, and before it was called `Variable`
+* **format** - Format-specifier for converting the value as string (Optional)
+  > Introduced with NLog.Web v5.0
+* **culture** - Culture-specifier for converting the value as string (Optional)
+  > Introduced with NLog.Web v5.0
+* **objectpath** - Property path if the value is an object, also supports nested properties (Optional).
+  > Introduced with NLog.Web v5.2 and replaces __EvaluateAsNestedProperties__
 
 ## Examples
 
