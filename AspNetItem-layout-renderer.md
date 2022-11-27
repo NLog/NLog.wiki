@@ -11,7 +11,7 @@ ${aspnet-item:item=String:objectpath=String:format=String}
 
 ### Rendering Options
 * **item** - Key for lookup in Items-dictionary (Required)
-  > Introduced with NLog.Web v5.1, and before it was called `Variable`
+  > Introduced with NLog.Web v5.1, and replaces the `Variable`-option
 * **format** - Format-specifier for converting the value as string (Optional)
   > Introduced with NLog.Web v5.0
 * **culture** - Culture-specifier for converting the value as string (Optional)
