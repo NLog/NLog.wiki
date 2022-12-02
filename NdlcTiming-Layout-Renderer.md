@@ -4,6 +4,8 @@
 
 > Introduced in NLog 4.5
 
+> NLog 5.0 introduces [ScopeContext](ScopeTiming-Layout-Renderer) that unifies MDLC + MDC into a single context.
+
 See also [NLog Context](Context).
 
 ## Configuration Syntax
