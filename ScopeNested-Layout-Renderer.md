@@ -47,3 +47,14 @@ using (logger.PushScopeNested("Outer Scope"))
 {
 }
 ```
+
+### .NET Core logging
+
+When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `BeginScope` and [more advanced options](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-properties-with-Microsoft-Extension-Logging):
+
+```c#
+using (_logger.BeginScope("Outer Scope"))
+{
+   _logger.LogDebug("Start process {ProccessName}, "Main");
+}
+```
