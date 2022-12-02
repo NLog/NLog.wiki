@@ -2,7 +2,7 @@
 
 > Platforms Supported: **All**
 
-> Introduced in NLog 5.0
+> Introduced in NLog 5.0 and replaces [${ndlctiming}](https://github-wiki-see.page/m/NLog/NLog/wiki/NdlcTiming-Layout-Renderer)
 
 See also [NLog Context](Context).
 
