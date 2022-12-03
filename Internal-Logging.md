@@ -64,7 +64,7 @@ class Program
     NLog.Common.InternalLogger.LogWriter = new StringWriter(); //e.g. TextWriter writer = File.CreateText("C:\\perl.txt")
 
     // set internal log level
-    NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
+    NLog.Common.InternalLogger.LogLevel = NLog.LogLevel.Debug;
 
     // Perform test output, ensure first NLog Logger is created after InternalLogger is enabled.
     NLog.LogManager.GetLogger("Test").Info("Hello World");
