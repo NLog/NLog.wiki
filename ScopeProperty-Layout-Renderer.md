@@ -19,6 +19,7 @@ ${scopeproperty:item=String}
 * **culture** - Format provider for conversion into string.
 
 ## Example
+
 ```c#
 using (NLog.ScopeContext.PushProperty("PropertyName", "PropertyValue")) 
 {
@@ -47,4 +48,11 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
    _logger.LogDebug("Start process {ProccessName}, "Main");
 }
 
+```
+
+### Fallback to default value
+
+When ScopeContext Property cannot be found (or has blank value), then one use [whenEmpty](WhenEmpty-Layout-Renderer) to specify fallback value:
+```xml
+${scope-property:UserId:whenEmpty=42}
 ```
