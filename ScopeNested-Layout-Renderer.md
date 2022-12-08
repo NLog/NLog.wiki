@@ -58,3 +58,11 @@ using (_logger.BeginScope("Outer Scope"))
    _logger.LogDebug("Start process {ProccessName}, "Main");
 }
 ```
+
+### Indenting Log Messages
+
+Indent log-messages based on the number of nested levels in ScopeContext using [${scopeindent}](ScopeIndent-Layout-Renderer)
+
+```xml
+${scopeindent}${message}
+```
