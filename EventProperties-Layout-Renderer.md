@@ -87,6 +87,13 @@ _logger.ForInfoEvent()
        .Log();
 ```
 
+### Fallback to default value
+
+When LogEvent Property cannot be found (or has blank value), then one use [whenEmpty](WhenEmpty-Layout-Renderer) to specify fallback value:
+```xml
+${event-properties:EventId:whenEmpty=42}
+```
+
 ### Objectpath
 Examples with usage of *Objectpath*. NLog 4.6.3+
 
