@@ -61,7 +61,7 @@ using (_logger.BeginScope("Outer Scope"))
 
 ### Indenting Log Messages
 
-Indent log-messages based on the number of nested levels in ScopeContext using [${scopeindent}](ScopeIndent-Layout-Renderer)
+Indent log-messages based on how many nested levels in ScopeContext using [${scopeindent}](ScopeIndent-Layout-Renderer)
 
 ```xml
 ${scopeindent}${message}
