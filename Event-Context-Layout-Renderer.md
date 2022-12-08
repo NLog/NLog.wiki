@@ -8,7 +8,7 @@ Log event property data.
 ${event-properties:item=MyValue}
 ```
 
-Note that this syntax replaces the deprecated `${event-context}` syntax.
+Note that [${event-properties}](EventProperties-Layout-Renderer) syntax replaces the deprecated `${event-context}` syntax.
 
 ## Parameters
 
