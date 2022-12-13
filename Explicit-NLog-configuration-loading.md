@@ -59,4 +59,12 @@ If the file name is different, then NLog v4 also supported this:
 LogManager.Configuration = new XmlLoggingConfiguration("assets/someothername.config");
 ````
 
-If using the NLog.dll built for NetStandard in Xamarin, then the Android `assets`-folder is not recognized or scanned. Instead consider using Assembly Resource
+If using the NLog.dll built for NetStandard in Xamarin, then the Android `assets`-folder is not recognized or scanned. Instead consider using Assembly Resource.
+
+To explicly read file from [Android Assets](https://learn.microsoft.com/en-us/xamarin/android/app-fundamentals/resources-in-android/android-assets), then one can do this:
+```c#
+AssetManager assets = this.Assets;
+var assetStream = assets.Open("NLog.config");
+var xmlReader = System.Xml.XmlReader.Create(assetStream);
+NLog.LogManager.Configuration = new XmlLoggingConfiguration(xmlReader, null);
+```
