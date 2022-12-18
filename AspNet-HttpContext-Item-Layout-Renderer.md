@@ -4,7 +4,7 @@ ASP.NET Item variable from `HttpContext.Items` dictionary. Useful for storing st
 
 ## Configuration Syntax
 ```
-${aspnet-item:variable=String}
+${aspnet-item:variable=String:objectpath=String}
 ```
 
 ## Parameters
