@@ -4,7 +4,7 @@ ASP.NET Item Variable from Session Dictionary
 
 ## Configuration Syntax
 ```
-${aspnet-session:item=String:ValueType=String|Int32}
+${aspnet-session:item=String:objectpath=String:format=String:ValueType=String|Int32}
 ```
 
 ## Parameters
