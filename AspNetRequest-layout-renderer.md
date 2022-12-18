@@ -18,6 +18,8 @@ This layout renderer is broken down to separate layout renders who are more ASP.
 * [${aspnet-Request-ServerVariable}](https://github.com/NLog/NLog/wiki/AspNet-Request-ServerVariable-Layout-Renderer) - ASP.NET Server Variable.
 * [${aspnet-User-Identity}](https://github.com/NLog/NLog/wiki/AspNetUserIdentity-layout-renderer) - ASP.NET User Identity (Similar to `AUTH_USER` / `REMOTE_USER` / `LOGON_USER`)
 
+And there are many more [NLog LayoutRenderers](https://nlog-project.org/config/?tab=layout-renderers&search=package:nlog.web.aspnetcore) to choose from
+
 ## Configuration Syntax
 ```
 ${aspnet-request:cookie=String:serverVariable=String:queryString=String
