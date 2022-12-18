@@ -67,7 +67,7 @@ Config:
     </targets>
 
     <rules>
-        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:Item=user:ObjectPath=Name}" />
+        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:item=user:ObjectPath=Name}" />
     </rules>
 </nlog>
 ```
