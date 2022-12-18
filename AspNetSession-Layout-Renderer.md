@@ -4,7 +4,7 @@ ASP.NET Item Variable from Session Dictionary
 
 ## Configuration Syntax
 ```
-${aspnet-session:variable=String:evaluateAsNestedProperties:boolean:ValueType=String|Int32}
+${aspnet-session:item=String:ValueType=String|Int32}
 ```
 
 ## Parameters
@@ -43,7 +43,7 @@ Config:
     </targets>
 
     <rules>
-        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:Variable=username}" />
+        <logger name="*" minlevel="Info" writeTo="logfile" layout="${aspnet-session:item=username}" />
     </rules>
 </nlog>
 ```
