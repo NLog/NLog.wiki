@@ -15,7 +15,7 @@ Calls the specified web service on each log message.
           methodName="String"
           preAuthenticate="Boolean"
           userAgent="Layout">
-    <parameter name="String" layout="Layout" type="System.Type"/><!-- repeated -->
+    <parameter name="String" layout="Layout" parametertype="System.Type"/><!-- repeated -->
     <header name="String" layout="Layout"/><!-- repeated -->
   </target>
 </targets>
