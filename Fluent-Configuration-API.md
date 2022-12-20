@@ -16,6 +16,7 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
    builder.ForLogger().WriteToConsole()
 });
 ```
+
 Build NLog config that writes to file and console:
 ```c#
 NLog.LogManager.Setup().LoadConfiguration(builder => {
@@ -23,6 +24,14 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
    builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "App_${shortdate}.txt");
 });
 ```
+
+Build NLog config that writes to custom target::
+```c#
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteTo(new MyCustomTarget() { Layout = "${message}" });
+});
+```
+
 Build NLog config that restricts output from noisy logger:
 ```c#
 NLog.LogManager.Setup().LoadConfiguration(builder => {
