@@ -28,7 +28,7 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 Build NLog config that writes to custom target::
 ```c#
 NLog.LogManager.Setup().LoadConfiguration(builder => {
-   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteTo(new MyCustomTarget() { Name = "Hello" });
+   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteTo(new MyCustomTarget() { Layout = "${message}" });
 });
 ```
 
