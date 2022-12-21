@@ -1,2 +1,2 @@
-- [[Help Troubleshooting NLog|Logging-troubleshooting]]
-- Available NLog Targets and Layouts: https://nlog-project.org/config
+- [[Guide for troubleshooting|Logging-troubleshooting]]
+- See available NLog Targets and Layouts: https://nlog-project.org/config
