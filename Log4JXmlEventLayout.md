@@ -50,6 +50,3 @@ Notice that [[Chainsaw-target]] works as a combined solution for sending Log4j-X
    > Introduced in NLog 4.6.4
   * **name** - Name of Parameter. Required.
   * **layout** - The [layout](Layouts) for the Parameter-Value. Required.
-
-## Remarks
-This layout is not meant to be used explicitly. Instead you can use ${log4jxmlevent} layout renderer.
