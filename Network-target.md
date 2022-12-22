@@ -45,7 +45,7 @@ Possible values:
   * _CRLF_ - Carriage Return and Line Feed. (default)
   * _CR_ - Carriage Return.
   * _LF_ - Line Feed.
-  * _Null_ - Null terminator (\0).
+  * _Null_ - Null terminator (ASCII 0).
   * _None_ - No end of line characters.
 
 * **compress** - Use compression to reduce message size. Default: `None`
