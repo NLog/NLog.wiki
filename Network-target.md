@@ -42,11 +42,11 @@ Read more about using the [[Configuration File]].
 
 * **lineEnding** - Line Ending to be used if _newLine_ is set to true. `LineEndingMode` Default: `CRLF`. Not used if _newLine_ is `false`. Introduced in 4.3.8.
 Possible values:
-  * _CRLF_ - Carriage Return and Line Feed. (default)
-  * _CR_ - Carriage Return.
-  * _LF_ - Line Feed.
-  * _Null_ - Null terminator (ASCII 0).
-  * _None_ - No end of line characters.
+  * _CRLF_ - Carriage Return and Line Feed (ASCII 13, ASCII 10). (default)
+  * _CR_ - Carriage Return (ASCII 13).
+  * _LF_ - Line Feed (ASCII 10).
+  * _NULL_ - Null terminator (ASCII 0)
+  * None - No end of line characters.
 
 * **compress** - Use compression to reduce message size. Default: `None`
   > Introduced with NLog 5.0
