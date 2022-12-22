@@ -65,10 +65,11 @@ Read more about using the [Configuration File](Configuration-file).
 
 * **lineEnding** - Line ending mode.  
 Possible values:
-  * CR - Insert CR character (ASCII 13) after each line.
-  * CRLF - Insert CR LF sequence (ASCII 13, ASCII 10) after each line.
-  * Default - Insert platform-dependent end-of-line sequence after each line.
-  * LF - Insert LF character (ASCII 10) after each line.
+  * _CR_ - Insert CR character (ASCII 13) after each line.
+  * _CRLF_ - Insert CR LF sequence (ASCII 13, ASCII 10) after each line.
+  * _Default_ - Insert platform-dependent end-of-line sequence after each line.
+  * _LF_ - Insert LF character (ASCII 10) after each line.
+  * _NULL_ - Null terminator (ASCII 0) after each line.
   * None - Don't insert any line ending.
 
 ### Output Options
