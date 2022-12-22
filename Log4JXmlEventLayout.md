@@ -4,12 +4,14 @@ A specialized layout that renders Log4j-compatible XML events.
 
 Notice that [[Chainsaw-target]] works as a combined solution for sending Log4j-XML events over TCP / UDP / HTTP.
 
+Notice that [${log4jxmlevent}](https://github.com/NLog/NLog/wiki/Log4JXMLEvent-Layout-Renderer) can be used for shorthand-notation (when not needing additional context-parameters)
+
 ## Configuration Syntax
 ```xml
 <targets>
   <target xsi:type="SomeTarget">
     <layout xsi:type="Log4JXmlEventLayout" includeEventProperties="true">
-       <parameter name="processId" value="${processid}" />
+       <parameter name="processId" value="${processid}" /> <!-- Repeated -->
     </layout>
   </target>
 </targets>
