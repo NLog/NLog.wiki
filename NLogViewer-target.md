@@ -4,7 +4,7 @@ Sends log messages to the remote instance of Log4J XML Viewer.
 
 ⚠️ This target uses an non-standard Log4J-format that includes special NLog-schema-values (_IncludeNLogData=true_). For correct Log4J-xml-format, then use [[Chainsaw-Target]]
 
-⚠️ This target is not related to the WPF-Control from the [NlogViewer](https://github.com/erizet/NlogViewer)-repository.
+⚠️ This target is not related to the different WPF-Controls from [NLogViewer](https://github.com/dojo90/NLogViewer)- or [NlogViewer](https://github.com/erizet/NlogViewer)-repository.
 
 This target inherits from the [Network Target](Network-target), and so it has also all the properties of the Network Target available. Using the [[Log4JXmlEventLayout]] to produce Log4J XML output.
 
