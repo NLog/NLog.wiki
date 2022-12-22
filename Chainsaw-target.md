@@ -48,6 +48,7 @@ Possible values:
   * _CRLF_ - Carriage Return and Line Feed. (default)
   * _CR_ - Carriage Return.
   * _LF_ - Line Feed.
+  * _NULL_ - Null terminator (ASCII 0).
   * _None_ - No end of line characters.
 
 * **maxMessageSize** - Maximum message size in bytes. [Integer](Data-types) Default: 65000
