@@ -89,9 +89,19 @@ But if you really want to get your hands dirty, then here you go:
 
 ```c#
 var configuration = LogManager.Configuration;
-var fileTarget = configuration.FindTargetByName<FileTarget>("myTargetName");
-fileTarget.FileName = "SuperPower" + "_${shortdate}.log";
-LogManager.Configuration = configuration; //apply
+
+// Update single target
+var myFileTarget = configuration.FindTargetByName<FileTarget>("myTargetName");
+if (myFileTarget != null)
+    myFileTarget.FileName = "SuperPower" + "_${shortdate}.log";
+LogManager.Configuration = configuration; // re-init
+
+// Update all targets
+foreach (var fileTarget = configuration.AllTargets.OfType<FileTarget>())
+{
+   fileTarget.FileName = "SuperPower" + "_${shortdate}.log";
+}
+LogManager.Configuration = configuration; // re-init
 ```
 
 #### Combine nlog.config and config from code
