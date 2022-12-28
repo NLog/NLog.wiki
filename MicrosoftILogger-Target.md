@@ -44,7 +44,7 @@ using (NLog.MappedDiagnosticsLogicalContext.SetScoped("TraceId", Guid.NewGuid())
 ### Example with JsonLayout
 ```c#
 var jsonLayout = new NLog.Layouts.JsonLayout();
-jsonLayout.IncludeAllProperties = true;
+jsonLayout.IncludeEventProperties = true;
 var loggerTarget = new NLog.Extensions.Logging.MicrosoftILoggerTarget(azureILogger) { Layout = jsonLayout };
 var nlogConfig = new NLog.Config.LoggingConfiguration();
 nlogConfig.AddRuleForAllLevels(loggerTarget);
