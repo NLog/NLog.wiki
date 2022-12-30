@@ -10,5 +10,6 @@ ${aspnet-request-trailers}
 ```
 
 ## Options
-- **TrailerNames** - Trailer names to be rendered (Not specified means all)
+- **Items** - Trailer names to be rendered. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2` (Not specified means all)
+  > Before NLog.Web / NLog.Web.AspNetCore v5.2.1 then the option was called `TrailerNames`
 - **Exclude** - Trailer names to be excluded.
