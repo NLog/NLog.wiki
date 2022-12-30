@@ -14,7 +14,7 @@ ${aspnet-response-cookie:cookieNames=String[]:outputFormat=Enum
 ## Parameters
 ### Rendering Options
 * **items** - Cookie key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2` (Not specified means all) 
-  > Before NLog.Web / NLog.Web.AspNetCore v5.2.1 then the option was called `cookieNames`.
+  > Introduced with NLog.Web / NLog.Web.AspNetCore v5.2.1, and replaces the `cookieNames`-option.
 * **exclude** - Cookie key names to be excluded. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`
 
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
