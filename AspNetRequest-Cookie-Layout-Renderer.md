@@ -31,9 +31,9 @@ ${aspnet-request-cookie:cookieNames=String[]:outputFormat=Enum
 * **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`.
   > Introduced in NLog.Web.AspNetCore 4.4  / NLog.Web 4.5 
 * **ValuesOnly** Only render the values of the key/value pairs. Default: `false`.
-  > Introduced in NLog.Web / NLog.Web.AspNetCore 4.6
+  > Introduced in NLog.Web / NLog.Web.AspNetCore v4.6
 * **LowerCaseKeys** - Convert Keys to lowercase. Default: `false`.
-  > Introduced in NLog.Web / NLog.Web.AspNetCore 5.1.1
+  > Introduced in NLog.Web / NLog.Web.AspNetCore v5.1.1
 
 ## Remarks
 Use this layout renderer to log the value of the specified cookie(s) stored in the ASP.NET Request Cookies collection.
