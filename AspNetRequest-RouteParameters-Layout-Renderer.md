@@ -13,8 +13,8 @@ ${aspnet-request-routeparameters:RouteParameterKeys=String[]:outputFormat=Enum
 
 ## Parameters
 ### Rendering Options
-* **RouteParameterKeys** - RouteParameter key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`.
-  > When not specified it will render all.
+* **items** - RouteParameter key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2` (When not specified it will render all)
+  > Before NLog.Web / NLog.Web.AspNetCore v5.2.1 then the option was called `RouteParameterKeys`
 
 ### Formatting options
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
@@ -25,7 +25,7 @@ ${aspnet-request-routeparameters:RouteParameterKeys=String[]:outputFormat=Enum
 * **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`. 
 * **ValuesOnly** - Only render the values of the key/value pairs. Default: `false`.
 * **LowerCaseKeys** - Convert Keys to lowercase. Default: `false`.
-  > Introduced in NLog.Web / NLog.Web.AspNetCore 5.1.1
+  > Introduced in NLog.Web / NLog.Web.AspNetCore v5.1.1
 
 ## Remarks
 Use this layout renderer to log the value of the specified route-parameter(s) stored in the ASP.NET GetRouteData() Values collection.
