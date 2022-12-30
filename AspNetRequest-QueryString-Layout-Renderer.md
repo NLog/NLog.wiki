@@ -12,8 +12,12 @@ ${aspnet-request-querystring:queryStringKeys=String[]:outputFormat:Enum
 ```
 
 ## Parameters
+
 ### Rendering Options
-* **queryStringKeys** - Query String key(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`. Became optional in NLog.Web 4.3.1, where no value will log all key/value pairs.
+* **items** - Query String key(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`
+  > Before NLog.Web + NLog.Web.AspNetCore ver. 5.2.1 then the option was called `queryStringKeys`.
+
+  > With NLog.Web + NLog.Web.AspNetCore ver. 4.3.1 then all key/value pairs will be rendered, when not specified.
 
 ### Formatting options
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
