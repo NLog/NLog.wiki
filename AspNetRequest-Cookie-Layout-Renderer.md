@@ -13,8 +13,10 @@ ${aspnet-request-cookie:cookieNames=String[]:outputFormat=Enum
 
 ## Parameters
 ### Rendering Options
-* **cookieNames** - Cookie key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`.
-  > No longer a required parameter with NLog.Web + NLog.Web.AspNetCore ver. 4.9. When not specified it will render all.
+* **items** - Cookie key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`.
+  > Before NLog.Web + NLog.Web.AspNetCore ver. 5.2.1 then the option was called `cookieNames`.
+
+  > With NLog.Web + NLog.Web.AspNetCore ver. 4.9 then all cookies will be rendered, when not specified.
 * **exclude** - Cookie key names to exclude, when not having specified _cookieNames_. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`
   > Introduced with NLog.Web + NLog.Web.AspNetCore ver. 4.9
 
