@@ -14,7 +14,7 @@ ${aspnet-request-routeparameters:RouteParameterKeys=String[]:outputFormat=Enum
 ## Parameters
 ### Rendering Options
 * **items** - RouteParameter key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2` (Not specified means all)
-  > Before NLog.Web / NLog.Web.AspNetCore v5.2.1 then the option was called `RouteParameterKeys`
+  > Introduced with NLog.Web / NLog.Web.AspNetCore v5.2.1, and replaces the `RouteParameterKeys`-option.
 
 ### Formatting options
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
