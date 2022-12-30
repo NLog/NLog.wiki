@@ -13,8 +13,8 @@ ${aspnet-request-form:include=String[]:exclude=String[]:outputFormat=Enum
 
 ## Parameters
 ### Rendering Options
-* **include** - Form key name(s) to include in the output. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`. Optional, no value will log all key/value pairs not specifically excluded. If the same key is in both include and exclude, exclude takes precedence over include.
-* **exclude** - Form key name(s) to exclude from the output. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`. Optional, no value will not exclude any. If the same key is in both include and exclude, exclude takes precedence over include.
+* **include** - Form key name(s) to include in the output. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2` (Not specified means all)
+* **exclude** - Form key name(s) to exclude from the output. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`.
 
 ### Formatting options
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
