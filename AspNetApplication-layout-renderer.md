@@ -19,4 +19,4 @@ ${aspnet-application:variable=String}
   > Introduced with NLog.Web v5.2.1
 
 ## Remarks
-Use this layout renderer to retrieve the value of the specified variable stored in the ASP.NET Application dictionary
+Use this layout renderer to output the value of the specified variable stored in the ASP.NET Application dictionary
