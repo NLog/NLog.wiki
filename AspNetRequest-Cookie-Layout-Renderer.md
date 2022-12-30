@@ -18,7 +18,7 @@ ${aspnet-request-cookie:cookieNames=String[]:outputFormat=Enum
 
   > With NLog.Web / NLog.Web.AspNetCore v4.9 then all cookies will be rendered, when not specified.
 * **exclude** - Cookie key names to exclude, when not having specified _cookieNames_. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`
-  > Introduced with NLog.Web + NLog.Web.AspNetCore ver. 4.9
+  > Introduced with NLog.Web / NLog.Web.AspNetCore v4.9
 
 ### Formatting options
 * **outputFormat** - Renders as flat string or as JSON. Default: `Flat`.
