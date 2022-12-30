@@ -13,10 +13,8 @@ ${aspnet-request-headers:headerNames=String[]:outputFormat=Enum
 
 ## Parameters
 ### Rendering Options
-* **items** - Header key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`.
+* **items** - Header key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2` (When not specified it will render all headers)
   > Before NLog.Web + NLog.Web.AspNetCore ver. 5.2.1 then the option was called `headerNames`.
-
-  > When not specified it will render all headers.
 * **exclude** - Header key names to exclude, when not having specified _headerNames_. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`
 
 ### Formatting options
