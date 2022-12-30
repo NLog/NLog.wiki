@@ -26,7 +26,7 @@ ${aspnet-request-headers:headerNames=String[]:outputFormat=Enum
 * **valueSeparator** - Separator between value and key. Default: `=`. Only applies when OutputFormat is `Flat`. 
 * **ValuesOnly** - Only render the values of the key/value pairs. Default: `false`. 
 * **LowerCaseKeys** - Convert Keys to lowercase. Default: `false`.
-  > Introduced in NLog.Web / NLog.Web.AspNetCore 5.1.1
+  > Introduced in NLog.Web / NLog.Web.AspNetCore v5.1.1
 
 ## Remarks
 Use this layout renderer to log the value of the specified headers(s) stored in the ASP.NET Request Headers collection.
