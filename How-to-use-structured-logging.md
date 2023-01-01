@@ -100,7 +100,7 @@ It can be configured like this:
 ```xml
     <target xsi:type="File" name="jsonFile" fileName="c:\temp\nlog-json-${shortdate}.log">
 
-      <layout xsi:type="JsonLayout" includeAllProperties="true">
+      <layout xsi:type="JsonLayout" includeEventProperties="true">
         <attribute name="time" layout="${longdate}" />
         <attribute name="level" layout="${level:upperCase=true}"/>
         <attribute name="message" layout="${message}" />
