@@ -11,7 +11,7 @@ ${activityid}
 
 ## Remarks
 
-> ⚠️ `Trace.CorrelationManager.ActivityId` is now considered legacy and replaced by [System.Diagnostics.Activity](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activity). See also: [${activity}](https://github.com/NLog/NLog.DiagnosticSource)
+> ⚠️ `Trace.CorrelationManager.ActivityId` is now considered legacy and instead replaced by [System.Diagnostics.Activity](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activity). See also: [${activity}](https://github.com/NLog/NLog.DiagnosticSource)
 
 If the `Trace.CorrelationManager.ActivityId` is equal to `Guid.Empty`, then appends `String.Empty`, otherwise appends `Trace.CorrelationManager.ActivityId` as separated by hyphens according to the `CultureInfo.InvariantCulture`. 
 
