@@ -10,4 +10,7 @@ ${hostname}
 ```
 
 ## Remarks
+
 See also [${machinename}](Machinename-Layout-Renderer) For NetBIOS name 
+
+See also [${local-ip}](Local-IP-Address-Layout-Renderer) For IP Address
