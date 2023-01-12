@@ -15,7 +15,8 @@ ${appsetting:item=String:default=String}
 
 ### Rendering Options
 
-* **item** - Key in the apps setting. Required (NLog 4.5 and older used **name**)
+* **item** - Key in the apps setting. Required
+  > Introduced with NLog v4.5, and replaces the `Name`-option.
 * **Default** - Default value if not present. Optional.
 
 ## Example AppSettings
