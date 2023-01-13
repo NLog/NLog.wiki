@@ -110,7 +110,7 @@ It can be configured like this:
 ```
 
 NLog 4.5 adds support for rendering the raw message-template, instead of just the formatted message:
-* [$(message:raw=true)](Message-Layout-Renderer)
+* [${message:raw=true}](Message-Layout-Renderer)
 
 NLog 4.5 extends the following NLog LayoutRenderers with support for serializing with property reflection into JSON when `format="@"`
 
