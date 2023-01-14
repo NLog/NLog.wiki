@@ -1,4 +1,4 @@
-ASP.NET Request Duration
+ASP.NET Request Duration. 
 
 > Platforms Supported: **All**
 
@@ -8,3 +8,8 @@ ASP.NET Request Duration
 ```
 ${aspnet-request-duration}
 ```
+
+## Options
+
+- **format** - TimeSpan format. Can be any argument accepted by `TimeSpan.ToString(format)`. `string`. Default `null` (Outputs milliseconds)
+- **Culture** - The culture used for rendering. Default `CultureInfo.InvariantCulture`
