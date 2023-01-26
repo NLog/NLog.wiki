@@ -147,9 +147,9 @@ There is one more level, `Off` has the highest ordinal value. It is not used for
 
 # Rules
 
-The `rules` section controls what Logger-objects and [log levels](#log-levels) are active and their output [targets](#targets). 
+The `rules` section controls how LogEvents from the Logger-objects are redirected to output [targets](#targets). Where logger-name and [log levels](#log-levels) can be used for filtering.
 
-When creating a NLog Logger-object then one must provide a logger-name like `NLog.LogManager.GetLogger("blah blah")`. The logger-name can also be extracted from class-context by using `NLog.LogManager.GetCurrentClassLogger()` where logger-name becomes "NameSpace.ClassName".
+When creating a NLog Logger-object then one must provide a logger-name like `NLog.LogManager.GetLogger("my logger name")`. The logger-name can also be extracted from class-context by using `NLog.LogManager.GetCurrentClassLogger()` where logger-name becomes "NameSpace.ClassName".
 
 A single rule is defined with a `logger` element that filters what Logger-objects to match:
 
