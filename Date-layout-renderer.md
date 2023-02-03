@@ -2,7 +2,7 @@ Current date and time.
 
 > Platforms Supported: **All**
 
-> Alternative [${longdate}](LongDate-Layout-Renderer) can be used for high performance timestamp-logging.
+> Alternative [${longdate}](LongDate-Layout-Renderer) or [${shortdate}](ShortDate-Layout-Renderer) can be used for high performance timestamp-logging.
 
 ## Configuration Syntax
 ```
