@@ -1,6 +1,8 @@
 Current date and time. 
 
-> Platforms Supported: **All** 
+> Platforms Supported: **All**
+
+> Alternative [${longdate}](LongDate-Layout-Renderer) can be used for high performance logging.
 
 ## Configuration Syntax
 ```
