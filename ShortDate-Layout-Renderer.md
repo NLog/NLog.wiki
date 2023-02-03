@@ -1,6 +1,8 @@
 The short date in a sortable format yyyy-MM-dd. 
 
-> Platforms Supported: **All** 
+> Platforms Supported: **All**
+
+> Alternative [${date:format=yyyy_MM_dd}](Date-Layout-Renderer) can be used to customize the DateTime-format.
 
 ## Configuration Syntax
 ```
