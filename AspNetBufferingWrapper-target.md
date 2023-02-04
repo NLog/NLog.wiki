@@ -32,6 +32,16 @@ Value of true causes the buffer to expand until BufferGrowLimit is hit, false ca
 
 ## Remarks
 Typically this target is used in cooperation with PostFilteringTargetWrapper to provide verbose logging for failing requests and normal or no logging for successful requests. We need to make the decision of the final filtering rule to apply after all logs for a page have been generated. 
+```xml
+<targets>
+    <target xsi:type="AspNetBufferingWrapper" name="aspnetbuffer" bufferGrowLimit="1000" growBufferAsNeeded="true">
+        <target xsi:type="PostFilteringWrapper" defaultFilter="level &gt;= LogLevel.Info">
+            <target xsi:type="File" fileName="request-failed-${shortdate}.log" />
+            <when exists="level &gt;= LogLevel.Warn" filter="level &gt;= LogLevel.Debug"/>
+        </target>
+    </target>
+</targets>
+```
 
 ## ASP.NET Setup
 To use this target with NLog.Web, then you need to add `NLogHttpModule` to the `<httpModules>`-section of web.config: 
