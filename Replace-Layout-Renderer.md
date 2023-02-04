@@ -28,7 +28,7 @@ Replace sensitive data:
 
 ```xml
 <variable name="replacePasswords"
-  value="${replace:inner=${message}:searchFor=(?i)(?&lt;=password=)(.*?)(?=(\;|$| )):replaceWith=******:regex=true}" />
+  value="${replace:inner=${message}:searchFor=(?i)(?&lt;=password[=:])(.*?)(?=(\;|$| )):replaceWith=******:regex=true}" />
 ```
 
 Truncate after search-token:
