@@ -31,7 +31,7 @@ Replace sensitive data, that starts with `password=` or `password:`
   value="${replace:inner=${message}:searchFor=(?i)(?&lt;=password[=\:])(.*?)(?=(\;|$| )):replaceWith=******:regex=true}" />
 ```
 
-Truncate after search-token:
+Truncate after token, search for `,` and replace everything after with empty string:
 
 ```xml
 <variable name="truncateAfterComma"
