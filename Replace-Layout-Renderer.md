@@ -24,7 +24,7 @@ ${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
 * **inner** - Wrapped layout. Layout
 
 ## Examples
-Replace sensitive data:
+Replace sensitive data, that starts with `password=` or `password:`
 
 ```xml
 <variable name="replacePasswords"
