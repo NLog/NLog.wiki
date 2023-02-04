@@ -23,19 +23,19 @@ ${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
 ### Transformation Options
 * **inner** - Wrapped layout. Layout
 
-## Example
-Custom level mapping:
+## Examples
+Replace sensitive data:
 
 ```xml
-<variable name="lvl"
-  value="${replace:inner=${level}:searchFor=Fatal:replaceWith=Critical}" />
+<variable name="replacePasswords"
+  value="${replace:inner=${message}:searchFor=(?i)(?&lt;=password=)(.*?)(?=(\;|$| )):replaceWith=******:regex=true}" />
 ```
 
-Strip illegal filename characters from logger name:
+Truncate after search-token:
 
 ```xml
-<variable name="loggerFileName" 
-  value="${replace:inner=${logger}:searchFor=(\\.[\\w]+)+:replaceWith=:regex=true}" />
+<variable name="truncateAfterComma"
+  value="${replace:inner=${aspnet-request-ip}:searchFor=,.*:replaceWith=:regex=true}" />
 ```
 
 With Regular Expressions keep in mind the [content escaping rules](https://github.com/nlog/nlog/wiki/Configuration-file#content-escaping) to escape special characters in Regex. Specifically `}` and `\`. So for example the regular expression `(\d{3})+` would need to be escaped like so in your configuration
