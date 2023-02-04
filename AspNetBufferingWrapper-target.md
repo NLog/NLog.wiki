@@ -31,7 +31,7 @@ Value of true causes the buffer to expand until BufferGrowLimit is hit, false ca
 * **bufferSize** - Number of log events to be buffered. Integer Default: 100
 
 ## Remarks
-Typically this target is used in cooperation with PostFilteringTargetWrapper to provide verbose logging for failing requests and normal or no logging for successful requests. We need to make the decision of the final filtering rule to apply after all logs for a page have been generated. 
+Typically this target is used in cooperation with [PostFilteringTargetWrapper](PostFilteringWrapper-target) to provide verbose logging for failing requests and normal or no logging for successful requests. We need to make the decision of the final filtering rule to apply after all logs for a page have been generated. 
 ```xml
 <targets>
     <target xsi:type="AspNetBufferingWrapper" name="aspnetbuffer" bufferGrowLimit="1000" growBufferAsNeeded="true">
