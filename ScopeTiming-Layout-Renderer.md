@@ -4,7 +4,7 @@
 
 > Introduced in NLog 5.0 and replaces [${ndlctiming}](https://github.com/NLog/NLog/wiki/NdlcTiming-Layout-Renderer)
 
-See also [NLog Context](Context).
+See also [NLog Context](Context) and [${scopeproperty}](ScopeProperty-Layout-Renderer) and [${scopenested}](ScopeNested-Layout-Renderer)
 
 ## Configuration Syntax
 ```
