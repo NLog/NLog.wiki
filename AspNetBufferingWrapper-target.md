@@ -34,7 +34,7 @@ Buffers log events for the duration of ASP.NET request and sends them down to th
 Typically this target is used in cooperation with [PostFilteringTargetWrapper](PostFilteringWrapper-target) to provide verbose logging for failing requests and normal or no logging for successful requests. We need to make the decision of the final filtering rule to apply after all logs for a page have been generated. 
 ```xml
 <targets>
-    <target xsi:type="AspNetBufferingWrapper" name="aspnetbuffer" bufferGrowLimit="1000" growBufferAsNeeded="true">
+    <target xsi:type="AspNetBufferingWrapper" name="aspnetbuffer" bufferGrowLimit="1000">
         <target xsi:type="PostFilteringWrapper" defaultFilter="level &gt;= LogLevel.Info">
             <target xsi:type="File" fileName="request-failed-${shortdate}.log" />
             <when exists="level &gt;= LogLevel.Warn" filter="level &gt;= LogLevel.Debug"/>
