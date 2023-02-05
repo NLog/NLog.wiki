@@ -23,12 +23,12 @@ Buffers log events for the duration of ASP.NET request and sends them down to th
 * **name** - Name of the target.
 
 ### Buffering Options
-* **bufferGrowLimit** - Maximum number of log events that the buffer can keep. Integer
 
-* **growBufferAsNeeded** - Indicates whether buffer should grow as needed. Boolean Default: False  
-Value of true causes the buffer to expand until BufferGrowLimit is hit, false causes the buffer to never expand and lose the earliest entries in case of overflow.
+* **bufferSize** - Initial capacity for the buffering of log events. Integer Default: 100
 
-* **bufferSize** - Number of log events to be buffered. Integer Default: 100
+* **bufferGrowLimit** - Maximum number of log events that the buffer can keep, when growing beyond the limit and overflows then it will drop the oldest logevents. Integer Default: 0 (No limit)
+
+* **growBufferAsNeeded** - Indicates whether buffer is allow to grow up to **bufferGrowLimit**. Boolean Default: True
 
 ## Remarks
 Typically this target is used in cooperation with [PostFilteringTargetWrapper](PostFilteringWrapper-target) to provide verbose logging for failing requests and normal or no logging for successful requests. We need to make the decision of the final filtering rule to apply after all logs for a page have been generated. 
