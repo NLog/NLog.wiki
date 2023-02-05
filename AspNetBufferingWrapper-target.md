@@ -26,7 +26,7 @@ Buffers log events for the duration of ASP.NET request and sends them down to th
 
 * **bufferSize** - Initial capacity for the buffering of log events. Integer Default: 100
 
-* **bufferGrowLimit** - Maximum number of log events that the buffer can keep, when growing beyond the limit and overflows then it will drop the oldest logevents. Integer Default: 0 (No limit)
+* **bufferGrowLimit** - Maximum number of log events that the buffer can keep, when growing beyond the limit and overflows then it will drop the oldest logevents. Integer Default: 0 (Disable growing)
 
 * **growBufferAsNeeded** - Indicates whether buffer is allow to grow up to **bufferGrowLimit**. Boolean Default: True
 
