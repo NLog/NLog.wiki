@@ -34,6 +34,8 @@ Read more about using the [[Configuration File]].
   > Before NLog 5.0 then datatype was standard Layout, instead of typed-Layout.
 * **eventId** - [Layout<int>](Layouts) that renders event ID. 
   > Before NLog 5.0 then datatype was standard Layout, instead of typed-Layout.
+* **eventLogEntryType** - [Layout<EventLogEntryType>](Layouts) that renders [EventLogEntryType](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.eventlogentrytype). Default: Use LogLevel
+  > Before NLog 5.0 then datatype was standard Layout, instead of typed-Layout.
 * **log** - Name of the Event Log to write to. This can be System, Application or any user-defined name. Default: Application
 * **MaxMessageLength** - The message length limit to write to the Event Log. There are [various message length limit that depends on the OS.](https://support.microsoft.com/en-us/kb/957662 "Recommended settings for event log sizes in Windows") Therefore, be careful for the value. Default: 16,384. If given value is zero or negative, then Exception will be thrown. Introduced in NLog 4.3.
 * **onOverflow** - Action to take when a log message is larger than the _MaxMessageLength_ option. Available actions are:
