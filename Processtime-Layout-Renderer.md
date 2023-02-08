@@ -13,5 +13,5 @@ ${processtime:invariant=Boolean}
 ### Rendering Options
 * **invariant** - Indicates whether to output in invariant time format, and not lookup of current cultureinfo. Boolean Default: true (Before NLog 5.0 the default was false)
   > Introduced with NLog 4.5.2
-* **culture** - Culture used for time format. Default _InvariantCulture_
+* **culture** - Culture used for time format. Default: _InvariantCulture_
   > Introduced with NLog 5.0
