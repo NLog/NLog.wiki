@@ -220,3 +220,28 @@ Example configuration that buffers LogEvents and sends entire batch on error Log
      </target>
   </target>
 ```
+
+## Using Mail-Target with GMail
+```xml
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <targets>
+    <target name="gmail" xsi:type="Mail"
+            smtpServer="smtp.gmail.com"
+            smtpPort="587"
+            smtpAuthentication="Basic"
+            smtpUserName="user@gmail.com"
+            smtpPassword="password"
+            enableSsl="true"
+            from="emailaddress@gmail.com"
+            to="recipient@example.com"
+            cc="alice@example.com;bob@example.com;charlie@example.com"
+          />
+  </targets>
+
+  <rules>
+    <logger name="*" minlevel="Debug" writeTo="gmail" />
+  </rules>
+</nlog>
+```
