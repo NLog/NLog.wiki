@@ -209,7 +209,7 @@ Example configuration for a Mailserver Fallback with multiple hosts.
 ### Mail Target send LogEvent history on error
 
 Example configuration that buffers LogEvents and sends entire batch on error LogEvent:
-```
+```xml
   <target xsi:type="AutoFlushWrapper" name="MailErrorFlush"
     condition="level >= LogLevel.Error"
     flushOnConditionOnly="true">
