@@ -22,6 +22,7 @@ target.FileName = filename;
 
 Note that it is often easier to create the file name with a combination of [[Layout Renderers|layout-renderers]].
 
+See also [[Configure from code]]
 
 ## Using NLog with [Autofac](https://autofac.org/) - [ASP.NET Web API 2](http://www.asp.net/web-api)
 
