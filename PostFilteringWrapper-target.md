@@ -18,7 +18,7 @@ Filters buffered log entries based on a set of conditions that are evaluated on 
 * **name** - Name of the target.
 
 ### Filtering Options
-* **defaultFilter** - Default filter to be applied when no specific rule matches. Condition
+* **defaultFilter** - Default filter to be applied when no specific rule matches. [[Conditions]]
 
 ### Filtering Rules
 * **rules** - The collection of filtering rules. The rules are processed top-down and the first rule that matches determines the filtering condition to be applied to log events. Collection  
