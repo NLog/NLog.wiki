@@ -164,6 +164,20 @@ These values will be used, if target doesn't override them (see _useSystemNetMai
 
 It is possible to use an address in format "John Doe &lt;john.doe@example.com&gt;" but the special characters < and > must be escaped. The result would be `John Doe &lt;john.doe@example.com&gt;`
 
+### MailKit Target using Amazon AWS SMTP:
+
+```xml
+<target name="MailAWS" xsi:type="Mail"
+            smtpServer="email-smtp.us-east-1.amazonaws.com"
+            smtpPort="587"
+            smtpAuthentication="Basic"
+            smtpUserName="xxxxxxxx"
+            smtpPassword="xxxxxxxxxx"
+            secureSocketOption="StartTls"
+            from="logger@xxxx.xxx" to="xxx@gmail.com" />
+```
+
+
 
 ### Mail Target wrapped by [FallbackGroup Target](https://github.com/NLog/NLog/wiki/FallbackGroup-target)
 
@@ -192,15 +206,17 @@ Example configuration for a Mailserver Fallback with multiple hosts.
 </target>
 ```
 
-### MailKit Target using Amazon AWS SMTP:
+### Mail Target send LogEvent history on error
 
-```xml
-<target name="MailAWS" xsi:type="Mail"
-            smtpServer="email-smtp.us-east-1.amazonaws.com"
-            smtpPort="587"
-            smtpAuthentication="Basic"
-            smtpUserName="xxxxxxxx"
-            smtpPassword="xxxxxxxxxx"
-            secureSocketOption="StartTls"
-            from="logger@xxxx.xxx" to="xxx@gmail.com" />
+Example configuration that buffers LogEvents and sends entire batch on error LogEvent:
+```
+  <target xsi:type="AutoFlushWrapper" name="MailErrorFlush"
+    condition="level >= LogLevel.Error"
+    flushOnConditionOnly="true">
+     <target xsi:type="BufferingWrapper" name="MailBuffer"
+       bufferSize="50"
+       overflowAction="Discard">
+        <target xsi:type="Mail" name="MailTarget" />
+     </target>
+  </target>
 ```
