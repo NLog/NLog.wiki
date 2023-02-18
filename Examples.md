@@ -7,33 +7,6 @@ See these tutorials is for ASP.NET Core:
 - For ASP.NET Core 2, check [Getting started with ASP.NET Core 2](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
 - For ASP.NET Core 1? [Go here!](https://github.com/NLog/NLog.Web/wiki/Getting-started-with-ASP.NET-Core-(csproj---vs2017))
 
-## Using NLog with GMail
-
-In order to use [Mail target](Mail-target) with GMail, you need to use the following server configuration:
-```xml
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-
-  <targets>
-    <target name="gmail" xsi:type="Mail"
-            smtpServer="smtp.gmail.com"
-            smtpPort="587"
-            smtpAuthentication="Basic"
-            smtpUserName="user@gmail.com"
-            smtpPassword="password"
-            enableSsl="true"
-            from="emailaddress@gmail.com"
-            to="recipient@example.com"
-            cc="alice@example.com;bob@example.com;charlie@example.com"
-          />
-  </targets>
-
-  <rules>
-    <logger name="*" minlevel="Debug" writeTo="gmail" />
-  </rules>
-</nlog>
-```
-
 ## Using NLog with Growl for Windows
 
 [Ryan Farley](http://ryanfarley.com/blog/articles/about.aspx) has a great article on [how to use NLog with Growl for Windows](http://ryanfarley.com/blog/archive/2010/05/06/announcing-the-growl-for-windows-target-for-nlog.aspx)
