@@ -88,7 +88,7 @@ See also: [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routi
 ## Conditional NLog Target configuration
 Instead of maintaining multiple NLog configuration files, then one can often use [[Layouts]] for NLog Target configuration values. This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
 
-- [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json.
+- [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json  (with override from appsettings.Production.json or using environment variables)
 - [${appsetting}](AppSetting-Layout-Renderer) - From app.config with .NET Framework.
 - [${environment}](Environment-Layout-Renderer) - From machine environment variables.
 - [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC), that can be assigned at early stage in the application.
