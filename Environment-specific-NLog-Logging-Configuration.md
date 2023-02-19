@@ -37,13 +37,13 @@ If the installer-process cannot decide what NLog configuration-file to deploy, t
 It is also possible to setup NLog [Global Diagnostic Context (GDC)](Gdc-Layout-Renderer) and use `${gdc:Environment}` inside the `include="..."`. Make sure to make the setup before creating the first NLog Logger (as it will automatically load the NLog-configuration).
 
 ## Setup with LoadConfigurationFromAppSettings
-When using NLog.Web.AspNetCore then it is recommend to setup NLog Logging configuration early like this:
+When using NLog.Web.AspNetCore then it is recommended to setup NLog Logging configuration early like this:
 ```c#
 var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
 logger.Debug("init main");
 ```
 This will automatically make NLog check these additional file-locations:
-- Looks for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file.
+- Looks for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file (with override from `appsettings.Production.json` or using environment variables)
 - Looks for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
 ## AppSettings.Json NLog configuration
