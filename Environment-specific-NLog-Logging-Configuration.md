@@ -43,13 +43,13 @@ var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurre
 logger.Debug("init main");
 ```
 This will automatically make NLog check these additional file-locations:
-- Looks for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file (with override from `appsettings.Production.json` or using environment variables)
+- Looks for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file (with override from `appsettings.Production.json` or environment variables)
 - Looks for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
 ## AppSettings.Json NLog configuration
 NLog configuration can be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), that allows environment specific overrides.
 
-Microsoft Extension Configuration System supports overrides of the default `appsettings.json` (Ex. `appsettings.Production.json` or using environment variables)
+Microsoft Extension Configuration System supports overrides of the default `appsettings.json` (Ex. `appsettings.Production.json` or environment variables)
 
 ## Explict load NLog configuration
 It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path:
@@ -88,7 +88,7 @@ See also: [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routi
 ## Conditional NLog Target configuration
 Instead of maintaining multiple NLog configuration files, then one can often use [[Layouts]] for NLog Target configuration values. This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
 
-- [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json  (with override from `appsettings.Production.json` or using environment variables)
+- [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json  (with override from `appsettings.Production.json` or environment variables)
 - [${appsetting}](AppSetting-Layout-Renderer) - From app.config with .NET Framework.
 - [${environment}](Environment-Layout-Renderer) - From machine environment variables.
 - [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC), that can be assigned at early stage in the application.
