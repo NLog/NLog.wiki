@@ -1,4 +1,4 @@
-If you have trouble getting NLog to work properly you may want to enable internal logging, which can help identify where the problem is. Internal log output can be sent to a file, console window or both.
+When [Troubleshooting NLog logging issues](Logging-Troubleshooting), then it is a good idea to enable internal logging, which often helps to identify where the problem is. Internal log output can be sent to a file, console window or both.
 
 ## Enabling internal logging using configuration file
 When you configure NLog using [Configuration File](Configuration-file), you can enable internal logging by setting the following attribute on the `<nlog>` element:
