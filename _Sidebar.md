@@ -26,6 +26,7 @@
 ## Advanced
 * [Add LogEvent Context details](Context)
 * [Filtering log messages](Filtering-log-messages)
+* [Optimize Logging Performance](Performance)
 * [NLog properties with Microsoft Extension Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-properties-with-Microsoft-Extension-Logging)
 * [NLog GetCurrentClassLogger and Microsoft ILogger](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
 * [Using Time Sources](Time-Source)
