@@ -14,6 +14,8 @@ NLog has a strong focus on being able to defer the message-formatting. When usin
 
 The NLog Logger (During the creation of LogEventInfo) checks whether all parameters are immutable / primitive. If one is complex-object, then message-formatting is not deferred. When having more than 5 parameters then it will skip the performance optimization, because checking the immutable state of the parameters has a cost.
 
+Notice when using Microsoft Extension Logging with NLog, then NLog is not able to perform this optimization, because Microsoft Extension Logging handles the message-formatting upfront.
+
 ### Layout configuration
 Many NLog LayoutRenderers have little overhead, and allows deferring the layout logic to background-thread when enabled with `<targets async="true">` (Activates [[AsyncWrapper target]]).
 
