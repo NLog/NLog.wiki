@@ -58,13 +58,16 @@ NLog 4.0 automatically scans for assemblies that contains extensions for NLog at
 
 NLog 5.0 no longer scans for assemblies at startup because of the startup overhead, and also because it doesn't work with the new csproj `<packagereference>`.
 
-#### Configure NLog to NOT scan for assemblies
-Executing this statement before loading NLog Config or creating NLog Logger will skip assembly scan:
+To skip the NLog assembly scan, then execute this statement before loading NLog Config or creating NLog Logger:
 ```c#
 NLog.Config.ConfigurationItemFactory.Default = new NLog.Config.ConfigurationItemFactory(typeof(NLog.ILogger).GetTypeInfo().Assembly);
 ```
 
-#### Configure Visual Studio to 'Enable Just My Code`
+## Visual Studio Debugger pauses during NLog initialization
+Visual Studio is slow the first time when debugging application and having configured to load all debug symbol information..
+
+To avoid these pasues then one can configure Visual Studio to 'Enable Just My Code`
+
 It is a checkbox in Visual Studio Options. See [Just my Code](https://docs.microsoft.com/en-us/visualstudio/debugger/just-my-code)
 
 ## File Logging Performance
