@@ -25,3 +25,5 @@ ${environment-user:userName=Boolean:domain=Boolean}
 Alternative one can use [${windows-identity}](Windows-Identity-Layout-Renderer) that depends on [WindowsIdentity.Getcurrent()](https://docs.microsoft.com/en-us/dotnet/api/system.security.principal.windowsidentity.getcurrent)
 
 Another alternative is [${identity}](Identity-layout-renderer) that depends on [Thread.CurrentPrincipal](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread.currentprincipal).
+
+Yet another alternative is [${aspnet-user-identity}](AspNetUserIdentity-layout-renderer) but it only works on ASP.NET Application with identity enabled.
