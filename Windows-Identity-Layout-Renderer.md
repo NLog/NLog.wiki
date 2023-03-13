@@ -15,4 +15,6 @@ ${windows-identity:userName=Boolean:domain=Boolean}
 ## Notes
 - [${environment-user}](Environment-User-Layout-Renderer) is an alternative that depends on [Environment.UserName](https://docs.microsoft.com/en-us/dotnet/api/system.environment.username), which is compatible with both Windows/Linux (and less overhead).
 
-- [${identity}](Identity-layout-renderer) is another alternative that depends on [Thread.CurrentPrincipal](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread.currentprincipal).
+- [${identity}](Identity-layout-renderer) is an alternative that depends on [Thread.CurrentPrincipal](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread.currentprincipal).
+
+- [${aspnet-user-identity}](AspNetUserIdentity-layout-renderer) is an alternative that only works on ASP.NET Applications with identity enabled.
