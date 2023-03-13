@@ -20,6 +20,8 @@ ${identity:authType=Boolean:separator=String:name=Boolean
 
 - [${windows-identity}](Windows-Identity-Layout-Renderer) is an alternative that depends on [WindowsIdentity.Getcurrent()](https://docs.microsoft.com/en-us/dotnet/api/system.security.principal.windowsidentity.getcurrent)
 
+- [${aspnet-user-identity}](AspNetUserIdentity-layout-renderer) is an alternative that only works on ASP.NET Applications with identity enabled.
+
 ### Note .NET Core 3
 
 Set `AppDomain.CurrentDomain.SetPrincipalPolicy(PrincipalPolicy.UnauthenticatedPrincipal)` in the Main method of your application, otherwise this renderer could render empty unexpectedly. ([Read more](https://github.com/dotnet/runtime/issues/29151))
