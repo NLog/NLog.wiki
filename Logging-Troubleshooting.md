@@ -74,6 +74,7 @@ class Program
 </nlog>
 ```
  6. Last resort when all other steps fail then you can try to enable `LogManager.ThrowExceptions`. It is only intended for unit-testing, and it can have unwanted side-effects like unwanted application crashes. So make sure to turn it off again when done with troubleshooting:
+ > ⚠️ If having `throwExceptions="true"` enabled already, then it can be the cause of NLog is not working. The setting is intended for unit-testing of NLog itself, and will prevent NLog from doing self-recovery after failure.
 ```csharp
 class Program
 {
