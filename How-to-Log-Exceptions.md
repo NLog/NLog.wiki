@@ -35,13 +35,13 @@ To write the details of the exception, use the [`${exception}` layout renderer](
 </nlog>
 ```
 
-For simpler scenarios you may directly use the [`${message:withException=true}` layout renderer](https://github.com/NLog/NLog/wiki/Message-Layout-Renderer)
+For simpler scenarios you may directly use the [${message:withException=true}](Message-Layout-Renderer), which is used in the default Layout in NLog v5.0:
 
 ```xml
 <nlog> 
   <targets> 
     <target name="f" type="File" 
-            layout="${longdate} ${message:exceptionSeparator=\r\n:withException=true}"/> 
+            layout="${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}"/> 
   </targets> 
   <rules> 
     <logger name="*" writeTo="f"/> 
