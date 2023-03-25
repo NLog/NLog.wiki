@@ -46,11 +46,11 @@ Read more about using the [[Configuration File]].
 * **name** - Name of the target.
 
 ### Layout Options
-* **header** - Header. [Layout](Data-types)
+* **header** - Header for the message-body. [Layout](Data-types)
 
-* **footer** - Footer. [Layout](Data-types)
+* **footer** - Footer for the message-body. [Layout](Data-types)
 
-* **layout** - Text to be rendered. [Layout](Data-types) Required. Default: `${message}${newline}`. Same as _body_ property
+* **layout** - Text to be rendered for message-body. [Layout](Data-types) Required. Default: `${message}${newline}`.
 
 * **html** - Indicates whether to send message as HTML instead of plain text. [Boolean](Data-types) Default: `false`
 
