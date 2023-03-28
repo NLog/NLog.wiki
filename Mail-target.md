@@ -35,8 +35,9 @@ Combines well with [FallbackGroup Target](https://github.com/NLog/NLog/wiki/Fall
           pickupDirectoryLocation="String"
           timeout="Integer"
           skipCertificateValidation="Boolean"
-          priority="Layout"
- />
+          priority="Layout">
+     <mailheader name="header-name" layout="header-value" /> <!-- repeatable -->
+ </target>
 </targets>
 ```
 Read more about using the [[Configuration File]].
@@ -111,6 +112,9 @@ Possible values:
   * _SpecifiedPickupDirectory_ - Email is copied to the directory specified by the PickupDirectoryLocation property for delivery by an external application.
 
 * **skipCertificateValidation** - Only for NLog.MailKit. Introduced in NLog.MailKit 1.1 - skip SSL certification check
+
+* **mailheader** - Specify one or more email-message-headers (Ex. `Message-Id`)
+  > Introduced with NLog v5.1.3
 
 ## Remarks
 
