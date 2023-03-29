@@ -14,7 +14,16 @@ var logger = LogManager.Setup()
                        .GetCurrentClassLogger();
 ```
 
-To manual register the Microsoft Extension `IConfiguration` with `${configsetting}`:
+Manual loading of appsettings.json with fluent API (Available with NLog v5):
+```c#
+IConfigurationRoot config = new ConfigurationBuilder()
+    .AddJsonFile(path: "AppSettings.json").Build();
+var logger = LogManager.Setup()
+                       .LoadConfigurationFromSection(config)
+                       .GetCurrentClassLogger();
+```
+
+To manual register the Microsoft Extension `IConfiguration` with `${configsetting}` for NLog v4:
 
 ```c#
 IConfigurationRoot config = new ConfigurationBuilder()
