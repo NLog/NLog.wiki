@@ -162,7 +162,7 @@ A single rule is defined with a `logger` element that filters what Logger-object
  * `final` – no rules are processed after a final rule matches
  * `enabled` - set to `false` to disable the rule without deleting it
  * `ruleName` - rule identifier to allow rule lookup with  `Configuration.FindRuleByName` and `Configuration.RemoveRuleByName`. Introduced in NLog 4.6.4
- * `finalMinLevel` - Loggers matching will be restricted to specified minimum level for following rules. Introduced in NLog 5.0
+ * [finalMinLevel](Logging-Rules-FinalMinLevel) - Loggers matching will be restricted to specified minimum level for following rules. Introduced in NLog 5.0
 
 The example below shows a single rule that will match ALL Logger-objects independent of their logger-name because of `name="*"`. At the same time it will only match LogEvents with minimum LogLevel = Info (or more severe). LogEvents matching these criterias will be written to the console-target.
 
