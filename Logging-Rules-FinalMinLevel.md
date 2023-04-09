@@ -6,7 +6,7 @@ The main reason for the `finalMinLevel` option is to easily silence
 all noisy loggers from one subcomponent (like `Microsoft.*`), while
 overriding this behavior for a single logger of that subcomponent
 (like `Microsoft.Hosting.Lifetime`). This is similar to how the
-default logging framework and configuration works in .NET.
+default logging framework and configuration works in Microsoft Extension Logging.
 
 `finalMinLevel` is intended for configurations that have a
 catch-all logger at the bottom.
