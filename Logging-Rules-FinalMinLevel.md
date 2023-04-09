@@ -1,6 +1,5 @@
-`finalMinLevel` is an option that can be used on NLog logging rules to
-filter logs by level. It is conceptually similar to the combination of
-the `maxLevel` and `final` option.
+`finalMinLevel` is an Logging Rules option has been introduced with NLog ver 5.0.
+It is conceptually similar to the combination of the `maxLevel` and `final` option.
 
 The main reason for the `finalMinLevel` option is to easily silence
 all noisy loggers from one subcomponent (like `Microsoft.*`), while
@@ -18,16 +17,16 @@ higher, then the following configuration could be used:
 
 ```xml
 <rules>
-    <logger name="Microsoft.*" maxLevel="Info" final="true" />
+    <logger name="Microsoft.*" finalMinLevel="Warn" />
     <logger name="*" minLevel="Info" writeTo="console" />
 </rules>
 ```
 
-The same can be achieved with `finalMinLevel`:
+This can also be implemented using `maxLevel` and `final` in NLog v4:
 
 ```xml
 <rules>
-    <logger name="Microsoft.*" finalMinLevel="Warn" />
+    <logger name="Microsoft.*" maxLevel="Info" final="true" />
     <logger name="*" minLevel="Info" writeTo="console" />
 </rules>
 ```
@@ -41,10 +40,6 @@ comprehend and reduces the configuration required, especially with
 more complex configurations. Additionally, it allows overriding
 previous `finalMinLevel` filters, such a pattern is not possible
 otherwise.
-
-## Compatibility
-
-`finalMinLevel` is available starting from NLog 5.0.
 
 ## Levels
 
@@ -69,20 +64,6 @@ a possible configuration:
 
 ```xml
 <rules>
-    <logger name="Microsoft.Hosting.Lifetime*" minLevel="Info" writeTo="console" />
-    <logger name="Microsoft.*" maxLevel="Info" final="true" />
-    <logger name="*" minLevel="Info" writeTo="console" />
-</rules>
-```
-
-Notice that the order is important here. It would not work if the
-first two rules were reversed. It also requires repeating the
-`writeTo` target.
-
-It can be simplified with `finalMinLevel`:
-
-```xml
-<rules>
     <logger name="Microsoft.*" finalMinLevel="Warn" />
     <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" />
     <logger name="*" minLevel="Info" writeTo="console" />
@@ -94,10 +75,14 @@ and `Microsoft.Hosting.Lifetime*` were reversed, then `Microsoft.*`
 would override `Microsoft.Hosting.Lifetime*` and both would be set to
 `Warn`.
 
-## Default .NET logging configuration
+See also []
 
-A new, modern ASP.NET project is bootstrapped with the following
-logging configuration in `appsettings.json`:
+## Microsoft Extensions Logging Filters
+
+The Microsoft Logging filters specified in `appsettings.json` are ignored by default when using NLog 5.0.
+This is to avoid that new users think NLog Logging Rules are not working, because Microsoft LoggerFactory filters are interfering.
+
+The default logging logging configuration in `appsettings.json`:
 
 ```json
 {
@@ -111,13 +96,7 @@ logging configuration in `appsettings.json`:
 }
 ```
 
-This configuration is not used by NLog by default since NLog 5.0. If
-you want NLog to use this configuration, then explicitly specify
-`RemoveLoggerFactoryFilter = false` on `NLogProviderOptions` when
-calling `UseNLog()`. This is however a workaround, the preferred
-solution is to use NLog specific configuration.
-
-The same can be configured through `NLog.config`:
+Can be configured through `NLog.config` like this:
 
 ```xml
 <rules>
@@ -129,6 +108,8 @@ The same can be configured through `NLog.config`:
 
 Notice that the logger named `Microsoft.Hosting.Lifetime*` overrides
 the `Microsoft.*` logger.
+
+See also [ASP.NET Core with NLog Tutorial](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6#4-microsoft-logging-filters)
 
 ## Complete example
 
