@@ -12,9 +12,8 @@ Don't forget to [register your custom target](Register-your-custom-component)!
 
 
 ### Example
-This is a skeleton target that writes messages to the specified host. Compile using:
+This is a skeleton target that writes messages to the specified host:
 
-`csc.exe /t:library /out:MyAssembly.dll /r:NLog.dll MyFirstTarget.cs`
 ```csharp
 using NLog;
 using NLog.Config;
@@ -52,6 +51,8 @@ namespace MyNamespace
 In the example above then one can see how the `Host`-property is used. Having a public property that sets the required configuration parameters is enough for NLog to use it.
 
 Each attribute that you put in the `<target />` definition gets passed to the appropriate public property. NLog takes care of the appropriate conversions necessary so that you can use integer, string, datetime, boolean parameters. Check also [[Properties-constraints-for-custom-extensions]]
+
+It is recommended to use NLog [[Layouts]] or NLog `Layout<T>` for NLog Target Configuration options, as it will allow users to provide configuration-values from NLog LayoutRenderers (Ex. from `appsettings.json`, `app.config` or environment-variables)
 
 ## How to handle object lifetime
 When needing to create interfaces to external framework or start background-threads, then it is recommended to override `InitializeTarget` and close/release resources again in `CloseTarget`.
