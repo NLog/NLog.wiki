@@ -149,7 +149,7 @@ should flow to the catch-all log-target. This can be achieved through:
 <logger name="*" minLevel="Info" writeTo="catchAllTarget" />
 ```
 
-It is conceptually similar to:
+It can also be configured like this if using NLog v4:
 
 ```xml
 <logger name="RequestLogger" minLevel="Debug" writeTo="requestTarget" />
