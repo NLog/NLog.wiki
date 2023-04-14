@@ -75,8 +75,6 @@ and `Microsoft.Hosting.Lifetime*` were reversed, then `Microsoft.*`
 would override `Microsoft.Hosting.Lifetime*` and both would be set to
 `Warn`.
 
-See also []
-
 ## Microsoft Extensions Logging Filters
 
 The Microsoft Logging filters specified in `appsettings.json` are ignored by default when using NLog 5.0.
