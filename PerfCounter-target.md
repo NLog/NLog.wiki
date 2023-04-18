@@ -7,11 +7,11 @@ PerformanceCounterTarget updates specified Windows Performance Counter on each w
 <targets>
   <target xsi:type="PerfCounter"
           counterName="String"
+          categoryName="String"
           instanceName="String"
           counterHelp="String"
           counterType="Enum"
           autoCreate="Boolean"
-          categoryName="String"
           incrementValue="Layout"
            />
 </targets>
