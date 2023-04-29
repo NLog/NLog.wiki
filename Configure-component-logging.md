@@ -57,6 +57,6 @@ Logger logger = MyLogManager.Instance.GetCurrentClassLogger();
 
 If you want multiple assemblies to share this `MyLogManager` – just make it a public class and get others to use it.
 
-You need to make sure that the configuration is properly closed when the process terminates (set `MyLogManager.Instance.Configuration` to `null`) or you may lose some log output. You may want to hook `AppDomain.ProcessExit` and `AppDomain.DomainUnload` events to turn off logging automatically. See the code of LogManager.cs for details.
+NLog LogFactory will attempt to automatically shutdown together with the AppDomain / ProcessExit. But it is recommended to shutdown the isolate LogFactory in the plugin-dispose-stage by calling `LogFactory.Shutdown()`.
 
 See Also: [[Explicit NLog configuration loading]]
