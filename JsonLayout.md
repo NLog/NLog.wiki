@@ -83,15 +83,16 @@ var jsonLayout = new JsonLayout
 {
     Attributes =
     {
-        new JsonAttribute("type", "${exception:format=Type}"),
-        new JsonAttribute("message", "${exception:format=Message}"),
-        new JsonAttribute("innerException", new JsonLayout
+        new JsonAttribute("time", "${longdate}"),
+        new JsonAttribute("level", "${level}"),
+        new JsonAttribute("message", "${message}"),
+        new JsonAttribute("eventProperties", new JsonLayout { IncludeEventProperties = true }, encode: false),
+        new JsonAttribute("exception", new JsonLayout
         {
-
             Attributes =
             {
-                new JsonAttribute("type", "${exception:format=:innerFormat=Type:MaxInnerExceptionLevel=1:InnerExceptionSeparator=}"),
-                new JsonAttribute("message", "${exception:format=:innerFormat=Message:MaxInnerExceptionLevel=1:InnerExceptionSeparator=}"),
+                new JsonAttribute("type", "${exception:format=type}"),
+                new JsonAttribute("message", "${exception:format=message}"),
             }
         },
         //don't escape layout
@@ -99,24 +100,24 @@ var jsonLayout = new JsonLayout
     }
 };
 ```
-returns: `{ "type": "NLog.NLogRuntimeException", "message": "test", "innerException": { "type": "System.NullReferenceException", "message": "null is bad!" } }`
-
 
 ### From XML
 
 ```xml
 <nlog>
   <targets>
-    <target name='jsonFile' type='File' fileName='log.json'>
-      <layout type='JsonLayout'>
-        <attribute name='time' layout='${longdate}' />
-        <attribute name='level' layout='${level:upperCase=true}'/>
-        <attribute name='nested' encode='false'  >
-          <layout type='JsonLayout'>
-            <attribute name='message' layout='${message}' />
-            <attribute name='exception' layout='${exception}' />
-          </layout>
-        </attribute>
+    <target xsi:type="File" name="jsonFile" fileName="c:\temp\nlog-json-nested-${shortdate}.log">
+      <layout xsi:type="JsonLayout">
+         <attribute name="time" layout="${longdate}" />
+         <attribute name="level" layout="${level}" />
+         <attribute name="message" layout="${message}" />
+         <attribute name="eventProperties" encode="false" >
+             <layout type='JsonLayout' includeEventProperties="true" maxRecursionLimit="2" />
+         </attribute>
+         <attribute name="exception" encode="false">
+             <layout type='type' layout="${exception:format=type}" />
+             <layout type='message' layout="${exception:format=message}" />
+         </attribute>
       </layout>
     </target>
   </targets>
@@ -126,119 +127,4 @@ returns: `{ "type": "NLog.NLogRuntimeException", "message": "test", "innerExcept
 </nlog>
 ```
 
-will render: `{ "time": "2016-10-30 13:30:55.0000", "level": "INFO", "nested": { "message": "this is message", "exception": "test" } }`
-
-## RenderEmptyObject 
-
-```c#
-var jsonLayout = new JsonLayout
-{
-    Attributes =
-    {
-        new JsonAttribute("type", "${exception:format=Type}"),
-        new JsonAttribute("message", "${exception:format=Message}"),
-        new JsonAttribute("innerException", new JsonLayout
-        {
-
-            Attributes =
-            {
-                new JsonAttribute("type", "${exception:format=:innerFormat=Type:MaxInnerExceptionLevel=1:InnerExceptionSeparator=}"),
-                new JsonAttribute("message", "${exception:format=:innerFormat=Message:MaxInnerExceptionLevel=1:InnerExceptionSeparator=}"),
-            },
-            RenderEmptyObject = false
-        },
-        //don't escape layout
-        false)
-    }
-   
-};
-```
-
-Writing without an exception will render
-`{ "type": "NLog.NLogRuntimeException", "message": "test" }`
-
-with `RenderEmptyObject=true` (default) it will render:
-
-` "type": "NLog.NLogRuntimeException", "message": "test", "innerException": {  } }`
-
-
-## Nested JSON with structured logging
-
-Writing JSON with the structured logging parameters as eventProperties.
-
-Object for test:
-```c#
-public class TestObject
-{
-    public string A { get; set; }
-    public int B { get; set; }
-
-    public override string ToString() { return A; }
-}
-```
-
-Logger calls:
-```c#
-var testObj = new TestObject
-{
-    A = "AlphaObject",
-    B = 2
-};
-
-var testObjB = new TestObject
-{
-    A = "BetaObject",
-    B = 3
-};
-
-log.Info("First: {alpha}, Second: {beta}", testObj, testObjB)
-```
-
-With this config:
-
-```xml
- <target xsi:type="File" name="jsonFile2" fileName="c:\temp\nlog-json-nested-${shortdate}.log">
-     <layout type="JsonLayout">
-         <attribute name="time" layout="${longdate}" />
-         <attribute name="level" layout="${level}" />
-         <attribute name="message" layout="${message}" />
-         <attribute name="eventProperties" encode="false" >
-             <layout type='JsonLayout' includeEventProperties="true"  maxRecursionLimit="2"/>
-         </attribute>
-     </layout>
- </target>
-```
-
-Will render:
-
-```json
-{ "time": "2018-04-02 02:00:00.2349", "level": "Info", "message": "First: AlphaObject, Second: BetaObject", "eventProperties": { "alpha": {
-  "A": "AlphaObject",
-  "B": 2
-}, "beta": {
-  "A": "BetaObject",
-  "B": 3
-} } }
-
-```
-
-pretty printed:
-
-```json
-{
-  "time": "2018-04-02 02:00:00.2349",
-  "level": "Info",
-  "message": "First: AlphaObject, Second: BetaObject",
-  "eventProperties": {
-    "alpha": {
-      "A": "AlphaObject",
-      "B": 2
-    },
-    "beta": {
-      "A": "BetaObject",
-      "B": 3
-    }
-  }
-}
-```
-
+will render: `{ "time": "2016-10-30 13:30:55.0000", "level": "Info", "message": "this is message", "eventProperties": { "myProperty": "myValue" } }`
