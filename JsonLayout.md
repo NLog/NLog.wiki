@@ -71,10 +71,7 @@ When a name contains a comma, single quote the value. E.g. `'value,withquote',va
 * Currently the layout will always create a non-nested object with properties.
 * The JSON will be written on one line, so no newlines. 
 
-
 ## Advanced examples
-
-Nested JSON layouts:
 
 ### From the API:
 
@@ -86,7 +83,7 @@ var jsonLayout = new JsonLayout
         new JsonAttribute("time", "${longdate}"),
         new JsonAttribute("level", "${level}"),
         new JsonAttribute("message", "${message}"),
-        new JsonAttribute("eventProperties", new JsonLayout { IncludeEventProperties = true }, encode: false),
+        new JsonAttribute("eventProperties", new JsonLayout { IncludeEventProperties = true, maxRecursionLimit = 2 }, encode: false),
         new JsonAttribute("exception", new JsonLayout
         {
             Attributes =
@@ -95,8 +92,7 @@ var jsonLayout = new JsonLayout
                 new JsonAttribute("message", "${exception:format=message}"),
             }
         },
-        //don't escape layout
-        false)
+        encode: false) // don't escape layout
     }
 };
 ```
@@ -127,4 +123,21 @@ var jsonLayout = new JsonLayout
 </nlog>
 ```
 
-will render: `{ "time": "2016-10-30 13:30:55.0000", "level": "Info", "message": "this is message", "eventProperties": { "myProperty": "myValue" } }`
+will render: `{ "time": "2016-10-30 13:30:55.0000", "level": "Info", "message": "this is message", "exception": { "type": "System.NullReferenceException", "message": "null is bad!" }, "eventProperties": { "myProperty": "myValue" } }`
+
+pretty printed:
+
+```json
+{
+  "time": "2016-10-30 13:30:55.0000",
+  "level": "Info",
+  "message": "this is message",
+  "exception": {
+    "type": "System.NullReferenceException",
+    "message": "null is bad!"
+  },
+  "eventProperties": {
+    "myProperty": "myValue"
+  }
+}
+```
