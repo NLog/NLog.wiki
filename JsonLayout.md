@@ -90,6 +90,7 @@ var jsonLayout = new JsonLayout
             {
                 new JsonAttribute("type", "${exception:format=type}"),
                 new JsonAttribute("message", "${exception:format=message}"),
+                new JsonAttribute("stacktrace", "${exception:format=tostring}"),
             }
         },
         encode: false) // don't escape layout
@@ -111,8 +112,9 @@ var jsonLayout = new JsonLayout
              <layout type='JsonLayout' includeEventProperties="true" maxRecursionLimit="2" />
          </attribute>
          <attribute name="exception" encode="false">
-             <layout type='type' layout="${exception:format=type}" />
-             <layout type='message' layout="${exception:format=message}" />
+             <layout type="type" layout="${exception:format=type}" />
+             <layout type="message" layout="${exception:format=message}" />
+             <layout type="stacktrace" layout="${exception:format=tostring}" />
          </attribute>
       </layout>
     </target>
