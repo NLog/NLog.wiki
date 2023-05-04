@@ -44,7 +44,7 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
     > Introduced in NLog 4.6.8. Before NLog 4.7 it did not inherit value from parent. Before NLog 5.0 the default was true
 * **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Default = `false`.
    > Introduced in NLog 4.1
-* **indentJson** - Enables indent for JSON pretty format. Default = `false`.
+* **indentJson** - Enables indent for JSON pretty format with newlines. Default = `false`.
    > Introduced in NLog v5.1.4
 * **renderEmptyObject** - When no json-attributes, then it should still render empty object-value `{}`. Default = `true`.
    > Introduced in NLog 4.3.7
