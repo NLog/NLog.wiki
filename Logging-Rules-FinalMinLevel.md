@@ -7,8 +7,8 @@ overriding this behavior for a single logger of that subcomponent
 (like `Microsoft.Hosting.Lifetime`). This is similar to how the
 filtering works in Microsoft Extension Logging.
 
-`finalMinLevel` is intended for configurations that have a
-catch-all targets at the bottom.
+`finalMinLevel` is intended for configurations that have
+catch-all targets at the bottom of the logging rules.
 
 Here's a small example to start with: if logs coming from
 `Microsoft.*` should only be logged if the log level is `Warn` or
