@@ -8,7 +8,7 @@ overriding this behavior for a single logger of that subcomponent
 filtering works in Microsoft Extension Logging.
 
 `finalMinLevel` is intended for configurations that have a
-catch-all logger at the bottom.
+catch-all targets at the bottom.
 
 Here's a small example to start with: if logs coming from
 `Microsoft.*` should only be logged if the log level is `Warn` or
