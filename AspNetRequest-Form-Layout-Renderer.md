@@ -13,7 +13,7 @@ ${aspnet-request-form:include=String[]:exclude=String[]:outputFormat=Enum
 
 ## Parameters
 ### Rendering Options
-* **items** - Form key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`
+* **items** - Form key name(s). A list of keys can be passed as comma separated values, e.g.: `Key1,Key2` (Not specified means all)
   > Introduced with NLog.Web / NLog.Web.AspNetCore v5.2.2, and replaces the `include`-option.
 * **exclude** - Form key name(s) to exclude from the output. A list of keys can be passed as comma separated values, e.g.: `Key1,Key2`.
 
