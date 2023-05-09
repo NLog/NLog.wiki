@@ -73,8 +73,6 @@ Each collection item is represented by `<column />` element with the following a
         <column name="time" layout="${longdate}" />
         <column name="level" layout="${level:upperCase=true}"/>
         <column name="message" layout="${message}" />
-        <column name="callsite" layout="${callsite:includeSourcePath=true}" />
-        <column name="stacktrace" layout="${stacktrace:topFrames=10}" />
         <column name="exception" layout="${exception:format=ToString}"/>
         <column name="property1" layout="${event-properties:property1}"/>
     </layout>
