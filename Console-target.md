@@ -47,5 +47,5 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 
 ### Example
 ```xml
-<target name="Console" xsi:type="Console"  layout="${longdate} ${callsite} ${level} ${message}"/>
+<target name="Console" xsi:type="Console"  layout="${longdate} ${logger} ${level} ${message}"/>
 ```
