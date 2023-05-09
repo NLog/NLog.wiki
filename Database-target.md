@@ -210,7 +210,6 @@ The DbType works as follows
 	  [Level] [nvarchar](50) NOT NULL,
 	  [Message] [nvarchar](max) NOT NULL,
 	  [Logger] [nvarchar](250) NULL,
-	  [Callsite] [nvarchar](max) NULL,
 	  [Exception] [nvarchar](max) NULL,
     CONSTRAINT [PK_dbo.Log] PRIMARY KEY CLUSTERED ([Id] ASC)
       WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
@@ -220,10 +219,10 @@ The DbType works as follows
   <commandText>
     insert into dbo.Log (
       MachineName, Logged, Level, Message,
-      Logger, Callsite, Exception
+      Logger, Exception
     ) values (
       @MachineName, @Logged, @Level, @Message,
-      @Logger, @Callsite, @Exception
+      @Logger, @Exception
     );
   </commandText>
 
@@ -232,7 +231,6 @@ The DbType works as follows
   <parameter name="@Level" layout="${level}" />
   <parameter name="@Message" layout="${message}" />
   <parameter name="@Logger" layout="${logger}" />
-  <parameter name="@Callsite" layout="${callsite}" />
   <parameter name="@Exception" layout="${exception:tostring}" />
 </target>
 ```
@@ -257,7 +255,6 @@ database logic to the database.
   <parameter name="@message"        layout="${message}" />
   <parameter name="@logger"         layout="${logger}" />
   <parameter name="@properties"     layout="${all-event-properties:separator=|}" />
-  <parameter name="@callsite"       layout="${callsite}" />
   <parameter name="@exception"      layout="${exception:tostring}" />
 </target>
 ```
@@ -275,7 +272,6 @@ CREATE TABLE [dbo].[NLog] (
    [Message] [nvarchar](max) NOT NULL,
    [Logger] [nvarchar](300) NULL,
    [Properties] [nvarchar](max) NULL,
-   [Callsite] [nvarchar](300) NULL,
    [Exception] [nvarchar](max) NULL,
  CONSTRAINT [PK_dbo.Log] PRIMARY KEY CLUSTERED ([ID] ASC) 
    WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
@@ -290,7 +286,6 @@ CREATE PROCEDURE [dbo].[NLog_AddEntry_p] (
   @message nvarchar(max),
   @logger nvarchar(300),
   @properties nvarchar(max),
-  @callsite nvarchar(300),
   @exception nvarchar(max)
 ) AS
 BEGIN
@@ -301,7 +296,6 @@ BEGIN
     [Message],
     [Logger],
     [Properties],
-    [Callsite],
     [Exception]
   ) VALUES (
     @machineName,
@@ -310,7 +304,6 @@ BEGIN
     @message,
     @logger,
     @properties,
-    @callsite,
     @exception
   );
 END
