@@ -75,9 +75,10 @@ This would write:
      <attribute name='logger' layout='${logger}' includeEmptyValue='true' />
      <attribute name='level' layout='${uppercase:${level}}' includeEmptyValue='true' />
      <element name='message' value='${message}' />
-     <element name='exception' value='${exception:format=message}' />
-     <element name='location'>
-         <attribute name='class-name' layout='${callsite:methodName=false}' includeEmptyValue='true' />
+     <element name='exception'>
+         <attribute name='tyoe' layout='${exception:format=type}' />
+         <attribute name='message' layout='${exception:format=message}' />
+         <attribute name='stacktrace' layout='${exception:format=tostring}' />
      </element>
 </layout>
 ```
