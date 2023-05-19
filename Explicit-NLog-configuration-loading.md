@@ -16,6 +16,11 @@ var xmlReader = System.Xml.XmlReader.Create(xmlStream);
 NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(xmlReader, null);
 ```
 
+NLog v5 introduces this fluent extension-method:
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
+```
+
 ## Loading NLog config from Assembly Resource
 You need to put the NLog.config file into the application-project, then edit file's properties - change the **build action** to **embedded resource**.
 
@@ -45,8 +50,6 @@ NLog v5 introduces this fluent extension-method:
 ```c#
 NLog.LogManager.Setup().LoadConfigurationFromAssemblyResource(typeof(App).GetTypeInfo().Assembly);
 ```
-
-
 
 ## Xamarin Android
 **⚠️ NLog v5 will no longer scan the `assets` folder for `NLog.config`. Instead consider using Xamarin Assembly Resource**
