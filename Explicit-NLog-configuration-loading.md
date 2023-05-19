@@ -16,7 +16,7 @@ var xmlReader = System.Xml.XmlReader.Create(xmlStream);
 NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(xmlReader, null);
 ```
 
-## Loading NLog configuration from Xamarin resource
+## Loading NLog config from Assembly Resource
 You need to put the NLog.config file into the application-project, then edit file's properties - change the **build action** to **embedded resource**.
 
 ```c#
