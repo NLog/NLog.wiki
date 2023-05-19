@@ -1,4 +1,4 @@
-ASP.NET Http Request [EndPoint](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.endpoint.displayname). The informational display name of this endpoint (Ex. `HTTP: GET /weatherforecast`)
+ASP.NET Http Request [EndPoint](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.endpoint.displayname). The informational display name of the logical endpoint in the application (Ex. `HTTP: GET /weatherforecast`)
 
 > Platforms Supported: **Limited** (Only supported in [ASP.NET Core v3+](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.iendpointfeature))
 
