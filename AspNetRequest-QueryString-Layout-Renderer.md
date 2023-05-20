@@ -6,7 +6,7 @@ ASP.NET Request Query String key/value pairs.
 
 ## Configuration Syntax
 ```
-${aspnet-request-querystring:queryStringKeys=String[]:outputFormat:Enum
+${aspnet-request-querystring:items=String:outputFormat:Enum
     :itemSeparator=String:valueSeparator=String
     :valuesOnly=Boolean}
 ```
