@@ -6,7 +6,7 @@ ASP.NET Request RouteParameters key/value pairs.
 
 ## Configuration Syntax
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=String[]:outputFormat=Enum
+${aspnet-request-routeparameters:Items=String:outputFormat=Enum
     :itemSeparator=String:valueSeparator=String
     :valuesOnly=Boolean}
 ```
