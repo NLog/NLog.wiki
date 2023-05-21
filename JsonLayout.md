@@ -136,12 +136,12 @@ pretty printed:
   "time": "2016-10-30 13:30:55.0000",
   "level": "Info",
   "message": "this is message",
+  "eventProperties": {
+    "myProperty": "myValue"
+  },
   "exception": {
     "type": "System.NullReferenceException",
     "message": "null is bad!"
-  },
-  "eventProperties": {
-    "myProperty": "myValue"
   }
 }
 ```
