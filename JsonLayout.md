@@ -109,10 +109,10 @@ var jsonLayout = new JsonLayout
          <attribute name="level" layout="${level}" />
          <attribute name="message" layout="${message}" />
          <attribute name="properties" encode="false" >
-             <layout type="JsonLayout" includeEventProperties="true" maxRecursionLimit="2" />
+             <layout xsi:type="JsonLayout" includeEventProperties="true" maxRecursionLimit="2" />
          </attribute>
          <attribute name="exception" encode="false">
-             <layout type="JsonLayout">
+             <layout xsi:type="JsonLayout">
                  <attribute type="type" layout="${exception:format=type}" />
                  <attribute type="message" layout="${exception:format=message}" />
                  <attribute type="stacktrace" layout="${exception:format=tostring}" />
