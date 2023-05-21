@@ -127,7 +127,7 @@ var jsonLayout = new JsonLayout
 </nlog>
 ```
 
-will render: `{ "time": "2016-10-30 13:30:55.0000", "level": "Info", "message": "this is message", "eventProperties": { "myProperty": "myValue" }, "exception": { "type": "System.NullReferenceException", "message": "null is bad!" } }`
+will render: `{ "time": "2016-10-30 13:30:55.0000", "level": "Info", "message": "this is message", "properties": { "myProperty": "myValue" }, "exception": { "type": "System.NullReferenceException", "message": "null is bad!" } }`
 
 pretty printed:
 
@@ -136,7 +136,7 @@ pretty printed:
   "time": "2016-10-30 13:30:55.0000",
   "level": "Info",
   "message": "this is message",
-  "eventProperties": {
+  "properties": {
     "myProperty": "myValue"
   },
   "exception": {
