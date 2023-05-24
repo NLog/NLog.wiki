@@ -41,7 +41,7 @@ ${exception:format=String:innerFormat=String:maxInnerExceptionLevel=Integer:inne
   > Introduced in NLog 4.7.6
 
 ## Notes
-If symbol symbol information is not available, then `Exception.ToString()` will not output source-code line-numbers. Symbol information from PDB files must be deployed with the application to retrieve and output source-code line-number. For applications compiled in release mode, then inlining can occur and cause "unexpected" line-numbers.
+If debug symbol information is not available, then `Exception.ToString()` will not output source-code filenames or line-numbers. Symbol information from PDB files must be deployed with the application to retrieve and output source-code line-number. For applications compiled in release mode, then inlining can occur and cause "unexpected" line-numbers.
 
 ## Examples
 
