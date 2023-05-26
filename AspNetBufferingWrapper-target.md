@@ -44,15 +44,20 @@ Typically this target is used in cooperation with [PostFilteringTargetWrapper](P
 ```
 
 ## ASP.NET Setup
-To use this target with NLog.Web, then you need to add `NLogHttpModule` to the `<httpModules>`-section of web.config: 
+To use this target with NLog.Web, then you need to update `web.config` to register `NLogHttpModule`:
 ```xml
 <?xml version="1.0" ?>
  <configuration>
-  <system.web>
+  <system.web>       <!-- httpModules for classic mode -->
    <httpModules>
     <add name="NLog" type="NLog.Web.NLogHttpModule, NLog.Web"/>
    </httpModules>
  </system.web>
+ <system.webServer>  <!-- modules for integrated mode -->
+    <modules>
+      <add name="NLog" type="NLog.Web.NLogHttpModule, NLog.Web" />
+    </modules>
+  </system.webServer>
 </configuration>
 ```
 
