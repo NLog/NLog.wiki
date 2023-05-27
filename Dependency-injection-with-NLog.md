@@ -22,7 +22,14 @@ It is also possible to connect with an external `IServiceProvider` for resolving
 NLog.LogManager.Setup().SetupExtensions(ext => RegisterServiceProvider(serviceProvider));
 ```
 
+NLog v5.2 introduces the ability to register extensions together with custom factory-method:
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext => RegisterTarget<MyTarget>(() => new MyTarget(wantedInstance));
+```
+
 ## Resolve Dependency Injection Interface during object creation
+
+> ⚠️ NLog v5.2 has marked `CreateInstance` as obsolete, as it doesn't work well with Ahead-of-Time (AOT) application trimming in .NET
 
 NLog allows one to override the default method for creating new objects when loading configuration from `NLog.config`.
 
