@@ -24,7 +24,7 @@ NLog.LogManager.Setup().SetupExtensions(ext => RegisterServiceProvider(servicePr
 
 NLog v5.2 introduces the ability to register extensions together with custom factory-method:
 ```c#
-NLog.LogManager.Setup().SetupExtensions(ext => RegisterTarget<MyTarget>(() => new MyTarget(wantedInstance));
+NLog.LogManager.Setup().SetupExtensions(ext => RegisterTarget<MyTarget>(() => new MyTarget(wantedDependency));
 ```
 
 ## Resolve Dependency Injection Interface during object creation
