@@ -30,7 +30,7 @@
     - Changing values of existing rules and targets at run-time isn't thread-safe!
 
 * **Why is trace and debug logs missing in ASP.NET Core?**
-  -  [Check your appsettings.json](https://github.com/NLog/NLog.Web/wiki/Missing-trace%5Cdebug-logs-in-ASP.NET-Core-2%3F)
+  -  [Check your appsettings.json](https://github.com/NLog/NLog.Web/wiki/Missing-trace%5Cdebug-logs-in-ASP.NET-Core-6%3F)
 
 * **How do I upgrade to NLog 4.x?** 
   - Check the [4.0 release post](https://nlog-project.org/2015/06/09/nlog-4-has-been-released.html), there are some breaking changes.
