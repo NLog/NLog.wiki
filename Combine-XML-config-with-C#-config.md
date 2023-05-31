@@ -1,6 +1,6 @@
 Combining XML config with C# config is tricky, as autoreload/load of the XML file could overwrite the C# config.
 
-To combine both, the `ConfigurationReloaded` event is needed
+To combine both, the `ConfigurationChanged` event is needed
 
 ## Example
 
@@ -22,7 +22,7 @@ class Program
     {
         ExtendNLogConfig();
 
-        LogManager.ConfigurationReloaded += LogManager_ConfigurationReloaded;
+        LogManager.ConfigurationChanged += LogManager_ConfigurationChanged;
 
         log.Info("Entering Application.");
 
@@ -31,9 +31,12 @@ class Program
     }
 
 
-    private static void LogManager_ConfigurationReloaded(object sender, LoggingConfigurationReloadedEventArgs e)
+    private static void LogManager_ConfigurationChanged(object sender, LoggingConfigurationChangedEventArgs e)
     {
-        ExtendNLogConfig();
+        if (e.ActivatedConfiguration != null)
+        {
+           ExtendNLogConfig();
+        }
     }
 
     /// <summary>
@@ -41,7 +44,7 @@ class Program
     /// </summary>
     private static void ExtendNLogConfig()
     {
-        //don't set  LogManager.Configuration because that will overwrite the nlog.config settings
+        // Do NOT set LogManager.Configuration because that will cause recursion and stackoverflow
         var consoleTarget = new ColoredConsoleTarget();
         consoleTarget.Name = "console";
         LogManager.Configuration.AddTarget("console", consoleTarget);
