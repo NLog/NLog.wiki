@@ -17,8 +17,9 @@ If the `Trace.CorrelationManager.ActivityId` is equal to `Guid.Empty`, then appe
 
 ## Example
 
-For an ASP.Net WebAPI application, initialize the `Trace.CorrelationManager.ActivityId` in the `Global.asax.cs`, `Application_BeginRequest` event:
+For an ASP.NET IIS application, initialize the `Trace.CorrelationManager.ActivityId` in the `Global.asax.cs`, `Application_BeginRequest` event:
 
+```c#
     protected void Application_BeginRequest(object sender, EventArgs e)
     {
         ...
@@ -27,3 +28,5 @@ For an ASP.Net WebAPI application, initialize the `Trace.CorrelationManager.Acti
             Trace.CorrelationManager.ActivityId = Guid.NewGuid();
         }
     }
+```
+Notice IIS Express might automatically setup `ActivityId` without needing the above code.
