@@ -112,10 +112,13 @@ Please note that combining the config file (nlog.config) and changing it in code
 // On start of your program
 UpdateConfig();
 
-LogManager.ConfigurationReloaded += (sender, e) =>
+LogManager.ConfigurationChanged += (sender, e) =>
 {
-    //Re apply if config reloaded
-    UpdateConfig();
+    if (e.ActivatedConfiguration != null)
+    {
+        //Re apply if config reloaded
+        UpdateConfig();
+    }
 };
 ```
 
@@ -124,10 +127,10 @@ Where `UpdateConfig` is
 ```c#
 public void UpdateConfig()
 {
-    var configuration = LogManager.Configuration;
-    var fileTarget = configuration.FindTargetByName<FileTarget>("myTargetName");
+     // Do NOT set LogManager.Configuration because that will cause recursion and stackoverflow
+    var fileTarget = LogManager.Configuration.FindTargetByName<FileTarget>("myTargetName");
     fileTarget.FileName = "${basedir}/file.log";
-    LogManager.Configuration = configuration; //apply
+    LogManager.ReconfigExistingLoggers(); // Soft refresh
 }
 ```
 
