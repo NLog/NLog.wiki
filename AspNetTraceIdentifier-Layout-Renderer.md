@@ -22,6 +22,7 @@ ${aspnet-TraceIdentifier:ignoreActivityId=boolean}
 - ASP.NET Core 1+2: `HttpContext.TraceIdentifier`
 - ASP.NET: `HttpWorkerRequest.RequestTraceIdentifier`.
    - Requires IIS ETW feature enabled, see [Microsoft docs](https://docs.microsoft.com/en-us/iis/configuration/system.webServer/httpTracing/)
+   - Alternative could use [${activityid}](https://github.com/NLog/NLog/wiki/Trace-Activity-Id-Layout-Renderer) together with `CorrelationManager.ActivityId`.
 
 
 See [code](https://github.com/NLog/NLog.Web/blob/master/src/Shared/LayoutRenderers/AspNetTraceIdentifierLayoutRenderer.cs)
