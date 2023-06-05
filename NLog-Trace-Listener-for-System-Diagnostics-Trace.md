@@ -8,7 +8,7 @@ Captures output from System Diagnostics Trace and redirects to NLog Targets.
 * **AutoLoggerName** - Always capture StackTrace for each LogEvent and resolve Logger-name from callsite (Default = False)
 
 ## Example config
-Needed in your config:
+Update `app.config` to redirect from the WCF ServiceModel-source to NLog Target output:
 
 ```xml
   <system.diagnostics>
@@ -36,6 +36,13 @@ and
                         />
     </diagnostics>
   </system.serviceModel>
+```
+
+## Example from code:
+```c#
+System.Diagnostics.Trace.Listeners.Clear();
+System.Diagnostics.Trace.Listeners.Add(new NLog.NLogTraceListener { Name = "NLog" });
+System.Diagnostics.Trace.WriteLine("Hello World");
 ```
 
 ## Performance Optimizations
