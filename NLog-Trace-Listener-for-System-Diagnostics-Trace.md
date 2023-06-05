@@ -56,3 +56,6 @@ System.Diagnostics.Trace.WriteLine("Hello World");
     <trace autoflush="false" />
   </system.diagnostics>
 ```
+
+## StackOverflow Pitfall
+If having setup `NLogTraceListener` and at the same time using custom NLog Target that depends on `System.Diagnostics.Trace` for diagnostics tracing, then one can experience `StackOverflowException`. Since it is just like calling NLog Logger from NLog Target, which is also forbidden.
