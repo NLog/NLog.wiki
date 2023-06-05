@@ -28,7 +28,6 @@ Needed in your config:
 and
 ```xml
   <system.serviceModel>
-
     <diagnostics>
         <messageLogging logEntireMessage="true"
                         logMalformedMessages="true"
@@ -36,7 +35,6 @@ and
                         logMessagesAtTransportLevel="true"
                         />
     </diagnostics>
-    
   </system.serviceModel>
 ```
 
