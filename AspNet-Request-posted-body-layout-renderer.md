@@ -11,8 +11,6 @@ Render the posted body, e.g. FORM or Ajax POST
 ${aspnet-request-posted-body}
 ```
 
-Render example: `{username:xyz,password:xyz}`
-
 ## Remarks
 
 - Will buffer the input-stream (if allowed) and capture the posted-body as string-value in the HttpContext Items Dictionary.
