@@ -16,6 +16,8 @@ ${level:uppercase=true:truncate=3}
 ```
 
 ## Parameters
+* **uppercase** - Output level in upper-case. Default: `false`
+  > Introduced with NLog v5.0 to simplify default Layout, instead of using the ambient [uppercase](https://github.com/NLog/NLog/wiki/Uppercase-Layout-Renderer)-property
 * **format** - Output format of the level. Introduced in 4.4.6 Default: Name  
   Possible values:
   * _Name_ - Render the standard level name.
