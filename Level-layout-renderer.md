@@ -12,7 +12,7 @@ ${pad:padding=5:inner=${level:uppercase=true}}
 ```
 Alternatively, truncate to align the message:
 ```
-${level:uppercase=true:truncate=3}
+${level:format=TriLetter:uppercase=true}
 ```
 
 ## Parameters
