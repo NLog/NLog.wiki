@@ -11,10 +11,6 @@ Render the posted body, e.g. FORM or Ajax POST
 ${aspnet-request-posted-body}
 ```
 
-## Remarks
-
-- Will buffer the input-stream (if allowed) and capture the posted-body as string-value in the HttpContext Items Dictionary.
-
 ### ASP.NET Core Requirements
 
 - NLog.Web.AspNetCore 5.1.0+
