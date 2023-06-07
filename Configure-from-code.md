@@ -4,6 +4,16 @@ All options match with the attribute names in the XML config, so for all config 
 
 There is also a SHFB docs, see https://nlog-project.org/documentation/
 
+## Fluent API Example
+
+NLog 5.0 introduces a [[Fluent-Configuration-API]] so you can do this instead:
+```csharp
+NLog.LogManager.Setup().LoadConfiguration(builder => {
+   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
+   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "file.txt");
+});
+```
+
 ## Simple Example
 ```csharp
 var config = new NLog.Config.LoggingConfiguration();
@@ -18,14 +28,6 @@ config.AddRule(LogLevel.Debug, LogLevel.Fatal, logfile);
             
 // Apply config           
 NLog.LogManager.Configuration = config;
-```
-
-NLog 5.0 introduces a [[Fluent-Configuration-API]] so you can do this instead:
-```csharp
-NLog.LogManager.Setup().LoadConfiguration(builder => {
-   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
-   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "file.txt");
-});
 ```
 
 ## Extended Features
