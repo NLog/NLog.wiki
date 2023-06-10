@@ -18,9 +18,9 @@ ${aspnet-request-url:IncludeHost=boolean:IncludePort=boolean:IncludeQueryString=
     - _Port_
     - _Path_
     - _Query_
-* **IncludeHost** - Include the host name? Default is `true` (Assigns _Properties_ |= `Host`).
-* **IncludePort** - Include the port number? Default is `false` (Assigns _Properties_ |= `Port`).
-* **IncludeQueryString** - include the querystring. Default is `false` (Assigns _Properties_ |= `Query`).
+* **IncludeHost** - Include the host name? (Assigns _Properties_ |= `Host`). Default is `true`.
+* **IncludePort** - Include the port number? (Assigns _Properties_ |= `Port`). Default is `false`.
+* **IncludeQueryString** - include the querystring. (Assigns _Properties_ |= `Query`). Default is `false`.
 * **IncludeScheme** - Includes the sheme? (Ex. `http://` or `https://`) (Assigns _Properties_ |= `Scheme`). Default is `true`.
   > Introduced in NLog.Web.AspNetCore v4.4.1 and NLog.Web v4.5.1.
 * **IncludePath** - Include the path? (Assigns _Properties_ |= `Path`). Default is `true`.
