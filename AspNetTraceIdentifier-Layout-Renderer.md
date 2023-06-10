@@ -11,7 +11,7 @@ ${aspnet-TraceIdentifier:ignoreActivityId=boolean}
 
 ## Options: 
 
-* **ignoreActivityId**: ASP.NET Core 3 only: if true - use `HttpContext.TraceIdentifier` instead of `System.Diagnostics.Activity.Current.Id`
+* **ignoreActivityId**: Only ASP.NET Core. Use `HttpContext.TraceIdentifier` instead of `System.Diagnostics.Activity.Current.Id`
 
 
 ## Notes
