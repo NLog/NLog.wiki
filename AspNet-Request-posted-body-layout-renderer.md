@@ -4,7 +4,7 @@ Render the posted body, e.g. FORM or Ajax POST
 
 > Introduced in NLog.Web.AspNetCore v5.1.0 using `NLogRequestPostedBodyMiddleware`, and in NLog.Web v5.1.0 using `NLogRequestPostedBodyModule`.
 
-> ⚠️ All versions before NLog.Web.AspNetCore v5.1.0 should not be used, as `${aspnet-request-posted-body}` caused random failures for the Web-Application.
+> ⚠️ All versions before NLog.Web.AspNetCore v5.1.0 had incorrect implementation of `${aspnet-request-posted-body}`, that caused random failures for the Web-Application.
 
 ## Configuration Syntax
 ```
