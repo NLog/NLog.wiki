@@ -1,4 +1,4 @@
-ASP.NET UserAgent Renderer. 
+Renders the ASP.NET UserAgent from HTTP Request.
 
 > Platforms Supported: **All**
 
@@ -8,6 +8,3 @@ ASP.NET UserAgent Renderer.
 ```
 ${aspnet-request-useragent}
 ```
-
-## Remarks
-Use this layout renderer to insert the UserAgent from HTTP Request.
