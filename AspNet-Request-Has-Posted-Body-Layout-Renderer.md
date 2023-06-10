@@ -1,4 +1,4 @@
-ASP.NET Http Request [CanHaveBody](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.ihttprequestbodydetectionfeature). Whether body-payload was posted with the request (ContentLength > 0)
+ASP.NET Http Request includes posted-body Posted Body ContentLength > 0 or [CanHaveBody](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.ihttprequestbodydetectionfeature) (as `0` or `1`)
 
 > Platforms Supported: > Platforms Supported: **Limited** (Only supported in [ASP.NET Core v5+](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.ihttprequestbodydetectionfeature))
 
