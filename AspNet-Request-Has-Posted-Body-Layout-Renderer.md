@@ -1,4 +1,4 @@
-ASP.NET Http Request includes posted-body Posted Body
+ASP.NET Http Request includes posted-body payload:
 
 - `1` = [CanHaveBody](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.features.ihttprequestbodydetectionfeature) or ContentLength > 0
 - `0` = Not available
