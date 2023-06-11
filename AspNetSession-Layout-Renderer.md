@@ -20,8 +20,7 @@ ${aspnet-session:item=String:objectpath=String:format=String:ValueType=String|In
 * **ValueType** - Only for ASP.NET Core. Type of the value. `String` (default) or `Int32`.
   > Introduced in NLog.Web.AspNetCore 4.9.3. _Please note: you won't get an error when retrieving a int (set with `Session.SetInt32(..)`) with valuetype `string`, but an incorrect value. We can't unfortunately recognize the type of the value inside the ASP.NET Core session._
 
-## Remarks
-Use this layout renderer to insert the value of the specified variable stored in the ASP.NET Session dictionary.
+See also [Configure session state](https://docs.microsoft.com/aspnet/core/fundamentals/app-state#configure-session-state)
 
 ## Examples
 
