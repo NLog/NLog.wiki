@@ -1,5 +1,5 @@
-`finalMinLevel` is an Logging Rules option has been introduced with NLog ver 5.0.
-It is conceptually similar to the combination of the `maxLevel` and `final` option.
+`finalMinLevel` is an option for [Logging Rules](https://github.com/NLog/NLog/wiki/Configuration-file#rules),
+that have been introduced with NLog ver 5.0. It is conceptually similar to the combination of the `maxLevel` and `final` option.
 
 The main reason for the `finalMinLevel` option is to easily silence
 all noisy loggers from one subcomponent (like `Microsoft.*`), while
