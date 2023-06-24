@@ -45,7 +45,7 @@ if (nlogConfigFile != null)
 }
 ```
 
-NLog v5 introduces this fluent extension-method:
+NLog v5 introduces this [fluent configuration](https://github.com/NLog/NLog/wiki/Fluent-Configuration-API) extension-method:
 
 ```c#
 NLog.LogManager.Setup().LoadConfigurationFromAssemblyResource(typeof(App).GetTypeInfo().Assembly);
