@@ -52,7 +52,7 @@ NLog.LogManager.Setup().LoadConfigurationFromAssemblyResource(typeof(App).GetTyp
 ```
 
 ## Xamarin Android
-**⚠️ NLog v5 will no longer scan the `assets` folder for `NLog.config`. Instead consider using Xamarin Assembly Resource**
+**⚠️ NLog v5 will no longer scan the `assets` folder for `NLog.config`. Instead consider using Embedded Assembly Resource**
 
 With NLog v4 then the NLog.dll built for Xamarin Android would automatically scan the `assets` folder for `NLog.config`.
 
