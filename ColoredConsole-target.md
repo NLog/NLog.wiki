@@ -14,7 +14,7 @@ There is also the simple [[Console-Target]] without any overhead from coloring.
           header="Layout"
           footer="Layout"
           useDefaultRowHighlightingRules="Boolean"
-          errorStream="Boolean"
+          stderr="Boolean"
           enableAnsiOutput="Boolean"
           detectConsoleAvailable="Boolean"
           detectOutputRedirected="Boolean">
