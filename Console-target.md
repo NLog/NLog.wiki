@@ -13,7 +13,7 @@ There is also the colorful [[ColoredConsole-Target]] that can highlight single w
           footer="Layout"
           header="Layout"
           encoding="Encoding"
-          error="Boolean"
+          stderr="Boolean"
           detectConsoleAvailable="Boolean"
           writeBuffer="Boolean" />
 </targets>
