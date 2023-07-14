@@ -159,7 +159,7 @@ Possible values:
 * **archiveOldFileOnStartupAboveSize** - File size threshold to archive old log file on startup. Default value is 0 which means that the file is archived as soon as **archiveOldFileOnStartup** is enabled. Introduced in NLog 4.7
 
 * **enableArchiveFileCompression** - Indicates whether to compress the archive files into the zip files. [Boolean](Data-types) Default: False
-  > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40
+  > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40 and only works with [static filename](#dynamic-vs-static-archive-logic)
   > Before NLog ver. 5.0 then the filename inside the zip-file would be original filename, instead of archive-filename.
 
 * **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
