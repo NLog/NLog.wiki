@@ -8,7 +8,7 @@ NLog can be setup with the following steps:
 
 After having setup NLog, then make sure to explore:
 
-- [Layouts and LayoutRenderers](#layouts-and-layoutRenderers)
+- [Layouts and LayoutRenderers](#layouts-and-layoutrenderers)
 - [Target Wrappers](#target-wrappers)
 - [Best practices for using NLog](#best-practices-for-using-nlog)
 
