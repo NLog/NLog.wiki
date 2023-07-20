@@ -37,7 +37,7 @@ ${assembly-version:name=string:type=Enum:format=string}
        See https://docs.microsoft.com/en-gb/dotnet/api/system.version?view=netframework-4.7.2#remarks for details. 
   > Introduced with NLog 4.6
 
-* **Default** - Custom value to output when assembly version cannot be found, is empty or or matches `0.0.0.0`
+* **Default** - Custom value to output when assembly version cannot be found, is empty or matches `0.0.0.0`
   > Introduced with NLog 5.0.2
 
 ## Remarks
