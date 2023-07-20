@@ -16,6 +16,8 @@ If something is not working as expected then check the [Troubleshooting](NLog-In
 
 If wanting to use Microsoft Extension Logging (MEL) then check [.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application) and [ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6) tutorials.
 
+<a name="Configure-NLog-Targets-for-output" />
+
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
 
@@ -68,6 +70,8 @@ The [rules](Configuration-file#rules) redirects logger output to the wanted outp
 See also [Configuration File](Configuration-file) or [Configure from code](Configure-from-code)
 
 See also [Available NLog Targets](Targets#available-targets) for output.
+
+<a name="Writing-log-messages" />
 
 ## Writing log messages
 ```csharp
