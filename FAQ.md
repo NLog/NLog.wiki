@@ -66,7 +66,7 @@
 * [How do I get the most optimal performance?](performance)
 * [How to handle environment specific configuration?](Environment-specific-NLog-Logging-Configuration)
 * [How to load NLog configuration from non standard path?](Explicit-NLog-configuration-loading)
-* [How to configure logging for Addons and Plugins?](Configure-component-logging)
+* [How to create isolated NLog Logger for Addons and Plugins?](Configure-component-logging)
 * [How to wrap NLog Logger?](Custom-extension-of-Logger-interface)
 * [How do I write custom Targets, layouts and layout renderers?](Extending%20NLog)
 * [How to do dependency injection with NLog?](Dependency-injection-with-NLog)
