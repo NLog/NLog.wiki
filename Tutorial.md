@@ -11,6 +11,7 @@ After having setup NLog, then make sure to explore:
 - [Layouts and LayoutRenderers](#layouts-and-layoutrenderers)
 - [Target Wrappers](#target-wrappers)
 - [Best practices for using NLog](#best-practices-for-using-nlog)
+- [Frequently Asked Questions](faq)
 
 If something is not working as expected then check the [Troubleshooting](NLog-Install#Troubleshooting) section.
 
