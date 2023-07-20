@@ -3,8 +3,8 @@ This describes NLog for .NET Framework (.NET ver. 3.5 - 4.8) and .NET Core (NetS
 NLog can be setup with the following steps:
 
 1. [Install NLog nuget package](NLog-Install)
-2. [Configure NLog Targets for output](#Configure-NLog-Targets-for-output)
-3. [Writing log messages](#Writing-log-messages)
+2. [Configure NLog Targets for output](#configure-nlog-targets-for-output)
+3. [Writing log messages](#writing-log-messages)
 
 After having setup NLog, then make sure to explore:
 
@@ -15,8 +15,6 @@ After having setup NLog, then make sure to explore:
 If something is not working as expected then check the [Troubleshooting](NLog-Install#Troubleshooting) section.
 
 If wanting to use Microsoft Extension Logging (MEL) then check [.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application) and [ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6) tutorials.
-
-<a name="Configure-NLog-Targets-for-output" />
 
 ## Configure NLog Targets for output
 NLog will only produce output if having configured one (or more) NLog targets.
