@@ -24,7 +24,7 @@ info: Microsoft.Hosting.Lifetime[0]
 
 ## Parameters
 
-- **TimestampFormat** - Override the format to output the LogEvent Timestamp. Default `(null)` means skip timestamp.
+- **TimestampFormat** - Override the format to output the LogEvent Timestamp. Default `(null)` means skip timestamp. Can be any argument accepted by `DateTime.ToString(format)`.
   > Introduced with NLog.Extensions.Logging ver. 5.0
 - **UseUtcTimestamp** - Configure whether to use UTC timezone for the LogEvent Timestamp. Default `false`.
   > Introduced with NLog.Extensions.Logging ver. 5.0
