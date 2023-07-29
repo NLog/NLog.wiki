@@ -28,3 +28,13 @@ Each collection item is represented by \<when /> element with the following attr
 
 ## Remarks
 Before NLog 4.6.4 then the filtering only worked when using PostFilteringWrapper with some type of buffering target or wrapper, such as AsyncTargetWrapper, BufferingWrapper or ASPNetBufferingWrapper. It is still a good idea add the wrapper when using the **rules** filtering-logic (will inspect the entire batch when a single logevent matches _exists_).
+```xml
+<targets>
+  <target name="file" xsi:type="BufferingWrapper" bufferSize="100">
+    <target xsi:type="PostFilteringWrapper" defaultFilter="level &gt;= LogLevel.Info">
+      <target xsi:type="File" fileName="${basedir}/file.txt" />
+      <when exists="level &gt;= LogLevel.Warn" filter="level &gt;= LogLevel.Debug"/>
+    </target>
+  </target>
+</targets>
+```
