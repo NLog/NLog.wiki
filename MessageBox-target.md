@@ -1,6 +1,6 @@
 Pops up log messages as message boxes. 
 
-> Platforms Supported: **.NetFramework + NETCore3.1 + NET5.0** - Requires nuget-package [NLog.Windows.Forms](https://www.nuget.org/packages/NLog.Windows.Forms/)
+> Platforms Supported: **.NetFramework + NETCore3.1 + NET6.0** - Requires nuget-package [NLog.Windows.Forms](https://www.nuget.org/packages/NLog.Windows.Forms/)
 
 ## Configuration Syntax
 ```xml
