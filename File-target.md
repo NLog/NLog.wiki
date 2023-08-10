@@ -167,7 +167,7 @@ Possible values:
 ### Performance Tuning Options
 * **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. When set to `false` it will allow other applications to "take over" the filehandle, and NLog will fail logging to file. When set to `false` then it will give a major performance hit because it is expensive to open/close file-handle. [Boolean](Data-types) Default: True (Before NLog 5.0 the default was `false`)
 
-* **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#Multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special synchronization techniques that lets it keep the files open from multiple processes. The special synchronization cost performance and not compatible with platforms like UWP / Xamarin. Default: False (Before NLog 5.0 the default was `true`)
+* **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special synchronization techniques that lets it keep the files open from multiple processes. The special synchronization cost performance and not compatible with platforms like UWP / Xamarin. Default: False (Before NLog 5.0 the default was `true`)
 
 * **openFileCacheTimeout** - Maximum number of seconds that files are kept open. If this number is negative the files are not automatically closed after a period of inactivity. [Integer](Data-types#integer) Default: -1  
 
