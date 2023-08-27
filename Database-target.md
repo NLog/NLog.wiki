@@ -69,7 +69,7 @@ Read more about using the [[Configuration File]].
 
   If you get the following error in [[Internal-Logging]] then you might have to use the fully qualified name. 
 
-  ```Error during initialization of Database Target[Database_wrapped] Could not load type '<Name Of DbProvider>' from assembly 'NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c'.```
+  ```Error during initialization of DatabaseTarget(Name=db). Could not load type '<Name Of DbProvider>' from assembly```
 
 * **connectionString** - Connection string. When provided, it overrides the values specified in DBHost, DBUserName, DBPassword, DBDatabase and DBProvider. [Layout](Layout)  
 
