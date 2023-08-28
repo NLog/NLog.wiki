@@ -48,7 +48,7 @@ Response.Redirect("myPage.aspx?key1=value1&id=d4b20a34-6231-4201-83a6-c72599e411
 
 ### Log single query string key/value pair in default Flat output format
 ```
-${aspnet-request-querystring:QueryStringKeys=key1}
+${aspnet-request-querystring:items=key1}
 ```
 Will print:
 ```
@@ -57,7 +57,7 @@ Will print:
 
 ### Log multiple query string key/value pairs in default Flat output format
 ```
-${aspnet-request-querystring:QueryStringKeys=key1,id}
+${aspnet-request-querystring:items=key1,id}
 ```
 Will print:
 ```
@@ -66,7 +66,7 @@ Will print:
 
 ### Log single query string key/value pair in JSON output format
 ```
-${aspnet-request-querystring:QueryStringKeys=key1:OutputFormat=JSON}
+${aspnet-request-querystring:items=key1:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -75,7 +75,7 @@ Will print:
 
 ### Log multiple query string key/value pairs in JSON output format
 ```
-${aspnet-request-querystring:QueryStringKeys=key1,id:OutputFormat=JSON}
+${aspnet-request-querystring:items=key1,id:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -84,7 +84,7 @@ Will print:
 
 ### Log single query string key/value pair as JSON dictionary:
 ```
-${aspnet-request-querystring:QueryStringKeys=key1:OutputFormat=JsonDictionary}
+${aspnet-request-querystring:items=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
@@ -93,7 +93,7 @@ Will print:
 
 ### Log single query string key/value pair in Flat output format as value only
 ```
-${aspnet-request-querystring:QueryStringKeys=key1:ValuesOnly=true}
+${aspnet-request-querystring:items=key1:ValuesOnly=true}
 ```
 Will print:
 ```
@@ -102,7 +102,7 @@ Will print:
 
 ### Log single query string key/value pair in JSON output format as value only
 ```
-${aspnet-request-querystring:QueryStringKeys=key1:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-request-querystring:items=key1:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
@@ -111,7 +111,7 @@ Will print:
 
 ### Log multiple query string key/value pairs in JSON output format as value only
 ```
-${aspnet-request-querystring:QueryStringKeys=key1,id:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-request-querystring:items=key1,id:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
