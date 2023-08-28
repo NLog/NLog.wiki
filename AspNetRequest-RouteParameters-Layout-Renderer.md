@@ -34,7 +34,7 @@ Use this layout renderer to log the value of the specified route-parameter(s) st
 
 ### Log single route-parameter in default Flat output format
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1}
+${aspnet-request-routeparameters:Items=key1}
 ```
 Will print:
 ```
@@ -43,7 +43,7 @@ Will print:
 
 ### Log multiple route-parameters in default Flat output format
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1,id}
+${aspnet-request-routeparameters:Items=key1,id}
 ```
 Will print:
 ```
@@ -52,7 +52,7 @@ Will print:
 
 ### Log single route-parameter in JSON output format
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1:OutputFormat=JsonArray}
+${aspnet-request-routeparameters:Items=key1:OutputFormat=JsonArray}
 ```
 Will print:
 ```json
@@ -61,7 +61,7 @@ Will print:
 
 ### Log multiple route-parameters in JSON output format
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1,id:OutputFormat=JsonArray}
+${aspnet-request-routeparameters:Items=key1,id:OutputFormat=JsonArray}
 ```
 Will print:
 ```json
@@ -79,7 +79,7 @@ Will print:
 
 ### Log single route-parameter in Flat output format as value only
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1:ValuesOnly=true}
+${aspnet-request-routeparameters:Items=key1:ValuesOnly=true}
 ```
 Will print:
 ```
@@ -88,7 +88,7 @@ Will print:
 
 ### Log single route-parameter in JSON output format as value only
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1:OutputFormat=JsonArray:ValuesOnly=true}
+${aspnet-request-routeparameters:Items=key1:OutputFormat=JsonArray:ValuesOnly=true}
 ```
 Will print:
 ```json
@@ -97,7 +97,7 @@ Will print:
 
 ### Log multiple route-parameters in JSON output format as value only
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1,id:OutputFormat=JsonArray:ValuesOnly=true}
+${aspnet-request-routeparameters:Items=key1,id:OutputFormat=JsonArray:ValuesOnly=true}
 ```
 Will print:
 ```json
