@@ -6,7 +6,9 @@ ASP.NET Response Trailers
 
 ## Configuration Syntax
 ```
-${aspnet-response-trailers}
+${aspnet-response-trailers:items=String[]:outputFormat=Enum
+    :itemSeparator=String:valueSeparator=String
+    :valuesOnly=Boolean}
 ```
 
 ## Options
