@@ -6,7 +6,7 @@ Renders the Cookie Name and Values stored in the ASP.NET Response Cookies collec
 
 ## Configuration Syntax
 ```
-${aspnet-response-cookie:cookieNames=String[]:outputFormat=Enum
+${aspnet-response-cookie:items=String[]:outputFormat=Enum
     :itemSeparator=String:valueSeparator=String
     :valuesOnly=Boolean}
 ```
@@ -50,7 +50,7 @@ Will print:
 
 ### Log multiple cookies in default Flat output format
 ```
-${aspnet-response-cookie:CookieNames=key1,id}
+${aspnet-response-cookie:items=key1,id}
 ```
 Will print:
 ```
@@ -59,7 +59,7 @@ Will print:
 
 ### Log single cookie in JSON output format
 ```
-${aspnet-response-cookie:CookieNames=key1:OutputFormat=JSON}
+${aspnet-response-cookie:items=key1:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -68,7 +68,7 @@ Will print:
 
 ### Log multiple cookies in JSON output format
 ```
-${aspnet-response-cookie:CookieNames=key1,id:OutputFormat=JSON}
+${aspnet-response-cookie:items=key1,id:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -77,7 +77,7 @@ Will print:
 
 ### Log single cookie as JSON dictionary output format
 ```
-${aspnet-response-cookie:CookieNames=key1:OutputFormat=JsonDictionary}
+${aspnet-response-cookie:items=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
@@ -86,7 +86,7 @@ Will print:
 
 ### Log single cookie in Flat output format as value only
 ```
-${aspnet-response-cookie:CookieNames=key1:ValuesOnly=true}
+${aspnet-response-cookie:items=key1:ValuesOnly=true}
 ```
 Will print:
 ```
