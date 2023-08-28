@@ -95,7 +95,7 @@ Will print:
 
 ### Log single cookie in JSON output format as value only
 ```
-${aspnet-response-cookie:CookieNames=key1:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-response-cookie:items=key1:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
@@ -104,7 +104,7 @@ Will print:
 
 ### Log multiple cookies in JSON output format as value only
 ```
-${aspnet-response-cookie:CookieNames=key1,id:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-response-cookie:items=key1,id:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
