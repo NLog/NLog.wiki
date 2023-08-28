@@ -70,7 +70,7 @@ Will print:
 
 ### Log single route-parameter as JSON dictionary:
 ```
-${aspnet-request-routeparameters:RouteParameterKeys=key1:OutputFormat=JsonDictionary}
+${aspnet-request-routeparameters:Items=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
