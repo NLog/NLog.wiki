@@ -6,7 +6,7 @@ ASP.NET Request Form key/value pairs.
 
 ## Configuration Syntax
 ```
-${aspnet-request-form:include=String[]:exclude=String[]:outputFormat=Enum
+${aspnet-request-form:items=String[]:exclude=String[]:outputFormat=Enum
     :itemSeparator=Layout:valueSeparator=Layout
     :valuesOnly=Boolean}
 ```
@@ -62,7 +62,7 @@ Will print:
 
 ### Log only the specified Form keys from the Request in default Flat output format
 ```
-${aspnet-request-form:Include=id,name}
+${aspnet-request-form:items=id,name}
 ```
 Will print:
 ```
