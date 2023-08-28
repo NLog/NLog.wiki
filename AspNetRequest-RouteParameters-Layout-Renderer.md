@@ -6,7 +6,7 @@ ASP.NET Request RouteParameters key/value pairs.
 
 ## Configuration Syntax
 ```
-${aspnet-request-routeparameters:Items=String:outputFormat=Enum
+${aspnet-request-routeparameters:items=String:outputFormat=Enum
     :itemSeparator=String:valueSeparator=String
     :valuesOnly=Boolean}
 ```
@@ -43,7 +43,7 @@ Will print:
 
 ### Log multiple route-parameters in default Flat output format
 ```
-${aspnet-request-routeparameters:Items=key1,id}
+${aspnet-request-routeparameters:items=key1,id}
 ```
 Will print:
 ```
@@ -52,7 +52,7 @@ Will print:
 
 ### Log single route-parameter in JSON output format
 ```
-${aspnet-request-routeparameters:Items=key1:OutputFormat=JsonArray}
+${aspnet-request-routeparameters:items=key1:OutputFormat=JsonArray}
 ```
 Will print:
 ```json
@@ -61,7 +61,7 @@ Will print:
 
 ### Log multiple route-parameters in JSON output format
 ```
-${aspnet-request-routeparameters:Items=key1,id:OutputFormat=JsonArray}
+${aspnet-request-routeparameters:items=key1,id:OutputFormat=JsonArray}
 ```
 Will print:
 ```json
@@ -70,7 +70,7 @@ Will print:
 
 ### Log single route-parameter as JSON dictionary:
 ```
-${aspnet-request-routeparameters:Items=key1:OutputFormat=JsonDictionary}
+${aspnet-request-routeparameters:items=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
@@ -79,7 +79,7 @@ Will print:
 
 ### Log single route-parameter in Flat output format as value only
 ```
-${aspnet-request-routeparameters:Items=key1:ValuesOnly=true}
+${aspnet-request-routeparameters:items=key1:ValuesOnly=true}
 ```
 Will print:
 ```
@@ -88,7 +88,7 @@ Will print:
 
 ### Log single route-parameter in JSON output format as value only
 ```
-${aspnet-request-routeparameters:Items=key1:OutputFormat=JsonArray:ValuesOnly=true}
+${aspnet-request-routeparameters:items=key1:OutputFormat=JsonArray:ValuesOnly=true}
 ```
 Will print:
 ```json
@@ -97,7 +97,7 @@ Will print:
 
 ### Log multiple route-parameters in JSON output format as value only
 ```
-${aspnet-request-routeparameters:Items=key1,id:OutputFormat=JsonArray:ValuesOnly=true}
+${aspnet-request-routeparameters:items=key1,id:OutputFormat=JsonArray:ValuesOnly=true}
 ```
 Will print:
 ```json
