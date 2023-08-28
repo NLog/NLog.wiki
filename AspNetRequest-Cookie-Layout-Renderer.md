@@ -6,7 +6,7 @@ ASP.NET Request Cookie key/value pairs.
 
 ## Configuration Syntax
 ```
-${aspnet-request-cookie:cookieNames=String[]:outputFormat=Enum
+${aspnet-request-cookie:items=String[]:outputFormat=Enum
     :itemSeparator=String:valueSeparator=String
     :valuesOnly=Boolean}
 ```
@@ -48,7 +48,7 @@ Request.Cookies["id"] = "d4b20a34-6231-4201-83a6-c72599e41164";
 
 ### Log single cookie in default Flat output format
 ```
-${aspnet-request-cookie:CookieNames=key1}
+${aspnet-request-cookie:items=key1}
 ```
 Will print:
 ```
@@ -57,7 +57,7 @@ Will print:
 
 ### Log multiple cookies in default Flat output format
 ```
-${aspnet-request-cookie:CookieNames=key1,id}
+${aspnet-request-cookie:items=key1,id}
 ```
 Will print:
 ```
@@ -66,7 +66,7 @@ Will print:
 
 ### Log single cookie in JSON output format
 ```
-${aspnet-request-cookie:CookieNames=key1:OutputFormat=JSON}
+${aspnet-request-cookie:items=key1:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -75,7 +75,7 @@ Will print:
 
 ### Log multiple cookies in JSON output format
 ```
-${aspnet-request-cookie:CookieNames=key1,id:OutputFormat=JSON}
+${aspnet-request-cookie:items=key1,id:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -84,7 +84,7 @@ Will print:
 
 ### Log single cookie as JSON dictionary output format
 ```
-${aspnet-request-cookie:CookieNames=key1:OutputFormat=JsonDictionary}
+${aspnet-request-cookie:items=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
@@ -93,7 +93,7 @@ Will print:
 
 ### Log single cookie in Flat output format as value only
 ```
-${aspnet-request-cookie:CookieNames=key1:ValuesOnly=true}
+${aspnet-request-cookie:items=key1:ValuesOnly=true}
 ```
 Will print:
 ```
@@ -102,7 +102,7 @@ Will print:
 
 ### Log single cookie in JSON output format as value only
 ```
-${aspnet-request-cookie:CookieNames=key1:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-request-cookie:items=key1:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
@@ -111,7 +111,7 @@ Will print:
 
 ### Log multiple cookies in JSON output format as value only
 ```
-${aspnet-request-cookie:CookieNames=key1,id:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-request-cookie:items=key1,id:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
