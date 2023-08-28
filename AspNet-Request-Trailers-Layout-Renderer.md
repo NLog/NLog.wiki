@@ -6,7 +6,9 @@ ASP.NET Request Trailers
 
 ## Configuration Syntax
 ```
-${aspnet-request-trailers}
+${aspnet-request-trailersitems=String[]:outputFormat=Enum
+    :itemSeparator=String:valueSeparator=String
+    :valuesOnly=Boolean}
 ```
 
 ## Options
