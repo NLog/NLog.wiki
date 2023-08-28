@@ -6,7 +6,7 @@ ASP.NET Response Headers key/value pairs.
 
 ## Configuration Syntax
 ```
-${aspnet-response-headers:headerNames=String[]:outputFormat=Enum
+${aspnet-response-headers:items=String[]:outputFormat=Enum
     :itemSeparator=String:valueSeparator=String
     :valuesOnly=Boolean}
 ```
@@ -41,7 +41,7 @@ Response.Headers["id"] = "d4b20a34-6231-4201-83a6-c72599e41164";
 
 ### Log single header in default Flat output format
 ```
-${aspnet-response-headers:HeaderNames=key1}
+${aspnet-response-headers:items=key1}
 ```
 Will print:
 ```
@@ -50,7 +50,7 @@ Will print:
 
 ### Log multiple headers in default Flat output format
 ```
-${aspnet-response-headers:HeaderNames=key1,id}
+${aspnet-response-headers:items=key1,id}
 ```
 Will print:
 ```
@@ -59,7 +59,7 @@ Will print:
 
 ### Log single header ie in JSON output format
 ```
-${aspnet-response-headers:HeaderNames=key1:OutputFormat=JSON}
+${aspnet-response-headers:items=key1:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -68,7 +68,7 @@ Will print:
 
 ### Log multiple headers in JSON output format
 ```
-${aspnet-response-headers:HeaderNames=key1,id:OutputFormat=JSON}
+${aspnet-response-headers:items=key1,id:OutputFormat=JSON}
 ```
 Will print:
 ```json
@@ -77,7 +77,7 @@ Will print:
 
 ### Log single header as JSON dictionary:
 ```
-${aspnet-response-headers:HeaderNames=key1:OutputFormat=JsonDictionary}
+${aspnet-response-headers:items=key1:OutputFormat=JsonDictionary}
 ```
 Will print:
 ```json
@@ -86,7 +86,7 @@ Will print:
 
 ### Log single header in Flat output format as value only
 ```
-${aspnet-response-headers:HeaderNames=key1:ValuesOnly=true}
+${aspnet-response-headers:items=key1:ValuesOnly=true}
 ```
 Will print:
 ```
@@ -95,7 +95,7 @@ Will print:
 
 ### Log single header in JSON output format as value only
 ```
-${aspnet-response-headers:HeaderNames=key1:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-response-headers:items=key1:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
@@ -104,7 +104,7 @@ Will print:
 
 ### Log multiple headers in JSON output format as value only
 ```
-${aspnet-response-headers:HeaderNames=key1,id:OutputFormat=JSON:ValuesOnly=true}
+${aspnet-response-headers:items=key1,id:OutputFormat=JSON:ValuesOnly=true}
 ```
 Will print:
 ```json
