@@ -1,10 +1,10 @@
+> ⚠️ NLog 5.0 introduces [ScopeContext](ScopeProperty-Layout-Renderer) that replaces MDLC + MDC
+
 Mapped Diagnostic Logical Context (MDLC) acts like a dictionary of named properties with values, that are stored in an Async-Local structure (Similar to "Thread Context Map" in Log4j).  It is the async version of [MDC Layout Renderer](Mdc-Layout-Renderer). 
 
 > Platforms Supported: **All**
 
 > Introduced with NLog 4.1 (NLog 4.1.1 add support for any `Object` type, not just `String`)
-
-> NLog 5.0 introduces [ScopeContext](ScopeProperty-Layout-Renderer) that unifies MDLC + MDC into a single context.
 
 It enables one to assign one or more named properties to the active scope (Ex. a request CorrelationId). Then all logger-events created within the scoped logical context, can automatically capture the scope-properties without needing to specify it with each LogEvent. The specified scope properties will automatically flow together with async Tasks.
 
