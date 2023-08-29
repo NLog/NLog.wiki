@@ -1,8 +1,8 @@
+> ⚠️ NLog 5.0 introduces [ScopeContext](ScopeProperty-Layout-Renderer) that replaces MDLC + MDC
+
 Mapped Diagnostics Context (MDC) - a thread-local structure that keeps a dictionary of strings and provides methods to output them in layouts.
 
 > Platforms Supported: **All** (NLog 4.1 supports any `Object` type, not just `String`)
-
-> NLog 5.0 introduces [ScopeContext](ScopeProperty-Layout-Renderer) that unifies MDLC + MDC into a single context.
 
 MDC is considered legacy, and instead is recommended to use [MDLC](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) that includes support for async Tasks. See also [NLog Context](Context)
 
