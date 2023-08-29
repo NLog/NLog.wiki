@@ -1,5 +1,18 @@
 [NLog extensions](Extending-NLog) must be registered before they can be used in NLog configuration. This can be done in different ways:
 
+## Register the NLog extensions from code
+NLog 5.2 encourage registration from code of the NLog-extension-types, when you know up-front what will be needed.
+
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext => {
+	ext.RegisterTarget<MyCustomTarget>();
+	ext.RegisterLayout<MyCustomLayout>();
+	ext.RegisterLayoutRenderer<MyCustomLayoutRenderer>();
+});
+```
+
+This will improve application startup-time, as one can skip assembly-loading and assembly-scanning for NLog-extension-types. It is also required if wanting to perform application trimming (linker-tree-shake).
+
 ## Include assembly-name in type for NLog extensions
 NLog 5.0 introduces the ability to use fully qualified name when specifying the type for a config-item.
 
@@ -28,31 +41,11 @@ Provide the name of the assembly, which contains the NLog extension types:
 NLog.LogManager.Setup().SetupExtensions(s => s.RegisterAssembly("MyAssemblyName"));
 ```
 
-## Register NLog extensions from delegate at runtime
+Since NLog v5.2 this is no longer recommended. Instead one should explicit register the NLog-extension-types from code.
 
-Register manually your extension. Do this before loading the NLog config (Creating the first Logger-object), so in the beginning of e.g. `main()`, or `app_start`.
+## Register NLog extension from code (Old style)
+Introduced with NLog v4.4. Now marked as obsolete with NLog v5.2
 
-### LogFactory SetupExtensions
-NLog 4.7 introduces a new method `LogManager.Setup()`, that allows fluent configuration of the LogFactory options. This will be a common place for all settings, instead of static methods on the different NLog types.
-
-To register a custom LayoutRenderer:
-
-```c#
-NLog.LogManager.Setup().SetupExtensions(s =>
-   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
-);
-```
-
-To register a custom Target:
-
-```c#
-NLog.LogManager.Setup().SetupExtensions(s =>
-   s.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
-);
-```
-
-### Short syntax
-Short syntax introduced in NLog 4.4
 ```c#
 //target
 Target.Register<MyNamespace.MyFirstTarget>("MyFirst"); //generic
@@ -67,8 +60,8 @@ Layout.Register<MyNamespace.CsvLayout>("csv"); //generic
 Layout.Register("csv", typeof(MyNamespace.CsvLayout)); //dynamic
 ```
 
-### Older syntax
-Older syntax, still supported
+## Register NLog extension from code (Older style)
+Now marked as obsolete with NLog v5.2
 
 ```c#
 //target
