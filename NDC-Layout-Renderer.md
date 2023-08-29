@@ -1,9 +1,8 @@
-Nested Diagnostics Context - a thread-local structure that keeps a stack
-of strings and provides methods to output them in layouts.
+> ⚠️ NLog 5.0 introduces [ScopeContext](ScopeNested-Layout-Renderer) that replaces NDLC + NDC
+
+Nested Diagnostics Context - a thread-local structure that keeps a stack of strings and provides methods to output them in layouts.
 
 > Platforms Supported: **All** 
-
-> NLog 5.0 introduces [ScopeContext](ScopeNested-Layout-Renderer) that unifies NDLC + NDC into a single context.
 
 NDC is considered legacy, and instead is recommended to use [[NDLC|NDLC-Layout-Renderer]] that includes support for async Tasks. See also [NLog Context](Context)
 
