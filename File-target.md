@@ -272,7 +272,7 @@ The file target supports that multiple applications are concurrently writing to 
 
 * **Atomic File Append** - .NET Framework on Windows has support for atomic file append mode. This mode is enabled with `KeepFileOpen=True` and `ConcurrentWrites=true`. This mode is only supported for .NET Framework on Windows platform. The lock synchronization is fair, and happens at the operating system level. It is the fastest concurrent mode available with minimum overhead.
 
-It is recommended to enable [asynchronous logging](#batch-write-and-asynchronous-logging) as it will reduce the overhead from file locking coordination.
+It is recommended to enable [asynchronous logging](#batch-write-and-asynchronous-logging) as it will reduce the overhead from file locking coordination (Especially when using `KeepFileOpen=false` and `ConcurrentWrites=true`).
 
 ### Archive old log files
 NLog 4.5 makes it easy to setup archive logic to cleanup old files when using dynamic fileName-Layout. You just need to configure `maxArchiveFiles` and it will automatically perform cleanup.
