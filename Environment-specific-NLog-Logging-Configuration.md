@@ -46,10 +46,16 @@ This will automatically make NLog check these additional file-locations:
 - Looks for "NLog"-section in the [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) file (with override from `appsettings.Production.json` or environment variables)
 - Looks for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
-## AppSettings.Json NLog configuration
-NLog configuration can be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), that allows environment specific overrides.
+## Resolve configuration from environment
+The [NLog Layouts](Layouts) makes it possible to resolve option-values from external sources. Instead of having environment-specific details as part of the NLog-configuration, then oen can just reference external source. Ex:
+- Environment Variables - [${environment}](Environment-Layout-Renderer)
+- AppSettings.json - [${configsetting}](ConfigSetting-Layout-Renderer)
+- App.config - [${appsetting}](AppSetting-Layout-Renderer)
+- Other [Layout Renderers](Layout-Renderers).
 
-Microsoft Extension Configuration System supports overrides of the default `appsettings.json` (Ex. `appsettings.Production.json` or environment variables)
+It can be useful to use `:whenEmpty=DefaultValue` to all specify a fallback value, if no value is available. Ex. `${environment:COMPANY_NAME:whenEmpty=Contoso}`.
+
+NLog configuration can also be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), where Microsoft Extension Configuration System supports overrides of the default `appsettings.json` (Ex. `appsettings.Production.json` or environment variables)
 
 ## Explict load NLog configuration
 It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path:
