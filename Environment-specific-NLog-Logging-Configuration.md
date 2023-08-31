@@ -51,7 +51,7 @@ The [NLog Layouts](Layouts) makes it possible to resolve option-values from exte
 - Environment Variables - [${environment}](Environment-Layout-Renderer)
 - AppSettings.json - [${configsetting}](ConfigSetting-Layout-Renderer)
 - App.config - [${appsetting}](AppSetting-Layout-Renderer)
-- Other [Layout Renderers](Layout-Renderers).
+- Other [Layout Renderers](Layout-Renderers)
 
 It can be useful to use `:whenEmpty=DefaultValue` to all specify a fallback value, if no value is available. Ex. `${environment:COMPANY_NAME:whenEmpty=Contoso}`.
 
