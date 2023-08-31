@@ -48,10 +48,14 @@ This will automatically make NLog check these additional file-locations:
 
 ## Resolve configuration from environment
 The [NLog Layouts](Layouts) makes it possible to resolve option-values from external sources. Instead of having environment-specific details as part of the NLog-configuration, then one resolve the value from other source. Ex:
-- Environment Variables - [${environment}](Environment-Layout-Renderer)
-- AppSettings.json - [${configsetting}](ConfigSetting-Layout-Renderer)
-- App.config - [${appsetting}](AppSetting-Layout-Renderer)
+
+- [${environment}](Environment-Layout-Renderer) - From machine environment variables.
+- [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json  (with override from `appsettings.Production.json` or environment variables)
+- [${appsetting}](AppSetting-Layout-Renderer) - From app.config with .NET Framework.
+- [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC), that can be assigned at early stage in the application.
 - Other [Layout Renderers](Layout-Renderers)
+
+This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
 
 It can be useful to use `:whenEmpty=DefaultValue` to all specify a fallback value, if no value is available. Ex. `${environment:COMPANY_NAME:whenEmpty=Contoso}`.
 
@@ -90,11 +94,3 @@ LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates
 ```
 
 See also: [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
-
-## Conditional NLog Target configuration
-Instead of maintaining multiple NLog configuration files, then one can often use [[Layouts]] for NLog Target configuration values. This allows you to place environment specific Urls / API-keys / etc. in environment-specific configuration-files (or other places).
-
-- [${configsetting}](ConfigSetting-Layout-Renderer) - From appsettings.json  (with override from `appsettings.Production.json` or environment variables)
-- [${appsetting}](AppSetting-Layout-Renderer) - From app.config with .NET Framework.
-- [${environment}](Environment-Layout-Renderer) - From machine environment variables.
-- [${gdc}](Gdc-Layout-Renderer) - From NLog Global Diagnostic Context (GDC), that can be assigned at early stage in the application.
