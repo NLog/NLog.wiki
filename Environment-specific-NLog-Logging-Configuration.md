@@ -47,7 +47,7 @@ This will automatically make NLog check these additional file-locations:
 - Looks for `nlog.{environment}.config` file, where `{environment}` can be specified as input-parameter to `LoadConfigurationFromAppSettings()` or automatically extracted from the machine environment-variables (Ex. `DOTNET_ENVIRONMENT`)
 
 ## Resolve configuration from environment
-The [NLog Layouts](Layouts) makes it possible to resolve option-values from external sources. Instead of having environment-specific details as part of the NLog-configuration, then one resolve the value from external source. Ex:
+The [NLog Layouts](Layouts) makes it possible to resolve option-values from external sources. Instead of having environment-specific details as part of the NLog-configuration, then one resolve the value from other source. Ex:
 - Environment Variables - [${environment}](Environment-Layout-Renderer)
 - AppSettings.json - [${configsetting}](ConfigSetting-Layout-Renderer)
 - App.config - [${appsetting}](AppSetting-Layout-Renderer)
