@@ -36,6 +36,17 @@ If the installer-process cannot decide what NLog configuration-file to deploy, t
 
 It is also possible to setup NLog [Global Diagnostic Context (GDC)](Gdc-Layout-Renderer) and use `${gdc:Environment}` inside the `include="..."`. Make sure to make the setup before creating the first NLog Logger (as it will automatically load the NLog-configuration).
 
+## Explict load NLog configuration
+It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path:
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromFile("D:/Config/NLog.LIVE.config");
+```
+Or load NLog configuration as XML-string, that have been retrieved from remote location/database:
+```c#
+NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
+```
+See also: [[Explicit-NLog-configuration-loading]]
+
 ## Setup with LoadConfigurationFromAppSettings
 When using NLog.Web.AspNetCore then it is recommended to setup NLog Logging configuration early like this:
 ```c#
@@ -60,17 +71,6 @@ This allows you to place environment specific Urls / API-keys / etc. in environm
 It can be useful to use `:whenEmpty=DefaultValue` to all specify a fallback value, if no value is available. Ex. `${environment:COMPANY_NAME:whenEmpty=Contoso}`.
 
 NLog configuration can also be loaded from [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), where Microsoft Extension Configuration System supports overrides of the default `appsettings.json` (Ex. `appsettings.Production.json` or environment variables)
-
-## Explict load NLog configuration
-It is possible to skip the automatic loading of NLog configuration by just explicit assigning the NLog configuration. Then one can load the configuration from any file-path:
-```c#
-NLog.LogManager.Setup().LoadConfigurationFromFile("D:/Config/NLog.LIVE.config");
-```
-Or load NLog configuration as XML-string, that have been retrieved from remote location/database:
-```c#
-NLog.LogManager.Setup().LoadConfigurationFromXml(xmlString);
-```
-See also: [[Explicit-NLog-configuration-loading]]
 
 ## Conditional NLog Target filters
 Instead of maintaining multiple NLog configuration files, then one can consider just have a single NLog.config with conditional target output.
