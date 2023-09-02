@@ -45,8 +45,27 @@ public class Example
     static void Main(string[] args)
     {
         MethodCallTarget target = new MethodCallTarget("MyTarget", (logEvent,parms) => Console.WriteLine(logEvent.FormattedMessage));
-        NLog.Config.SimpleConfigurator.ConfigureForTargetLogging(target, LogLevel.Debug);
+        NLog.Config.LoggingConfiguration config = new NLog.Config.LoggingConfiguration();
+        config.AddRuleForAllLevels(target)
+        NLog.LogManager.Configuration = config;
+
         Logger logger = LogManager.GetLogger("Example");
+        logger.Info("log message");
+    }
+}
+```
+
+Or using the [[Fluent-Configuration-API]] introduced with NLog v5:
+
+```c#
+public class Example
+{
+    static void Main(string[] args)
+    {
+        var logger = LogManager.Setup().LoadConfiguration(c =>
+        {
+           c.ForLogger().WriteToMethodCall((evt, args) => Console.WriteLine(logEvent.FormattedMessage));
+        }).GetCurrentClassLogger();
         logger.Info("log message");
     }
 }
@@ -109,13 +128,15 @@ public class Example
  
     static void Main(string[] args)
     {
-        MethodCallTarget target = new MethodCallTarget();
+        MethodCallTarget target = new MethodCallTarget() { Name = "MyTarget" };
         target.ClassName = typeof(Example).AssemblyQualifiedName;
         target.MethodName = "LogMethod";
         target.Parameters.Add(new MethodCallParameter("${level}"));
         target.Parameters.Add(new MethodCallParameter("${message}"));
  
-        NLog.Config.SimpleConfigurator.ConfigureForTargetLogging(target, LogLevel.Debug);
+        NLog.Config.LoggingConfiguration config = new NLog.Config.LoggingConfiguration();
+        config.AddRuleForAllLevels(target)
+        NLog.LogManager.Configuration = config;
  
         Logger logger = LogManager.GetLogger("Example");
         logger.Debug("log message");
