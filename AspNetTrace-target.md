@@ -59,10 +59,12 @@ namespace SomeWebApplication
         //
         protected void Application_Start(Object sender, EventArgs e)
         {
-            AspNetTraceTarget target = new AspNetTraceTarget();
+            NLog.Web.Targets.AspNetTraceTarget target = new NLog.Web.Targets.AspNetTraceTarget() { Name = "AspNetTrace" };
             target.Layout = "${logger} ${message}";
- 
-            NLog.Config.SimpleConfigurator.ConfigureForTargetLogging(target, LogLevel.Debug);
+
+            NLog.Config.LoggingConfiguration config = new NLog.Config.LoggingConfiguration();
+            config.AddRuleForAllLevels(target)
+            NLog.LogManager.Configuration = config;
         }
     }
 }
