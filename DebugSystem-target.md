@@ -1,4 +1,4 @@
-Sends log messages through System.Diagnostics.Debug. 
+Sends log messages through System.Diagnostics.Debug.WriteLine
 
 > Platforms Supported: **All** (Introduced with NLog 5.0)
 
