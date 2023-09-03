@@ -44,7 +44,7 @@ public class Example
 {
     static void Main(string[] args)
     {
-        MethodCallTarget target = new MethodCallTarget("MyTarget", (logEvent,parms) => Console.WriteLine(logEvent.FormattedMessage));
+        MethodCallTarget target = new MethodCallTarget("MyTarget", (logEvent, args) => Console.WriteLine(logEvent.FormattedMessage));
         NLog.Config.LoggingConfiguration config = new NLog.Config.LoggingConfiguration();
         config.AddRuleForAllLevels(target)
         NLog.LogManager.Configuration = config;
@@ -64,7 +64,7 @@ public class Example
     {
         var logger = LogManager.Setup().LoadConfiguration(c =>
         {
-           c.ForLogger().WriteToMethodCall((evt, args) => Console.WriteLine(logEvent.FormattedMessage));
+           c.ForLogger().WriteToMethodCall((logEvent, args) => Console.WriteLine(logEvent.FormattedMessage));
         }).GetCurrentClassLogger();
         logger.Info("log message");
     }
