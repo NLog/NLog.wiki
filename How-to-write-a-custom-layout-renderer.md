@@ -2,12 +2,17 @@ _Since NLog 4.4 there are two ways to create a custom layout renderer._
 
 _You could write a custom layout with one lambda function - it will be registered intermediately, or you could write a class which can be reused across projects along with configuration options._
 
-## Lambda Function
-Introduced in NLog 4.4
+### Lambda Function
 
-For simple cases, you could create a layout renderer with a lambda.
+NLog 4.7 introduces a fluent registration API using `LogManager.Setup()`, where you create a layout renderer with a lambda:
 
-The lambda function will accept 1 or 2 parameters and should return a `string`.
+```c#
+NLog.LogManager.Setup().SetupExtensions(s =>
+   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
+);
+```
+
+NLog 4.4 was the first edition to support lambda function will accept 1 or 2 parameters and should return a `string`.
 
 - 1 parameter: the `logEventInfo`.
 - 2 parameters: `logEventInfo` and the current NLog config.
@@ -25,16 +30,6 @@ LayoutRenderer.Register("message-length", (logEvent) => logEvent.FormattedMessag
 
 //Using config, ${targetCount}
 LayoutRenderer.Register("targetCount",(logEvent, config) => config.AllTargets.Count);
-```
-
-### Fluent setup
-
-NLog 4.7 introduces a fluent registration API using `LogManager.Setup()`
-
-```c#
-NLog.LogManager.Setup().SetupExtensions(s =>
-   s.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
-);
 ```
 
 ### ASP.NET HttpContext
