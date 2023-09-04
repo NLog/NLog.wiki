@@ -9,7 +9,7 @@ To log one property, use [`${event-properties}`](https://github.com/NLog/NLog/wi
 ## Configuration Syntax
 
 ```xml
-${all-event-properties:format=String:separator=String:includeCallerInformation=Boolean:includeEmptyValues=boolean}
+${all-event-properties:format=String:separator=String:includeEmptyValues=boolean:includeScopeProperties=boolean}
 ```
 
 ## Parameters
