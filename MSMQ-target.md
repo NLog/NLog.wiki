@@ -1,6 +1,6 @@
 Writes log message to the specified message queue handled by MSMQ. 
 
-> Platforms Supported: **Limited** - .NET Framework only and requires nuget-package [NLog.MSMQ](https://www.nuget.org/packages/NLog.MSMQ/)
+> Platforms Supported: **Limited** - Windows only as it depends on mqrt.dll, and requires nuget-package [NLog.MSMQ](https://www.nuget.org/packages/NLog.MSMQ/)
 
 ## Configuration Syntax
 ```xml
