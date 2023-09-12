@@ -26,7 +26,7 @@ And then deploy `nlog.local.config` that only contains the environment-specific 
 ```
 
 ## Include NLog configuration file
-If the installer-process cannot decide what NLog configuration-file to deploy, then one can consider using the include-feature of the NLog configuration-file. Then one can have a basic NLog.config with the following contents:
+If the installer-process cannot decide what NLog configuration-file to deploy, then one can consider using the [include-feature](XML-config-include-example) of the NLog configuration-file. Then one can have a basic NLog.config with the following contents:
 
 ```xml
 <nlog>
