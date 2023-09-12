@@ -3,7 +3,7 @@ NLog scans for its configuration file at [multiple file locations](Configuration
 
 There also exists XML transformation tools, that can take a single XML-file and transform it to an environment-specific result-file.
 
-Alternative approach is having a basic NLog.config file, that includes environment-specific-overrides like this:
+Alternative approach is having a basic NLog.config file, and use the [include-feature](https://github.com/NLog/NLog/wiki/XML-config-include-example) to apply environment-specific-overrides like this:
 
 ```xml
 <nlog>
