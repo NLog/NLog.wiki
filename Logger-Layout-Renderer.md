@@ -1,4 +1,4 @@
-Renders name of the Logger that produced the LogEvent. The Logger name is assigned on Logger creation using `NLog.LogManager.GetLogger("myLoggerName")` or `NLog.LogManger.GetCurrentClassLogger()` (capture class-type-name as Logger-name)
+Renders name of the Logger that produced the LogEvent. The Logger name is assigned when its created using `NLog.LogManager.GetLogger("myLoggerName")` or `NLog.LogManger.GetCurrentClassLogger()` (capture class-type-name as Logger-name)
 
 > Platforms Supported: **All**
 
