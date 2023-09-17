@@ -1,6 +1,6 @@
 Writes log message to the Windows Event Log.
 
-> Platforms Supported: **Limited** Windows only and requires nuget-package [NLog.WindowsEventLog package](https://www.nuget.org/packages/NLog.WindowsEventLog) with NLog v5.
+> Platforms Supported: **Limited** Windows only and requires nuget-package [NLog.WindowsEventLog package](https://www.nuget.org/packages/NLog.WindowsEventLog) with NLog 5.0
 
 ## Configuration Syntax
 ```xml
