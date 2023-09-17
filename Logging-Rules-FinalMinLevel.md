@@ -57,7 +57,6 @@ on the `finalMinLevel` value:
 | Off           |                                           |
 
 NLog includes LogLevel `Off`, that can be used to suppress all output from a noisy logger:
-```
 ```xml
 <rules>
     <logger name="Unwanted.*" finalMinLevel="Off" />
