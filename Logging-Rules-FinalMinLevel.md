@@ -46,15 +46,15 @@ otherwise.
 The following table describes which log levels are enabled depending
 on the `finalMinLevel` value:
 
-| FinalMinLevel | Enabled log levels                        |
-|---------------|-------------------------------------------|
-| Trace         | Trace, Debug, Info, Warn, Error and Fatal |
-| Debug         | Debug, Info, Warn, Error and Fatal        |
-| Info          | Info, Warn, Error and Fatal               |
-| Warn          | Warn, Error and Fatal                     |
-| Error         | Error and Fatal                           |
-| Fatal         | Fatal                                     |
-| Off           |                                           |
+| FinalMinLevel | Ordinal | Enabled log levels              |
+|---------------|---------|---------------------------------|
+| Trace         | 0 | Trace, Debug, Info, Warn, Error and Fatal |
+| Debug         | 1 | Debug, Info, Warn, Error and Fatal        |
+| Info          | 2 | Info, Warn, Error and Fatal               |
+| Warn          | 3 | Warn, Error and Fatal                     |
+| Error         | 4 | Error and Fatal                           |
+| Fatal         | 5 | Fatal                                     |
+| Off           | 6 |                                          |
 
 NLog includes LogLevel `Off`, that can be used to suppress all output from a noisy logger:
 ```xml
