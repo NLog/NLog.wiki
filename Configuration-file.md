@@ -140,7 +140,7 @@ The log levels ordered by severity:
 |Warn|3|Warnings about validation issues or temporary failures that can be recovered.| |
 |Error|4|Errors where functionality has failed or Exception have been caught.| |
 |Fatal|5|Most critical level. Application is about to abort.| |
-|Off|6|Artificial level, that can be used to completely suppress logger output |
+|Off|6|Artificial level for disabling logger output |
 
 There is one more level, `Off` has the highest ordinal value. It is not used for LogEvents, but can be used for [filtering in logging rules](#blackhole).
 
