@@ -155,8 +155,8 @@ When creating a NLog Logger-object then one must provide a logger-name like `NLo
 A single rule is defined with a `logger` element that filters what Logger-objects to match:
 
  * `name` – Match logger-name of the Logger-object - may include wildcard characters (* and ?)
- * `minlevel` – minimum level to log (matches level and above)
- * `maxlevel` – maximum level to log (matches level and below)
+ * `minlevel` – minimum level to log (matches the specified level and levels above)
+ * `maxlevel` – maximum level to log (matches the specified level and levels below)
  * `level` – single level to log
  * `levels` - comma separated list of levels to log
  * `writeTo` – comma separated list of targets to write to
