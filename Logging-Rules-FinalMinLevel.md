@@ -132,7 +132,7 @@ It is a good configuration for new ASP.NET projects.
 
   <targets>
     <target name="stdout" xsi:type="Console" />
-    <target name="stderr" xsi:type="Console" error="true" />
+    <target name="stderr" xsi:type="Console" stdErr="true" />
   </targets>
 
   <rules>
