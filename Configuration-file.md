@@ -142,7 +142,7 @@ The log levels ordered by severity:
 |Fatal|5|Most critical level. Application is about to abort.| |
 |Off|6|Artificial level for disabling logger output |
 
-There is one more level, `Off` has the highest ordinal value. It is not used for LogEvents, but can be used for [filtering in logging rules](#blackhole).
+The special loglevel `Off` has the highest ordinal value. It is not used for LogEvents, but can be used for [filtering in logging rules](#blackhole).
 
 <a name="rules" />
 
