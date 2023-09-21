@@ -26,19 +26,24 @@ Read more about using the [[Configuration File]].
 
 * **encoding** - Encoding to be used when writing text to the queue. [Encoding](Data-types)
 
-* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message}`
+* **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withException=true}`
 
 **Queue Options:**
 * **queue** - Name of the queue to write to. [Layout](Data-types) **Required**.  
 To write to a private queue on a local machine use .\private$\QueueName. For other available queue names, consult MSMQ documentation.
 
+* **label** - Label to associate with each message. [Layout](Data-types) Default: ""
+  > Changed default value from `"NLog"` to `""` with NLog.MSMQ ver. 5.3
+
 * **recoverable** - Indicates whether to use recoverable messages (with guaranteed delivery). [Boolean](Data-types) Default: False
 
+* **singleTransaction** - Indicates whether to send single-transaction-style to transactional queue. [Boolean](Data-types) Default: False
+  > Introduced with NLog.MSMQ ver. 5.3
+
+* **checkIfQueueExists** - If false, won't check for the existence of the queue. This is sometimes needed for private remote queues (where the `.exists` would throw an Exception). [Boolean](Data-types) Default: False
+  > Changed default value from `true` to `false` with NLog.MSMQ ver. 5.3
+
 * **createQueueIfNotExists** - Indicates whether to create the queue if it doesn't exists. Won't do anything when _checkIfQueueExists_ is false.  [Boolean](Data-types) Default: False
-
-* **checkIfQueueExists** - If false, won't check for the existence of the queue. This is sometimes needed for private remote queues (where the `.exists` would throw an Exception). [Boolean](Data-types) Default: True
-
-* **label** - Label to associate with each message. [Layout](Data-types) Default: "NLog"
 
 ## Notes
 The MSMQ target requires that:
