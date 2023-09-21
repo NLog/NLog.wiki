@@ -32,8 +32,8 @@ This can also be implemented using `maxLevel` and `final` in NLog v4:
 ```
 
 In both examples, the first rule is a "black hole" that swallows the
-applicable logs. Also keep in mind that the order of loggers is always
-very important.
+applicable logs. Also keep in mind that the order of the logger-rules
+are always very important.
 
 The advantage of `finalMinLevel` is that it is easier to read,
 comprehend and reduces the configuration required, especially with
