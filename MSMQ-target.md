@@ -50,3 +50,4 @@ The MSMQ target requires that:
 * Installing Nuget-package [NLog.MSMQ](https://www.nuget.org/packages/NLog.MSMQ/) (Before NLog 5.0 it was [NLog.Extended](https://www.nuget.org/packages/NLog.Extended/))
 * The machine doing the logging have MSMQ installed with the Active Directory Domain Services Integration option. If the option is not installed, the target will throw an exception.
 * The queue being written to is NOT transactional.
+  > Introduced `SingleTransaction` with NLog.MSMQ ver. 5.3, that should support transactional queues.
