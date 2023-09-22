@@ -60,6 +60,15 @@ NLog includes LogLevel `Off`, that can be used to suppress all output from a noi
 ```xml
 <rules>
     <logger name="NoisyLogger.*" finalMinLevel="Off" />
+    <logger name="*" minLevel="Info" writeTo="console" />
+</rules>
+```
+
+This can also be implemented using `maxLevel` and `final` in NLog v4:
+```xml
+<rules>
+    <logger name="NoisyLogger.*" maxLevel="Off" final="true" />
+    <logger name="*" minLevel="Info" writeTo="console" />
 </rules>
 ```
 
