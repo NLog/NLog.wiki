@@ -91,12 +91,12 @@ To use this target with NLog.Web, then you need to enable the HttpModule `NLogRe
 ```xml
   public class MyGlobalApplication : System.Web.HttpApplication
   {
-     public static IHttpModule NLogRequestLogging = new NLog.Web.NLogRequestLoggingModule();
+     public static IHttpModule NLogRequestPostedBody = new NLog.Web.NLogRequestPostedBodyModule();
 
      public override void Init()
      {
          base.Init();
-         NLogRequestLogging.Init(this);
+         NLogRequestPostedBody.Init(this);
      }
   }
 ```
