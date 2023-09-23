@@ -43,6 +43,15 @@ Typically this target is used in cooperation with [PostFilteringTargetWrapper](P
 </targets>
 ```
 
+## ASP.NET Core Setup
+To use this target with NLog.Web.AspNetCore, then you need to enable the `NLogBufferingTargetWrapperMiddleware` in the Startup.cs file
+```
+using NLog.Web;
+
+   app.UseMiddleware<NLogBufferingTargetWrapperMiddleware>();
+```
+where app is an IApplicationBuilder.
+
 ## ASP.NET Setup
 To use this target with NLog.Web, then you need to update `web.config` to register `NLogHttpModule`:
 ```xml
@@ -60,13 +69,3 @@ To use this target with NLog.Web, then you need to update `web.config` to regist
   </system.webServer>
 </configuration>
 ```
-
-## ASP.NET Core Setup
-To use this target with NLog.Web.AspNetCore, then you need to enable the `NLogBufferingTargetWrapperMiddleware` in the Startup.cs file
-```
-using NLog.Web;
-
-   app.UseMiddleware<NLogBufferingTargetWrapperMiddleware>();
-```
-where app is an IApplicationBuilder.
-
