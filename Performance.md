@@ -64,9 +64,9 @@ NLog.Config.ConfigurationItemFactory.Default = new NLog.Config.ConfigurationItem
 ```
 
 ## Visual Studio Debugger pauses during NLog initialization
-Visual Studio is slow the first time when debugging application and having configured to load all debug symbol information..
+Visual Studio is slow the first time when debugging application and having configured to load relevant debug symbol information.
 
-To avoid these pasues then one can configure Visual Studio to 'Enable Just My Code`
+To avoid these pauses then one can configure Visual Studio to 'Enable Just My Code`
 
 It is a checkbox in Visual Studio Options. See [Just my Code](https://docs.microsoft.com/en-us/visualstudio/debugger/just-my-code)
 
