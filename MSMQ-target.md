@@ -40,7 +40,7 @@ To write to a private queue on a local machine use .\private$\QueueName. For oth
 * **singleTransaction** - Indicates whether to send single-transaction-style to transactional queue. [Boolean](Data-types) Default: False
   > Introduced with NLog.MSMQ ver. 5.3
 
-* **checkIfQueueExists** - If false, won't check for the existence of the queue. This is sometimes needed for private remote queues (where the `.exists` would throw an Exception). [Boolean](Data-types) Default: False
+* **checkIfQueueExists** - If true then it will check where queue exists for every message sent, which can be useful if troubleshooting. The queue exist check might cause Exception to be thrown when private-remote-queue, and prevent message send. [Boolean](Data-types) Default: False
   > Changed default value from `true` to `false` with NLog.MSMQ ver. 5.3
 
 * **createQueueIfNotExists** - Indicates whether to create the queue if it doesn't exists. Won't do anything when _checkIfQueueExists_ is false.  [Boolean](Data-types) Default: False
