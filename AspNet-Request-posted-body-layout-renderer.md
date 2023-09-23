@@ -11,7 +11,7 @@ Render the posted body, e.g. FORM or Ajax POST
 ${aspnet-request-posted-body}
 ```
 
-### ASP.NET Core Requirements
+## ASP.NET Core Setup
 
 - NLog.Web.AspNetCore 5.1.0+
 - Register `NLogRequestPostedBodyMiddleware` as middleware in the `Configure` method of `Startup` class
@@ -83,3 +83,23 @@ ${aspnet-request-posted-body}
          - The method has the HttpContext as the parameter, so a user wishing to override this property should have all the properties required to implement an override.
 
 See also: [HTTP-Request-Logging](https://github.com/NLog/NLog.Web/wiki/HTTP-Request-Logging)
+
+## ASP.NET Setup
+- NLog.Web 5.1.0+
+
+To use this target with NLog.Web, then you need to update `web.config` to register `NLogRequestPostedBodyModule`:
+```xml
+<?xml version="1.0" ?>
+ <configuration>
+  <system.web>       <!-- httpModules for classic mode -->
+   <httpModules>
+    <add name="NLog" type="NLog.Web.NLogRequestPostedBodyModule, NLog.Web"/>
+   </httpModules>
+ </system.web>
+ <system.webServer>  <!-- modules for integrated mode -->
+    <modules>
+      <add name="NLog" type="NLog.Web.NLogRequestPostedBodyModule, NLog.Web" />
+    </modules>
+  </system.webServer>
+</configuration>
+```
