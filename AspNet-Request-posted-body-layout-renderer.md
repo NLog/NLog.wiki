@@ -87,19 +87,18 @@ See also: [HTTP-Request-Logging](https://github.com/NLog/NLog.Web/wiki/HTTP-Requ
 ## ASP.NET Setup
 - NLog.Web 5.1.0+
 
-To use this target with NLog.Web, then you need to update `web.config` to register `NLogRequestPostedBodyModule`:
+To use this target with NLog.Web, then you need to enable the HttpModule `NLogRequestPostedBodyModule`:
 ```xml
-<?xml version="1.0" ?>
- <configuration>
-  <system.web>       <!-- httpModules for classic mode -->
-   <httpModules>
-    <add name="NLog" type="NLog.Web.NLogRequestPostedBodyModule, NLog.Web"/>
-   </httpModules>
- </system.web>
- <system.webServer>  <!-- modules for integrated mode -->
-    <modules>
-      <add name="NLog" type="NLog.Web.NLogRequestPostedBodyModule, NLog.Web" />
-    </modules>
-  </system.webServer>
-</configuration>
+  public class MyGlobalApplication : System.Web.HttpApplication
+  {
+     public static IHttpModule NLogRequestLogging = new NLog.Web.NLogRequestLoggingModule();
+
+     public override void Init()
+     {
+         base.Init();
+         NLogRequestLogging.Init(this);
+     }
+  }
 ```
+
+See also: [HTTP-Request-Logging](https://github.com/NLog/NLog.Web/wiki/HTTP-Request-Logging)
