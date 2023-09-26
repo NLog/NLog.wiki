@@ -21,7 +21,7 @@ There are two ways to extend the NLog Logger.
 ## Custom Wrapper and callsite
 NLog has a special [Callsite](Callsite-layout-renderer) feature, that allows it to automatically capture the location in source code that performed the logging. This feature has a huge overhead (logging becomes 20 times slower, together with lots of bonus allocations), because the capture of StackTrace and scanning for source location is expensive.
 
-When creating a custom wrapper around the NLog Logger-interface, then the callsite logic will think the custom wrapper is the origin of the log-statement. To avoid this then the custom wrapper should only call this NLog Logger method:
+When creating a custom wrapper around the NLog Logger-interface (or extension methods), then the callsite logic will think the custom wrapper is the origin of the log-statement. To avoid this then the custom wrapper should only call this NLog Logger method:
 
 ```c#
 public class MyLogger
