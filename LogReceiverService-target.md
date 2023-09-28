@@ -23,11 +23,11 @@ Read more about using the [Configuration File](Configuration-file).
 * **name** - Name of the target.
 
 ### Connection Options
+* **endpointAddress** - Endpoint address. Required.
+
 * **endpointConfigurationName** - Name of the endpoint configuration in WCF configuration file
   > Only supported on .NET Framework platform with `app.config`. Trying to enable on .NET Core fails with:
   > System.PlatformNotSupportedException: Configuration files are not supported.
-
-* **endpointAddress** - Endpoint address. Required.
 
 ### Payload Options
 * **useBinaryEncoding** - Indicates whether to use binary message encoding. [Boolean](Data-types)  
