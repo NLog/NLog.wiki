@@ -233,7 +233,7 @@ NLog.LogManager.Shutdown(); // Flush and close down internal threads and timers
 NET Application running on Mono/Linux are required to stop threads/timers before entering application shutdown phase. Failing to do this will cause unhandled exceptions and segmentation faults, and other unpredictable behavior.
 
 #### 6. Environment specific target options
-Most NLog-Target options supports NLog Layout, which means the NLog-Target options can be assigned from [environment-variables](https://github.com/NLog/NLog/wiki/Environment-Layout-Renderer), [configuration-files](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) or [global diagnotic values](https://github.com/NLog/NLog/wiki/Gdc-Layout-Renderer).
+Most NLog-Target options supports [NLog Layout](Layouts), which means the NLog-Target options can be assigned from [environment-variables](https://github.com/NLog/NLog/wiki/Environment-Layout-Renderer), [configuration-files](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) or [global diagnotic values](https://github.com/NLog/NLog/wiki/Gdc-Layout-Renderer).
 
 Thus one only having to maintain a single NLog-configuration, and all environment-specific options can be extracted to a dedicated location. See also [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
 
