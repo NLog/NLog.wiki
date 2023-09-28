@@ -235,6 +235,6 @@ NET Application running on Mono/Linux are required to stop threads/timers before
 #### 6. Environment specific target options
 Most NLog-Target options supports [NLog Layout](Layouts), which means the NLog-Target options can be assigned from [environment-variables](https://github.com/NLog/NLog/wiki/Environment-Layout-Renderer), [configuration-files](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) or [global diagnotic values](https://github.com/NLog/NLog/wiki/Gdc-Layout-Renderer).
 
-Thus one only having to maintain a single NLog-configuration, and all environment-specific options can be extracted to a dedicated location. See also [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
+Thus one only have to maintain a single NLog-configuration, and all environment-specific options can be extracted to a dedicated location. See also [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
 
 Notice it can also be helpful to use NLog config variables when having multiple targets, where they all define the same Layout for output. This also include more advanced Layouts like the [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout), [XmlLayout](https://github.com/NLog/NLog/wiki/XmlLayout), [CsvLayout](https://github.com/NLog/NLog/wiki/CsvLayout) or [other](https://nlog-project.org/config/?tab=layouts).
