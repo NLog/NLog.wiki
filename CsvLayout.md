@@ -46,7 +46,7 @@ Possible values:
 
 * **withHeader** - Indicates whether CSV should include header. `Boolean`. Default `true`
 
-* **customColumnDelimiter** - Custom column delimiter value (valid when `ColumnDelimiter` is set to `Custom`).
+* **customColumnDelimiter** - Custom column delimiter value (valid when `delimiter` is set to `Custom`).
 
 * **delimiter** - Column delimiter. Default: Auto  
 Possible values:  
