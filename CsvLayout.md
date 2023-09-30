@@ -50,10 +50,10 @@ Possible values:
 * **delimiter** - Column delimiter. Default: Auto  
 Possible values:  
   * Auto - Automatically detect from regional settings.
-  * Comma - Comma (ASCII 44).
+  * Comma - Comma `,` character (ASCII 44).
   * Custom - Custom string, specified by the `CustomColumnDelimiter`.
-  * Pipe - Pipe character (ASCII 124).
-  * Semicolon - Semicolon (ASCII 59).
+  * Pipe - Pipe `|` character (ASCII 124).
+  * Semicolon - Semicolon `;` character (ASCII 59).
   * Space - Space character (ASCII 32).
   * Tab - Tab character (ASCII 9).
 
