@@ -41,7 +41,7 @@ public class MyLogger
 }
 ```
 
-The custom wrapper should provide its own Type as wrapperType, and then the callsite logic will not see the custom wrapper as being the origin of the log-statement. If extending the NLog Logger-interface without providing the correct `wrapperType`, then [Callsite](Callsite-layout-renderer) will stop working.
+When the custom wrapper provides its own Type as wrapperType, then the callsite logic will not see the custom wrapper as being the origin of the log-statement. If extending the NLog Logger-interface without providing the correct `wrapperType`, then [Callsite](Callsite-layout-renderer) will stop working.
 
 Note NLog 5.0 adds full support for using [Caller Information](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information)-attributes that was introduced with .NET 4.5. When having called `LogEventInfo.SetCallerInfo(...)` then StackTrace capture is not needed for the [Callsite](Callsite-layout-renderer) feature.
 
