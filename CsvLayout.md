@@ -36,8 +36,8 @@ A specialized layout that renders CSV-formatted events.
 ### CSV Options
 * **quoting** - Default Quoting mode for columns. Default: Auto  
 Possible values:  
-  * Auto - Quote only whose values contain the quote symbol, the separator or newlines (Slow)
-  * All - Quote all column. Useful for data known to be multiline such as Exception-ToString (Fast)
+  * Auto - Only add quotes when detecting value contains the quote symbol, the separator or newlines (Slow)
+  * All - Add quotes for all values. Useful for data known to be multiline such as Exception-ToString (Fast)
   * Nothing - Quote nothing (Very Fast)
 
 **Hint:** To write logs which has multiline data, such as Exception message, you will need to use quotation mark `(")`.
