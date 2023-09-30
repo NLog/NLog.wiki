@@ -52,7 +52,7 @@ Possible values:
 Possible values:  
   * Auto - Automatically detect from regional settings.
   * Comma - Comma (ASCII 44).
-  * Custom - Custom string, specified by the `CustomDelimiter`.
+  * Custom - Custom string, specified by the `CustomColumnDelimiter`.
   * Pipe - Pipe character (ASCII 124).
   * Semicolon - Semicolon (ASCII 59).
   * Space - Space character (ASCII 32).
