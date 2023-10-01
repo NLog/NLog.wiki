@@ -16,6 +16,7 @@ ${message:exceptionSeparator=String:withException=Boolean:raw=Boolean}
 
 ## Ambient Layout Parameters
 
-NLog provides multiple ambient layout parameters, that can be useful. Ex:
+NLog provides several [text transformations](https://nlog-project.org/config/?tab=layout-renderers), that can be useful. Ex:
 - [Truncate](Left-Layout-Renderer) - `${message:truncate=1000}`
 - [Replace Newlines](Replace-NewLines-Layout-Renderer) - `${replace-newlines:${message}}`
+- [Replace with RegEx support](Replace-Layout-Renderer) - `${replace:inner=${message}:searchFor=abc:replaceWith=xyz}`
