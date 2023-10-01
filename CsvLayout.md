@@ -92,3 +92,19 @@ This is example will greatly reduce the overhead of default Auto-quoting, becaus
         <column name="property1" layout="${event-properties:property1}"/>
     </layout>
 ```
+
+## From code
+
+```csharp
+Layout = new CsvLayout()
+{
+   Columns =
+   {
+      new CsvColumn("time", "${longdate}"),
+      new CsvColumn("level", "${level:upperCase=true}"),
+      new CsvColumn("message", "${message}"),
+      new CsvColumn("exception", "${exception:format=ToString}"),
+      new CsvColumn("property1", "${event-properties:property1}"),
+   }
+}
+```
