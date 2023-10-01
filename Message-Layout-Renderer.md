@@ -14,7 +14,7 @@ ${message:exceptionSeparator=String:withException=Boolean:raw=Boolean}
 * **raw** - Render the unformatted input message without using input parameters (Message-Template for [structured logging](How-to-use-structured-logging)). Boolean
   > Introduced with NLog 4.5
 
-## Ambient Layout Parameters
+## Text tranformations
 
 NLog provides several [text transformations](https://nlog-project.org/config/?tab=layout-renderers), that can be useful. Ex:
 - [Truncate](Left-Layout-Renderer) - `${message:truncate=1000}`
