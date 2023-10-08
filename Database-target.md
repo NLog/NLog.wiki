@@ -81,13 +81,13 @@ Read more about using the [[Configuration File]].
 * **isolationLevel** - Activates transactions when doing batching. This will improve performance as it will write multiple rows in a single transaction. Recommended to use [ReadCommitted](https://docs.microsoft.com/en-us/dotnet/api/system.data.isolationlevel) to enable. Consider adding `;ENLIST=FALSE` to ConnectionString to disable auto-enlist. Default: Not set
   > Introduced with NLog 4.7
 
-* **dbDatabase** - Database name. If the ConnectionString is not provided this value will be used to construct the "Database=" part of the connection string. [Layout](Data types)  
+* **dbDatabase** - Database name. If the ConnectionString is not provided this value will be used to construct the "Database=" part of the connection string. [Layout](Layout)
 
 * **dbUserName** - Database user name. If the ConnectionString is not provided this value will be used to construct the "User ID=" part of the connection string. [Layout](Layout)  
 
-* **dbPassword** - Database password. If the ConnectionString is not provided this value will be used to construct the "Password=" part of the connection string. [Layout](Data types)  
+* **dbPassword** - Database password. If the ConnectionString is not provided this value will be used to construct the "Password=" part of the connection string. [Layout](Layout)  
 
-* **dbHost** - Database host name. If the ConnectionString is not provided this value will be used to construct the "Server=" part of the connection string. [Layout](Data types)
+* **dbHost** - Database host name. If the ConnectionString is not provided this value will be used to construct the "Server=" part of the connection string. [Layout](Layout)  
 
 * **useTransactions** - This option was removed in NLog 4.0 because the logging code always runs outside of transaction. This ensures that the log gets written to the database if you rollback the main transaction because of an error and want to log the error.
 
@@ -97,12 +97,12 @@ Read more about using the [[Configuration File]].
     * `StoredProcedure` - The _commandText_ is the stored procedure name.
     * `TableDirect` -
     * `Text` - regular query
-* **commandText** - Text of the SQL command to be run on each log level. [Layout](Data types) Required.  
+* **commandText** - Text of the SQL command to be run on each log level. [Layout](Layout) Required.  
 Typically this is a SQL INSERT statement or a stored procedure call. It should use the database-specific parameters (marked as @parameter for SQL server or :parameter for Oracle, other data providers have their own notation) and not the layout renderers, because the latter is prone to SQL injection attacks. The layout renderers should be specified as \<parameter /> elements instead.
 
 * **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a database named or positional parameter. [Collection](Data types)  
 Each collection item is represented by \<parameter /> element with the following attributes:
-  * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Data types) Required.  Note: there is also [${db-null}](DB-null-layout-renderer)
+  * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Layout) Required.  Note: there is also [${db-null}](DB-null-layout-renderer)
   * _name_ - Database parameter name. Required.
   * _precision_ - Database parameter precision. [Byte](Data types) Default: 0
   * _scale_ - Database parameter scale. [Byte](Data types) Default: 0
@@ -130,13 +130,13 @@ Each collection item is represented by \<install-command /> element with the fol
   * **Text** - The command-text (Or stored procedure name)
   * **parameters** - The collection of parameters. Each parameter contains a mapping between NLog layout and a database named or positional parameter. [Collection](Data types)  
 Each collection item is represented by <parameter /> element with the following attributes:
-    * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Data types) Required.
+    * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Layout) Required.
     * _name_ - Database parameter name. Required.
     * _precision_ - Database parameter precision. [Byte](Data types) Default: 0
     * _scale_ - Database parameter scale. [Byte](Data types) Default: 0
     * _size_ - Database parameter size. [Integer](Data types) Default: 0
-    * _text_ - Command text. [Layout](Data types) Required.  
-  * **connectionString** - Connection string to run the command against. If not provided, connection string from the target is used. [Layout](Data types)  
+    * _text_ - Command text. [Layout](Layout) Required.  
+  * **connectionString** - Connection string to run the command against. If not provided, connection string from the target is used. [Layout](Layout)  
   * **ignoreFailures** - Indicates whether to ignore failures. [Boolean](Data types)  
 * **uninstallDdlCommands** - The uninstallation DDL commands. [Collection](Data types)  
 Each collection item is represented by \<uninstall-command /> element with the following attributes:
@@ -153,7 +153,7 @@ Each collection item is represented by \<parameter /> element with the following
     * _precision_ - Database parameter precision. [Byte](Data types) Default: 0
     * _scale_ - Database parameter scale. [Byte](Data types) Default: 0
     * _size_ - Database parameter size. [Integer](Data types) Default: 0
-    * _text_ - Command text. [Layout](Data types) Required.
+    * _text_ - Command text. [Layout](Layout) Required.
   * **connectionString** - Connection string to run the command against. If not provided, connection string from the target is used. [Layout](Layout)  
   * **ignoreFailures** - Indicates whether to ignore failures. [Boolean](Layout)  
 
