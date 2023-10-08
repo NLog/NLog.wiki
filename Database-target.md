@@ -155,7 +155,7 @@ Each collection item is represented by \<parameter /> element with the following
     * _size_ - Database parameter size. [Integer](Data types) Default: 0
     * _text_ - Command text. [Layout](Layouts) Required.
   * **connectionString** - Connection string to run the command against. If not provided, connection string from the target is used. [Layout](Layouts)  
-  * **ignoreFailures** - Indicates whether to ignore failures. [Boolean](Layouts)  
+  * **ignoreFailures** - Indicates whether to ignore failures. [Boolean](Data types)
 
 
 ## Command and connection properties
