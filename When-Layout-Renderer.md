@@ -44,6 +44,12 @@ Write suffix to property-value when available:
 ${when:when='${event-properties:item=PropName}'=='':else= ${event-properties:item=PropName} Secs}
 ```
 
+Only write the message when it starts with `Published` using a [condition function](https://github.com/NLog/NLog/wiki/When-Filter#condition-functions):
+
+```
+${when:when=not starts-with(message, 'Published'):inner=${message}}
+```
+
 ## Escaping
 
 ### Since NLog 4.2 
