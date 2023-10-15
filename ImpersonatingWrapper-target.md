@@ -1,4 +1,4 @@
-Impersonates another user for the duration of the write. 
+Impersonates another user for the duration of the write (Ex. give access-permission for file-target)
 
 > Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/) with NLog 5.0
 
