@@ -1,4 +1,4 @@
-Retrieve value from Windows Performance Counter.
+Render value retrieved value from Windows Performance Counter.
    
 > Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/) with NLog 5.0
 
