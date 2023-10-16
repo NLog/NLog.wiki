@@ -114,7 +114,7 @@ Possible values:
 * **skipCertificateValidation** - Only for NLog.MailKit. Introduced in NLog.MailKit 1.1 - skip SSL certification check
 
 * **mailheader** - Specify one or more email-message-headers (Ex. `Message-Id`)
-  > Introduced with NLog v5.1.3
+  > Introduced with NLog v5.1.3 and NLog.MailKit v5.1
 
 ## Remarks
 
