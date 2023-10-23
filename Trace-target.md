@@ -16,7 +16,7 @@ Sends log messages through System.Diagnostics.Trace.
 ### Output Options
 * **layout** - Layout used to format log messages. Layout Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 * **rawWrite** - Always use `Trace.WriteLine` independent of LogLevel. Default: `False`
-  > Introduced with NLog 4.5, fixes the issue with output being prefixed with exe-filename. And helps Azure Streaming log.
+  > Introduced with NLog 4.5, fixes the issue with output being prefixed with exe-filename.
 * **EnableTraceFail** - Use `Trace.Fail` for LogLevel.Fatal, instead of `Trace.Error`. Default: 'False'
   > Introduced with NLog 4.7, avoids `Enviroment.FailFast` that can happen for default trace listener.
 * **header** - Layout used to format header-output when initializing. Layout
