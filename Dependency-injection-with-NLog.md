@@ -22,7 +22,7 @@ It is also possible to connect with an external `IServiceProvider` for resolving
 NLog.LogManager.Setup().SetupExtensions(ext => RegisterServiceProvider(serviceProvider));
 ```
 
-Make sure to setup dependency-injection early before loading the NLog LoggingConfiguration, or else they might not take effect.
+It is recommended to setup dependency-injection early before loading the NLog LoggingConfiguration, or else they might not take effect.
 
 ## Resolve Dependency Injection Interface during object creation
 
