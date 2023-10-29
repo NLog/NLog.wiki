@@ -1,4 +1,4 @@
-Represents a string with embedded placeholders that can render contextual information. 
+Represents a string with embedded placeholders that can render contextual information from the LogEvent.
 
 > Platforms Supported: **All**
 
