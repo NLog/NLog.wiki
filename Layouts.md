@@ -1,4 +1,4 @@
-NLog Layout allows converting a LogEvent into a formatted string, which is highly customizable. The most common used Layout-type is the `SimpleLayout` which allows one to combine one or many LayoutRenderers to generate customized output.
+NLog Layout allows converting a LogEvent into a formatted string, which is highly customizable. The most common used Layout-type is the [[SimpleLayout]] which allows one to combine one or many LayoutRenderers to generate customized output.
 
 The default Layout for NLog Target is this:
 ```
