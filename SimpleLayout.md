@@ -32,4 +32,4 @@ The layout is not meant to be built explicitly from code, instead assign a strin
 
 The layout can be literal text, but can also contain Layout-Renderers like `${message}`. [List of Layout-Renderers](https://nlog-project.org/config/?tab=layout-renderers)
 
-If wanting output in a more structured format like JSON, XML, CSV, etc. Then dedicated Layout-types are available: [List of Layouts](https://nlog-project.org/config/?tab=layouts)
+There also exists Layout-types with more structured output like [JSON](JsonLayout), [XML](XmlLayout), [CSV](CsvLayout), etc. See also [List of Layouts](https://nlog-project.org/config/?tab=layouts)
