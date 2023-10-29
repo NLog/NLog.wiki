@@ -30,6 +30,6 @@ But one can explictly specify the `SimpleLayout`-type like this:
 ## Remarks
 The layout is not meant to be built explicitly from code, instead assign a string, e.g. `Layout l = "${longdate}|${level}|${logger}|${message}"`
 
-The layout can be literal text, but can also contain Layout-Renderers like `${message}`. See also: [List of Layout-Renderers](https://nlog-project.org/config/?tab=layout-renderers)
+The layout can be literal text like `"Hello"`, but can also contain Layout-Renderers like `${message}`. See also: [List of Layout-Renderers](https://nlog-project.org/config/?tab=layout-renderers)
 
 There also exists Layout-types for more structured output-formats like [JSON](JsonLayout), [XML](XmlLayout), [CSV](CsvLayout), etc. See also: [List of Layouts](https://nlog-project.org/config/?tab=layouts)
