@@ -8,7 +8,7 @@ Represents a string with embedded placeholders that can render contextual inform
 
 ```xml
 <targets>
-  <target layout="${message}" />
+  <target layout="Hello ${message}" />
 </targets>
 ```
 
@@ -17,7 +17,7 @@ But one can explictly specify the `SimpleLayout`-type like this:
 ```xml
 <targets>
   <target>
-    <layout xsi:type="SimpleLayout" text="${message}" />
+    <layout xsi:type="SimpleLayout" text="Hello ${message}" />
   </target>
 </targets>
 ```
