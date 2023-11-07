@@ -185,7 +185,7 @@ Assuming that ConcurrentWriteAttemptDelay is 10 the time to wait will be: a rand
 
 * **cleanupFileName** - before writing to a file, the name of the file get checked for illegal characters (OS dependent). This can be costly if a lot of messages are written. The cleanup is cached for fixed names (no layout renderers). Set this to `false` for optimal performance (but beware of the file name, if it's wrong, nothing gets written). Default: `true`. Introduced in NLog 4.2.3.
 
-* **bufferSize** - Log file buffer size in bytes. [Integer](Data-types#integer) Default: 32768  
+* **bufferSize** - Log file buffer size in bytes. Notice Large-Object-Heap will be used when size 85000 or above. [Integer](Data-types#integer) Default: 32768  
 
 * **autoFlush** - Ensures file buffers are flushed after each log message, thus avoiding loss of critical log-messages during unexpected application-crash or -exit. The operating system will ensure that flushed data will be written to disk, even if application has left the planet. But if the operating system also crashes or computer-power-failure, then flushed data might still be lost, as it is not flush with write-through. If log-messages are not super critical for troubleshooting, or one can guarantee no unexptected application crashes, then one can improve performance with `AutoFlush = false` (See also **openFileFlushTimeout**). [Boolean](Data-types) Default: True  
 
