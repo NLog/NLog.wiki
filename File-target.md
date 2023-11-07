@@ -187,9 +187,9 @@ Assuming that ConcurrentWriteAttemptDelay is 10 the time to wait will be: a rand
 
 * **bufferSize** - Log file buffer size in bytes. [Integer](Data-types#integer) Default: 32768  
 
-* **autoFlush** - Indicates whether to automatically flush the file buffers after each log message. Disabling this will improve performance (See also **openFileFlushTimeout**).  [Boolean](Data-types) Default: True  
+* **autoFlush** - Ensures file buffers are flushed after each log message, thus avoiding loss of critical log-messages during unexpected application-crash or -exit. The operating system will ensure that flushed data will be written to disk, even application has left the planet. But if the operating system also crashes or computer-power-failure, then flushed data might still be lost, as it is not flush with write-through. If log-messages are not super critical for troubleshooting, or one can guarantee no unexptected application crashes, then one can improve performance with `AutoFlush = false` (See also **openFileFlushTimeout**). [Boolean](Data-types) Default: True  
 
-* **openFileFlushTimeout** - Number of seconds between explicit flush of file buffers. Helps to ensure file buffers are eventually flushed when **autoFlush = false**. [Integer](Data-types#integer) Default: 0
+* **openFileFlushTimeout** - Number of seconds between explicit flush of file buffers. Helps to ensure file buffers are eventually flushed when **autoFlush = false**. [Integer](Data-types#integer) Default: 0 (Disabled)
     > Introduced with NLog v4.5.7
 
 ## Examples
