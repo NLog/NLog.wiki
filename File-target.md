@@ -220,7 +220,12 @@ File Target supports relative paths since NLog 4.3, where it will implicitly use
 - [${ProcessDir}](ProcessDir-Layout-Renderer) - Executable Directory of process binary.
 - [${CurrentDir}](CurrentDir-Layout-Renderer) - Current Directory for startup.
 - [${TempDir}](TempDir-Layout-Renderer) - TEMP directory.
-- [${specialfolder:folder=CommonApplicationData:cached=true}](SpecialFolder-Layout-Renderer) ` - application data for all users. Good when running as Windows Service.
+- [${specialfolder}](SpecialFolder-Layout-Renderer) - Special Folders like `CommonApplicationData`.
+
+Example using `CommonApplicationData` which is good when running as Windows Service:
+
+- `fileName="${specialfolder:folder=CommonApplicationData:cached=true}/AppName/logfile.txt"`
+  - Windows-Path - `C:/ProgramData/AppName/logfile.txt`
 
 To remove all doubt, then one can also use absolute-paths. And by using NLog config variables then one can reuse the absolute path for multiple file targets:
 
