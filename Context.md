@@ -22,8 +22,12 @@ See [Structured logging](How-to-use-structured-logging) for more details of usin
 logger.Info("Say hello to {myProperty}", "myValue");
 ```
 
-There is also the [[Fluent-API]], or one can provide them directly:
+One can also use the [[Fluent-Logger-API]]:
+```c#
+logger.ForInfoEvent().Message("Hello").Property("myProperty", "myValue").Log();
+```
 
+Or explicitly create the LogEvent:
 ```c#
 var logEvent = LogEventInfo() { Level = LogLevel.Info };
 logEvent.Properties["myProperty"] = "myValue";
