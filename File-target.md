@@ -215,12 +215,12 @@ The simplest use of File target is to produce single log file. In order to do th
 ```
 
 ### Filename Directory
-File Target supports relative paths since NLog 4.3, where it will implicitly use [${basedir}](Basedir-Layout-Renderer) (AppDomain.BaseDirectory). It is also possible to specify an absolute path or make use of these helpers:
+File Target supports relative paths since NLog 4.3, where it will implicitly use [${BaseDir}](Basedir-Layout-Renderer) (AppDomain.BaseDirectory). It is also possible to specify an absolute path or make use of these helpers:
 
 - [${ProcessDir}](ProcessDir-Layout-Renderer) - Executable Directory of process binary.
 - [${CurrentDir}](CurrentDir-Layout-Renderer) - Current Directory for startup.
 - [${TempDir}](TempDir-Layout-Renderer) - TEMP directory.
-- [${specialfolder}](Special-Folder-Layout-Renderer) - Special Folders like `CommonApplicationData`.
+- [${SpecialFolder}](Special-Folder-Layout-Renderer) - Special Folders like `CommonApplicationData`.
 
 Example using `CommonApplicationData` which is good when running as Windows Service:
 
