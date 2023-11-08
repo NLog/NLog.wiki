@@ -220,7 +220,7 @@ File Target supports relative paths since NLog 4.3, where it will implicitly use
 - [${ProcessDir}](ProcessDir-Layout-Renderer) - Executable Directory of process binary.
 - [${CurrentDir}](CurrentDir-Layout-Renderer) - Current Directory for startup.
 - [${TempDir}](TempDir-Layout-Renderer) - TEMP directory.
-- [${specialfolder}](SpecialFolder-Layout-Renderer) - Special Folders like `CommonApplicationData`.
+- [${specialfolder}](Special-Folder-Layout-Renderer) - Special Folders like `CommonApplicationData`.
 
 Example using `CommonApplicationData` which is good when running as Windows Service:
 
