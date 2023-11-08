@@ -9,6 +9,11 @@ System special folder path (includes My Documents, My Music, Program Files, Desk
 ${specialfolder:dir=String:file=String:folder=Enum}
 ```
 
+Example using `CommonApplicationData` which is good when running as Windows Service:
+
+- `fileName="${specialfolder:folder=CommonApplicationData:cached=true}/AppName/logfile.txt"`
+  - Windows-Path - `C:/ProgramData/AppName/logfile.txt`
+
 ## Parameters
 
 ### Advanced Options
@@ -96,9 +101,3 @@ ${specialfolder:dir=String:file=String:folder=Enum}
   * **System**
   * **SystemX86**
   * **Windows**
-
-## Example
-
-```
-fileName="${specialfolder:folder=ApplicationData}/Program/file.txt"
-```
