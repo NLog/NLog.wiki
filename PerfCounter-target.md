@@ -62,7 +62,7 @@ Possible values:
   * Timer100Ns
   * Timer100NsInverse
 
-* **autoCreate** - Indicates whether performance counter should be automatically created.
+* **autoCreate** - Indicates whether performance counter should be automatically created. Default: false.
 
 * **incrementValue** - The value by which to increment the counter. Layout. Default: 1.
   > Introduced in NLog v4.2
