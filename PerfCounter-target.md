@@ -17,7 +17,7 @@ PerformanceCounterTarget updates specified Windows Performance Counter on each w
 </targets>
 ```
 
-The actual Performance Counter is created by [[Installing target|Installing targets]]
+The actual Performance Counter can be created by [[Installing target|Installing targets]], or by using `autoCreate="true"`.
 
 Read more about using the [[Configuration File]].
 
