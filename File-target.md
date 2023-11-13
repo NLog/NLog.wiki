@@ -165,7 +165,7 @@ Possible values:
 * **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
 
 ### Performance Tuning Options
-* **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. When set to `false` it will allow other applications to "take over" the filehandle, and NLog will fail logging to file. When set to `false` then it will give a major performance hit because it is expensive to open/close file-handle. [Boolean](Data-types) Default: True (Before NLog 5.0 the default was `false`)
+* **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. When set to `false` it will allow other applications to "take over" the filehandle, and NLog will fail logging to file. When set to `false` then it will give a major performance hit because it is expensive to open/close file-handle. If the `FileName` points to a network-path, then it is recommended to use `false`. [Boolean](Data-types) Default: True (Before NLog 5.0 the default was `false`)
 
 * **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special synchronization techniques that lets it keep the files open from multiple processes. The special synchronization cost performance and not compatible with platforms like UWP / Xamarin. Default: False (Before NLog 5.0 the default was `true`)
 
