@@ -174,8 +174,7 @@ Possible values:
 * **openFileCacheSize** - Number of files to be kept open. Setting this to a higher value may improve performance in a situation where a single File target is writing to many files (such as splitting by level or by logger). [Integer](Data-types#integer) Default: 5  
 The files are managed on a LRU (least recently used) basis, which flushes the files that have not been used for the longest period of time should the cache become full. As a rule of thumb, you shouldn't set this parameter to a very high value. A number like 10-15 shouldn't be exceeded, because you'd be keeping a large number of files open which consumes system resources.
 
-* **networkWrites** - Indicates whether concurrent writes to the log file by multiple processes on different network hosts. When enabled it is just like  [Boolean](Data-types) Default: False  
-  > This effectively prevents files from being kept open, so behaves just like `KeepFileOpen="false"`.
+* **networkWrites** - Indicates whether concurrent writes to the log file by multiple processes on different network hosts. This effectively prevents files from being kept open, so behaves just like `KeepFileOpen="false"`. [Boolean](Data-types) Default: False  
 
 * **concurrentWriteAttemptDelay** - Delay in milliseconds to wait before attempting to write to the file again. [Integer](Data-types#integer) Default: 1  
 The actual delay is a random value between 0 and the value specified in this parameter. On each failed attempt the delay base is doubled up to ConcurrentWriteAttempts times.  
