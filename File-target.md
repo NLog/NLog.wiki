@@ -41,6 +41,7 @@ Writes log messages to one or more files.
           enableArchiveFileCompression="Boolean"
           cleanupFileName="Boolean"
           writeFooterOnArchivingOnly="Boolean"
+          writeHeaderOnInitialFileOpen="Boolean"
           writeBom="Boolean" />
 </targets>
 ```
