@@ -41,7 +41,7 @@ Writes log messages to one or more files.
           enableArchiveFileCompression="Boolean"
           cleanupFileName="Boolean"
           writeFooterOnArchivingOnly="Boolean"
-          writeHeaderOnInitialFileOpen="Boolean"
+          writeHeaderWhenInitialFileNotEmpty="Boolean"
           writeBom="Boolean" />
 </targets>
 ```
@@ -85,7 +85,8 @@ Setting this to false may improve performance a bit, but you'll receive an error
 
 * **replaceFileContentsOnEachWrite** - Indicates whether to replace file contents on each write instead of appending log message at the end. [Boolean](Data-types) Default: False  
 
-* **writeHeaderOnInitialFileOpen** - Indicates whether to write the Header on initial creation of file appender, independent of file is empty or not. Alternative one can use `archiveOldFileOnStartupAboveSize` to ensure each application-session has its own individual log-file.
+* **writeHeaderWhenInitialFileNotEmpty** - Indicates whether to write the Header on initial creation of file appender, independent of file is empty or not.  [Boolean](Data-types) Default: False
+  > Alternative one can use `archiveOldFileOnStartupAboveSize` to ensure each application-session has its own individual log-file.
   > Introduced with NLog v5.2.6
 
 * **fileAttributes** - File attributes (Windows only).  
