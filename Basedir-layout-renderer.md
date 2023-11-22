@@ -1,4 +1,4 @@
-The current application domain's base directory. 
+The current application [AppDomain.BaseDirectory](https://learn.microsoft.com/dotnet/api/system.appdomain.basedirectory)
 
 > Platforms Supported: **All**
 
