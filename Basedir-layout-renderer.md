@@ -1,4 +1,4 @@
-The current application [AppDomain.BaseDirectory](https://learn.microsoft.com/dotnet/api/system.appdomain.basedirectory)
+The current application [AppDomain.BaseDirectory](https://learn.microsoft.com/dotnet/api/system.appdomain.basedirectory), and usually the location of application-binaries.
 
 > Platforms Supported: **All**
 
