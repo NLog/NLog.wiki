@@ -1,4 +1,4 @@
-Writes log message to the specified message queue handled by MSMQ. 
+Writes log messages to the Microsoft Message Queue (MSMQ).
 
 > Platforms Supported: **Limited** - Windows only as it depends on mqrt.dll, and requires nuget-package [NLog.MSMQ](https://www.nuget.org/packages/NLog.MSMQ/)
 
