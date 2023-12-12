@@ -149,7 +149,7 @@ Possible values:
   * Thursday - Archive every Thursday. Introduced in NLog 4.4.4.
   * Friday - Archive every Friday. Introduced in NLog 4.4.4.
   * Saturday - Archive every Saturday. Introduced in NLog 4.4.4.
-  > Files are moved to the archive as part of the write operation if the current period of time changes. For example if the current hour changes from 10 to 11, the first write that will occur on or after 11:00 will trigger the
+  > Files are moved to the archive as part of the write operation if the current period of time changes. For example if the current hour changes from 10 to 11, the first write that will occur on or after 11:00 will trigger the archiving.
 
 * **archiveDateFormat** - Specifies the date format used for archive numbering. Default format depends on the archive period. This option works only when the "ArchiveNumbering" parameter is set to Date or DateAndSequence
   * Default: `yyyyMMdd`
