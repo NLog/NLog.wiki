@@ -1,4 +1,4 @@
-A layout that contains one or more nested layouts.
+Concatenate multiple layouts, so they become a single layout.
 
 > Platforms Supported: **All**
 
