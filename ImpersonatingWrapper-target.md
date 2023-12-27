@@ -7,11 +7,11 @@ Impersonates another user for the duration of the write (Ex. give access-permiss
 <targets>
   <target xsi:type="ImpersonatingWrapper"
           name="String"
-          userName="String"
-          password="String"
+          userName="Layout"
+          password="Layout"
+          domain="Layout"
           revertToSelf="Boolean"
           impersonationLevel="Enum"
-          domain="String"
           logOnType="Enum"
           logOnProvider="Enum">
     <target xsi:type="wrappedTargetType" ...target properties... />
@@ -24,10 +24,13 @@ Impersonates another user for the duration of the write (Ex. give access-permiss
 
 ### Impersonation Options
 * **userName** - Username to change context to.
+  > NLog.WindowsIdentity v5.3 changed data-type from `String` to `Layout`
 
 * **password** - User account password.
+  > NLog.WindowsIdentity v5.3 changed data-type from `String` to `Layout`
 
 * **domain** - Windows domain name to change context to. Default: `.`
+  > NLog.WindowsIdentity v5.3 changed data-type from `String` to `Layout`
 
 * **revertToSelf** - Indicates whether to revert to the credentials of the process instead of impersonating another user. Boolean Default: False
  
