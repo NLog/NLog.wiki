@@ -27,6 +27,8 @@ Impersonates another user for the duration of the write (Ex. give access-permiss
 
 * **password** - User account password.
 
+* **domain** - Windows domain name to change context to. Default: `.`
+
 * **revertToSelf** - Indicates whether to revert to the credentials of the process instead of impersonating another user. Boolean Default: False
  
 * **impersonationLevel** - Required impersonation level.  
@@ -35,8 +37,6 @@ Possible values:
   * Delegation - Delegation Level.
   * Identification - Identification Level.
   * Impersonation - Impersonation Level.
-
-* **domain** - Windows domain name to change context to. Default: .
 
 * **logOnType** - Logon Type.  
 Possible values:  
