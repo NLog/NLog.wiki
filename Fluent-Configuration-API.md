@@ -36,7 +36,7 @@ Build NLog config that restricts output from noisy logger:
 ```c#
 NLog.LogManager.Setup().LoadConfiguration(builder => {
    builder.ForLogger("Microsoft.*").WriteToNil(finalMinLevel: LogLevel.Warn);
-   builder.ForLogger().WriteToConsole();
+   builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
 });
 ```
 
