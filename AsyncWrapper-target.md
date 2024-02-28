@@ -34,7 +34,7 @@ Enables asynchronous logging, so the application-thread will only have the overh
 * **overflowAction** - Action to be taken when in-memory-queue becomes full (Reached **queueLimit**). This means the background-writer is falling behind, and cannot keep up with the application-threads logging. Default: Discard  
 Possible values:  
   * Discard - The application-thread will discard logevent to avoid becoming blocked or causing out-of-memory issues (**Default**)
-  * Block - The application-thread will block until the background-writer-thread has taken the next batch. Avoids loosing important logevents, but can block all application-threads.
+  * Block - The application-thread will block until the background-writer-thread has taken the next batch. Avoids loosing important logevents, but can block all application-threads. Consider to throttle active thread count, by limiting number of concurrent inbound requests.
   * Grow - The application-thread will ignore the `queueLimit`, and will just allocate more memory. Can cause the entire application to experience out-of-memory-issues.
 
 * **ForceLockingQueue** - Force thread synchronization with monitor-lock, instead of using .NET ConcurrentQueue. Legacy NetFramework application will by default use monitor-lock (Default=true). .NET Standard 2.0 will by default use of the .NET lock-free ConcurrentQueue for improved concurrency (Default=false).
