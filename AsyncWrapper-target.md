@@ -33,7 +33,7 @@ Enables asynchronous logging, so the application-thread will only have the overh
 
 * **overflowAction** - Action to be taken when in-memory-queue becomes full (Reached **queueLimit**). This means the background-writer is falling behind, and cannot keep up with the application-threads logging. Default: Discard  
 Possible values:  
-  * Discard - The application-thread will discard logevent to avoid becoming blocked or causing out-of-memory issues (**Default**)
+  * Discard - The application-thread will discard logevent to avoid becoming blocked or causing out-of-memory issues. Consider increasing **queueLimit** to 50000 if memory is not an issue. (**Default**)
   * Block - The application-thread will block until the background-writer-thread has taken the next batch. Avoids loosing important logevents, but can block all application-threads. Consider to throttle active thread count, by limiting number of concurrent inbound requests.
   * Grow - The application-thread will ignore the `queueLimit`, and will just allocate more memory. Can cause the entire application to experience out-of-memory-issues.
 
