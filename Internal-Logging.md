@@ -4,12 +4,15 @@ When [Troubleshooting NLog logging issues](Logging-Troubleshooting), then it is 
 When you configure NLog using [Configuration File](Configuration-file), you can enable internal logging by setting the following attribute on the `<nlog>` element:
 
 * `internalLogLevel="Off|Trace|Debug|Info|Warn|Error|Fatal"` – determines internal log level. The higher the level, the less verbose the internal log output.
-* `internalLogFile="file.txt"` - adding internalLogFile cause NLog to write its internal debugging messages to the specified file. This includes any exceptions that may be thrown during logging.
-    *  Note: only a few layouts are supported, as the internal log needs to be as stable as possible.
-    *  NLog 4.6+: Environment Variables are also supported: e.g. `%appdata%` or `%HOME%`
-    *  NLog 4.6+: Supports renderers (without options): `${currentdir}`,  `${basedir}`, `${tempdir}`
-    *  NLog 4.7.1+: Supports renderer (without options): `${processdir}`
-    *  NLog 5.0+: Supports renderers (without options): `${commonApplicationDataDir}`,  `${userApplicationDataDir}`, `${userLocalApplicationDataDir}`
+* `internalLogFile="file.txt"` - adding internalLogFile cause NLog to write its internal debugging messages to the specified file. This includes any exceptions that may be thrown during logging. 
+
+  Notice only basic layouts are supported, as the internal log needs to be as simple/stable as possible:
+   - Environment Variables are also supported: e.g. `%appdata%` or `%HOME%` (Introduced with NLog 4.6+).
+   - `${currentdir}` (Introduced with NLog 4.6+ but without options).
+   - `${basedir}` (Introduced with NLog 4.6+ but without options).
+   - `${tempdir}` (Introduced with NLog 4.6+ but without options).
+   - `${processdir}` (Introduced with NLog 4.7.1+ but without options).
+   - `${commonApplicationDataDir}`,  `${userApplicationDataDir}`, `${userLocalApplicationDataDir}` (Introduced with NLog v5 but without options)
 * `internalLogToConsole="false|true"` – sends internal logging messages to the console.
 * `internalLogToConsoleError="false|true"` – sends internal logging messages to the console error output (stderr).
 * `internalLogToTrace="false|true"` – sends internal logging messages to `System.Diagnostics.Trace` (introduced in NLog 4.3)
