@@ -502,10 +502,10 @@ NLog provides an include file feature so that configuration can be stored in mul
 Like most attributes in NLog config, the file attribute may reference variables. The following example includes a file named the same as the machine that nlog is running on.
 
 ```xml
-<include file="${machinename}.config"/>
+<include file="${machinename}.config" ignoreErrors="true" />
 ```
 
-Set the attribute `ignoreErrors` to `true` to prevent a startup failure if the include file cannot be loaded -- file not found, invalid XML, ....  Use the [Troubleshooting logging](#troubleshooting-logging) section to log errors. This attribute is optional and defaults to `false`.
+Setting the attribute `ignoreErrors` to `true` prevents a startup failure if the include file cannot be loaded -- file not found, invalid XML, ....  Use the [Troubleshooting logging](#troubleshooting-logging) section to log errors. This attribute is optional and defaults to `false`.
 
 Since NLog 4.4.2, wildcards (`*`) are allowed. E.g. `<include file="nlog-*.config"/>`
 
