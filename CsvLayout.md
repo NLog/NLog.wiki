@@ -34,7 +34,7 @@ A specialized layout that renders CSV-formatted events.
 * **header** - Header layout. Layout
 
 ### CSV Options
-* **quoting** - Default Quoting mode for columns. Default: Auto  
+* **quoting** - Default Quoting mode for columns to ensure valid CSV output. Default: Auto  
 Possible values:  
   * Auto - Only add quotes when detecting value contains the quote symbol, the separator or newlines (Slow)
   * All - Add quotes for all values. Useful for data known to be multiline such as Exception-ToString (Fast)
