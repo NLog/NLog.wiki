@@ -24,6 +24,9 @@ Notice that [${log4jxmlevent}](https://github.com/NLog/NLog/wiki/Log4JXMLEvent-L
 * **loggerName** - Logger field. By default it's the output of `${logger}`
   > Introduced in NLog 5.0
 
+* **formattedMessage** - Message field. By default itøs the output of `${message}`
+  > Introduced in NLog 5.3
+
 * **IncludeEventProperties**  - Include all events properties of a logevent as `log4j:data` ? Default: `true`.
   > Before NLog 5.0 option was named **IncludeAllProperties** with Default: `false`
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] as `log4j:data`. Default: `false`.
