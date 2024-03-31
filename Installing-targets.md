@@ -75,4 +75,4 @@ var installationLog = installationContext.LogOutput.ToString();
 
 ## A note on exceptions
 
-Except for application critical exceptions (OutOfMemoryException. StackOverflowException and ThreadAbortException), `LogManager.Configuration.Install()` will not rethrow any other exception, even when NLog is [[set up to throw exceptions | Logging-troubleshooting#troubleshooting-steps]]. You can set up NLog to use a [[fallback target | FallbackGroup-target]] if your primary target (for instance a log database) fails.
+Except for application critical exceptions (OutOfMemoryException. StackOverflowException and ThreadAbortException), `LogManager.Configuration.Install()` will not rethrow any other exception, even when NLog is [[set up to throw exceptions | Logging-troubleshooting#troubleshooting-steps]].
