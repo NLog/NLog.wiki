@@ -1,4 +1,4 @@
-Installation parameter (passed to InstallNLogConfig). 
+Installation parameter (passed to [InstallNLogConfig](https://github.com/NLog/NLog.InstallNLogConfig)). 
 
 > Platforms Supported: **All**
 
