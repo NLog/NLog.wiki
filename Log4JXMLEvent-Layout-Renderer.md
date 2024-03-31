@@ -17,6 +17,9 @@ ${log4jxmlevent:includeEventProperties=Boolean:includeSourceInfo=Boolean:include
 * **loggerName** - Logger field. By default it's the output of `${logger}`
   > Introduced in NLog 4.5
 
+* **formattedMessage** - Message field. By default it's the output of `${message}`
+  > Introduced in NLog 5.3
+
 * **includeSourceInfo** - Indicates whether to include source info (file name and line number) in the information sent over the network. Boolean
 
 * **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. Boolean
