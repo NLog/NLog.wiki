@@ -11,4 +11,6 @@ ${logger:shortName=Boolean}
 
 ## Parameters
 ### Rendering Options
-* **shortName** - Indicates whether to render short logger name (the part after the trailing dot character). Boolean Default: False
+* **shortName** - Indicates whether to render short logger name (the part after the last trailing dot character). Boolean Default: False
+* **prefixName** - Indicates whether to render prefix-part of logger name (the part before the last trailing dot character). Boolean Default: False
+  > Introduced with NLog v5.3
