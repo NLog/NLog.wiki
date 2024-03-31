@@ -1,4 +1,4 @@
-Installation parameter (passed to [InstallNLogConfig](https://github.com/NLog/NLog.InstallNLogConfig)). 
+Installation Context Parameter Value.
 
 > Platforms Supported: **All**
 
@@ -8,6 +8,8 @@ ${install-context:parameter=String}
 ```
 
 See also [[Installing targets]]
+
+See also [InstallNLogConfig](https://github.com/NLog/NLog.InstallNLogConfig)
 
 ## Parameters
 ### Rendering Options
