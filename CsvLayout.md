@@ -38,8 +38,7 @@ A specialized layout that renders CSV-formatted events.
 Possible values:  
   * Auto - Only add quotes when detecting value contains the quote symbol, the separator or newlines (Slow)
   * All - Add quotes for all values. Useful for data known to be multiline such as Exception-ToString (Fast)
-  * Nothing - Quote nothing (Very Fast)
-  > **Hint:** To write logs which has multiline data, such as Exception message, you will need to use quotation mark `(")`.
+  * Nothing - Quote nothing, but one must ensure no newlines or quotes in output (Very Fast)
 
 * **quoteChar** - Quote Character. Default: `"`
 
