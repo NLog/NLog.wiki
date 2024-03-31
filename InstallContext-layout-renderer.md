@@ -7,6 +7,8 @@ Installation parameter (passed to InstallNLogConfig).
 ${install-context:parameter=String}
 ```
 
+See also [[Installing targets]]
+
 ## Parameters
 ### Rendering Options
 * **parameter** - Name of the parameter. Required
