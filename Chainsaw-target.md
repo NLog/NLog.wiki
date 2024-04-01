@@ -122,6 +122,9 @@ For SOAP-based webservice support over HTTP use WebService target.
 * **loggerName** - Logger field. By default it's the output of `${logger}`
   > Introduced in NLog 4.5
 
+* **formattedMessage** - Message field. By default it's the output of `${message}`
+  > Introduced in NLog 5.3
+
 * **parameter** - Additional context properties that should be included.
   * **name** - Name of Parameter. Required.
   * **layout** - The [layout](Layouts) for the Parameter-Value. Required.
