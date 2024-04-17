@@ -58,6 +58,7 @@ Possible values:
   > Introduced with NLog 5.0
 
 * **maxMessageSize** - Maximum message size in bytes. [Integer](Data-types) Default: 65000
+  > Notice when using UDP and the message-size exceeds MTU-size (default 1500 bytes), then IP fragmentation will happen. If network-switch/router has DontFragment enabled, then it will drop large network packets. Usually UDP is only used on local network since no authentication or security, and the network-switch seldom has DontFragment enabled (or under your control to be configured).
 
 * **onOverflow** - Action that should be taken if the message-size is larger than _maxMessageSize_.
 Possible values:
