@@ -1,6 +1,6 @@
 Value from the App Settings configuration (app.config / web.config)
 
-> Platforms Supported: **Limited** (.NET Framework only, for `appsettings.json`-settings in .NET Core then use [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer))
+> Platforms Supported: **Limited** (.NET Framework only, when using .NET Core then [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) can be used to read values from `appsettings.json`-file)
 
 > Introduced with NLog 3.0 and with NLog 4.6+ it was included in default NLog-package without needing [NLog.Extended](https://www.nuget.org/packages/NLog.Extended/).
 
