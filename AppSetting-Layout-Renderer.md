@@ -57,3 +57,5 @@ Example#3 renderer: produces `http://localhost:9200` is this case:
 ```
 ${appsetting:item=connectionStrings.ElasticUrl}
 ```
+
+Note remember to uninstall/remove `NLog.Extended`-nuget-package from the application when having upgraded to NLog v4.6.5, else connectionStrings-lookup will not work.
