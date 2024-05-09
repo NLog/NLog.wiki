@@ -66,3 +66,6 @@ Possible values:
 
 * **incrementValue** - The value by which to increment the counter. Layout. Default: 1.
   > Introduced in NLog v4.2
+
+## Notes
+Alternative one can use [NLog.ETW](https://github.com/NLog/NLog.Etw) for writing to ETW EventCounter using `EtwEventCounter`-Target.
