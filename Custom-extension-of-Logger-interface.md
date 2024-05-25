@@ -10,7 +10,7 @@ There already exists several libraries that provides an abstract interface:
 * [Microsoft.System.Diagnostics.Trace](https://msdn.microsoft.com/en-us/library/system.diagnostics.trace.aspx) ([Setup NLogTraceListener](NLog-Trace-Listener-for-System-Diagnostics-Trace))
 * [Common Logging](https://net-commons.github.io/common-logging/) (But seems obsolete)
 * [LibLog](https://github.com/damianh/LibLog/wiki) - Useful for shared libraries (But have become obsolete)
-* [Microsoft.Extensions.Logging](https://github.com/aspnet/Logging)
+* [Microsoft.Extensions.Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
 
 ## Extended logging interface
 There are two ways to extend the NLog Logger.
