@@ -83,7 +83,7 @@ var jsonLayout = new JsonLayout
         new JsonAttribute("time", "${longdate}"),
         new JsonAttribute("level", "${level}"),
         new JsonAttribute("message", "${message}"),
-        new JsonAttribute("properties", new JsonLayout { IncludeEventProperties = true, maxRecursionLimit = 2 }, encode: false),
+        new JsonAttribute("properties", new JsonLayout { IncludeEventProperties = true, MaxRecursionLimit = 2 }, encode: false),
         new JsonAttribute("exception", new JsonLayout
         {
             Attributes =
