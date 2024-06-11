@@ -23,3 +23,4 @@ In general, any viewer supporting Log4J or Log4Net should work fine with NLog - 
 * Free Log File Viewer: Log4Net Log4J NLog - https://sourceforge.net/projects/gamutlogviewer/
 * [Lilith](https://github.com/huxi/lilith)
 * [OtrosLogViewer](https://github.com/otros-systems/otroslogviewer)
+* [LogViewer](https://sourceforge.net/projects/styort-logviewer)
