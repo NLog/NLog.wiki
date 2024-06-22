@@ -70,3 +70,5 @@ Config Setting Lookup Cached:
 ```
 ${configsetting:cached=True:item=Mode}
 ```
+
+Notice `appsettings.json` gives the ability to make environment-specific overrides. See also [[Environment-specific-NLog-Logging-Configuration]]
