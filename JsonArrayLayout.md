@@ -14,7 +14,7 @@ A specialized layout that renders to JSON-Array. See also [[JsonLayout]]
 </target>
 ```
 
-This would write: 
+Produces the following output:
 
 ```json
 [ "2010-01-01T12:34:56Z", "Info", "hello world" ]
