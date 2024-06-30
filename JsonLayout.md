@@ -14,7 +14,7 @@ A specialized layout that renders to JSON.
 </target>
 ```
 
-This would write: 
+Example output:
 
 ```json
 { "time": "2010-01-01 12:34:56.0000", "level": "ERROR", "message": "hello, world" }
