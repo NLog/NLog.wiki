@@ -6,7 +6,7 @@ A specialized layout that renders to JSON-Array. See also [[JsonLayout]]
 
 ```xml
 <target name="jsonFile" xsi:type="File" fileName="log-file.json" >
-      <layout xsi:type="JsonLayoutArray">
+      <layout xsi:type="JsonArrayLayout">
             <item type='SimpleLayout' text='${date:format=o}' />
             <item type='SimpleLayout' text='${level}' />
             <item type='SimpleLayout' text='${message}' />
