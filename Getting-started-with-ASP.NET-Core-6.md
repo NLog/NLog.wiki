@@ -84,7 +84,7 @@ Notice that one might have to pay special attention to the [Hosting Lifetime Sta
 If you like to include other targets or layout renderers, check the  [Platform support](https://github.com/nlog/nlog/wiki/platform-support) table, as there is a limited set implemented. Check the column `NetStandard`. To read more about  NetStandard, see [the docs from Microsoft](https://docs.microsoft.com/en-us/dotnet/articles/standard/library). Check .NET Standard 2.1 for ASP.NET Core 6.
 
 ### 3. Update program.cs
-Update the program.cs
+Update the program.cs to include `UseNLog()`
 
 ```c#
 using NLog;
