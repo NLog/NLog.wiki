@@ -95,7 +95,7 @@ or edit `.csproj` file manually and add:
 ```
 
 ### 4. Update program.cs
-Update the program.cs
+Update the program.cs to include `UseNLog()`:
 
 ```c#
 using System;
