@@ -107,6 +107,7 @@ using Microsoft.Extensions.Hosting;
 
 public static void Main(string[] args)
 {
+    // Early init of NLog to allow startup and exception logging, before host is built
     var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
 
     try
