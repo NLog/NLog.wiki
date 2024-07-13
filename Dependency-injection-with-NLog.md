@@ -33,15 +33,7 @@ NLog.LogManager.Setup().SetupExtensions(ext => RegisterTarget<MyTarget>(() => ne
 
 > ⚠️ NLog v5.2 has marked `ConfigurationItemFactory.CreateInstance` as obsolete, as it doesn't work well with Ahead-of-Time (AOT) application trimming in .NET
 
-NLog allows one to override the default method for creating new objects when loading configuration from `NLog.config`.
-
-```C#
-ConfigurationItemFactory.Default.CreateInstance // namespace NLog.Config
-```
-
-NLog will only be able to create objects of known types. To support custom objects one must also register the config-item-type before it will be recognized. See also [[Register your custom component]]
-
-NLog will by default use the default constructor for creating new objects. But one can override the creation like this:
+NLog will by default use the default constructor for creating new objects. It is possible to override the creation by using `ConfigurationItemFactory.CreateInstance`. Example:
 
 ```C#
 using NLog.Config;
@@ -57,6 +49,7 @@ ConfigurationItemFactory.Default.CreateInstance.CreateInstance = type =>
 };
 ```
 
+NLog will only be able to create objects of known types. To support custom objects one must also register the config-item-type before it will be recognized. See also [[Register your custom component]]
 
 ## Initialize NLog configuration with Dependency Injection Provider
 The combination of dynamic logging configuration and dependency injection can give a catch22. You want to have logging up and running early, but this will fail if dependent on custom objects that requires a dependency injection provider is fully loaded.
