@@ -31,7 +31,7 @@ NLog v5.2 introduces the ability to register extensions together with custom fac
 NLog.LogManager.Setup().SetupExtensions(ext => RegisterTarget<MyTarget>(() => new MyTarget(wantedDependency));
 ```
 
-> ⚠️ NLog v5.2 has marked `CreateInstance` as obsolete, as it doesn't work well with Ahead-of-Time (AOT) application trimming in .NET
+> ⚠️ NLog v5.2 has marked `ConfigurationItemFactory.CreateInstance` as obsolete, as it doesn't work well with Ahead-of-Time (AOT) application trimming in .NET
 
 NLog allows one to override the default method for creating new objects when loading configuration from `NLog.config`.
 
