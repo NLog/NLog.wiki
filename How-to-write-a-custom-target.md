@@ -30,7 +30,7 @@ namespace MyNamespace
         }
  
         [RequiredParameter] 
-        public string Host { get; set; }
+        public Layout Host { get; set; }
  
         protected override void Write(LogEventInfo logEvent) 
         { 
