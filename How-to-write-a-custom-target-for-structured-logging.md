@@ -22,11 +22,10 @@ namespace MyNamespace
         public MyFirstTarget()
         {
             this.IncludeEventProperties = true; // Include LogEvent Properties by default
-            this.Host = "localhost";
         }
  
         [RequiredParameter] 
-        public Layout Host { get; set; }
+        public Layout Host { get; set; } = "localhost";
  
         protected override void Write(LogEventInfo logEvent) 
         { 
