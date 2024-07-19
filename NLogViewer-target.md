@@ -170,7 +170,7 @@ Notice that most Log4J-XML viewers will drop messages and stall when NLog sends 
 <nlog throwConfigExceptions="true">
 
   <targets>
-    <target name="throttle_log4view" type="AsyncWrapper" timeToSleepBetweenBatches="100" batchSize="1" overflowAction="Block">
+    <target name="throttle_log4view" type="AsyncWrapper" timeToSleepBetweenBatches="50" batchSize="1" overflowAction="Block">
       <target name="log4view" type="NLogViewer" address="tcp://127.0.0.1:5001" newline="true" />
     </target>
   </targets>
