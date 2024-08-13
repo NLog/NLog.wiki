@@ -220,7 +220,7 @@ Before NLog 4.6 then one could only use wildcards (*) at the beginning and/or at
 ```xml
 <rules>
   <logger name="*" minlevel="Info" writeTo="logconsole" />
-  <logger name="Name.Space.*" minlevel="Debug" writeTo="f1" />  
+  <logger name="Name.Space.*" minlevel="Debug" writeTo="f1" />
   <logger name="*.Class1" minlevel="Trace" writeTo="f2" />
   <logger name="*.Library.*" minlevel="Warn" writeTo="f3" />
 </rules>
