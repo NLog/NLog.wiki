@@ -129,7 +129,7 @@ NLog.LogManager.Setup().SetupExtensions(intern =>
 ```
 
 ### Example with SetupSerialization
-Override the defautlt object reflection for `System.Net.WebException`:
+Override the default object reflection for `System.Net.WebException`:
 ```c#
 NLog.LogManager.Setup().SetupSerialization(s =>
    s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
