@@ -7,10 +7,8 @@ A specialized layout that renders CSV-formatted events.
 <targets>
   <target>
     <layout xsi:type="CsvLayout">
-      <!-- Layout Options -->
-      <layout xsi:type="layoutType">Layout</layout>
-      <footer xsi:type="layoutType">Layout</footer>
-      <header xsi:type="layoutType">Layout</header>
+      <!-- CSV Columns -->
+      <column layout="Layout" name="String"/> <!-- repeated -->
 
       <!-- CSV Options -->
       <quoting>Enum</quoting>
@@ -18,20 +16,19 @@ A specialized layout that renders CSV-formatted events.
       <withHeader>Boolean</withHeader>
       <customColumnDelimiter>String</customColumnDelimiter>
       <delimiter>Enum</delimiter>
-      <column layout="Layout" name="String"/> <!-- repeated -->
-
     </layout>
   </target>
 </targets>
 ```
 
 ## Parameters
-### Layout Options
-* **layout** - Body layout (can be repeated multiple times). Layout
 
-* **footer** - Footer layout. Layout
-
-* **header** - Header layout. Layout
+### Columns
+Array-collection where each item is represented by `<column />` element with the following attributes:  
+  * _layout_ - Layout of the column.Layout Required.
+  * _name_ - Name of the column.
+  * _quoting_ - Column specific override of the default column quoting (Ex. for column with multiline exception-outpu)
+    > Introduced with NLog 4.6
 
 ### CSV Options
 * **quoting** - Default Quoting mode for columns to ensure valid CSV output. Default: Auto  
@@ -55,13 +52,6 @@ Possible values:
   * Semicolon - Semicolon `;` character (ASCII 59).
   * Space - Space character (ASCII 32).
   * Tab - Tab character (ASCII 9).
-
-* **columns** - The array of parameters to be passed.Collection  
-Each collection item is represented by `<column />` element with the following attributes:  
-  * _layout_ - Layout of the column.Layout Required.
-  * _name_ - Name of the column.
-  * _quoting_ - Column specific override of the default column quoting (Ex. for column with multiline exception-outpu)
-    > Introduced with NLog 4.6
 
 ## Example
 
