@@ -25,8 +25,8 @@ A specialized layout that renders CSV-formatted events.
 
 ### Columns
 Array-collection where each item is represented by `<column />` element with the following attributes:  
-  * _layout_ - Layout of the column.Layout Required.
-  * _name_ - Name of the column.
+  * _name_ - Name of the column (Becomes part of the Header for the CSV-output)
+  * _layout_ - Layout for the column value. Layout Required.
   * _quoting_ - Column specific override of the default column quoting (Ex. for column with multiline exception-outpu)
     > Introduced with NLog 4.6
 
