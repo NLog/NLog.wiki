@@ -9,7 +9,7 @@ For structured logging, introduced in NLog 4.5, see [How to use structured loggi
 There are many available output options:
 
 - [NLog Targets](https://nlog-project.org/config/?tab=targets) - Output destinations
-- [NLog Layout-Renderers](https://nlog-project.org/config/?tab=layout-renderers) - Output templates
+- [NLog Layout-Renderers](https://nlog-project.org/config/?tab=layout-renderers) - Output details
 - [NLog Layouts](https://nlog-project.org/config/?tab=layouts) - Output formats
 
 Are you missing some targets or layouts in NLog? [Check extending NLog](Extending-NLog) or even better, [contribute to NLog](https://github.com/NLog/NLog#contributing)!
