@@ -75,6 +75,22 @@ else
    NLog.LogManager.GlobalThreshold = NLog.LogLevel.Trace;  // No global filter
 ```
 
+## DEBUG build only
+The .NET compiler has the ability to remove DEBUG-code when making Release-build. This means only Debug-build will give output, when using these conditional logging methods:
+- Logger.ConditionalTrace - Performs logging using NLog `LogLevel.Trace`
+- Logger.ConditionalDebug - Performs logging using NLog `LogLevel.Debug`
+
+```c#
+_logger.ConditionalDebug("DEBUG build only output");
+```
+
+It is shorthand of doing this:
+```c#
+#if DEBUG
+_logger.Debug("DEBUG build only output");
+#endif
+```
+
 ## Semi Dynamic Routing Rules
 Routing rules are more efficient than using dynamic filters, and the performance comes from static nature of the rules. NLog 4.6.7 introduced the ability to use Layout-logic for controlling LogLevel in the logging-rules, that can be explictly refreshed.
 ```xml
