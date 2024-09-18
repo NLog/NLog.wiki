@@ -75,6 +75,16 @@ else
    NLog.LogManager.GlobalThreshold = NLog.LogLevel.Trace;  // No global filter
 ```
 
+## Null Logger
+`LogManager.CreateNullLogger()` will return a Logger-instance that will not generate any output.
+
+This can be used to silence certain components without depending on the NLog-configuration.
+
+```csharp
+var logger = IsProduction ? LogManager.CreateNullLogger() : LogManager.GetCurrentClassLogger();
+logger.Info("Never output when in production);
+```
+
 ## DEBUG build only
 The .NET compiler has the ability to remove DEBUG-code when making Release-build. This means only Debug-build will give output, when using these conditional logging methods:
 - Logger.ConditionalTrace - Performs logging using NLog `LogLevel.Trace`
