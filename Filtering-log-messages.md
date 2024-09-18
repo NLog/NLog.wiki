@@ -82,7 +82,7 @@ This can be used to silence certain components without depending on the NLog-con
 
 ```csharp
 var logger = IsProduction ? LogManager.CreateNullLogger() : LogManager.GetCurrentClassLogger();
-logger.Info("Never output when in production);
+logger.Info("Never output when in production");
 ```
 
 ## DEBUG build only
