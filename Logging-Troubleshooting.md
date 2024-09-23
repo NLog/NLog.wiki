@@ -28,7 +28,7 @@ When the checkpoints listed above doesn't resolve the issue, then one can try th
     </rules>
 </nlog>
 ```
- 3. If the problem is not loading an invalid NLog.config, then activate the NLog InternalLogger and check for issues when loading the NLog.config and writing to the targets. This will output all events happening while loading the `NLog.config`:
+ 3. If the problem is not loading an invalid NLog.config, then activate the [NLog InternalLogger](Internal-Logging) and check for issues when loading the NLog.config and writing to the targets. This will output all events happening while loading the `NLog.config`:
      * NLog InternalLogger can tell you if you have permissions issues so it cannot write to the wanted location.
 ```xml
 <nlog internalLogLevel="Debug"
