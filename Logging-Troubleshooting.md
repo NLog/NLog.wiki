@@ -43,7 +43,7 @@ When the checkpoints listed above doesn't resolve the issue, then one can try th
     </rules>
 </nlog>
 ```
- 4. If the NLog InternalLogger is not producing any output, then you are most likely having issues with loading the NLog.config. Instead you can activate the NLog InternalLogger within the application to see any errors when loading NLog.config. The Configuration is read when you create your first Logger, so make sure to enable the InternalLogger before having initialized any static Logger objects:
+ 4. If the [NLog InternalLogger](Internal-Logging) is not producing any output, then you are most likely having issues with loading the NLog.config. Instead you can activate the NLog InternalLogger within the application to see any errors when loading NLog.config. The Configuration is read when you create your first Logger, so make sure to enable the InternalLogger before having initialized any static Logger objects:
 ```csharp
 class Program
 {
