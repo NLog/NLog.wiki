@@ -4,7 +4,7 @@
   * [NLog Introduction](Tutorial)
   * [Example - ASP.NET Core 6](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
   * [Example - .NET Core Console](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application)
-  * [Example - Advanced NLog MVC with middleware](https://www.c-sharpcorner.com/article/learn-nlog-advanced-usage/)
+  * [Example(new) - Advanced NLog MVC with middleware](https://www.c-sharpcorner.com/article/learn-nlog-advanced-usage/)
 * [How to use structured logging](How-to-use-structured-logging)
 * [Troubleshooting](Logging-troubleshooting)
   * [Internal log](Internal-logging)
