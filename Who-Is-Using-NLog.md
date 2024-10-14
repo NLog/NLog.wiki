@@ -30,3 +30,5 @@ The following open source software projects are using or supporting NLog:
 * Misk.com - https://www.misk.com/
 * VisioForge - http://www.visioforge.com
 * elmah.io - https://elmah.io
+
+See also: [Articles and tutorials about NLog](Web-resources)
