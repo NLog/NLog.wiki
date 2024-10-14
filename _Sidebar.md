@@ -8,6 +8,7 @@
 * [Troubleshooting](Logging-troubleshooting)
   * [Internal Log](Internal-logging)
 * [FAQ](faq)
+* [Articles about NLog](Web-resources)
 
 ## Configuration
 
