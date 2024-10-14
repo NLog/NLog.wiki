@@ -29,7 +29,7 @@
 * [Typical logging mistakes](https://medium.com/@imanushin/typical-logging-mistakes-4771fdf0f2d8) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/458436/)). Article is about he most common logging errors (which lead to application performance degradation).
 
 ### Logging Facades
-* [LibLog](http://dhickey.ie/2015/04/introducing-liblog/)
+* [LibLog](https://dhickey.ie/2015/04/14/introducing-liblog/)
 * [Common Logging](http://www.broculos.net/2014/04/how-to-use-nlog-and-commonlogging-with.html)
 * [Caliburn.Micro](http://buksbaum.us/2010/08/08/how-to-do-logging-with-caliburn.micro/)
 
