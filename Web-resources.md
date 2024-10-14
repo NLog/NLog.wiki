@@ -9,6 +9,7 @@
 * [ASP.NET Core logging with NLog and Elasticsearch](https://damienbod.com/2016/08/20/asp-net-core-logging-with-nlog-and-elasticsearch/) by Damian Hickey
 * [How to use NLog for .NET Core and ASP.NET Core Logging](https://github.com/akovac35/Logging.Samples) by Aleksander Kovac
 * [Configure NLog for ASP.NET MVC in 3 Steps](https://jamilhallal.blogspot.com/2017/02/configure-nlog-for-aspnet-mvc-in-3-steps.html) by Jamil Hallal
+* [Logging setup in 5 minutes with NLog](https://brutaldev.com/post/logging-setup-in-5-minutes-with-nlog) by Werner van Deventer
 * [ASP.Net Logging Using NLog](http://rickyrosario.com/blog/asp-net-logging-using-nlog/) by Ricky Rosario (**Link Broken**)
 * [Using NLog to Track Events](http://blogs.popart.com/2008/09/using-nlog-to-track-events/) by Andrew Hay (**Link Broken**)
 * [Ninject (Part 2): Customizing your infrastructure for logging](http://flanders.co.nz/2008/04/18/ninject-part-2-customizing-your-infrastructure-for-logging/) by Ivan Porto Carrero
