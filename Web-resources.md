@@ -30,7 +30,7 @@
 
 ### Logging Facades
 * [LibLog](https://dhickey.ie/2015/04/14/introducing-liblog/)
-* [Common Logging](http://www.broculos.net/2014/04/how-to-use-nlog-and-commonlogging-with.html)
+* [Common Logging](https://github.com/net-commons/common-logging?tab=readme-ov-file#nlog-quickstart)
 * [Caliburn.Micro](http://buksbaum.us/2010/08/08/how-to-do-logging-with-caliburn.micro/)
 
 ## NLog Extensions
