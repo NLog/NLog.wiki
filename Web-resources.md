@@ -19,7 +19,7 @@
 * [NLog](http://www.peteonsoftware.com/index.php/2008/07/29/nlog/) by Pete on Software
 * [Switching to NLog](http://robertmccarter.wordpress.com/2009/11/13/switching-to-nlog/) by Robert A. McCarter
 * [Sending the output from Linq to SQL to a Log file](http://weblogs.asp.net/grantbarrington/archive/2010/02/08/sending-the-output-from-linq-to-sql-to-a-log-file.aspx) by Grant Barrington
-* [Logging to SQLite with NLog](http://blog.beckshome.com/2010/03/logging-to-sqlite-with-nlog/) by Thomas Beck
+* [Logging to SQLite with NLog](https://blog.beckshome.com/2010/03/logging-to-sqlite-with-nlog) by Thomas Beck
 * [Aspect-Oriented Instrumentation with PostSharp, NLog, and SQLite](http://blog.beckshome.com/2010/04/lightweight-aspect-oriented-instrumentation-with-postsharp-nlog-and-sqlite/) by Thomas Beck
 * [Logging messages to a Syslog server using NLog](http://blog.graffen.dk/post/logging-messages-to-a-syslog-server-using-nlog) by Graffen (**Link Broken**)
 * [Procmon Call Stack or Symbols and SysInternals tools](http://zine.net.pl/blogs/mgrzeg/archive/2011/09/16/procmon-call-stack-czyli-symbole-a-narz-dzia-sysinternals.aspx) by Michał Grzegorzewski (in Polish)
