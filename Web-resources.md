@@ -32,6 +32,7 @@
 * [LibLog](https://dhickey.ie/2015/04/14/introducing-liblog/)
 * [Common Logging](https://github.com/net-commons/common-logging?tab=readme-ov-file#nlog-quickstart)
 * [Caliburn.Micro](http://buksbaum.us/2010/08/08/how-to-do-logging-with-caliburn.micro/)
+* [Castle Windsor](https://github.com/castleproject/Windsor/blob/master/docs/logging-facility.md)
 
 ## NLog Extensions
 
