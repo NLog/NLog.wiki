@@ -1,6 +1,6 @@
 ## Fluent Logger API
 
-NLog 5.0 replaced the [Fluent](FLuent-API)-namespace with `LogEventBuilder` that skips allocation when LogLevel not enabled. The new fluent builder can be activated with one of these extensions methods for `ILogger`:
+NLog 5.0 replaced the [Fluent](FLuent-API)-namespace with the optimized `LogEventBuilder` that skips memory-allocation when LogLevel not enabled. The new fluent builder can be activated with one of these extensions methods for `ILogger`:
 
 - `ForLogEvent` - Builds base LogEvent
 - `ForTraceEvent` - Builds LogEvent with Trace-LogLevel
