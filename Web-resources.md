@@ -29,6 +29,7 @@
 * [Typical logging mistakes](https://medium.com/@imanushin/typical-logging-mistakes-4771fdf0f2d8) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/458436/)). Article is about he most common logging errors (which lead to application performance degradation).
 
 ### Logging Facades
+* [Microsoft Extensions Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
 * [LibLog](https://dhickey.ie/2015/04/14/introducing-liblog/)
 * [Common Logging](https://github.com/net-commons/common-logging?tab=readme-ov-file#nlog-quickstart)
 * [Caliburn.Micro](http://buksbaum.us/2010/08/08/how-to-do-logging-with-caliburn.micro/)
