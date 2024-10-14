@@ -6,7 +6,7 @@
   * [Example - .NET Core Console](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application)
 * [How to use structured logging](How-to-use-structured-logging)
 * [Troubleshooting](Logging-troubleshooting)
-  * [Internal Logger](Internal-logging)
+  * [Internal Log](Internal-logging)
 * [FAQ](faq)
 
 ## Configuration
