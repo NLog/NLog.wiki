@@ -33,7 +33,7 @@
 * [System.Diagnostics.Trace](https://nlog-project.org/2010/09/02/routing-system-diagnostics-trace-and-system-diagnostics-tracesource-logs-through-nlog.html)
 * [Castle Windsor](https://github.com/castleproject/Windsor/blob/master/docs/logging-facility.md)
 * [LibLog](https://dhickey.ie/2015/04/14/introducing-liblog/) (**Marked as [deprecated](https://github.com/damianh/LibLog)**)
-* [Common Logging](https://github.com/net-commons/common-logging?tab=readme-ov-file#nlog-quickstart) (**Not maintained**)
+* [Common Logging](https://github.com/net-commons/common-logging?tab=readme-ov-file#nlog-quickstart) (**Not [maintained](https://github.com/dbuksbaum/Caliburn.Micro.Logging)**)
 * [Caliburn.Micro](http://buksbaum.us/2010/08/08/how-to-do-logging-with-caliburn.micro/) (**Not maintained**)
 
 ## NLog Extensions
