@@ -5,7 +5,7 @@ When using the NLog Logger, then there are some things that affects optimal perf
 
 - Avoid constantly calling `LogManager.GetLogger()` and `LogManager.GetCurrentClassLogger()` by using static readonly variables.
 - [Defer message-formatting](#Defer-message-formatting) by not using `string.format` and string interpolation (Ex `$"Hello {world}"`) but pass the arguments to the log method.
-- If multiple threads are logging to the same NLog Target (file / console), then it is recommended to apply the [AsyncWrapper](AsyncWrapper-target).
+- Avoid logging synchronous to slow NLog targets (Ex. console or file), instead it is recommend to apply the [AsyncWrapper](AsyncWrapper-target).
 - [Conditional logging](#Conditional-logging) is recommended when creation of the log-message has an overhead, and logging is not always turned on.
 
 ### Defer message-formatting
