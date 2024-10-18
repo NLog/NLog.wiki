@@ -15,3 +15,6 @@ ${processtime:invariant=Boolean}
   > Introduced with NLog 4.5.2
 * **culture** - Culture used for time format. Default: _InvariantCulture_
   > Introduced with NLog 5.0
+
+## Time Source Precision
+NLog uses local-time by default, but because conversion from machine-time to local-time has an overhead, then NLog uses cached time-source `FastLocal` with 15ms time-precision that follows [Environment.TickCount](https://learn.microsoft.com/dotnet/api/system.environment.tickcount). For high time-precision and still fast performance, then it is recommended to use [[Time-source]] `AccurateUtc` (Time-precision of 1ms)
