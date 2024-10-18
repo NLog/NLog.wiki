@@ -19,3 +19,6 @@ ${date:universalTime=Boolean:format=String:culture=Culture}
    > Note that backslashes, that shall be passed through, also need to be escaped: \
      **Example:** `${date:format=\\Yyyyy\\MMM\\Ddd}` -> `DateTime.Now.ToString(@"\Yyyyy\MMM\Ddd")` -> `Y2000M01D01"`
 * **culture** - Culture used for rendering. Default: _InvariantCulture_
+
+## Time Source Precision
+NLog uses local-time by default, but because conversion from machine-time to local-time has an overhead, then NLog uses cached time-source `FastLocal` that is only refreshed with [Environment.TickCount](https://learn.microsoft.com/dotnet/api/system.environment.tickcount). For high time-precision and fast performance, then it is recommended to use [[Time-source]] `AccurateUtc`.
