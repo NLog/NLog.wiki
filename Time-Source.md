@@ -27,7 +27,7 @@ names.
 
 ```xml
 <nlog>
-    <time type="FastLocal" />
+    <time type="AccurateUtc" />
     <!-- Rest of Configuration -->
 </nlog>
 ```
