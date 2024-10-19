@@ -39,7 +39,7 @@ ${gdc:item=anyObject}
 In some instances you may have thread-local information that you want to make available to all logger instances in the current process. This can be achieved with the [Mapped Diagnostics Context](https://github.com/NLog/NLog/wiki/MDC-Layout-Renderer), but requires that your create the property within the context of every thread that may reference it. Using Dynamic Properties and the Global Diagnostics Context, you can achieve the same result while only creating the property once.
 
 ```c#
-public class ManagedThreadIdProperty
+public class ManagedThreadIdProperty : IFormattable
 {
    public static readonly ManagedThreadIdProperty Default = new ManagedThreadIdProperty();
 
@@ -50,6 +50,11 @@ public class ManagedThreadIdProperty
    public override string ToString ()
    {
       return System.Threading.Thread.CurrentThread.ManagedThreadId.ToString();
+   }
+
+   string IFormattable.ToString(string format, IFormatProvider formatProvider)
+   {
+      return ToString();
    }
 }
 ```
