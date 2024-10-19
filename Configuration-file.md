@@ -2,7 +2,7 @@ NLog will only produce output if having configured one (or more) NLog targets. N
 
 Everything that could be configured from XML file, could be also configured in code. How to config from code is in short described in [Configure from code](https://github.com/NLog/NLog/wiki/Configure-from-code). 
 
-Please note that most concepts of configuring (XML or from API) are described here with a XML example. 
+Notice instead of using XML configuration file, then it is also possible to load NLog LoggingConfiguration from the `appsettings.json` file with help from [NLog.Extensions.Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
 
 # Contents
 [NLog config XML](#configuration-file-format)<br />
