@@ -1,11 +1,7 @@
-NLog allows for a custom time source to be provided when timestamping log
-entries. In addition, NLog provides a few default time sources that can easily
-be configured via XML or code.
+NLog outputs its timestamps in local time by default, as this is expected by most first time users.
+The conversion from machine time to regional local time has an overhead, so NLog uses a cached time-source (`FastLocal`) by default, which only refreshes every 15 msec (Follows [Environment.TickCount](https://learn.microsoft.com/dotnet/api/system.environment.tickcount))
 
-By default, NLog uses the `FastLocal` as the default time source.
-
-Note that the time source is used mostly for accuracy, so there might be some
-quirks if using different time zones.
+NLog has the ability to change the time source, that provides timestamping of LogEvents. This can be done from code, and also via XML-file.
 
 The following sections were based and/or provided by [Robert Važan’s
 blog](<https://blog.angeloflogic.com/>):
@@ -38,26 +34,12 @@ The time source can be configured by inserting the following before any log
 messages are printed:
 
 ```csharp
-TimeSource.Current = new FastLocalTimeSource();
+NLog.Time.TimeSource.Current = new NLog.Time.AccurateUtcTimeSource();
 ```
 
 ### Provided Time Sources
 
-The provided time sources range from accurate to fast with options for a Local
-or UTC time.
-
-The accuracy relates directly to Windows and how it balances accuracy, speed,
-and efficiency (i.e. battery life). By default, Windows is set to 16ms of
-accuracy, but can be changed via the API calls of
-[timeBeginPeriod](https://msdn.microsoft.com/en-us/library/dd757624)
-and
-[timeEndPeriod](https://msdn.microsoft.com/en-us/library/dd757626).
-The `AccurateLocal` and `AccurateUTC` both utilize this API to provide a more
-accurate time reading.
-
-The speed of UTC is faster than the local variant, as the time zone conversion can take some time.
-
-Below are the provided time sources with NLog:
+The time source implementations that are included with NLog, either provides local-time or UTC-time. Where NLog uses `FastLocal` by default with low accuracy, but high performance:
 
 | **XML Configuration** | **Is Default?** | **Runtime Configuration** | **Time** | **Accuracy** | **Speed** |
 |-----------------------|-----------------|---------------------------|----------|--------------|-----------|
@@ -74,6 +56,16 @@ Performance benchmarks for time source implementations (used [BenchmarkDotNet](h
 |       FastUtc |   5.202 ns |  3.541 ns |
 | AccurateLocal | 190.481 ns | 85.927 ns |
 |   AccurateUtc | 137.258 ns | 66.451 ns |
+
+
+The accuracy relates directly to Windows and how it balances accuracy, speed,
+and efficiency (i.e. battery life). By default, Windows is set to 16ms of
+accuracy, but can be changed via the API calls of
+[timeBeginPeriod](https://msdn.microsoft.com/en-us/library/dd757624)
+and
+[timeEndPeriod](https://msdn.microsoft.com/en-us/library/dd757626).
+The `AccurateLocal` and `AccurateUTC` both utilize this API to provide a more
+accurate time reading.
 
 ### Custom Time Source
 
