@@ -25,9 +25,7 @@ Notice instead of using XML configuration file, then it is also possible to load
 <a name="configuration-file-format" />
 
 # NLog config XML
-NLog configuration is formatted as XML and is either embedded in a Visual Studio project config file (app.config or web.config) or is a stand-alone XML file (Remember to configure File Properties: `Copy If newer`)
-
-Example XML for a stand-alone `NLog.config`:
+Example XML for a stand-alone `NLog.config` that can be added to Visual Studio Project (Remember to configure File Properties: `Copy If newer`):
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -46,7 +44,7 @@ Example XML for a stand-alone `NLog.config`:
 </nlog>
 ```
 
-To embed NLog config XML inside `app.config` / `web.config` file, add an nlog `section` element under `configSections` and add an `nlog` element. For example:
+The NLog configuration can also be embedded into the .NET Framework application configuration file (app.config or web.config). This is done by adding an nlog `section` element under `configSections` and then use the `nlog` element. For example:
 
 ```xml
 <configuration>
@@ -68,7 +66,6 @@ To embed NLog config XML inside `app.config` / `web.config` file, add an nlog `s
 The use of an XML namespace is optional, but enables Intellisense in Visual Studio.
 
 NLog config XML is case-insensitive for Xml-Nodes and Xml-Attributes, when **not** using a namespace and is case-sensitive when using a namespace.
-
 
 <a name="configuration-file-locations" />
 
