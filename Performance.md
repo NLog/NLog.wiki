@@ -33,14 +33,13 @@ if (Logger.IsDebugEnabled)
     Logger.Debug(GenerateMassiveLogEvent());
 ```
 
-Starting of NLog 4.0 it’s possible to only include the `Trace` and `Debug` call with a debug release. 
-Instead of:
+Starting of NLog 4.0 it’s possible to only include the `Trace` and `Debug` calls for DEBUG-builds. Instead of:
 
 ```c#
 Logger.Debug("entering method {0}", methodname);
 ```
 
-Use:
+Then use:
 
 ```c#
 Logger.ConditionalDebug("entering method {0}", methodname);
