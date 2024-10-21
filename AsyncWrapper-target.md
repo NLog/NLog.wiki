@@ -23,11 +23,11 @@ Enables asynchronous logging, so the application-thread will only have the overh
 * **name** - Name of the target.
 
 ### Buffering Options
-* **queueLimit** - Limit on the number of requests in the lazy writer thread request queue. Integer Default: `10000`
+* **queueLimit** - Limit on the number of requests the background-writer thread can have in the queue. Integer Default: `10000`
 
 * **timeToSleepBetweenBatches** - Time in milliseconds to sleep between batches. Integer Default: `1` (NLog 4.6 changed default from `50` to `1`). When set to '0' or '1', then it will only trigger timer when something is logged (Less timer activity when idle, Faster logging and improved garbage collection behavior).
 
-* **batchSize** - Number of log events that should be processed in a batch by the lazy writer thread. Integer Default: 100 (NLog 4.4.2 and newer has Default: 200)
+* **batchSize** - Number of log events that should be processed in a batch by the background-writer thread. Integer Default: 100 (NLog 4.4.2 and newer has Default: 200)
 
 * **fullBatchSizeWriteLimit** - Max number of consecutive full _batchSize_ writes to perform within the same timer event. Integer Default: 5. Introduced in NLog 4.4.2
 
@@ -46,7 +46,7 @@ Possible values:
 [Remember to Flush](Tutorial#5-remember-to-flush) before application exit, is very important when enabling use of the Asynchronous target wrapper.
 
 ### Async attribute
-Asynchronous target wrapper allows the logger code to execute more quickly, by queuing messages and processing them in a separate thread. You should wrap targets that spend a non-trivial amount of time in their `Write()` method with asynchronous target to speed up logging. Because asynchronous logging is quite a common scenario, NLog supports a shorthand notation for wrapping all targets with AsyncWrapper. Just add `async="true"` to the `<targets/>` element in the configuration file.
+Asynchronous target wrapper allows the logger code to execute more quickly, by queuing messages for processing by background writer-thread. You should wrap targets that spend a non-trivial amount of time in their `Write()` method with asynchronous target to speed up logging. Because asynchronous logging is quite a common scenario, NLog supports a shorthand notation for wrapping all targets with AsyncWrapper. Just add `async="true"` to the `<targets/>` element in the configuration file.
 
 Example:
 ```xml
@@ -74,9 +74,6 @@ If you need all the log messages, then you can change from `<targets async="true
 </targets>
 ```
 
-### Async attribute and AsyncWrapper 
-Avoid explicitly using `AsyncWrapper` when already having enabled `<targets async="true">`. It will actually give a performance hit and slow down processing.
-
 ### AsyncWrapper and `<rules>`
 
 When using the `AsyncWrapper`, do write to the wrapper in your ` <rules>` section! In the following example: do write to 
@@ -97,9 +94,9 @@ When using the `AsyncWrapper`, do write to the wrapper in your ` <rules>` sectio
 
 ### Asynchronously writing and custom targets
 
-When messages are written asynchronously, this is done in another thread. There can be custom NLog targets that requires writing to happen on the main thread for proper context capture. When used together with AsyncWrapper then asynchronous writing is used and context information can be lost.
+When messages are written asynchronously, then writing is performed by the background-writer-thread. There can be custom NLog targets that requires writing to happen on the application-thread for proper context capture. When used together with AsyncWrapper then asynchronous writing is used and context information can be lost.
 
 By default all standard NLog targets supports use of AsyncWrapper. Custom NLog targets that inherits from `TargetWithContext` should also by default work correctly with AsyncWrapper.
 
 ### BufferingWrapper and Async
-The [BufferingWrapper](https://github.com/NLog/NLog/wiki/BufferingWrapper-target) can also asynchronously when having configured `FlushTimeout`. AsyncWrapper is intended for improving performance, where BufferingWrapper is intended for throttling or even discarding LogEvents. AsyncWrapper has an internal buffer optimized to handle many concurrent threads.
+The [BufferingWrapper](https://github.com/NLog/NLog/wiki/BufferingWrapper-target) can also be asynchronously when having configured `FlushTimeout`. AsyncWrapper is intended for improving performance, where BufferingWrapper is intended for throttling or even discarding LogEvents. AsyncWrapper has an internal buffer optimized to handle many concurrent threads.
