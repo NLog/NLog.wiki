@@ -34,11 +34,11 @@ Read more about using the [Configuration File](Configuration-file).
 
 * **parameters** - The list of parameters. [Collection](Data-types)  
 Each collection item is represented by \<parameter /> element with the following attributes:
-  * _layout_ - Layout that should be use to calcuate the value for the parameter. [Layout](Data-types) Required.
+  * _layout_ - Layout that should be use to calculate the value for the parameter. [Layout](Data-types) Required.
   * _name_ - Name of the parameter.
   * _type_ - Type of the parameter.System.Type
 
-* **clientId** - Client ID. [Layout](Data-types)
+* **clientId** - Application Identifier, translates into `NLogEvents.ClientName` [Layout](Data-types)
 
 * **includeEventProperties** - Indicates whether to include per-event properties in the payload sent to the server. [Boolean](Data-types)
 
