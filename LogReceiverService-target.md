@@ -38,7 +38,7 @@ Each collection item is represented by \<parameter /> element with the following
   * _name_ - Name of the parameter.
   * _type_ - Type of the parameter.System.Type
 
-* **clientId** - Application Identifier, translates into `NLogEvents.ClientName` [Layout](Data-types)
+* **clientId** - Application Client Identifier, translates into `NLogEvents.ClientName` [Layout](Data-types)
 
 * **includeEventProperties** - Indicates whether to include per-event properties in the payload sent to the server. [Boolean](Data-types)
 
