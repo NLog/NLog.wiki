@@ -456,3 +456,13 @@ dbProvider="Oracle.ManagedDataAccess.Client.OracleConnection, Oracle.ManagedData
 ```xml
 dbProvider="Mono.Data.Sqlite.SqliteConnection, Mono.Data.Sqlite"
 ```
+
+
+#### Microsoft Access
+```xml
+    <target xsi:type="Database"
+            name="MdbLog"
+            dbProvider="oledb"
+            connectionString="Provider=Microsoft.JET.OLEDB.4.0;Data Source=C:\path\to\my.mdb">
+    ...
+```
