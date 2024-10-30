@@ -144,7 +144,7 @@ finally
 ```
 
 ### 4. Microsoft Logging Filters
-The Microsoft Logging filters specified in `appsettings.json` are ignored by default when using NLog 5.0. Just make sure that NLog configuration rules are configured correctly.
+The Microsoft Logging filters specified in `appsettings.json` are ignored by default when using NLog 5.0. Just make sure that NLog configuration rules are configured correctly using [finalMinLevel](https://github.com/NLog/NLog/wiki/Logging-Rules-FinalMinLevel):
 
 ```xml
 <rules>
@@ -164,6 +164,9 @@ If one specify `RemoveLoggerFactoryFilter = false` for the NLog Logging Provider
       "Default": "Trace",
       "Microsoft": "Warning",
       "Microsoft.Hosting.Lifetime": "Information"
+    }
+    "NLog": {
+      "RemoveLoggerFactoryFilter": true
     }
   },
   "AllowedHosts": "*"
