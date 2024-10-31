@@ -164,7 +164,7 @@ If one specify `RemoveLoggerFactoryFilter = false` for the NLog Logging Provider
       "Default": "Trace",
       "Microsoft": "Warning",
       "Microsoft.Hosting.Lifetime": "Information"
-    }
+    },
     "NLog": {
       "RemoveLoggerFactoryFilter": true
     }
