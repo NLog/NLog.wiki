@@ -14,6 +14,8 @@ By not specifying `writeTo=` then it act like a blackhole with almost no overhea
 </rules>
 ```
 
+NLog v5 introduced the [FinalMinLevel](https://github.com/NLog/NLog/wiki/Logging-Rules-FinalMinLevel)-option, because `MaxLevel` was causing a lot of headache and confusion.
+
 ## Filters
 
 With the use of `<filters>` then you can inspect the actual log-events and decide to ignore (blacklist) and/or allow (whitelist) the events. See also [`<when>` filter](When-filter).
