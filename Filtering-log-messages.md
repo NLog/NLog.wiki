@@ -16,6 +16,14 @@ One can silence a noisy loggger by redirecting it to a "blackhole" by not specif
 
 NLog v5 introduced the [FinalMinLevel](https://github.com/NLog/NLog/wiki/Logging-Rules-FinalMinLevel)-option, because `MaxLevel` was causing a lot of headache and confusion.
 
+```xml
+<rules>
+   <!-- ignore events written that are written to a logger which starts with "Namespace." -->
+   <logger name="Namespace.*" finalMinLevel="Off" /> <!-- BlackHole that swallows everything -->
+   <logger name="Namespace.*" finalMinLevel="Warn" />  <!-- BlackHole that swallows non-critical -->
+</rules>
+```
+
 ## Filters
 
 With the use of `<filters>` then you can inspect the actual log-events and decide to ignore (blacklist) and/or allow (whitelist) the events. See also [`<when>` filter](When-filter).
