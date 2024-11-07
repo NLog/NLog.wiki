@@ -1,8 +1,10 @@
+ ⚠️  Don't forget to [[register your custom component|Register-your-custom-component]] for use by the NLog config!
+
 _Since NLog 4.4 there are two ways to create a custom layout renderer._
 
 _You could write a custom layout with one lambda function - it will be registered intermediately, or you could write a class which can be reused across projects along with configuration options._
 
-### Lambda Function
+## Lambda Function
 
 NLog 4.7 introduces a fluent registration API using `LogManager.Setup()`, where you create a layout renderer with a lambda:
 
@@ -50,8 +52,6 @@ AspNetLayoutRendererBase.Register("SessionItem1",
 ## Class
 Create a class that inherits from `NLog.LayoutRenderers.LayoutRenderer`, set the `[LayoutRenderer("your-name")]` on the class and override the `Append(StringBuilder builder, LogEventInfo logEvent)` method. 
 Invoke in this method `builder.Append(..)` to render your custom layout renderer.
-
-Don't forget to [[register your custom component|Register-your-custom-component]] for use by the NLog config!
 
 ### Example
 We create a `${hello-world}` layout renderer, which renders..."hello world!".
