@@ -1,8 +1,9 @@
+Layout renderers can capture, format and output additional context details that can be used by NLog Layout. There are 2 ways to create a custom layout renderer.
+
+1) Register custom lambda-delegate-function with a symbol-name (Introduced with NLog v4.4)
+2) Register custom class that inherits from `LayoutRenderer` with support for additional configuration options.
+
  ⚠️  Don't forget to [[register your custom component|Register-your-custom-component]] for use by the NLog config!
-
-_Since NLog 4.4 there are two ways to create a custom layout renderer._
-
-_You could write a custom layout with one lambda function - it will be registered intermediately, or you could write a class which can be reused across projects along with configuration options._
 
 ## Lambda Function
 
