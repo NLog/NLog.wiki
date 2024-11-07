@@ -1,4 +1,4 @@
-Layout renderers can capture, format and output additional context details that can be used by [NLog Layouts]((SimpleLayout)). There are 2 ways to create a custom layout renderer.
+Layout renderers can capture, format and output additional context details that can be used by [NLog Layouts](SimpleLayout). There are 2 ways to create a custom layout renderer.
 
 1) Register custom lambda-delegate-function with a symbol-name (Introduced with NLog v4.4)
 2) Register custom class that inherits from `LayoutRenderer` with support for additional configuration options.
