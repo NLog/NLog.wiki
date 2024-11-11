@@ -3,7 +3,7 @@ Layout renderers can capture, format and output additional context details that 
 1) Register custom lambda-delegate-function with a symbol-name (Introduced with NLog v4.4)
 2) Register custom class that inherits from `LayoutRenderer` that also supports additional configuration options.
 
- ⚠️  Don't forget to [[register your custom component|Register-your-custom-component]] for use by the NLog config!
+ ⚠️  Don't forget to [[register your custom component|Register-your-custom-component]] when loading NLog config!
 
 ## Lambda Function
 
