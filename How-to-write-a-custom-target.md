@@ -4,7 +4,7 @@ It’s really easy:
 2. Override the `Write()` method.
 3. In the body of the method invoke `this.Layout.Render()` to get the message text, then send the text to the destination media.
 
- ⚠️  Don't forget to [[register your custom component|Register-your-custom-component]] for use by the NLog config!
+ ⚠️  Don't forget to [[register your custom component|Register-your-custom-component]] when loading NLog config!
 
 > See also the updated [How to write a custom target for structured logging](How-to-write-a-custom-target-for-structured-logging)
 
