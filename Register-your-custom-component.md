@@ -13,6 +13,8 @@ NLog.LogManager.Setup().SetupExtensions(ext => {
 
 This will improve application startup-time, as one can skip assembly-loading and assembly-scanning for NLog-extension-types. It is also required if wanting to perform application trimming (linker-tree-shake).
 
+Note that the registrations must be done before setting LogManager.Configuration.
+
 ## Include assembly-name in type for NLog extensions
 NLog 5.0 introduces the ability to use fully qualified name when specifying the type for a config-item.
 
