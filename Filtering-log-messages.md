@@ -1,7 +1,7 @@
 Log messages may be filtered via either _routing_ or _filtering_.
 
 ## Routing
-[Logging Rules](https://github.com/nlog/NLog/wiki/Configuration-file#rules) is the most efficient way to perform filtering using the name of the Logger. Because it completely skips the allocation of `LogEventInfo`-objects.
+[Logging Rules](https://github.com/nlog/NLog/wiki/Configuration-file#rules) is the most efficient way to perform filtering using the name of the Logger. By completely skipping the allocation of `LogEventInfo`-objects.
 
 One can silence a noisy loggger by redirecting it to a "blackhole" by not specifying `writeTo=` for the logging-rule. But if also needing custom filter logic, then one needs to use a [[Null target]].
 > NLog 4.5 made it possible to specify empty `writeTo=""`, but when using older versions then [[Null target]] must be used.
