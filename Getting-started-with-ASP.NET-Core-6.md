@@ -36,6 +36,7 @@ We use this example:
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       autoReload="true"
+      throwConfigExceptions="true"
       internalLogLevel="Info"
       internalLogFile="c:\temp\internal-nlog-AspNetCore.txt">
 
@@ -60,17 +61,16 @@ We use this example:
 
   <!-- rules to map from logger name to target -->
   <rules>
-    <!--All logs, including from Microsoft-->
+    <!-- All logs, including from Microsoft -->
     <logger name="*" minlevel="Trace" writeTo="allfile" />
 
-    <!--Output hosting lifetime messages to console target for faster startup detection -->
-    <logger name="Microsoft.Hosting.Lifetime" minlevel="Info" writeTo="lifetimeConsole, ownFile-web" final="true" />
+    <!-- Suppress output from Microsoft framework when non-critical -->
+    <logger name="System.*" finalMinLevel="Warn" />
+    <logger name="Microsoft.*" finalMinLevel="Warn" />
+    <!-- Keep output from Microsoft.Hosting.Lifetime to allow fast startup detection -->
+    <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" writeTo="lifetimeConsole" />
 
-    <!--Skip non-critical Microsoft logs and so log only own logs (BlackHole) -->
-    <logger name="Microsoft.*" maxlevel="Info" final="true" />
-    <logger name="System.Net.Http.*" maxlevel="Info" final="true" />
-    
-    <logger name="*" minlevel="Trace" writeTo="ownFile-web" />
+    <logger name="*" minLevel="Trace" writeTo="ownFile-web" />
   </rules>
 </nlog>
 ```
