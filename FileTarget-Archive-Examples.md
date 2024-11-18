@@ -15,8 +15,7 @@ Log files can be automatically archived by moving them to another location after
             fileName="${basedir}/logs/logfile.txt" 
             archiveFileName="${basedir}/archives/log.{#####}.txt"
             archiveAboveSize="10240"
-            archiveNumbering="Sequence"
-            encoding="iso-8859-2" />
+            archiveNumbering="Sequence" />
     </targets>
  
     <rules>
@@ -38,8 +37,7 @@ Log files can also be automatically archived based on time. This configuration w
             archiveFileName="${basedir}/archives/log.{#}.txt"
             archiveEvery="Day"
             archiveNumbering="Rolling"
-            maxArchiveFiles="7"
-            encoding="iso-8859-2" />
+            maxArchiveFiles="7" />
     </targets>
  
     <rules>
