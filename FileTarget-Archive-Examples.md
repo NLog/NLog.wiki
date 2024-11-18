@@ -6,7 +6,7 @@ These examples shows the [archive options](https://github.com/NLog/NLog/wiki/Fil
 Log files can be automatically archived by moving them to another location after reaching certain size. The following configuration will produce
 the following files (and generate new file when file reaches 10KB):
 + logs/logfile.txt           // the current log being written to
-+ archives/log.000000.txt
++ archives/log.000000.txt    // previous log file
 + archives/log.000001.txt
 + archives/log.000002.txt
 + etc.
