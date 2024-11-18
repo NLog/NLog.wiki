@@ -30,8 +30,19 @@ the following files (and generate new file when file reaches 10KB):
     </rules>
 </nlog>
 ```
+
 ### Time-based file archival
-Log files can also be automatically archived based on time. This configuration will archive a file at the beginning of each day and will use rolling file naming, so log file from the previous day can always be found in archives//log.0.txt, log from two days ago is in archives//log.1.txt and so on. This configuration will keep at most 7 archive files, so logs older than one week will be automatically deleted.
+Log files can also be automatically archived based on time. This configuration will archive a file at the beginning of each day and will use rolling file naming, so log file from the previous day can always be found in archives//log.0.txt, log from two days ago is in archives//log.1.txt and so on. This configuration will keep at most 7 archive files, so logs older than one week will be automatically deleted:
+
++ logs/logfile.txt           // todays log being written to
++ archives/log.0.txt         // yesterdays log file
++ archives/log.1.txt
++ archives/log.2.txt
++ archives/log.3.txt
++ archives/log.4.txt
++ archives/log.5.txt
++ archives/log.6.txt         // Last file defined by maxArchiveFiles=7
+
 ```xml
 <?xml version="1.0" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
