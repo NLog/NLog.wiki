@@ -3,7 +3,14 @@ NLog ver. 4.5 improves dynamic archive mode, so it is [easy to archive old files
 These examples shows the [archive options](https://github.com/NLog/NLog/wiki/File-target#archival-options) for the static-archive-mode. One should [Not mix dynamic with static-archive-mode](https://github.com/NLog/NLog/wiki/File-target#dynamic-vs-static-archive-logic).
 
 ### Size-based file archival
-Log files can be automatically archived by moving them to another location after reaching certain size. The following configuration will create logs/logfile.txt which will be archived to archives/log.000000.txt', archives/log.000001.txt', archives/log.000002.txt' and so on once the main log file reaches 10KB.
+Log files can be automatically archived by moving them to another location after reaching certain size. The following configuration will produce
+the following files (and generate new file when file reaches 10KB):
++ logs/logfile.txt           // the current log being written to
++ archives/log.000000.txt
++ archives/log.000001.txt
++ archives/log.000002.txt
++ etc.
+
 ```xml
 <?xml version="1.0" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
