@@ -41,7 +41,7 @@ Log files can also be automatically archived based on time. This configuration w
 + archives/log.3.txt
 + archives/log.4.txt
 + archives/log.5.txt
-+ archives/log.6.txt         // Last file defined by maxArchiveFiles=7
++ archives/log.6.txt         // Oldest file defined by maxArchiveFiles=7
 
 ```xml
 <?xml version="1.0" ?>
