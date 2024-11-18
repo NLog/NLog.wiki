@@ -8,7 +8,7 @@ the following files (and generate new file when file reaches 10KB):
 + logs/logfile.txt           // the current log being written to
 + archives/log.000000.txt    // The oldest log file
 + archives/log.000001.txt
-+ archives/log.000002.txt    // The newest log file
++ archives/log.000002.txt
 + etc.
 
 ```xml
@@ -35,7 +35,7 @@ the following files (and generate new file when file reaches 10KB):
 Log files can also be automatically archived based on time. This configuration will archive a file at the beginning of each day and will use rolling file naming, so log file from the previous day can always be found in archives//log.0.txt, log from two days ago is in archives//log.1.txt and so on. This configuration will keep at most 7 archive files, so logs older than one week will be automatically deleted:
 
 + logs/logfile.txt           // todays log being written to
-+ archives/log.0.txt         // yesterdays log file
++ archives/log.0.txt         // previous log file from yesterday
 + archives/log.1.txt
 + archives/log.2.txt
 + archives/log.3.txt
