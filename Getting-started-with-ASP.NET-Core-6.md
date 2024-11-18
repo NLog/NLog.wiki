@@ -67,7 +67,7 @@ We use this example:
     <!-- Suppress output from Microsoft framework when non-critical -->
     <logger name="System.*" finalMinLevel="Warn" />
     <logger name="Microsoft.*" finalMinLevel="Warn" />
-    <!-- Keep output from Microsoft.Hosting.Lifetime to allow fast startup detection -->
+    <!-- Keep output from Microsoft.Hosting.Lifetime to console for fast startup detection -->
     <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" writeTo="lifetimeConsole" />
 
     <logger name="*" minLevel="Trace" writeTo="ownFile-web" />
