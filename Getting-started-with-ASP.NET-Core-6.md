@@ -151,7 +151,7 @@ The Microsoft Logging filters specified in `appsettings.json` are ignored by def
 </rules>
 ```
 
-If one specify `RemoveLoggerFactoryFilter = false` for the NLog Logging Provider options when calling `UseNLog(...)`, then it will use the filters specified in `appsettings.json`-file. Notice it is also possible to have the [NLog configuration in the appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
+It is possible to configure NLog LoggingProvider to obey the Microsoft filters specified in `appsettings.json`-file, by specifying `RemoveLoggerFactoryFilter = false` when calling `UseNLog(...)`. Notice it is also possible to have the [NLog configuration in the appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
 
 ```json
 {
