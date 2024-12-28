@@ -1,6 +1,6 @@
 ## Fluent Logger API
 
-NLog 5.0 introduces new new fluent builder can be activated with one of these extensions methods for `ILogger`:
+NLog 5.0 introduces new fluent `LogEventBuilder` that can be activated with one of these extensions methods for `ILogger`:
 
 - `ForLogEvent` - Builds base LogEvent
 - `ForTraceEvent` - Builds LogEvent with Trace-LogLevel
