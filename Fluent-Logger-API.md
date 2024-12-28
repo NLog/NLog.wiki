@@ -1,6 +1,6 @@
 ## Fluent Logger API
 
-NLog 5.0 replaces the [Fluent](FLuent-API)-namespace with the new optimized `LogEventBuilder`, that skips memory-allocation when LogLevel not enabled. The new fluent builder can be activated with one of these extensions methods for `ILogger`:
+NLog 5.0 introduces new new fluent builder can be activated with one of these extensions methods for `ILogger`:
 
 - `ForLogEvent` - Builds base LogEvent
 - `ForTraceEvent` - Builds LogEvent with Trace-LogLevel
@@ -12,6 +12,8 @@ NLog 5.0 replaces the [Fluent](FLuent-API)-namespace with the new optimized `Log
 - `ForExceptionEvent` - Builds LogEvent with Exception and Error-LogLevel
 
 To complete the fluent builder then call `Log()` to capture available [callsite information](Callsite-layout-renderer) with help from [Caller Member Attributes](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information), and then writes the actual LogEvent to any configured NLog targets.
+
+> Replaces the old [Fluent](FLuent-API)-namespace and also reduces memory-allocation when LogLevel not enabled.
 
 ## Examples
 
