@@ -1,4 +1,4 @@
-> ⚠️ Marked obsolete with NLog 5.0. Replaced with [[Fluent-Logger-API]]
+> ⚠️ Marked obsolete with NLog 5.0, that introduces [[Fluent-Logger-API]] with optimizations to reduce memory allocations.
 
 ## Fluent API
 
