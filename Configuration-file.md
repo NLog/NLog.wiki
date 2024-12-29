@@ -167,10 +167,13 @@ The example below shows a single rule that will match ALL Logger-objects indepen
 
 ```xml
 <targets>
-       <target name="logconsole" xsi:type="Console" />
+    <target name="logfile" xsi:type="File" fileName="file.txt" />
+    <target name="logconsole" xsi:type="Console" />
 </targets>
+
 <rules>
-       <logger name="*" minlevel="Info" writeTo="logconsole" />
+    <logger name="*" minlevel="Info" writeTo="logconsole" />
+    <logger name="*" minlevel="Debug" writeTo="logfile" />
 </rules>
 ```
 
