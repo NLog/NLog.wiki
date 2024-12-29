@@ -18,9 +18,9 @@ Filter events in the config.
   > Introduced with NLog 4.6. Before NLog 5.0 the default was `Neutral`.
 
   * `Ignore` - The message should not be logged.
-  * `IgnoreFinal` - The message should not be logged and ignore any following logging-rules.
+  * `IgnoreFinal` - The message should not be logged and ignore any following [logging-rules](Configuration-file#rules).
   * `Log` - The message should be logged.
-  * `LogFinal` - The message should be logged and ignore any following logging-rules.
+  * `LogFinal` - The message should be logged and ignore any following [logging-rules](Configuration-file#rules).
   * `Neutral` - No decision
 
 * **filterdefaultaction** - Alternative name for `defaultAction` to match actual API.
