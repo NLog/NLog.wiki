@@ -31,9 +31,9 @@ Filter events in the config.
 * **action** - Action to be taken when filter matches. Required.  
 Possible values:
   * `Ignore` - The message should not be logged.
-  * `IgnoreFinal` - The message should not be logged and ignore any following logging-rules.
+  * `IgnoreFinal` - The message should not be logged and ignore any following [logging-rules](Configuration-file#rules).
   * `Log` - The message should be logged.
-  * `LogFinal` - The message should be logged and ignore any following logging-rules.
+  * `LogFinal` - The message should be logged and ignore any following [logging-rules](Configuration-file#rules).
   * `Neutral` - The filter doesn't want to decide whether to log or discard the message.
 
 
