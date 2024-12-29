@@ -163,7 +163,7 @@ A single rule is defined with a `logger` element that filters what Logger-object
  * `ruleName` - rule identifier to allow rule lookup with  `Configuration.FindRuleByName` and `Configuration.RemoveRuleByName`. Introduced in NLog 4.6.4
  * [finalMinLevel](Logging-Rules-FinalMinLevel) - Loggers matching will be restricted to specified minimum level for following rules. Introduced in NLog 5.0
 
-The example below shows a single rule that will match ALL Logger-objects independent of their logger-name because of `name="*"`. At the same time it will only match LogEvents with minimum LogLevel = Info (or more severe). LogEvents matching these criterias will be written to the console-target.
+The example below shows 2 rules that matches ALL Logger-objects independent of their logger-name because of `name="*"`. First rule will match LogEvents with minimum LogLevel = Debug (or more severe), and matching LogEvents will be written to the file-target. Second rule will only match LogEvents with minimum LogLevel = Info (or more severe) and redirect to the console-target. This means a LogEvent with LogLevel = Info will be written to both targets.
 
 ```xml
 <targets>
@@ -172,8 +172,8 @@ The example below shows a single rule that will match ALL Logger-objects indepen
 </targets>
 
 <rules>
-    <logger name="*" minlevel="Info" writeTo="logconsole" />
     <logger name="*" minlevel="Debug" writeTo="logfile" />
+    <logger name="*" minlevel="Info" writeTo="logconsole" />
 </rules>
 ```
 
