@@ -122,7 +122,7 @@ Here are several examples with conditions:
 
 ```xml
 <rules>
-    <logger name="*" writeTo="file">
+    <logger name="*" minLevel="Debug" writeTo="file">
         <filters defaultAction="Log">
             <when condition="exception != null" action="Log" />
             <when condition="length(message) > 100" action="Ignore" />
