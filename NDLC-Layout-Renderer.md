@@ -1,6 +1,6 @@
 > ⚠️ NLog 5.0 introduces [ScopeContext](ScopeNested-Layout-Renderer) that replaces NDLC + NDC
 
-Nested Diagnostics Logical Context (NDLC) acts like a stack of string, that are stored in an Async-Local structure (Similar to "Thread Context" in Log4j). It is the async version of [[NDC Layout Renderer|NDC-Layout-Renderer]]
+Nested Diagnostics Logical Context (NDLC) acts like a stack of string, that are stored in an Async-Local structure (Similar to "Thread Context Stack" or "Nested Diagnostic Context" or in Log4j). It is the async version of [[NDC Layout Renderer|NDC-Layout-Renderer]]
 
 > Platforms Supported: **All**
 
