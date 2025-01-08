@@ -28,3 +28,9 @@ NLog.Web.AspNetCore v5.3.3 supports the following formatting options, when outpu
 
 ## Remarks
 See also [ClaimTypes](https://docs.microsoft.com/en-us/dotnet/api/system.security.claims.claimtypes)-constants.
+
+For Azure Access Tokens then one can resolve the following Claim-values:
+
+- `${aspnet-user-claim:oid}` - Azure AccessToken ObjectId
+- `${aspnet-user-claim:tid}` - Azure AccessToken TenantId
+- `${aspnet-user-claim:appid}` - Azure AccessToken ApplicationId
