@@ -36,20 +36,21 @@ ${gdc:item=anyObject}
 ```
 
 ### Dynamic Properties
-In some instances you may have thread-local information that you want to make available to all logger instances in the current process. This can be achieved with the [Mapped Diagnostics Context](https://github.com/NLog/NLog/wiki/MDC-Layout-Renderer), but requires that your create the property within the context of every thread that may reference it. Using Dynamic Properties and the Global Diagnostics Context, you can achieve the same result while only creating the property once.
+The Global Diagnostics Context (GDC) can also store complex objects, and can be used as an alternative to registering own [custom layout renderer]((How-to-write-a-custom-layout-renderer)). NLog sees the GDC like global variables that doesn't depend on thread execution context, so make sure any complex object logic doesn't depend on application logging thread-state.
 
 ```c#
-public class ManagedThreadIdProperty : IFormattable
+public class ApplicationStateProperty : IFormattable
 {
-   public static readonly ManagedThreadIdProperty Default = new ManagedThreadIdProperty();
+   public static readonly ApplicationStateProperty Default = new ApplicationStateProperty();
 
-   private ManagedThreadIdProperty () 
+   private ApplicationStateProperty() 
    {
    }
 
-   public override string ToString ()
+   public override string ToString()
    {
-      return System.Threading.Thread.CurrentThread.ManagedThreadId.ToString();
+      // Physical memory used by application process (in megabytes)
+      return ((long)(System.Environment.WorkingSet / (1024 * 1024))).ToString();
    }
 
    string IFormattable.ToString(string format, IFormatProvider formatProvider)
@@ -61,12 +62,12 @@ public class ManagedThreadIdProperty : IFormattable
 
 During initialization, add the following code:
 ```c#
-GlobalDiagnosticsContext.Set("ManagedThreadId", ManagedThreadIdProperty.Default);
+GlobalDiagnosticsContext.Set("AppMemorySize", ApplicationStateProperty.Default);
 ```
 
-To reference the ManagedThreadId Global Diagnostics Context property.
+To reference the `AppMemorySize` Global Diagnostics Context property.
 ```
-${gdc:item=ManagedThreadId}
+${gdc:item=AppMemorySize}
 ```
 
 ## Notes
