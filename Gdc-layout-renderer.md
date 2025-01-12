@@ -36,7 +36,7 @@ ${gdc:item=anyObject}
 ```
 
 ### Dynamic Properties
-The Global Diagnostics Context (GDC) can also store complex objects, and can be used as an alternative to registering own [custom layout renderer]((How-to-write-a-custom-layout-renderer)). NLog sees the GDC like global variables that doesn't depend on thread execution context, so make sure any complex object logic doesn't depend on application logging thread-state.
+The Global Diagnostics Context (GDC) can also store complex objects, and can be used as an alternative to registering own [custom layout renderer](How-to-write-a-custom-layout-renderer). NLog sees the GDC like global variables that doesn't depend on thread execution context, so make sure any complex object logic doesn't depend on application logging thread-state.
 
 ```c#
 public class ApplicationStateProperty : IFormattable
