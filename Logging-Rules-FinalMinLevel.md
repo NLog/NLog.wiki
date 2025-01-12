@@ -123,7 +123,7 @@ Can be configured through `NLog.config` like this:
 
 Notice that the logger named `Microsoft.Hosting.Lifetime*` overrides the `Microsoft.*` logger. See also [Microsoft Hosting Lifetime Startup Messages](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages)
 
-See also [Tutorial for ASP.NET Core with NLog](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6#4-microsoft-logging-filters)
+See also [Tutorial for using NLog with ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6#4-microsoft-logging-filters)
 
 ## Complete example
 
