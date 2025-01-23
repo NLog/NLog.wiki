@@ -136,4 +136,4 @@ public void UpdateConfig()
 }
 ```
 
-Instead of trying to perform patching of NLog-configuration, then it is recommended to make use of [NLog Layouts](Layouts) for Target configuration by forexample using [${gdc}](Gdc-layout-renderer)
+Instead of trying to perform patching of NLog-configuration, then it is recommended to make use of [NLog Layouts](Layouts) for Target- and [LoggingRule](https://github.com/NLog/NLog/wiki/Filtering-log-messages#semi-dynamic-routing-rules)-configuration forexample using [${gdc}](Gdc-layout-renderer)
