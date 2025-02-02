@@ -47,6 +47,9 @@ Read more about using the [[Configuration File]].
 * **detectOutputRedirected** - Indicates whether the console target should disable coloring when it detects that `Console.IsOutputRedirected = true` (Skip coloring when pipe to file)
   > Introduced in NLog 4.6.7
 
+* **noColor** - Incicates whether console target should disable coloring when detecting environment-variable `NO_COLOR=1`
+  > Introduced with NLog v5.4
+
 * **enableAnsiOutput** - Enables output using ANSI Color Codes. Needed for e.g. Visual Studio Code. Boolean Default: `false`
   > Introduced in NLog 4.6
 
