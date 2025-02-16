@@ -77,4 +77,4 @@ TargetWithContext will by default ensure that all captured property-values are i
      <contextproperty name="RequestId" layout="${event-properties:RequestId:whenEmpty=${scope-property=RequestId:whenEmpty=DefaultValue}}" />
 </sometarget>
 ```
-Instead of `DefaultValue` then you could also use one of the [NLog LayoutRenderers available](https://nlog-project.org/config/?tab=layout-renderers]). Ex. [${aspnet-TraceIdentifier}](https://github.com/NLog/NLog/wiki/AspNetTraceIdentifier-Layout-Renderer) or [${activity:property=TraceId}](https://github.com/NLog/NLog.DiagnosticSource). Or alternative skip `whenEmpty=DefaultValue` and specify `IncludeEmptyValue="false"`.
+Instead of `DefaultValue` then you could also use one of the [NLog LayoutRenderers available](https://nlog-project.org/config/?tab=layout-renderers]). Ex. [${aspnet-TraceIdentifier}](https://github.com/NLog/NLog/wiki/AspNetTraceIdentifier-Layout-Renderer) or [${activity:property=TraceId}](https://github.com/NLog/NLog.DiagnosticSource). Or alternative skip `whenEmpty=DefaultValue` and rely on `IncludeEmptyValue="false"`.
