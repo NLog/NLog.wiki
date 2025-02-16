@@ -69,3 +69,11 @@ To automatically capture properties injected into ScopeContext (Before NLog 5.0 
    ...
 </target>
 ```
+
+### Custom Merge Properties
+TargetWithContext will by default ensure that all captured property-values are included in output, and will automatically generate new unique key-name when name-collission. If wanting to merge properties, so one context can override another context, then one can do it like this:
+```xml
+<target type="MyFirst" excludeProperties="RequestId">
+     <contextproperty name="RequestId" layout="${event-properties:RequestId:whenEmpty=${scope-property=RequestId:whenEmpty=DefaultValue}}" />
+</sometarget>
+```
