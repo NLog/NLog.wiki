@@ -34,6 +34,13 @@ NLog.LogManager.ReconfigExistingLoggers(); // Ensures all targets are initialize
 ### Re-initialize all targets
 This is the big hammer, and might not be supported by all NLog-targets. This can happen if closing NLog-target performs dispose of members, that are only initialized in the constructor of the NLog-target.
 
+NLog v5 has introduced this command:
+```c#
+NLog.LogManager.Setup().ReloadConfiguration();
+```
+
+If using NLog v4 then this will also work:
+
 ```c#
 NLog.LogManager.Configuration = NLog.LogManager.Configuration;
 ```
