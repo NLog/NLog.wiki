@@ -7,7 +7,8 @@ When you get no log output from NLog, then you should check these normal pitfall
  4. Forgetting to call `NLog.LogManager.Shutdown()` before application exits, so targets are not [flushed correctly](https://github.com/nlog/nlog/wiki/Tutorial#Best-practices-for-using-NLog).
  4. Application tracing code is incorrect (Ex. LogLevel too low, or never reached)
  5. There is a runtime problem with the target (such as missing permissions for user-account)
- 6. Logs are written to a different location.
+ 6. Log-output is written to a different location.
+ 7. Application deployment includes a different `NLog.config` (Or `Application.exe.nlog`) that takes priority.
 
 ## Troubleshooting steps
 When the checkpoints listed above doesn't resolve the issue, then one can try these troubleshooting steps:
