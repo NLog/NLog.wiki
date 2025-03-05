@@ -7,6 +7,8 @@ ${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}
 
 Many more LayoutRenderers can be found here: https://nlog-project.org/config/?tab=layout-renderers
 
+NLog Layout-format recognizes the colon-character `:` as option-delimiter, but only when used inside `${` and `}`. To avoid unexpected results, then one can escape using back-slash like this: `\:`. Ex. `${date:format=HH\:mm\:ss}`
+
 Besides `SimpleLayout` there also exists JsonLayout, XmlLayout, CsvLayout, etc. These are optimized for generating log-output that conforms to the expected dataformat. See also: https://nlog-project.org/config/?tab=layouts
 
 ## Target Configuration with Layout
