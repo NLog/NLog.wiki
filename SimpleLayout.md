@@ -35,4 +35,6 @@ The layout can be literal text like `"Hello"`, but can also contain Layout-Rende
 Many NLog Targets has their [Layout](Layouts)-option configured to this default-value:
 > `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
+NLog Layout-format recognizes the colon-character `:` as option-delimiter, but only when used inside `${` and `}`. To avoid unexpected results, then one can escape using back-slash like this: `\:`. Ex. `${date:format=HH\:mm\:ss}`
+
 There also exists Layout-types for more structured output-formats like [JSON](JsonLayout), [XML](XmlLayout), [CSV](CsvLayout), etc. See also: [List of Layouts](https://nlog-project.org/config/?tab=layouts)
