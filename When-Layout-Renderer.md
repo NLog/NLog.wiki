@@ -56,7 +56,7 @@ ${when:when=not starts-with(message, 'Published'):inner=${message}}
 
 When using `:` and `}` in a internal layout those characters need to be escaped (there is no need to escape `\`).
 
--  `:` because it's a value separator. 
+-  `:` because it's an option-separator. 
 -  `}` because it's the end of the layout
 
 Working examples:
