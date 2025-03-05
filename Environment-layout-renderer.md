@@ -1,4 +1,4 @@
-The environment variable like Path, TMP, PROCESSOR_ARCHITECTURE etc.
+The environment variable like `USERNAME`, `TMP`, `USERPROFILE`, `COMPUTERNAME`, `PROCESSOR_ARCHITECTURE` etc.
 
 > Platforms Supported: **All**
 
@@ -9,13 +9,18 @@ ${environment:variable=String}
 
 ## Parameters
 ### Rendering Options
-* **variable** - Name of the environment variable. Required. Examples: Path, TMP, USERPROFILE, PROCESSOR_ARCHITECTURE
+* **variable** - Name of the environment variable. Required. Examples: `USERNAME`, `TMP`, `USERPROFILE`, `COMPUTERNAME`, `PROCESSOR_ARCHITECTURE` etc.
 
 ## Remarks
 
-- To list all environment variables in your system: `Environment.GetEnvironmentVariables()`
+- For better performance then consider to combine with [cached=true](Cached-Layout-Renderer). Thus only resolving environment-variable value only once
 
-- These are the environment variables, not the properties listed at  [Environment Class on MSDN](https://msdn.microsoft.com/en-us/library/system.environment(v=vs.110).aspx)
+- This Layout Renderer outputs environment variables, and NOT properties from [System.Environment](https://learn.microsoft.com/dotnet/api/system.environment)
+
+- To list all environment variables in your system:
+  - Open Command Prompt (cmd) and execute the command `set`
+  - Open PowerShell and execute the command `dir env:`
+  - [System.Environment.GetEnvironmentVariables()](https://learn.microsoft.com/dotnet/api/system.environment.getenvironmentvariables)
 
 ## Example
 log file for 32 bits systems in folder 32 and otherwise in folder 64
@@ -24,5 +29,5 @@ log file for 32 bits systems in folder 32 and otherwise in folder 64
 <target 
    xsi:type="File"
    name="file1" 
-   fileName="c:\temp\${when:when='${environment:PROCESSOR_ARCHITECTURE}'='X86':inner=32:else=64}\file.log" />
+   fileName="c:\temp\${when:when='${environment:PROCESSOR_ARCHITECTURE:cached=true}'='X86':inner=32:else=64}\file.log" />
 ```
