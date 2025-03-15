@@ -155,11 +155,11 @@ A single rule is defined with a `logger` element that filters what Logger-object
  * `name` – Match logger-name of the Logger-object - may include wildcard characters (* and ?)
  * `minlevel` – minimum level to log (matches the specified level and levels above)
  * `maxlevel` – maximum level to log (matches the specified level and levels below)
- * `level` – single level to log
+ * `level` – single level to log.
  * `levels` - comma separated list of levels to log
  * `writeTo` – comma separated list of targets to write to
  * `final` – no rules are processed after a final rule matches
- * `enabled` - set to `false` to disable the rule without deleting it
+ * `enabled` - set to `false` to discard the logging rule completely, and reload is required to re-enable.
  * `ruleName` - rule identifier to allow rule lookup with  `Configuration.FindRuleByName` and `Configuration.RemoveRuleByName`. Introduced in NLog 4.6.4
  * [finalMinLevel](Logging-Rules-FinalMinLevel) - Loggers matching will be restricted to specified minimum level for following rules. Introduced in NLog 5.0
 
