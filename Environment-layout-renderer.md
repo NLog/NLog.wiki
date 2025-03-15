@@ -13,7 +13,7 @@ ${environment:variable=String}
 
 ## Remarks
 
-- For better performance then consider to combine with [cached=true](Cached-Layout-Renderer). Thus only resolving environment-variable value only once. But will then not react to changes to the environment variable.
+- For better performance then consider to combine with [cached=true](Cached-Layout-Renderer). Thus only resolving environment-variable value only once, but then not react to any changes of the environment variable.
 
 - This Layout Renderer outputs environment variables, and NOT properties from [System.Environment](https://learn.microsoft.com/dotnet/api/system.environment)
 
