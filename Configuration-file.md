@@ -181,6 +181,8 @@ The example below shows 2 rules that matches ALL Logger-objects independent of t
 
 Rules are processed in sequential order. Multiple rules may apply to a logger. Use `final` to stop processing rules after a match is found.
 
+If wanting to dynamically enable / disable a logger-rule at runtime with Layout-support. Then it is recommended not to use `enabled`, but instead use `minLevel` and use `minLevel="Off"` to disable output. See also [Semi Dynamic Routing Rules](Filtering-log-messages#semi-dynamic-routing-rules)
+
 Note: Although a rule is named `logger`, it does not _define_ a logger. It _references_ one or more loggers based on the name-pattern.
 
 ## Logger Name Filter
