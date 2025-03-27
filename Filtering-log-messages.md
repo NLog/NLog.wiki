@@ -130,7 +130,7 @@ LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates
 ```
 It is possible to disable logging output completely by using `minLevel="Off"` for the logging-rule.
 
-This can be used to create a special activate-debug-mode-method. After changing the loglevel-variable as shown above, then one could schedule a timer to restore default-level to "Warn" after 5 mins. 
+Possible use-case could be to activate special debug-mode, that changes the loglevel-variable as shown above, and then schedules a timer to restore default-level to "Warn" after 5 mins. 
 
 ## Fully Dynamic Filtering
 The Semi Dynamic Routing Rules improves the combination of NLog configuration loaded from config-file, and adjusting NLog configuration at runtime.
