@@ -4,7 +4,7 @@ Render a NLog variable. The variable value can be set from the XML config and/or
 
 > Introduced in 4.1, see also [news post](https://nlog-project.org/2015/08/31/nlog-4-1-0-is-now-available.html)
 
-> ⚠️ NLog Config Variables are very similar to global variables. They should stay immutable and not be updated for every logevent. There are much better ways for including local [[context]].
+> ⚠️ NLog Config Variables are very similar to global variables. They should stay immutable and not be updated for every logevent. There are better ways to include local [[context]] for a single LogEvent.
 
 > Performance is better when using NLog variables directly in config file (Ex. `${myvar}`), instead of using this layout renderer that always performs dynamic lookup (Ex. `${var:myvar}`). But this layout renderer reacts to NLog variables being modified at runtime.
 
