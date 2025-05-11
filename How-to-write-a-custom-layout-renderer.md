@@ -79,7 +79,7 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
         /// <summary>
         /// New special option
         /// </summary>
-        [DefaultValue]
+        [DefaultParameter]
         public string SpecialOption{ get; set; }
 
         /// <summary>
@@ -87,8 +87,9 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
         /// </summary>
         public bool ExtraOption{ get; set; }
 ```
+The `[DefaultParameter]`-attribute can only be assigned to one class-property, and gives the ability to assign the class-property-value without specifying the class-property-name.
 
-Example usages
+Example usages:
 
 - `${hello-world:Bonus}` - Assigns `SpecialOption` = `Bonus`.
 - `${hello-world:SpecialOption=Bonus}` - Assigns `SpecialOption` = `Bonus`.
