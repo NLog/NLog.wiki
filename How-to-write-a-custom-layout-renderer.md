@@ -70,38 +70,23 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
 
 
 ### How to pass configuration options to the layout render?
-Just create public properties on the Layout Renderer. The properties could be decorated with the `[RequiredParameter]` and `[DefaultParameter]` attributes. The `[DefaultParameter]` can be passed to the layout renderer without using the name.
-
-for example:
+Use public class-properties for configuring the LayoutRenderer:
 
 ```c#
 [LayoutRenderer("hello-world")]
 public class HelloWorldLayoutRenderer : LayoutRenderer
 {
         /// <summary>
-        /// I'm not required or default
+        /// New special option
         /// </summary>
-        public bool OtherOption { get; set; }
-
-        /// <summary>
-        /// I'm required, and will fail to initialize when not specified
-        /// </summary>
-        [RequiredParameter]
-        public string RequiredOption { get; set; }
-
-        /// <summary>
-        /// I'm the default parameter, and can be assigned without specifying option-name
-        /// </summary>
-        [DefaultParameter]
-        public string DefaultPlanet { get; set; }
+        public bool ExtraOption{ get; set; }
 ```
 
 Example usages
 
-- `${hello-world}` - raises exception: required parameter `RequiredOption` isn't set
-- `${hello-world:RequiredOption=abc}` - OK, `RequiredOption` property set
-- `${hello-world:Earth:RequiredOption=abc}` - Default parameter `DefaultPlanet` set to `Earth`
-- `${hello-world:Earth:RequiredOption=abc:OtherOption=true}` - All 3 properties set
+- `${hello-world:ExtraOption=true}` - Assigns `ExtraOption` to `true`.
+
+If additional option-validation are required, then `override void InitializeLayoutRenderer()` and implement the necessary validation, and `throw NLogConfigurationException("...")` when issues are detected.
 
 ### How to optimize performance for the layout renderer
 NLog will automatically capture relevant context state, when using [[AsyncWrapper-target]] to perform actual writing on background-thread (to avoid logging objects after they have been disposed). The following class-attributes can used for the LayoutRenderer that enables additional performance:
