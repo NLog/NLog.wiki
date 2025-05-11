@@ -79,12 +79,21 @@ public class HelloWorldLayoutRenderer : LayoutRenderer
         /// <summary>
         /// New special option
         /// </summary>
+        [DefaultValue]
+        public string SpecialOption{ get; set; }
+
+        /// <summary>
+        /// New extra option
+        /// </summary>
         public bool ExtraOption{ get; set; }
 ```
 
 Example usages
 
-- `${hello-world:ExtraOption=true}` - Assigns `ExtraOption` to `true`.
+- `${hello-world:Bonus}` - Assigns `SpecialOption` = `Bonus`.
+- `${hello-world:SpecialOption=Bonus}` - Assigns `SpecialOption` = `Bonus`.
+- `${hello-world:ExtraOption=true}` - Assigns `ExtraOption` = `true`.
+- `${hello-world:Bonus:ExtraOption=true}` - Assigns `SpecialOption` = `Bonus` and `ExtraOption` = `true`.
 
 If additional option-validation are required, then `override void InitializeLayoutRenderer()` and implement the necessary validation, and `throw NLogConfigurationException("...")` when issues are detected.
 
