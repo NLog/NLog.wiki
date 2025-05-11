@@ -26,7 +26,6 @@ namespace MyNamespace
             this.IncludeEventProperties = true; // Include LogEvent Properties by default
         }
  
-        [RequiredParameter] 
         public Layout Host { get; set; } = "localhost";
  
         protected override void Write(LogEventInfo logEvent) 
