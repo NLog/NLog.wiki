@@ -11,6 +11,7 @@ Writes log messages to the Microsoft Message Queue (MSMQ).
           encoding="Encoding"
           layout="Layout"
           recoverable="Boolean"
+          singleTransaction="Boolean"
           createQueueIfNotExists="Boolean"
           checkIfQueueExists="Boolean"
           label="Layout"
