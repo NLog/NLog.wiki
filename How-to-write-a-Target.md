@@ -1,1 +1,1 @@
-See [[extending NLog]]
+See [[How to write a custom target]]
