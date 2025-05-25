@@ -78,9 +78,9 @@ The network address can be:
   * http://host:port/pageName - HTTP using POST verb
   * https://host:port/pageName - HTTPS using POST verb
 
-* **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5  
-
 * **keepConnection** - Indicates whether to keep connection open whenever possible. Not used for stateless protocols (= http, https) [Boolean](Data-types) Default: `True`
+
+* **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5  
 
 * **maxConnections** - Maximum current connections when _keepConnection_ = false. 0 = no limit. `Integer` Default: `100` (Before NLog 5.0 the default was 0) 
   > Introduced in NLog 4.2.1
