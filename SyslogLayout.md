@@ -9,7 +9,7 @@ A specialized layout that renders to Syslog Server Format.
       <layout xsi:type="SyslogLayout" includeEventProperties="Boolean" excludeProperties="Comma-separated list (string)">
             <Rfc3164>false</Rfc3164>
             <Rfc5424>true</Rfc5424>
-            <StructuredDataParam name="ThreadId" layout="${ThreadId}" />
+            <StructuredDataParam name="String" layout="Layout" /><!-- repeated -->
        </layout>
 </target>
 ```
