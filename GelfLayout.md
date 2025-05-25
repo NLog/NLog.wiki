@@ -2,7 +2,7 @@ A specialized layout that renders to Graylog Extended Log Format (GELF) which pr
 
 > Platforms Supported: **All**
 
-> Introduced with NLog 6.0
+> Introduced with NLog 6.0 as part of the [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network)-nuget-package
 
 ```xml
 <target name="jsonFile" xsi:type="File" fileName="gelf-file.json" >
