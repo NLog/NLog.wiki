@@ -9,7 +9,7 @@ This target inherits from the [Network Target](Network-target), and so it has al
 <targets>
   <target xsi:type="Chainsaw"
           name="String"
-          layout="Layout"
+          address="Layout"
           newLine="Boolean"
           onOverflow="Enum"
           maxMessageSize="Integer"
