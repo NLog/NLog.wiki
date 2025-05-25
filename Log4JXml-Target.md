@@ -2,7 +2,7 @@ Sends log messages to the remote instance of Log4J XML Viewer applications (Like
 
 > Platforms Supported: **All**
 
-> Introduced with NLog 6.0 where [[Chainsaw-Target]] and [[NLogViewer-Target]] was merged together.
+> Introduced with NLog 6.0 where [[Chainsaw-Target]] and [[NLogViewer-Target]] was merged together into this.
 
 This target inherits from the [Network Target](Network-target), and so it has also all the properties of the Network Target available. Using the [[Log4JXmlEventLayout]] to produce Log4J XML output.
 
