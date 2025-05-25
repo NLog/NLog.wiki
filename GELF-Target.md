@@ -82,10 +82,8 @@ The network address can be:
 * **connectionCacheSize** - Size of the connection cache (number of connections which are kept alive). [Integer](Data-types) Default: 5
 
 * **maxConnections** - Maximum current connections. 0 = no maximum. `Integer` Default: `16`. Not used if _keepConnection_ is `true`.
-  > Introduced with NLog v4.2.1. Default became `16` with NLog v4.5 (Before `0`)
 
 * **onConnectionOverflow** - Action that should be taken when open connections are higher than limit _maxConnections_.
-  > Introduced with NLog v4.2.1. Default became `Block` with NLog v4.5 (Before `AllowNewConnnection`)
   
   Possible enum values:
   * _Discard_ - Discard new messages when reaching limit (Default) (Before NLog 5.0 it was enum value _DiscardMessage_)
@@ -93,11 +91,8 @@ The network address can be:
   * _Block_ - Block until pending connections has beeen freed. 
 
 * **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
-  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
-  > NLog 5.0.0 enabled queue-support for UDP.
 
 * **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
-  > Introduced with NLog 5.0
   * _Discard_ - Discard the entire message (Default)
   * _Grow_ - Ignore limit and grow the queue.
   * _Block_ - Block until queue is below limit.
