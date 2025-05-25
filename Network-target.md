@@ -32,7 +32,7 @@ Read more about using the [[Configuration File]].
 ### General Options
 * **name** - Name of the target.
 
-### Layout Options
+### Payload Options
 
 * **layout** - Layout used to format log messages. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
 
