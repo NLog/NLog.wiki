@@ -9,6 +9,7 @@ For SOAP-based webservice support over HTTP and HTTPS use [WebService target](ht
 <targets>
   <target xsi:type="Network"
           name="String"
+          address="Layout"
           onOverflow="Enum"
           newLine="Boolean"
           lineEnding="CRLF|LF|CR|Null|None"
@@ -20,7 +21,6 @@ For SOAP-based webservice support over HTTP and HTTPS use [WebService target](ht
           maxQueueSize="Integer"
           keepConnection="Boolean"
           onConnectionOverflow="Enum"
-          address="Layout"
           keepAliveTimeSeconds="Integer"
           sslProtocols="Enum" 
 />
