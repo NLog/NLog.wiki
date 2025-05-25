@@ -15,7 +15,6 @@ This target inherits from the [Network Target](Network-target), and so it has al
           maxMessageSize="Integer"
           encoding="Encoding"
           connectionCacheSize="Integer"
-          address="Layout"
           lineEnding="CRLF|LF|CR|None"
           maxConnections="Integer"
           maxQueueSize="Integer"
