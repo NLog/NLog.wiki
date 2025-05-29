@@ -45,4 +45,4 @@ If using NLog v4 then this will also work:
 NLog.LogManager.Configuration = NLog.LogManager.Configuration;
 ```
 
-Notice that LogEvents produced by the application can become lost, in the period where closing and initialize all NLog targets.
+Notice that LogEvents produced by the application can become lost, in the period where closing and initializing all NLog targets.
