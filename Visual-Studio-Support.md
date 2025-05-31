@@ -1,8 +1,8 @@
 NLog integrates with Visual Studio® (including Express Editions)
 
-## Intellisense(TM)
+## Intellisense
 
-NLog supports Intellisense when editing XML configuration files. All you need to do is add two namespace declarations to the `<nlog>` tag:
+NLog supports Intellisense when editing XML configuration files. Install the [NLog.Schema](https://www.nuget.org/packages/NLog.Schema/)-nuget-package and reference the NLog.xsd in the `NLog.config`-file:
 ```xml
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
@@ -10,12 +10,14 @@ NLog supports Intellisense when editing XML configuration files. All you need to
 </nlog>
 ```
 
-The other change necessary is turning  
-`<target type="TypeName"/>`  
-to  
-`<target xsi:type="TypeName"/>`.
-
-Once you do this, you really good support for Intellisense and config file validation in Visual Studio.
+Intellisense will only work in Visual Studio when using `xsi:type="..."`:
+```xml
+<target xsi:type="TypeName"/>
+```
+And not:
+```xml
+<target type="TypeName"/>
+```
 
 ## Legacy
 
