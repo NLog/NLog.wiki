@@ -19,7 +19,7 @@ Alternative enable "Automatically download DTDs and schemas" (Visual Studio Opti
 </nlog>
 ```
 
-Intellisense will only work in Visual Studio when using `xsi:type="..."`:
+Notice Intellisense will only work in Visual Studio when using `xsi:type="..."`:
 ```xml
 <target xsi:type="TypeName"/>
 ```
