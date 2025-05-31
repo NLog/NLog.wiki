@@ -1,4 +1,4 @@
-NLog integrates with Visual Studio® (including Express Editions)
+NLog integrates with Visual Studio®
 
 ## Intellisense
 
