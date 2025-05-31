@@ -2,7 +2,7 @@ NLog integrates with Visual Studio® (including Express Editions)
 
 ## Intellisense
 
-NLog supports Intellisense when editing XML configuration files. Install the [NLog.Schema](https://www.nuget.org/packages/NLog.Schema/)-nuget-package and reference the NLog.xsd in the `NLog.config`-file:
+NLog supports Intellisense when editing XML configuration files. Install the [NLog.Schema](https://www.nuget.org/packages/NLog.Schema/)-nuget-package and update the `NLog.config`-file:
 ```xml
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
