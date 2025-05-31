@@ -10,6 +10,15 @@ NLog supports Intellisense when editing XML configuration files. Install the [NL
 </nlog>
 ```
 
+Alternative enable "Automatically download DTDs and schemas" (Visual Studio Options), then Intellisense works with using direct URL:
+
+```xml
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd http://www.nlog-project.org/schemas/NLog.xsd">
+  <!-- configuration goes here --> 
+</nlog>
+```
+
 Intellisense will only work in Visual Studio when using `xsi:type="..."`:
 ```xml
 <target xsi:type="TypeName"/>
