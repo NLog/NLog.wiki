@@ -27,7 +27,8 @@ https://github.com/microsoft/slow-cheetah/blob/master/doc/transforming_files.md
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <!--For more information on using transformations see the web.config examples at http://go.microsoft.com/fwlink/?LinkId=214134. -->
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" autoReload="true" internalLogLevel="Information" internalLogFile="c:\temp\internal-nlog.txt" xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
     <targets async="true">
         <target xsi:type="WebService"
          name="Splunk"
