@@ -34,10 +34,8 @@ e.g. in the root folder of your application. Contains in this example no targets
 ```xml
 
 <?xml version="1.0" encoding="utf-8" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"      
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      autoReload="true"   
-      internalLogLevel="Off" >
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
                
 
   <!-- override productName in includes, so it could be used in d:\nlog-file.config -->
