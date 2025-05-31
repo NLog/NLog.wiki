@@ -29,8 +29,8 @@ If condition isn't set, a flush will occur after each successful write.
 Flush into target on each write
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
     <targets>
         <target name="file" xsi:type="AutoFlushWrapper">
             <target xsi:type="File" fileName="${basedir}/file.txt" />
