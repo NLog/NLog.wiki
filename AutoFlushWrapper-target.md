@@ -45,8 +45,8 @@ Flush into target on each write
 Flush into target, if LogEvent level >= Warn (*introduced in NLog 4.4*)
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
     <targets>
         <target name="file" xsi:type="AutoFlushWrapper" condition="level >= LogLevel.Warn">
             <target xsi:type="bufferingWrapper" overflowAction="Discard">
