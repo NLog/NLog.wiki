@@ -227,8 +227,8 @@ Example configuration that buffers LogEvents and sends entire batch on error Log
 
 ## Using Mail-Target with GMail
 ```xml
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
 
   <targets>
     <target name="gmail" xsi:type="Mail"
