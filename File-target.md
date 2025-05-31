@@ -200,8 +200,8 @@ Assuming that ConcurrentWriteAttemptDelay is 10 the time to wait will be: a rand
 The simplest use of File target is to produce single log file. In order to do this, put the following code in the configuration file such as NLog.config. Logs wil be written to logfile.txt in logs directory.
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
  
     <targets>
         <target name="file" xsi:type="File"
@@ -258,8 +258,8 @@ Asynchronous logging is recommended for multi-threaded server applications, but 
 
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
  
     <targets async="true">
         <target type="File" name="logfile" fileName="${basedir}/logs/${level}.txt" keepFileOpen="true" />
@@ -287,8 +287,8 @@ NLog 4.5 makes it easy to setup archive logic to cleanup old files when using dy
 
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
  
     <targets>
         <target name="file" xsi:type="File"
@@ -331,8 +331,8 @@ Single File target can be used to write to multiple files at once. The following
 
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
  
     <targets>
         <target name="file" xsi:type="File"
@@ -350,8 +350,8 @@ Single File target can be used to write to multiple files at once. The following
 The NLog FileTarget can be combined with the [[JsonLayout]] to create Json-LogFile:
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
     <targets>
         <target name="jsonfile" xsi:type="File" fileName="${basedir}/file.json">
             <layout xsi:type="JsonLayout">
@@ -373,8 +373,8 @@ The NLog FileTarget can be combined with the [[JsonLayout]] to create Json-LogFi
 The NLog FileTarget can be combined with the [[CsvLayout]] to create comma-separated CSV-LogFile. Here is an example of a file with 4 columns:
 ```xml
 <?xml version="1.0" ?>
-<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
     <targets>
         <target name="csvfile" xsi:type="File" fileName="${basedir}/file.csv">
             <layout xsi:type="CSVLayout">
