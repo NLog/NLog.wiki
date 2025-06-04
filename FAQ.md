@@ -18,7 +18,7 @@
   - [voilà](https://github.com/NLog/NLog/wiki/NLog-config-Example)
   
 * **Why is NLog not working?!**
-  - Most problems are fixed by following the [troubleshooting guide](https://github.com/NLog/NLog/wiki/Logging-troubleshooting). If you think it's a bug, please check [contributing.md](https://github.com/NLog/NLog/blob/master/.github/CONTRIBUTING.md#bug-reports) and [create a GitHub issue](https://github.com/NLog/NLog/issues/new/choose)!
+  - Most problems are fixed by following the [troubleshooting guide](https://github.com/NLog/NLog/wiki/Logging-troubleshooting). If you think it's a bug, please check [contributing.md](/CONTRIBUTING.md#bug-reports) and [create a GitHub issue](https://github.com/NLog/NLog/issues/new/choose)!
 
 * **Is NLog thread safe?**
   - Yes NLog provides thread safety:
