@@ -6,7 +6,7 @@ ScopeContext Properties are stored in the thread execution context. Similar to "
 
 It enables one to assign one or more named properties to the active scope (Ex. a request CorrelationId). Then all logger-events created within the scoped logical context, can automatically include the scope-properties in the ouput without specifying with each LogEvent. The specified scope properties will automatically flow together with async Tasks.
 
-See also [NLog Context](Context) and [${scopenested}](ScopeNested-Layout-Renderer) and [${scopetiming}](ScopeTiming-Layout-Renderer)
+See also [NLog Context](Context) and [${scopenested}](ScopeNested-Layout-Renderer) and [${scopetiming}](ScopeTiming-Layout-Renderer) and [${all-event-properties:includeScopeProperties=true}](All-Event-Properties-Layout-Renderer)
 
 ## Configuration Syntax
 ```
