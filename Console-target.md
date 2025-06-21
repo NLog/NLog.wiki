@@ -42,8 +42,8 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 * **autoFlush** - Performs explicit flush after every console write. Useful if having redirected to custom console-stream that doesn't has autoflush enabled. Boolean. Default = False.
   > Introduced in NLog 4.6.3
 
-* **WriteBuffer** - Instead of calling `Console.WriteLine` then it writes buffer directly to `Console.Write`. When combined with AsyncWrapper it will allow batching and double output performance. Useful when redirecting console in cloud-function. Default: `False`.
-  > Introduced with NLog v4.6.8
+* **ForceWriteLine** - Call `Console.WriteLine` instead of writing directly to buffer using `Console.Write`. Available if doing console-redirection that requires `Console.WriteLine`. Default: `False`.
+  > Introduced with NLog v6.0 (Renamed `WriteBuffer` that was introduced in v4.6.8)
 
 ### Example
 ```xml
