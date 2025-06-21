@@ -1,4 +1,4 @@
-HostBuilder Content Root
+HostEnvironment Content Root
 
 > Platforms Supported: **All** (Supported in [Asp.NET](https://docs.microsoft.com/dotnet/api/system.web.httpserverutility.mappath) and [Asp.NetCore](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.hosting.ihostenvironment.contentrootpath))
 
