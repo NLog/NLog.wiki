@@ -1,4 +1,4 @@
-Host Builder EnvironmentName (`DOTNET_ENVIRONMENT` / `ASPNETCORE_ENVIRONMENT`)
+HostEnvironment EnvironmentName (`DOTNET_ENVIRONMENT` / `ASPNETCORE_ENVIRONMENT`)
 
 > Platforms Supported: **All**
 
