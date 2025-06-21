@@ -1,4 +1,4 @@
-Host Environment ApplicationName
+HostEnvironment ApplicationName
 
 > Platforms Supported: **All**
 
