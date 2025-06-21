@@ -403,8 +403,21 @@ This will create a log record in the database with `my info message with "Value1
 
 Note, now "value1" is in the message and "value2" isn't.
   
+### AOT Example
 
-  
+AOT-builds does not support usage of `DbProvider`-option for doing type-reflection, instead one can create instance of DatabaseTarget with `DbConnectionFactory`-delegate:
+```csharp
+var databaseTarget = new NLog.Targets.DatabaseTarget(() => new Npgsql.NpgsqlConnection());
+NLog.LogManager.Setup().LoadConfiguration(cfg => cfg.ForLogger().WriteTo(databaseTarget));
+```
+
+For Database-Parameters then one can use `DbTypeEnum`-property, and if needing custom DbType, then one can create instance of DatabaseParameterInfo with delegate:
+```csharp
+var databaseParameter = new DatabaseParameterInfo("@context",
+    "${all-event-properties}",
+    (p) => ((NpgsqlParameter)p).NpgsqlDbType = NpgsqlDbType.VarChar);
+databaseTarget.Parameters.Add(databaseParameter);
+```
 
 ### DbProvider Examples
 
