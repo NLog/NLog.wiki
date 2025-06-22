@@ -1,6 +1,6 @@
 The directory where NLog.dll is located. 
 
-> Platforms Supported: **Limited** (Not supported on NetStandard1.3)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
