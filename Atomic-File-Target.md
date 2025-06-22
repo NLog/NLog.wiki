@@ -1,0 +1,26 @@
+Writes LogEvents to file using operating system API for atomic file appending, so multiple processes can write concurrently to the same file, by extending the standard NLog [[File Target]].
+
+> Platforms Supported: **All** (nuget-package [NLog.Targets.AtomicFile](https://www.nuget.org/packages/NLog.Targets.AtomicFile) is required)
+
+## Configuration Syntax
+```xml
+<targets>
+  <target xsi:type="AtomFile"
+          name="string"
+          fileName="Layout"
+          layout="Layout"
+          concurrentWrites="boolean"
+          keepFileOpen="boolean"
+  />
+</targets>
+```
+
+## Parameters
+
+- **fileName** - Name of the file to write to. [Layout](Data-types) Required.
+* **layout** - Text to be rendered. [Layout](Layouts) Required.
+  > Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
+- **concurrentWrites** - Whether to enable atomic file appends. Default: `true`
+- **keepFileOpen** - Disables atomic file appends when configured to `false`. Default: `true`
+
+Also inherits all parameters from the standard [[File-Target]].
