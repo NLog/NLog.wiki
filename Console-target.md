@@ -33,8 +33,9 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 * **encoding** - File encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Defaults to `Encoding.Default`.
   > Introduced in NLog 4.0.
 
-* **StdErr** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](data-types) Default: `false`
+* **StdErr** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Layout](data-types) Default: `false`
   > Before NLog v5.0 the property was named `error`.
+  > Before NLog v6.0 the property was boolean instead of NLog [[Layout]]
 
 * **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. [Boolean](data-types) Default: `false`
   > Introduced in NLog 4.3.10 with default: `true`, then NLog 4.4 changed default to `false`.
