@@ -40,16 +40,14 @@ Example:
 logger.Info("Order {orderid} created for {user}", 42, "Kenny");
 ```
 
-Will be formatted as:
+Will be formatted as (Before NLog v6 strings would had quotes):
 
-`Order 42 created for "Kenny"`
+`Order 42 created for Kenny`
 
 The formatting is controlled by the datatype of the parameter:
-- string: surrounded with double quotes, e.g `"hello"`
-- number: no quotes
 - null: printed as `NULL`
-- list/ienumerable/array: `"item1", "item2"` 
-- dictionary: `"key1"="value1", "key2"="value2"`
+- list/ienumerable/array: `item1, item2` 
+- dictionary: `key1=value1, key2=value2`
 - objects: `ToString()` 
 
 It's possible to control formatting by preceding `@` or `$`:
@@ -57,17 +55,16 @@ It's possible to control formatting by preceding `@` or `$`:
 - `@` will format the object as JSON
 - `$` forces `ToString()`
 
-
 ### Examples
 
 ```c#
 Object o = null;
 
 logger.Info("Test {value1}", o); // null case. Result:  Test NULL
-logger.Info("Test {value1}", new DateTime(2018,03, 25)); // datetime case. Result:  Test 25-3-2018 00:00:00 (locale TString)
-logger.Info("Test {value1}", new List<string> { "a", "b" }); // list of strings. Result: Test "a", "b"
-logger.Info("Test {value1}", new[] { "a", "b" }); // array. Result: Test "a", "b"
-logger.Info("Test {value1}", new Dictionary<string, int> { { "key1", 1 }, { "key2", 2 } }); // dict. Result:  Test "key1"=1, "key2"=2
+logger.Info("Test {value1}", new DateTime(2018,03, 25)); // datetime case. Result:  Test 25-3-2018 00:00:00 (locale ToString)
+logger.Info("Test {value1}", new List<string> { "a", "b" }); // list of strings. Result: Test a, b
+logger.Info("Test {value1}", new[] { "a", "b" }); // array. Result: Test a, b
+logger.Info("Test {value1}", new Dictionary<string, int> { { "key1", 1 }, { "key2", 2 } }); // dict. Result:  Test key1=1, key2=2
 
 var order = new Order
 {
@@ -263,4 +260,10 @@ It is possible to disable this behavior, telling NLog it should not attempt to p
 <nlog parseMessageTemplates="false">
     ...
 </nlog>
+```
+
+### Restore String Quotes
+NLog v6 removed quotes for strings to behave like Microsoft Extensions Logging. To revert to old behavior with string-quotes:
+```csharp
+LogManager.Setup().SetupSerialization(s => s.RegisterValueFormatterWithStringQuotes());
 ```
