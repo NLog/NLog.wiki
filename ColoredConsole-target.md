@@ -59,7 +59,8 @@ Read more about using the [[Configuration File]].
 
 ### Highlighting Rules
 * **useDefaultRowHighlightingRules** - Indicates whether to use default row highlighting rules. [Boolean](Data-types) Default: True
-NLog v6 changed the default rules not use `yellow` for `Error` and `Maganta` for `Warn` [Colors](#Colors) :
+
+NLog v6 changed the default rules not use `yellow` for `Error` and `maganta` for `Warn` [Colors](#Colors) :
 <table>
 <thead>
 <th>Condition</th><th>Foreground Color</th><th>Background Color</th>
