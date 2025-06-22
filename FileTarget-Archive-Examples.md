@@ -1,4 +1,11 @@
-NLog ver. 4.5 improves dynamic archive mode, so it is [easy to archive old files](https://github.com/NLog/NLog/wiki/File-target#archive-old-log-files).
+NLog v4.5 improves dynamic archive mode, so it is [easy to archive old files](https://github.com/NLog/NLog/wiki/File-target#archive-old-log-files).
+
+NLog v6.0 have introduced `ArchiveSuffixFormat` and obsoleted the following options:
+- `ArchiveDateFormat`
+- `ArchiveNumbering`
+- `ArchiveFileKind`
+- `ArchiveOldFileOnStartupAboveSize`
+- `EnableArchiveFileCompression`
 
 These examples shows the [archive options](https://github.com/NLog/NLog/wiki/File-target#archival-options) for the static-archive-mode. One should [Not mix dynamic with static-archive-mode](https://github.com/NLog/NLog/wiki/File-target#dynamic-vs-static-archive-logic).
 
