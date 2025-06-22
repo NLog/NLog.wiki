@@ -1,6 +1,6 @@
 System special folder path (includes My Documents, My Music, Program Files, Desktop, and more). 
 
-> Platforms Supported: **Limited** (Not supported on NetStandard1.3+1.5)
+> Platforms Supported: **All**
 
 > See also [${processdir}](https://github.com/NLog/NLog/wiki/ProcessDir-Layout-Renderer) , [${basedir}](https://github.com/NLog/NLog/wiki/Basedir-Layout-Renderer) , [${currentdir}](https://github.com/NLog/NLog/wiki/CurrentDir-Layout-Renderer) , [${tempdir}](https://github.com/NLog/NLog/wiki/TempDir-Layout-Renderer)
 
