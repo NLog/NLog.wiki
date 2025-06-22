@@ -59,18 +59,18 @@ Read more about using the [[Configuration File]].
 
 ### Highlighting Rules
 * **useDefaultRowHighlightingRules** - Indicates whether to use default row highlighting rules. [Boolean](Data-types) Default: True
-The default rules are using these [Colors](#Colors) :
+NLog v6 changed the default rules not use `yellow` for `Error` and `Maganta` for `Warn` [Colors](#Colors) :
 <table>
 <thead>
 <th>Condition</th><th>Foreground Color</th><th>Background Color</th>
 </thead>
 <tbody>
 <tr><td>level == LogLevel.Fatal</td><td>Red</td><td>NoChange</td></tr>
-<tr><td>level == LogLevel.Error</td><td>Yellow</td><td>NoChange</td></tr>
-<tr><td>level == LogLevel.Warn</td><td>Magenta</td><td>NoChange</td></tr>
+<tr><td>level == LogLevel.Error</td><td>Red</td><td>NoChange</td></tr>
+<tr><td>level == LogLevel.Warn</td><td>Yellow</td><td>NoChange</td></tr>
 <tr><td>level == LogLevel.Info</td><td>White</td><td>NoChange</td></tr>
 <tr><td>level == LogLevel.Debug</td><td>Gray</td><td>NoChange</td></tr>
-<tr><td>level == LogLevel.Trace</td><td>DarkGray</td><td>NoChange</td></tr>
+<tr><td>level == LogLevel.Trace</td><td>Gray</td><td>NoChange</td></tr>
 </tbody>
 </table>
 
