@@ -28,22 +28,27 @@ Read more about using the [[Configuration File]].
 
 ### Event Log Options
 * **machineName** - Name of the machine on which Event Log service is running. Default: `.`  
+  > NLog 6.0 changed property-type from string to NLog [[Layout]].
 * **source** - Value to be used as the event Source. By default this is the friendly name of the current AppDomain.
-  > Before NLog 4.0 then datatype was normal string without NLog Layout-support.
+  > NLog 4.0 changed property-type from string to NLog [[Layout]].
 * **category** - [Layout<short>](Layouts) that renders event Category.  The categories must be predefined for the specified _source_ and needs to be numeric.
-  > Before NLog 5.0 then datatype was standard Layout, instead of typed-Layout.
+  > NLog 5.0 changed property-type from string to NLog [[Layout]].
 * **eventId** - [Layout<int>](Layouts) that renders event ID. 
-  > Before NLog 5.0 then datatype was standard Layout, instead of typed-Layout.
+  > NLog 5.0 changed property-type from standard NLog [[Layout]] to typed-layout.
 * **eventLogEntryType** - [Layout<EventLogEntryType>](Layouts) that renders [EventLogEntryType](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.eventlogentrytype). Default: Use LogLevel
-  > Before NLog 5.0 then datatype was standard Layout, instead of typed-Layout.
+  > NLog 5.0 changed property-type from standard NLog [[Layout]] to typed-layout.
 * **log** - Name of the Event Log to write to. This can be System, Application or any user-defined name. Default: Application
+  > NLog 6.0 changed property-type from string to NLog [[Layout]].
 * **MaxMessageLength** - The message length limit to write to the Event Log. There are [various message length limit that depends on the OS.](https://support.microsoft.com/en-us/kb/957662 "Recommended settings for event log sizes in Windows")
-  > Introduced in NLog 4.3 with default-value: 16,384, and bumped to 30,000 with NLog v5.0.2
+  > Introduced in NLog 4.3 with default-value: 16,384, and bumped to 30,000 with NLog v5.0.2 .
+  > NLog 6.0 changed property-type from integer to NLog [[Layout]].
 * **onOverflow** - Action to take when a log message is larger than the _MaxMessageLength_ option. Available actions are:
    * _Truncate_ - Truncates the message before writing to the Event Log. This is the default.
    * _Split_ - Splits the message and writes multiple entries to the Event Log. Warning: the message layout will be spread across multiple Event Log entries; if there is an application reading and parsing the Event Log, split messages will not have the expected layout of a log entry.
    * _Discard_ - Discards of the message. It will not be written to the Event Log.
-* **MaxKilobytes**  - maximum Event log size in kilobytes. `null` is default (512KB). Value should be multiples of 64 and between 64 and 4194240. Note, this requires admin rights. Introduced in NLog 4.4.10
+* **MaxKilobytes**  - maximum Event log size in kilobytes. `null` is default (512KB). Value should be multiples of 64 and between 64 and 4194240. Note, this requires admin rights.
+  > Introduced in NLog 4.4.10 .
+  > NLog 6.0 changed property-type from integer to NLog [[Layout]].
 
 ## Notes
 When writing to the Windows EventLog, the EventLog-Source must be registered. NLog will automatically attempt to register the EventLog-Source if the application is running with necessary permissions. Alternatively, one must explicitly perform the EventLog-Source registration during application install.
