@@ -1,6 +1,6 @@
 Sends log messages through System.Diagnostics.Trace. 
 
-> Platforms Supported: **Limited** (Not available for NetStandard1.3)
+> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) is required)
 
 ## Configuration Syntax
 ```xml
