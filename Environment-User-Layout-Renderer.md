@@ -1,6 +1,6 @@
 Thread User identity information (username). 
 
-> Platforms Supported: **Limited** (Not supported on NetStandard1.3+1.5)
+> Platforms Supported: **All**
 
 > Introduced with NLog ver. 4.6.4
 
