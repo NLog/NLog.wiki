@@ -1,6 +1,6 @@
 CallSite outputs the source-file-name and source-line-number where a LogEvent occurred. NLog scans the callstack and output the method-stackframe just before the NLog Logger takes over.
 
-> Platforms Supported: **Limited** (Not supported on NetStandard 1.3)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
