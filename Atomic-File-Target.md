@@ -25,7 +25,7 @@ Writes LogEvents to file using operating system API for atomic file appending, s
 
 Also inherits all parameters from the standard [[File-Target]].
 
-## Linux
+## Linux Support
 Linux requires platform specific publish for [Mono.Posix.NETStandard](https://www.nuget.org/packages/Mono.Posix.NETStandard/):
 
 > dotnet publish with --framework net8.0 --configuration release --runtime linux-x64
