@@ -41,7 +41,7 @@ Calls the specified web service on each log message.
  
 ### Web Service Options
 * **url** - Web service URI. Layout Required.
-  > NLog 5.0 changed datatype from string to Layout.
+  > NLog 5.0 changed property-type from string to [[Layout]].
 
 * **encoding** - Encoding. Encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx)
 
