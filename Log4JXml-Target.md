@@ -44,7 +44,7 @@ Read more about using the [[Configuration File]].
 
 * **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: False
 
-* **lineEnding** - Line Ending to be used if _newLine_ is set to true. `LineEndingMode` Default: `CRLF`. Not used if _newLine_ is `false`. Introduced in 4.3.8.
+* **lineEnding** - Line Ending to be used if _newLine_ is set to true. `LineEndingMode` Default: `CRLF`. Not used if _newLine_ is `false`.
 Possible values:
   * _CRLF_ - Carriage Return and Line Feed (ASCII 13, ASCII 10). (default)
   * _CR_ - Carriage Return (ASCII 13).
@@ -78,38 +78,29 @@ For SOAP-based webservice support over HTTP use WebService target.
 * **keepConnection** - Indicates whether to keep connection open whenever possible. [Boolean](Data-types) Default: True
 
 * **maxConnections** - Maximum current connections. 0 = no maximum. `Integer` Default: `16`. Not used if _keepConnection_ is `true`.
-  > Introduced with NLog v4.2.1. Default became `16` with NLog v4.5 (Before `0`)
 
 * **onConnectionOverflow** - Action that should be taken when open connections are higher than limit _maxConnections_.
-  > Introduced with NLog v4.2.1. Default became `Block` with NLog v4.5 (Before `AllowNewConnnection`)
-  
   Possible enum values:
-  * _Discard_ - Discard new messages when reaching limit (Default) (Before NLog 5.0 it was enum value _DiscardMessage_)
-  * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
+  * _Discard_ - Discard new messages when reaching limit (Default)
+  * _Grow_ - Send message and ignore limit
   * _Block_ - Block until pending connections has beeen freed. 
 
-* **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+* **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000
   > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
   > NLog 5.0.0 enabled queue-support for UDP.
 
 * **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
-  > Introduced with NLog 5.0
   * _Discard_ - Discard the entire message (Default)
   * _Grow_ - Ignore limit and grow the queue.
   * _Block_ - Block until queue is below limit.
 
 * **KeepAliveTimeSeconds** - Idle time before first TCP keep-alive probe is sent. Faster detection of stale TCP connections. Currently only implemented for TCP. `Integer`. Default: 0 (Disabled)
-  > Introduced in NLog 4.6
 
 * **SendTimeoutSeconds** - Waiting time before TCP socket send-operation fails with timeout error. Default wait forever when network cable unplugged and tcp-buffer becomes full. `Integer`. Default: 0 (Disabled)
-  > Introduced in NLog 5.3.4
 
 * **NoDelay** - Disable the delayed ACK timer, and avoid delay of 200 ms. Default = true.
-  > Introduced in NLog 5.5. Before NLog 6.0 it was default = false.
 
 * **sslProtocols** - Enables SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
-  > Introduced in NLog 4.6
-
   Possible values (combination allowed, comma separated):
   * *None* - No SSL/TLS is used
   * *Default* - Accepts *Tls* or *Ssl3*
@@ -120,27 +111,21 @@ For SOAP-based webservice support over HTTP use WebService target.
   * *Tls12* -  TLS 1.2
 
 * **SslCertificateFile** - Enables loading SSL certificate from local file, instead of injecting into operating system cache (Blank value means disable SSL certificate validation)
-  > Introduced in NLog 6.0
 
 * **SslCertificatePassword** - When password is needed for loading SSL certificate from local file using **SslCertificateFile**
-  > Introduced in NLog 6.0
 
 ### Payload Options
 * **IncludeEventProperties**  - Include all events properties of a logevent? Default: `true`.
-  > Before NLog 5.0 option was named **IncludeAllProperties** and had default `false`.
 
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default: `false`.
-  > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
 
 * **includeSourceInfo** - Indicates whether to include source info (file name and line number) in the information sent over the network. [Boolean](Data-types)  
 
 * **includeCallSite** - Indicates whether to include call site (class and method name) in the information sent over the network. [Boolean](Data-types)
 
 * **IncludeScopeNested**  - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]] as NDC. Default: `false`.
-  > Before NLog 5.0 option was named **IncludeNdlc**
 
 * **ScopeNestedSeparator**  - NDC item separator. Default:
-  > Before NLog 5.0 option was named **NdlcItemSeparator**
 
 * **includeNdc** - Indicates whether to include [[ScopeContext Nested Stack|ScopeNested-Layout-Renderer]]. Default: `false`.
 * **ndcItemSeparator** - NDC item separator. Default: 
@@ -148,10 +133,8 @@ For SOAP-based webservice support over HTTP use WebService target.
 * **appInfo** - AppInfo field. By default it's the friendly name of the current AppDomain.
 
 * **loggerName** - Logger field. By default it's the output of `${logger}`
-  > Introduced in NLog 4.5
 
 * **formattedMessage** - Message field. By default it's the output of `${message}`
-  > Introduced in NLog 5.3
 
 * **parameter** - Additional context properties that should be included.
   * **name** - Name of Parameter. Required.
