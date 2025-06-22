@@ -1,6 +1,8 @@
 # NLogTraceListener
 Captures output from System Diagnostics Trace and redirects to NLog Targets.
 
+> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Trace](https://www.nuget.org/packages/NLog.Targets.Trace) is required)
+
 ## Attributes
 * **DisableFlush** - Ignore flush operations from System.Diagnostics.Trace (Default = True)
 * **DefaultLogLevel** - Use this default LogLevel for all LogEvents without any LogLevel.
