@@ -1,6 +1,6 @@
 Writes log messages to the console with customizable coloring.
 
-> Platforms Supported: **Limited** (Not available for NetStandard1.3)
+> Platforms Supported: **All**
 
 There is also the simple [[Console-Target]] without any overhead from coloring.
 
