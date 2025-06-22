@@ -98,6 +98,33 @@ For SOAP-based webservice support over HTTP use WebService target.
   * _Grow_ - Ignore limit and grow the queue.
   * _Block_ - Block until queue is below limit.
 
+* **KeepAliveTimeSeconds** - Idle time before first TCP keep-alive probe is sent. Faster detection of stale TCP connections. Currently only implemented for TCP. `Integer`. Default: 0 (Disabled)
+  > Introduced in NLog 4.6
+
+* **SendTimeoutSeconds** - Waiting time before TCP socket send-operation fails with timeout error. Default wait forever when network cable unplugged and tcp-buffer becomes full. `Integer`. Default: 0 (Disabled)
+  > Introduced in NLog 5.3.4
+
+* **NoDelay** - Disable the delayed ACK timer, and avoid delay of 200 ms. Default = true.
+  > Introduced in NLog 5.5. Before NLog 6.0 it was default = false.
+
+* **sslProtocols** - Enables SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
+  > Introduced in NLog 4.6
+
+  Possible values (combination allowed, comma separated):
+  * *None* - No SSL/TLS is used
+  * *Default* - Accepts *Tls* or *Ssl3*
+  * *Ssl2* - really not recommended
+  * *Ssl3* - not recommended
+  * *Tls* -  TLS 1.0
+  * *Tls11* -  TLS 1.1
+  * *Tls12* -  TLS 1.2
+
+* **SslCertificateFile** - Enables loading SSL certificate from local file, instead of injecting into operating system cache (Blank value means disable SSL certificate validation)
+  > Introduced in NLog 6.0
+
+* **SslCertificatePassword** - When password is needed for loading SSL certificate from local file using **SslCertificateFile**
+  > Introduced in NLog 6.0
+
 ### Payload Options
 * **IncludeEventProperties**  - Include all events properties of a logevent? Default: `true`.
   > Before NLog 5.0 option was named **IncludeAllProperties** and had default `false`.
