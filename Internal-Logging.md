@@ -15,7 +15,6 @@ When you configure NLog using [Configuration File](Configuration-file), you can 
    - `${commonApplicationDataDir}`,  `${userApplicationDataDir}`, `${userLocalApplicationDataDir}` (Introduced with NLog v5 but without options)
 * `internalLogToConsole="false|true"` – sends internal logging messages to the console.
 * `internalLogToConsoleError="false|true"` – sends internal logging messages to the console error output (stderr).
-* `internalLogToTrace="false|true"` – sends internal logging messages to `System.Diagnostics.Trace` (introduced in NLog 4.3)
 * `internalLogIncludeTimestamp="false|true"` - indicates whether timestamps should be included in the internal log output (NLog 4.3+)
 
 
@@ -40,8 +39,6 @@ Internal logging can be configured through code by setting the following propert
 * **NLog.Common.InternalLogger.LogToConsole** - enables or disables logging to the console
 * **NLog.Common.InternalLogger.LogToConsoleError** - enables or disables logging to the console error stream
 * **NLog.Common.InternalLogger.LogWriter** - specifies a `TextWriter` object to use for logging.
-* **NLog.Common.InternalLogger.LogToTrace** - enables or disables logging to `System.Diagnostics.Trace`
-  > Introduced with NLog 4.3
 * **NLog.Common.InternalLogger.IncludeTimestamp** - enables or disables whether timestamps should be included in the internal log output
   > Introduced with NLog 4.3
 * **NLog.Common.InternalLogger.LogMessageReceived** - Raises an [event](https://nlog-project.org/documentation/v4.7.0/html/T_NLog_Common_InternalLoggerMessageEventArgs.htm) for every message received by InternalLogger
