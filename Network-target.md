@@ -112,7 +112,7 @@ The network address can be:
 * **NoDelay** - Disable the delayed ACK timer, and avoid delay of 200 ms. Default = true.
   > Introduced in NLog 5.5. Before NLog 6.0 it was default = false.
 
-* **sslProtocols** - Get or set the SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
+* **sslProtocols** - Enables SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
   > Introduced in NLog 4.6
 
   Possible values (combination allowed, comma separated):
@@ -123,3 +123,9 @@ The network address can be:
   * *Tls* -  TLS 1.0
   * *Tls11* -  TLS 1.1
   * *Tls12* -  TLS 1.2
+
+* **SslCertificateFile** - Enables loading SSL certificate from local file, instead of injecting into operating system cache (Blank value means disable SSL certificate validation)
+  > Introduced in NLog 6.0
+
+* **SslCertificatePassword** - When password is necessary for loadng SSL certificate from local file using **SslCertificateFile**
+  > Introduced in NLog 6.0
