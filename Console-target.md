@@ -1,6 +1,6 @@
 Writes log messages to the console. 
 
-> Platforms Supported: **Limited** (Not available for NetStandard1.3)
+> Platforms Supported: **All**
 
 There is also the colorful [[ColoredConsole-Target]] that can highlight single words or color entire rows.
 
