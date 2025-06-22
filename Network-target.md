@@ -127,5 +127,5 @@ The network address can be:
 * **SslCertificateFile** - Enables loading SSL certificate from local file, instead of injecting into operating system cache (Blank value means disable SSL certificate validation)
   > Introduced in NLog 6.0
 
-* **SslCertificatePassword** - When password is necessary for loadng SSL certificate from local file using **SslCertificateFile**
+* **SslCertificatePassword** - When password is needed for loading SSL certificate from local file using **SslCertificateFile**
   > Introduced in NLog 6.0
