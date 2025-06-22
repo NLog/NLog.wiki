@@ -54,6 +54,7 @@ Possible options:
 * **escapeDataRfc3986** - NLog will by default encode parameters as UTF8 and escape special characters according to Rfc2396. To escape data according to standard Rc3986, set this option to 'true' (Available from NLog 4.4)
 
 * **escapeDataNLogLegacy** - NLog will by default encode parameters as UTF8 and escape special characters according to Rfc2396. To escape data according to the old non-standard NLog style, set this option to 'true' (Available from NLog 4.4)
+  > NLog v6 no longer supports this encoding, and marked option obsolete.
 
 * **Protocol** - Protocol to be used when calling web service. Default: Soap11  
 Possible values:  
