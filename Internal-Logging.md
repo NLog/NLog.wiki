@@ -83,7 +83,6 @@ These are environment variables which control internal logging:
 * **NLOG_INTERNAL_LOG_FILE** - if this variable is found in the environment NLog will save internal log to the specified file. The file must be writable by the current user or it will not be created.
 * **NLOG_INTERNAL_LOG_TO_CONSOLE** - if this variable is found in the environment, will outputs internal diagnostic information to the console
 * **NLOG_INTERNAL_LOG_TO_CONSOLE_ERROR** - sets internalLogToConsoleError
-* **NLOG_INTERNAL_LOG_TO_TRACE** - write internal log to `System.Diagnostics.Trace` (introduced in NLog 4.3)
 * **NLOG_INTERNAL_INCLUDE_TIMESTAMP** - sets internalLogIncludeTimestamp (introduced in NLog 4.3)
 
 ## Description of InternalLogger LogLevels
