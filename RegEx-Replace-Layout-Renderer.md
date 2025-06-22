@@ -2,6 +2,8 @@ RegEx for replacing a string in the output of another layout with another string
 
 > Platforms Supported: **All** (nuget-package [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx) is required)
 
+There is also [${replace}](Replace-Layout-Renderer) if not needing RegEx-support.
+
 ## Configuration Syntax
 ```
 ${regex-replace:searchFor=String:wholeWords=Boolean:replaceWith=String
