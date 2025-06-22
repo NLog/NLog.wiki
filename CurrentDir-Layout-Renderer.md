@@ -18,6 +18,6 @@ The current working directory of the application.
 * **file:** Name of the file to be Path.Combine()'d with the current directory.
 
 ## Notes
-Current directory for an application can be changed, so NLog resolves the current directory without caching. If not expected current directory to change, then enabling caching will improve performance: `${currentdir:cached=true}`
+Applications can [change their current directory](https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.setcurrentdirectory), so NLog resolves the current directory without caching. If not expected current directory to change, then enabling caching will improve performance: `${currentdir:cached=true}`
 
 See also: [FileTarget FileName Directory](https://github.com/NLog/NLog/wiki/File-target#filename-directory)
