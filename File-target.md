@@ -16,30 +16,19 @@ Writes log messages to one or more files.
           maxArchiveFiles="Integer"
           maxArchiveDays="Integer"
           archiveFileName="Layout"
-          archiveNumbering="Enum"
-          archiveDateFormat="String"
-          archiveEvery="Enum"          
+          archiveEvery="Enum"
           archiveOldFileOnStartup="Boolean"
-          archiveOldFileOnStartupAboveSize="Long"
           replaceFileContentsOnEachWrite="Boolean"
-          fileAttributes="Enum"
           fileName="Layout"
           deleteOldFileOnStartup="Boolean"
           enableFileDelete="Boolean"
           createDirs="Boolean"
-          concurrentWrites="Boolean"
           openFileFlushTimeout="Integer"
           openFileCacheTimeout="Integer"
           openFileCacheSize="Integer"
-          networkWrites="Boolean"
-          concurrentWriteAttemptDelay="Integer"
-          concurrentWriteAttempts="Integer"
           bufferSize="Integer"
           autoFlush="Boolean"
           keepFileOpen="Boolean"
-          forceManaged="Boolean"
-          enableArchiveFileCompression="Boolean"
-          cleanupFileName="Boolean"
           writeFooterOnArchivingOnly="Boolean"
           writeHeaderWhenInitialFileNotEmpty="Boolean"
           writeBom="Boolean" />
@@ -49,8 +38,6 @@ Read more about using the [Configuration File](Configuration-file).
 ## Parameters
 ### General Options
 * **name** - Name of the target.
-
-* **forceManaged** - Indicates that the file target should only use managed methods. This disables some of the options.
 
 ### Layout Options
 * **layout** - Text to be rendered. [Layout](Layouts) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
@@ -78,7 +65,7 @@ Possible values:
 This FileName string is a layout which may include instances of layout renderers. This lets you use a single target to write to multiple files.  
 The following value makes NLog write logging events to files based on the log level in the directory where the application runs. `${basedir}/${level}.log` All Debug messages will go to `Debug.log`, all Info messages will go to `Info.log` and so on. You can combine as many of the layout renderers as you want to produce an arbitrary log file name. See also [Filename Directory](#filename-directory)
 
-* **enableFileDelete** - Indicates whether to enable log file(s) to be deleted. The FileTarget will periodically verify if the file has been deleted and must be recreated. When using _ConcurrentWrites=true_, then FileSystem watchers are activated for monitoring. [Boolean](Data-types) Default: True  
+* **enableFileDelete** - Indicates whether to enable log file(s) to be deleted. The FileTarget will periodically verify if the file has been deleted and must be recreated. [Boolean](Data-types) Default: True  
 
 * **createDirs** - Indicates whether to create directories if they don't exist. [Boolean](Data-types) Default: True  
 Setting this to false may improve performance a bit, but you'll receive an error when attempting to write to a directory that's not present.
@@ -88,7 +75,11 @@ Setting this to false may improve performance a bit, but you'll receive an error
 * **writeHeaderWhenInitialFileNotEmpty** - Indicates whether to write the Header on initial creation of file appender, independent of file is empty or not.  [Boolean](Data-types) Default: False (Alternative one can use `archiveOldFileOnStartup` to ensure each application-session has its own individual log-file)
   > Introduced with NLog v5.2.6
 
+* **forceManaged** - Indicates that the file target should only use managed methods. This disables some of the options.
+  > NLog v6 removed support for native methods, and always use managed FileStream
+
 * **fileAttributes** - File attributes (Windows only).  
+  > NLog v6 removed support for native methods and assigning file-attributes.
 Possible values:
   * Archive - File should be archived.
   * ~~Compressed~~ - Compress won't work due to .Net restrictions. You can use enableArchiveFileCompression.
@@ -121,12 +112,16 @@ Possible values:
 
   > NLog 5.0 added support for `archiveNumbering="Sequence"` with custom `archiveFileName`-path
 
+* **archiveSuffixFormat** - Filename-suffix to append, when the archive-logic is rolling to the next file. Works like `string.Format` where `{0}` outputs archive-sequence-number and `{1}` outputs the `archiveFileName`-timestamp. If specifying `archiveFileName` to activate `File.Move`-logic, then suffix will apply to `archiveFileName`. Example: `archiveSuffixFormat="_{0:000}"`.
+  > Introduced with NLog v6 to replace `archiveNumbering` and `archiveDateFormat`.
+
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
 It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
    - **Warning**: Before NLog 4.5 then it would lead to very aggressive cleanup if having configured `maxArchiveFiles` without having specified the special placeholder {###}. NLog 4.4 would delete any file from the archive folder (not just log files), so make sure specify an isolated folder. This has been fixed in NLog 4.5 (and newer) where cleanup wildcard is not as dangerous, and allows same folder archives.
 
 * **archiveNumbering** - Way file archives are numbered. See also [Archive Numbering Examples](FileTarget-Archive-Examples#archive-numbering-examples)   
 Possible values:
+  > NLog v6 replaces `ArchiveNumbering`-option with new `ArchiveSuffixFormat`
   * Rolling - Rolling style numbering (the most recent is always #0 then #1, ..., #N).
   * Sequence - Sequence style numbering. The most recent archive has the highest number.
   * Date - Date style numbering. The date is formatted according to the value of `archiveDateFormat`.
@@ -152,6 +147,7 @@ Possible values:
   > Files are moved to the archive as part of the write operation if the current period of time changes. For example if the current hour changes from 10 to 11, the first write that will occur on or after 11:00 will trigger the archiving.
 
 * **archiveDateFormat** - Specifies the date format used for archive numbering. Default format depends on the archive period. This option works only when the "ArchiveNumbering" parameter is set to Date or DateAndSequence
+  > NLog v6 replaces `ArchiveDateFormat`-option with new `ArchiveSuffixFormat`
   * Default: `yyyyMMdd`
   * Default when ArchiveEvery = Minute: `yyyyMMddHHmm`
   * Default when ArchiveEvery = Hour: `yyyyMMddHH`
@@ -161,10 +157,12 @@ Possible values:
 * **archiveOldFileOnStartup** - Archive old log file on startup. Default: False
 
 * **archiveOldFileOnStartupAboveSize** - File size threshold to archive old log file on startup. Default value is 0 which means that the file is archived as soon as **archiveOldFileOnStartup** is enabled. Introduced in NLog 4.7
+  > NLog v6 replaces `archiveOldFileOnStartupAboveSize`-option with `archiveOldFileOnStartup` and `archiveAboveSize`.
 
 * **enableArchiveFileCompression** - Indicates whether to compress the archive files into the zip files. [Boolean](Data-types) Default: False
   > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40 and only works with [static filename](#dynamic-vs-static-archive-logic)
   > Before NLog ver. 5.0 then the filename inside the zip-file would be original filename, instead of archive-filename.
+  > NLog v6 removed `enableArchiveFileCompression`-option. Instead use [[GZip-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile) or setup cron-job / scheduled-task for nightly compression.
 
 * **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
 
@@ -172,21 +170,26 @@ Possible values:
 * **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. When set to `false` it will allow other applications to "take over" the filehandle, and NLog will fail logging to file. When set to `false` then it will give a major performance hit because it is expensive to open/close file-handle. If the `FileName` points to a network-path, then it is recommended to use `keepFileOpen="false"` in combination with `<targets async="true">`. [Boolean](Data-types) Default: True (Before NLog 5.0 the default was `false`)
 
 * **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special synchronization techniques that lets it keep the files open from multiple processes. The special synchronization cost performance and not compatible with platforms like UWP / Xamarin. Default: False (Before NLog 5.0 the default was `true`)
+  > NLog v6 removed `concurrentWrites`-option. Instead use [[Atomic-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
 
 * **openFileCacheTimeout** - Maximum number of seconds that files are kept open. If this number is negative the files are not automatically closed after a period of inactivity. [Integer](Data-types#integer) Default: -1  
 
 * **openFileCacheSize** - Number of files to be kept open. Setting this to a higher value may improve performance in a situation where a single File target is writing to many files (such as splitting by level or by logger). [Integer](Data-types#integer) Default: 5  
 The files are managed on a LRU (least recently used) basis, which flushes the files that have not been used for the longest period of time should the cache become full. As a rule of thumb, you shouldn't set this parameter to a very high value. A number like 10-15 shouldn't be exceeded, because you'd be keeping a large number of files open which consumes system resources.
 
-* **networkWrites** - Indicates whether concurrent writes to the log file by multiple processes on different network hosts. This effectively prevents files from being kept open, so behaves just like `KeepFileOpen="false"`. [Boolean](Data-types) Default: False  
+* **networkWrites** - Indicates whether concurrent writes to the log file by multiple processes on different network hosts. This effectively prevents files from being kept open, so behaves just like `KeepFileOpen="false"`. [Boolean](Data-types) Default: False
+  > NLog v6 removed `networkWrites`-option. Instead use `KeepFileOpen=false`.
 
 * **concurrentWriteAttemptDelay** - Delay in milliseconds to wait before attempting to write to the file again. [Integer](Data-types#integer) Default: 1  
 The actual delay is a random value between 0 and the value specified in this parameter. On each failed attempt the delay base is doubled up to ConcurrentWriteAttempts times.  
 Assuming that ConcurrentWriteAttemptDelay is 10 the time to wait will be: a random value between 0 and 10 milliseconds - 1st attempt a random value between 0 and 20 milliseconds - 2nd attempt a random value between 0 and 40 milliseconds - 3rd attempt a random value between 0 and 80 milliseconds - 4th attempt ... and so on.
+  > NLog v6 removed `concurrentWrites`-option. Instead use [[Atomic-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
 
-* **concurrentWriteAttempts** - Number of times the write is attempted on the file before NLog discards the log message. [Integer](Data-types#integer) Default: 10  
+* **concurrentWriteAttempts** - Number of times the write is attempted on the file before NLog discards the log message. [Integer](Data-types#integer) Default: 10
+  > NLog v6 removed `concurrentWrites`-option. Instead use [[Atomic-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
 
 * **cleanupFileName** - before writing to a file, the name of the file get checked for illegal characters (OS dependent). This can be costly if a lot of messages are written. The cleanup is cached for fixed names (no layout renderers). Set this to `false` for optimal performance (but beware of the file name, if it's wrong, nothing gets written). Default: `true`. Introduced in NLog 4.2.3.
+  > NLog v6 removed `cleanupFileName`-option, since it happens implicitly.
 
 * **bufferSize** - Log file buffer size in bytes. Notice Large-Object-Heap will be used when size 85000 or above. [Integer](Data-types#integer) Default: 32768  
 
@@ -272,13 +275,15 @@ Asynchronous logging is recommended for multi-threaded server applications, but 
 ```
 
 ### Multi processes writing same file
-The file target supports that multiple applications are concurrently writing to the same file. This mode is activated with `concurrentWrites=true`. The IIS-application can run multiple AppDomains, and each AppDomain operates like a child process. When multiple processes are concurrently writing to the same file, then some locking for coordination is needed. NLog has support for the following locking-modes:
+The IIS-application can run multiple AppDomains, and each AppDomain operates like a child process. When multiple processes are concurrently writing to the same file, then some locking for coordination is needed:
 
-* **Operating System File Locks** - Default mode that is supported on most platforms. This mode is enabled with `KeepFileOpen=false` and `ConcurrentWrites=true`. File locking from operating system are not fair and doesn't scale when having more than 2 processes writing to the same file. Exceptions will be thrown when one process tries to open a file, that is currently in use by another process. NLog tries to handle these exception by retrying on error (`concurrentWriteAttempts=10`) together with randomizing how long to wait before retry (`concurrentWriteAttemptDelay=1`). When you start to increase the number of processes, then the chance of failing 10 times in row increases, and so log messages are lost. 
+- **Operating System File Locks** - Enabled with `KeepFileOpen=false`. File locking from operating system are not fair and doesn't scale when having more than 2 processes writing to the same file. Exceptions will be thrown when one process tries to open a file, that is currently in use by another process. NLog tries to handle these exception by retrying on error, but will backoff so LogEvents are lost. Performance can be improved a lot by applying `<targets async="true>`.
 
-* **Global Mutex Locks** - NLog can use global mutex for inter-process communication, which is supported on many platforms. This mode is enabled with `KeepFileOpen=True` and `ConcurrentWrites=true`. The performance is better than file locks and with much less memory allocations. It works great on Windows, and most Linux platforms using NetCore2 or newer versions of MONO. But seldom works for platforms for mobile devices like UWP / Xamarin Android / Xamarin iOS as these platforms runs in restricted sandbox without access to global mutex.
+* **Atomic File Append** - The lock synchronization is fair, and happens at the operating system level. It is the fastest concurrent mode available with minimum overhead. Each application performs non-buffered file-append with help from operating system `O_APPEND`. NLog v6 introduces [[Atomic-File-Target]] that supports both .NET Framework and new NET platforms on both Windows and Linux. Before this option was only available for .NET Framework.
 
-* **Atomic File Append** - .NET Framework on Windows has support for atomic file append mode. This mode is enabled with `KeepFileOpen=True` and `ConcurrentWrites=true`. This mode is only supported for .NET Framework on Windows platform. The lock synchronization is fair, and happens at the operating system level. It is the fastest concurrent mode available with minimum overhead.
+* **Global Mutex Locks** - Each application acquires a handle to a global mutex controlled by the operating system. But will not work when application doesn't have user-capabilities that allows access to global mutexes (Ex. Mobile platforms like Android / iOS). NLog v6 have moved the logic into [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)-nuget-package.
+
+NLog v6 has removed support for `ConcurrentWrites`-option in the standard NLog File-Target. Instead one must use additional nuget-package like [[Atomic-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile).
 
 It is recommended to enable [asynchronous logging](#batch-write-and-asynchronous-logging) as it will reduce the overhead from file locking coordination (Especially when using `KeepFileOpen=false` and `ConcurrentWrites=true`).
 
@@ -311,12 +316,10 @@ Do not mix "Dynamic FileName Archive Logic" together with "Static FileName Archi
 
 - **Dynamic FileName Archive Logic** - Enabled by using `fileName="${basedir}/AppLog.${shortdate}.log"`. This means it will roll / archive dynamically because of the layout-renderer-logic in `${date}` (Changes on day-change). Never use it together with `archiveFileName="..."` or `archiveEvery="Day"`.
 
-- **Static FileName Archive Logic** - Enabled by using `archiveEvery="Day"` and `archiveFileName="..."`. This means it will expect the FileName to be static (Ex. `fileName="${basedir}/AppLog.txt"`). Never use dynamic layout (Ex. `${date}`) in `archiveFileName="..."` or `fileName="..."`. Instead use `archiveDateFormat` together with `{#}`.
+- **Static FileName Archive Logic** - Enabled by using `archiveEvery="Day"` and `archiveFileName="..."`. This means it will expect the FileName to be static (Ex. `fileName="${basedir}/AppLog.txt"`). Never use dynamic layout (Ex. `${date}`) in `archiveFileName="..."` or `fileName="..."`. 
 
-Static-filename-archive-logic are well suited for being used with tail-applications, that monitors a single static-filename. But there might be issues when NLog tries to rename/move the old file to create new file (Ex. when locked by external file-viewer). There are certain features that only works together with static-filename-archive-logic:
+Static-filename-archive-logic are well suited for being used with tail-applications, that monitors a single static-filename. But there might be issues when NLog tries to rename/move the old file to create new file (Ex. when locked by external file-viewer). It is possible to move files into a different folder when using static-filename-archive-logic:
 -  **archiveFileName** - Can move old files into other folder and also rename with datetime/seq-no
--  **archiveNumbering** - Can control how old files are renamed on archive. Ex `DateAndSequence`
--  **enableArchiveFileCompression** - Can compress old files
 
 There are several [[FileTarget-Archive-Examples]] of how to use Static FileName with ArchiveEvery.
 
