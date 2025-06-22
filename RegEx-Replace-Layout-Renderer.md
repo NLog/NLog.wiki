@@ -1,4 +1,4 @@
-Replaces a string in the output of another layout with another string. 
+RegEx for replacing a string in the output of another layout with another string.
 
 > Platforms Supported: **All** (nuget-package [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx) is required)
 
