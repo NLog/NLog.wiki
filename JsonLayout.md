@@ -41,7 +41,7 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
   * **IncludeEmptyValue** - Include attribute when Layout output is empty. Default = `false`
     > Introduced in NLog 4.5
   * **EscapeForwardSlash** - Should forward slashes also be escaped. Default = `false`,
-    > Introduced in NLog 4.6.8. Before NLog 4.7 it did not inherit value from parent. Before NLog 5.0 the default was true
+    > Introduced in NLog 4.6.8. Before NLog 5.0 the default was true. After NLog 6.0 it has no effect.
 * **suppressSpaces** - Enable to suppress extra spaces in the output JSON. Default = `true`.
    > Introduced in NLog 4.1. Before NLog 6.0 the default was `false`
 * **indentJson** - Enables indent for JSON pretty format with newlines. Default = `false`.
