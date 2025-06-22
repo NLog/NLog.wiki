@@ -4,7 +4,7 @@ It is really easy:
 
 - Create a class that inherits from `NLog.Targets.TargetWithContext`
 - Override the `Write(LogEventInfo logEvent)` method.
-- In the body of this method invoke `this.RenderLogEvent(this.Layout, logEvent)` to get the message text, and invoke `this.GetAllProperties(logEvent)` to get structured properties.
+- In the body of this method invoke `this.RenderLogEvent(this.Layout, logEvent)` to get the message text, and invoke `this.GetAllProperties(logEvent)` to get [structured properties](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging).
 
  ⚠️  Don't forget to [[register your custom component|Register-your-custom-component]] when loading NLog config!
 
