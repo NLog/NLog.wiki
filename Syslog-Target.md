@@ -101,6 +101,26 @@ The network address can be:
   * _Grow_ - Ignore limit and grow the queue.
   * _Block_ - Block until queue is below limit.
 
+* **KeepAliveTimeSeconds** - Idle time before first TCP keep-alive probe is sent. Faster detection of stale TCP connections. Currently only implemented for TCP. `Integer`. Default: 0 (Disabled)
+
+* **SendTimeoutSeconds** - Waiting time before TCP socket send-operation fails with timeout error. Default wait forever when network cable unplugged and tcp-buffer becomes full. `Integer`. Default: 0 (Disabled)
+
+* **NoDelay** - Disable the delayed ACK timer, and avoid delay of 200 ms. Default = true.
+
+* **sslProtocols** - Enables SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
+  Possible values (combination allowed, comma separated):
+  * *None* - No SSL/TLS is used
+  * *Default* - Accepts *Tls* or *Ssl3*
+  * *Ssl2* - really not recommended
+  * *Ssl3* - not recommended
+  * *Tls* -  TLS 1.0
+  * *Tls11* -  TLS 1.1
+  * *Tls12* -  TLS 1.2
+
+* **SslCertificateFile** - Enables loading SSL certificate from local file, instead of injecting into operating system cache (Blank value means disable SSL certificate validation)
+
+* **SslCertificatePassword** - When password is needed for loading SSL certificate from local file using **SslCertificateFile**
+
 ## Example
 
 ```xml
