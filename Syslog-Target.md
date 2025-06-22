@@ -90,11 +90,11 @@ The network address can be:
 * **onConnectionOverflow** - Action that should be taken when open connections are higher than limit _maxConnections_.
   
   Possible enum values:
-  * _Discard_ - Discard new messages when reaching limit (Default) (Before NLog 5.0 it was enum value _DiscardMessage_)
-  * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
-  * _Block_ - Block until pending connections has beeen freed. 
+  * _Discard_ - Discard new messages when reaching limit (Default)
+  * _Grow_ - Send message and ignore limit
+  * _Block_ - Block until pending connections has been freed. 
 
-* **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
+* **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000
 
 * **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
   * _Discard_ - Discard the entire message (Default)
