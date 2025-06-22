@@ -1,6 +1,6 @@
 Thread identity information (name and authentication information). 
 
-> Platforms Supported: **Limited** (Not supported on NetStandard1.3+1.5)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
