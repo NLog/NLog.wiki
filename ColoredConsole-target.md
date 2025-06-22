@@ -20,7 +20,7 @@ There is also the simple [[Console-Target]] without any overhead from coloring.
           detectOutputRedirected="Boolean">
     <highlight-row condition="Condition" backgroundColor="Enum" foregroundColor="Enum"/><!-- repeated -->
     <highlight-word text="String" condition="Condition" backgroundColor="Enum" foregroundColor="Enum"
-                    ignoreCase="Boolean" regex="String" wholeWords="Boolean" compileRegex="Boolean"/><!-- repeated -->
+                    ignoreCase="Boolean" wholeWords="Boolean" /><!-- repeated -->
   </target>
 </targets>
 ```
@@ -38,8 +38,9 @@ Read more about using the [[Configuration File]].
 * **footer** - Footer. [Layout](Layout)
 
 ### Output Options
-* **StdErr** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Boolean](Data-types) Default: False
+* **StdErr** - Indicates whether the error stream (stderr) should be used instead of the output stream (stdout). [Layout](Data-types) Default: False
   > Before NLog v5.0 the property was named `errorStream`.
+  > NLog 6.0 changed property from boolean to NLog [[Layout]]
 
 * **detectConsoleAvailable** - Indicates whether the console target should disable itself when no console detected. Boolean Default: `false`
   > Introduced in NLog 4.3.10 with default: `true`, then NLog 4.4 changed default to `false`.
@@ -84,11 +85,15 @@ Each collection item is represented by \<highlight-word /> element with the foll
   * **backgroundColor** - Background color. [Color Enum](#Colors) Default: NoChange  
   * **foregroundColor** - Foreground color. [Color Enum](#Colors) Default: NoChange
   * **text** - Text to be matched. You must specify either text or regex.
-  * **regex** - Regular expression to be matched. You must specify either text or regex.  
   * **ignoreCase** - Indicates whether to ignore case when comparing texts. [Boolean](Data-types)  Default: `false` 
   * **wholeWords** - Indicates whether to match whole words only. [Boolean](Data-types) Default: `false`  
+  * **condition** - Introduced in NLog 4.7.1. Condition that must be met before scanning for words to highlight. [Condition](Conditions).
+
+### RegEx not supported
+NLog v6 no longer supports word-highlight using Regular Expressions (RegEx) and removed these options:
+
+  * **regex** - Regular expression to be matched. You must specify either text or regex.
   * **compileRegex** - Introduced in NLog 4.3. Compiles the Regex. If `false`, the regex cache is used. Setting this to `true` can improve performance, but costs memory. Default: `false`
-  * **condition** - Introduced in NLog 4.7.1. Condition that must be met before scanning for words to highlight. [Condition](Conditions). 
 
 ### Colors
 
