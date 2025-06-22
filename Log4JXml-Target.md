@@ -86,8 +86,6 @@ For SOAP-based webservice support over HTTP use WebService target.
   * _Block_ - Block until pending connections has beeen freed. 
 
 * **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000
-  > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
-  > NLog 5.0.0 enabled queue-support for UDP.
 
 * **onQueueOverflow** - Action that should be taken if pending queue of messages is larger than _maxQueueSize_.
   * _Discard_ - Discard the entire message (Default)
