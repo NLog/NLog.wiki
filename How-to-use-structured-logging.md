@@ -267,3 +267,7 @@ NLog v6 removed quotes for strings to behave like Microsoft Extensions Logging. 
 ```csharp
 LogManager.Setup().SetupSerialization(s => s.RegisterValueFormatterWithStringQuotes());
 ```
+Alternative one can use `@` to add string-quotes:
+```
+Logger.Info("Hello {@World}", "Earth"); // Outputs Hello "Earth"
+```
