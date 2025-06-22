@@ -1,6 +1,6 @@
 Render Stack trace of a log event. 
 
-> Platforms Supported: Limited (Not supported on NetStandard 1.3)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
