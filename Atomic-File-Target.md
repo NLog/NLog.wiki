@@ -24,3 +24,8 @@ Writes LogEvents to file using operating system API for atomic file appending, s
 - **keepFileOpen** - Disables atomic file appends when configured to `false`. Default: `true`
 
 Also inherits all parameters from the standard [[File-Target]].
+
+## Linux
+Linux requires platform specific publish for [Mono.Posix.NETStandard](https://www.nuget.org/packages/Mono.Posix.NETStandard/):
+
+> dotnet publish with --framework net8.0 --configuration release --runtime linux-x64
