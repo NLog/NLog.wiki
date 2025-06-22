@@ -109,8 +109,8 @@ The network address can be:
 * **SendTimeoutSeconds** - Waiting time before TCP socket send-operation fails with timeout error. Default wait forever when network cable unplugged and tcp-buffer becomes full. `Integer`. Default: 0 (Disabled)
   > Introduced in NLog 5.3.4
 
-* **NoDelay** - Disable the delayed ACK timer, and avoid delay of 200 ms. Default = false.
-  > Introduced in NLog 5.5
+* **NoDelay** - Disable the delayed ACK timer, and avoid delay of 200 ms. Default = true.
+  > Introduced in NLog 5.5. Before NLog 6.0 it was default = false.
 
 * **sslProtocols** - Get or set the SSL/TLS protocols. Default no SSL/TLS is used. Currently only implemented for TCP. Invalid certificates are **not** supported.
   > Introduced in NLog 4.6
