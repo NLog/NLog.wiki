@@ -91,7 +91,7 @@ The network address can be:
   Possible enum values:
   * _Discard_ - Discard new messages when reaching limit (Default) (Before NLog 5.0 it was enum value _DiscardMessage_)
   * _Grow_ - Send message and ignore limit (Before NLog 5.0 it was enum value _AllowNewConnnection_)
-  * _Block_ - Block until pending connections has beeen freed.
+  * _Block_ - Block until pending connections has been freed.
 
 * **maxQueueSize** - Maximum queue size for a single connection. 0 means no limit. `Integer`. Default: 10000 (Before NLog 5.0 the default was 0)
   > NLog 4.6.7 enabled queue-support for http/https and NLog 4.7.1 activated this setting for http/https.
