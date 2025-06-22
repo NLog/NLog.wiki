@@ -1,6 +1,6 @@
 Outputs the `Trace.CorrelationManager.ActivityId` as trace correlation id. 
 
-> Platforms Supported: **Limited** (Not supported NetStandard1.3+1.5)
+> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Trace](https://www.nuget.org/packages/NLog.Targets.Trace) is required)
 
 > Introduced in NLog v4.1.
 
