@@ -29,7 +29,7 @@ NLog v6 does not support Regular Expressions (RegEx), and have removed these opt
 * **compileRegex** - Compiles the Regex. Setting this to `true` can improve regex performance, but costs memory. `Boolean` Default: `False`
   > Introduced with NLog 4.7
 
-If needing Regular Expressions, then one can use `${regex-replace}` from [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx)-nuget-package.
+If needing Regular Expressions, then one can use [${regex-replace}](RegEx-Replace-Layout-Renderer) from [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx)-nuget-package.
 
 ### RegEx Examples
 Replace sensitive data, that starts with `password=` or `password:`
