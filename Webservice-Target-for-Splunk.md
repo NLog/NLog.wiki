@@ -45,6 +45,6 @@ Setup NLog Network Target:
 </target>
 ```
 
-Splunk supports SYSLOG format for TCP/UDP, so maybe try out [NLog.Targets.Syslog](https://www.nuget.org/packages/NLog.Targets.Syslog/)
+Splunk supports SYSLOG format for TCP/UDP, so maybe try out [[Syslog Target]]
 
 Notice that UDP-protocol has restrictions for log-message size, so they can become discarded.
