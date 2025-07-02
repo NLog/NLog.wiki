@@ -1,7 +1,7 @@
 ## Use
 Targets are used to display, store, or pass log messages to another destination. There are two kinds of target:
  1. Targets that writes the LogEvents
- 2. 'Wrapper' Targets that apply additional logic before writing to wrapped Target. Logic can be filtering / batching / retry-on-error / etc.
+ 2. 'Wrapper' Targets that apply additional logic when writing to wrapped Target. Logic can be filtering / batching / retry-on-error / etc.
 
 ## Available Targets
 
