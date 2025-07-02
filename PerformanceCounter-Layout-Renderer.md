@@ -1,6 +1,6 @@
 Render value retrieved from Windows Performance Counter.
    
-> Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/) with NLog 5.0
+> Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.PerformanceCounter](https://www.nuget.org/packages/NLog.PerformanceCounter/) since NLog 5.0
 
 ## Configuration Syntax
 ```
