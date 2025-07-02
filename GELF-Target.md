@@ -1,8 +1,6 @@
 Sends log messages to the remote instance of Graylog Server using Graylog Extended Log Format (GELF).
 
-> Platforms Supported: **All**
-
-> Introduced with NLog 6.0 as part of the [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network)-nuget-package
+> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network)
 
 This target inherits from the [Network Target](Network-target), and so it has also all the properties of the Network Target available. Using the [[GelfLayout]] to produce GELF JSON output.
 
