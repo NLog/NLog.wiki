@@ -1,6 +1,6 @@
 Logs text to Windows.Forms.ToolStripItem property control of specified Name. 
 
-> Platforms Supported: **.NetFramework + NETCore3.1 + NET6.0** - Requires nuget-package [NLog.Windows.Forms](https://www.nuget.org/packages/NLog.Windows.Forms/) v4.6
+> Platforms Supported: **All** - Requires nuget-package [NLog.Windows.Forms](https://www.nuget.org/packages/NLog.Windows.Forms/) v4.6
 
 ## Configuration Syntax
 ```xml
