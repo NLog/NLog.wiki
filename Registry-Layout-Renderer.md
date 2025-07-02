@@ -1,6 +1,6 @@
 A value from the Registry. 
 
-> Platforms Supported: **All** - Requires nuget-package [NLog.WindowsRegistry](https://www.nuget.org/packages/NLog.WindowsRegistry/) with NLog 5.0
+> Platforms Supported: **Windows only** - Requires nuget-package [NLog.WindowsRegistry](https://www.nuget.org/packages/NLog.WindowsRegistry/) since NLog 5.0
 
 ## Configuration Syntax
 ```
