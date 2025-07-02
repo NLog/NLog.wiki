@@ -1,6 +1,6 @@
 Render Windows identity information (username) from the current thread-context.
 
-> Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/) with NLog 5.0
+> Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/) since NLog 5.0
 
 ## Configuration Syntax
 ```
