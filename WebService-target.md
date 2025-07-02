@@ -1,6 +1,6 @@
 Calls the specified web service on each log message. 
 
-> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.WebService](https://www.nuget.org/packages/NLog.Targets.WebService) is required)
+> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.WebService](https://www.nuget.org/packages/NLog.Targets.WebService) since NLog v6
 
 ## Configuration Syntax
 ```xml
