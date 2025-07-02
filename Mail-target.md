@@ -1,6 +1,6 @@
 Sends log messages by email using SMTP protocol. 
 
-> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Mail](https://www.nuget.org/packages/NLog.Targets.Mail) is required, or alternative [MailKit](https://www.nuget.org/packages/NLog.MailKit))
+> Platforms Supported: **All**  - Requires nuget-package [NLog.Targets.Mail](https://www.nuget.org/packages/NLog.Targets.Mail) since NLog v6, or alternative [MailKit](https://www.nuget.org/packages/NLog.MailKit)
 
 Combines well with [FallbackGroup Target](https://github.com/NLog/NLog/wiki/FallbackGroup-target) in order to create a fallback with multiple SMTP Hosts, example see [here](#mail-target-wrapped-by-fallbackgroup-target).
 
