@@ -1,6 +1,6 @@
 Sends log messages to the remote instance of Log4J XML Viewer.
 
-> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) is required)
+> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) since NLog v6
 
 ⚠️ This target uses an non-standard Log4J-format that includes special NLog-schema-values (_IncludeNLogData=true_). For correct Log4J-xml-format, then use [[Chainsaw-Target]]
 
