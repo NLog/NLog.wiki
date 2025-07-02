@@ -1,6 +1,6 @@
 Impersonates another user for the duration of the write (Ex. give access-permission to file-target)
 
-> Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/) with NLog 5.0
+> Platforms Supported: **Limited** - Windows only and requires nuget-package [NLog.WindowsIdentity](https://www.nuget.org/packages/NLog.WindowsIdentity/) since NLog 5.0
 
 ## Configuration Syntax
 ```xml
