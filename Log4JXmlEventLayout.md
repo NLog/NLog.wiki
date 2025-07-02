@@ -1,6 +1,6 @@
 A specialized layout that renders Log4j-compatible XML events. 
 
-> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) is required)
+> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) since NLog v6
 
 Notice that [[Log4JXml-target]] works as a combined solution for sending Log4j-XML events over TCP / UDP / HTTP.
 
