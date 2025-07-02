@@ -1,6 +1,6 @@
 Writes LogEvents to file using GZip compression, by extending the standard NLog [[File Target]].
 
-> Platforms Supported: **All** (nuget-package [NLog.Targets.GZipFile](https://www.nuget.org/packages/NLog.Targets.GZipFile) is required)
+> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.GZipFile](https://www.nuget.org/packages/NLog.Targets.GZipFile)
 
 ## Configuration Syntax
 ```xml
