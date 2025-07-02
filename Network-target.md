@@ -1,6 +1,6 @@
 Sends log messages over the network using Tcp / Udp / Tls / Http / Https
 
-> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) is required)
+> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) since NLog v6
 
 For SOAP-based webservice support over HTTP and HTTPS use [WebService target](https://github.com/NLog/NLog/wiki/WebService-target).
 
