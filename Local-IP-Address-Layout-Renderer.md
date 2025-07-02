@@ -1,6 +1,6 @@
 The local IP address whether IPv4 or IPv6 from [NetworkInterface.GetAllNetworkInterfaces](https://docs.microsoft.com/en-us/dotnet/api/system.net.networkinformation.networkinterface.getallnetworkinterfaces)
 
-> Platforms Supported: **All** (Since NLog 6.0 then nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) is required)
+> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network) since NLog v6
 
 > Introduced with NLog 4.6.8
 
