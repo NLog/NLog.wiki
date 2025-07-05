@@ -172,10 +172,10 @@ Possible values:
 * **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special synchronization techniques that lets it keep the files open from multiple processes. The special synchronization cost performance and not compatible with platforms like UWP / Xamarin. Default: False (Before NLog 5.0 the default was `true`)
   > NLog v6 removed `concurrentWrites`-option. Instead use [[Atomic-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
 
-* **openFileCacheTimeout** - Maximum number of seconds that files are kept open. If this number is negative the files are not automatically closed after a period of inactivity. [Integer](Data-types#integer) Default: -1  
+* **openFileCacheTimeout** - Maximum number of seconds that files are kept open. Configures Timer that automatically closes file-handles, that have been open for more than specified number of seconds. [Integer](Data-types#integer) Default: -1
 
-* **openFileCacheSize** - Number of files to be kept open. Setting this to a higher value may improve performance in a situation where a single File target is writing to many files (such as splitting by level or by logger). [Integer](Data-types#integer) Default: 5  
-The files are managed on a LRU (least recently used) basis, which flushes the files that have not been used for the longest period of time should the cache become full. As a rule of thumb, you shouldn't set this parameter to a very high value. A number like 10-15 shouldn't be exceeded, because you'd be keeping a large number of files open which consumes system resources.
+* **openFileCacheSize** - Maximum number of files to be kept open. Increasing the value can improve performance, when single file target is writing to many files (such as splitting by loglevel or by logger-name). But having too many file-handles open can also hurt performance. [Integer](Data-types#integer) Default: 5
+  > NLog v6 changes from closing least recently used file to closing the oldest file handles first. This was a performance optimization to avoid keeping track of last-used timestamp for each file.
 
 * **networkWrites** - Indicates whether concurrent writes to the log file by multiple processes on different network hosts. This effectively prevents files from being kept open, so behaves just like `KeepFileOpen="false"`. [Boolean](Data-types) Default: False
   > NLog v6 removed `networkWrites`-option. Instead use `KeepFileOpen=false`.
