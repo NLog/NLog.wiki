@@ -13,8 +13,8 @@ Log text a Rich Text Box control in an existing or new form.
           maxLines="Integer"
           showMinimized="Boolean"
           toolWindow="Boolean"
-          controlName="String"
-          formName="String"
+          controlName="Layout"
+          formName="Layout"
           width="Integer"
           useDefaultRowColoringRules="Boolean">
     <word-coloring backgroundColor="String" fontColor="String" ignoreCase="Boolean"
@@ -50,8 +50,10 @@ Read more about using the [[Configuration File]].
   > This parameter is ignored when logging to existing form control. Tool windows have thin border, and do not show up in the task bar.  
 
 * **controlName** - Name of RichTextBox to which Nlog will write.
+  > NLog v6 changed type to [[Layout]]
 
 * **formName** - Name of the Form on which the control is located. If there is no open form of a specified name then NLog will create a new one.
+  > NLog v6 changed type to [[Layout]]
 
 * **width** - Initial width of the form with rich text box.  
   > This parameter is ignored when logging to existing form control.  
