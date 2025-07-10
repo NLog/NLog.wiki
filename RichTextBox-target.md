@@ -50,10 +50,10 @@ Read more about using the [[Configuration File]].
   > This parameter is ignored when logging to existing form control. Tool windows have thin border, and do not show up in the task bar.  
 
 * **controlName** - Name of RichTextBox to which Nlog will write.
-  > NLog v6 changed type to [[Layout]]
+  > NLog v6 changed type from string to [[Layout]]
 
 * **formName** - Name of the Form on which the control is located. If there is no open form of a specified name then NLog will create a new one.
-  > NLog v6 changed type to [[Layout]]
+  > NLog v6 changed type from string to [[Layout]]
 
 * **width** - Initial width of the form with rich text box.  
   > This parameter is ignored when logging to existing form control.  
