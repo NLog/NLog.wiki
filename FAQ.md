@@ -6,7 +6,7 @@
   - Output can be written in standard formats like Json / Csv / Xml or simple plain text with support for [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
   - The output can be customized to include extra context like `${threadid}` with help from [Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers).
   - NLog can use background threads for asynchronous output writing, so application threads are less impacted by logging.
-  - With a simple configuration file you can decide at runtime (after deployment), what to log and where! No need to restart the program or recycle the app pool!
+  - On-the-fly changing of the logging-configuration without needing to restart or redeploy. Configuration can be changed at runtime from code or by updating the configuration file. Updating the LogLevel filtering or the output targets.
 
 * **Is it free?**
   - Yes, it's licensed under the BSD license, so you can use it in commercial (closed source) programs without problems. 
