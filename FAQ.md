@@ -43,7 +43,7 @@
   - See also [NLog GetCurrentClassLogger vs Microsoft ILogger](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
   
 * **When a library depends on NLog, what version of NLog should be used?**
-   - If you don't use the latest additions, then you should only update every NLog major version. Since NLog 4.0 the assembly version is fixed to `4.0.0.0` and because follow [semver](https://semver.org). The end-user don't need `<assemblybinding>`-magic! So in short: your library should target NLog 5.0 and in the future NLog 6.0.
+   - If you don't use the latest additions, then you should only update every NLog major version. Since NLog 4.0 the assembly version is fixed to `4.0.0.0` and because follow [semver](https://semver.org). The end-user don't need `<assemblybinding>`-magic! So in short: your library should target NLog 4.0 and in the future NLog 5.0.
 
 * [How to properly log exceptions?](How-to-log-exceptions)
 * [How to log extra Context Information?](Context)
