@@ -8,7 +8,6 @@ Explains how to setup NLog as logging provider for .NET Core and Microsoft Exten
 
 ---
  ℹ️  See also [example in GitHub](https://github.com/NLog/NLog.Extensions.Logging/tree/master/examples/NetCore2)
-
 ---
 
 Notice that NLog can be used on .NET Core without help from Microsoft Extension Logging and NLog.Extension.Hosting. See standard [NLog Tutorial](https://github.com/NLog/NLog/wiki/Tutorial).
@@ -25,18 +24,15 @@ In Visual Studio 2017, using .NET 4.6.1+ or .NET Core 2
 Install:
 
 - The package [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging)
-- The package [Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection) - or use another DI library.
-- The package [Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json) (used in Main method `SetBasePath` + `AddJsonFile`)
 - Update the NLog package if possible
 
 e.g.
 
 ```xml
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="2.1.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="2.1.0" />
-    <PackageReference Include="NLog" Version="4.6.5" />
-    <PackageReference Include="NLog.Extensions.Logging" Version="1.5.1" />
+    <PackageReference Include="NLog" Version="5.2.5" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="5.3.5" />
   </ItemGroup>
 ```
 
@@ -49,7 +45,7 @@ We use this example:
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- XSD manual extracted from package NLog.Schema: https://www.nuget.org/packages/NLog.Schema-->
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd"
       autoReload="true"
       internalLogFile="c:\temp\console-example-internal.log"
       internalLogLevel="Info" >
@@ -70,9 +66,7 @@ We use this example:
 </nlog>
 ```
 
-It is recommended to read the [NLog Tutorial](https://github.com/NLog/NLog/wiki/Tutorial). For more detailed information about config file can be found [here](https://github.com/NLog/NLog/wiki/Configuration-file).
-
-If you like to include other targets or layout renderers, check the [Platform support](https://github.com/NLog/NLog/wiki/platform-support).
+For an introduction to the `NLog.config`-file then see the [NLog Tutorial](https://github.com/NLog/NLog/wiki/Tutorial), and for more detailed information then see [here](https://github.com/NLog/NLog/wiki/Configuration-file).
 
 Ensure to configure your project-file to copy NLog.config to the output directory:
 
@@ -106,50 +100,27 @@ Ensure to configure your project-file to copy NLog.config to the output director
 #### 3.2 Setup Microsoft Logging with Dependency Injection
 
 ```c#
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NLog;
 using NLog.Extensions.Logging;
 
 static void Main(string[] args)
 {
-   var logger = LogManager.GetCurrentClassLogger();
-   try
-   {
-      var config = new ConfigurationBuilder()
-         .SetBasePath(System.IO.Directory.GetCurrentDirectory()) //From NuGet Package Microsoft.Extensions.Configuration.Json
-         .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
-         .Build();
+   // Disposing the ServiceProvider will also flush / dispose / shutdown the NLog Logging Provider
+   using var servicesProvider = new ServiceCollection()
+      .AddTransient<Runner>() // Runner is the custom class
+      .AddLogging(loggingBuilder =>
+      {
+         // configure Logging with NLog
+         loggingBuilder.ClearProviders();
+         loggingBuilder.AddNLog(config);
+      }).BuildServiceProvider();
 
-      using var servicesProvider = new ServiceCollection()
-          .AddTransient<Runner>() // Runner is the custom class
-          .AddLogging(loggingBuilder =>
-          {
-            // configure Logging with NLog
-            loggingBuilder.ClearProviders();
-            loggingBuilder.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
-            loggingBuilder.AddNLog(config);
-          }).BuildServiceProvider();
+   var runner = servicesProvider.GetRequiredService<Runner>();
+   runner.DoAction("Action1");
 
-      var runner = servicesProvider.GetRequiredService<Runner>();
-      runner.DoAction("Action1");
-
-      Console.WriteLine("Press ANY key to exit");
-      Console.ReadKey();
-   }
-   catch (Exception ex)
-   {
-      // NLog: catch any exception and log it.
-      logger.Error(ex, "Stopped program because of exception");
-      throw;
-   }
-   finally
-   {
-      // Ensure to flush and stop internal timers/threads before application-exit (Avoid segmentation fault on Linux)
-      LogManager.Shutdown();
-   }
-}
+   Console.WriteLine("Press ANY key to exit");
+   Console.ReadKey();
 ```
 
 ### 4 Example output
