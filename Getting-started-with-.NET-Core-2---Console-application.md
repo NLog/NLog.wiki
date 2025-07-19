@@ -111,7 +111,7 @@ static void Main(string[] args)
       .AddTransient<Runner>() // Runner is the custom class
       .AddLogging(loggingBuilder =>
       {
-         // configure Logging with NLog
+         // Setup NLog for logging
          loggingBuilder.ClearProviders();
          loggingBuilder.AddNLog(config);
       }).BuildServiceProvider();
