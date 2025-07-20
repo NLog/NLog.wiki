@@ -26,8 +26,6 @@ A specialized layout that renders to Splunk JSON-format.
 
 * **ExcludeProperties** - Comma separated string with names which properties to exclude.
 
-* **IncludeProperties** - Comma separated string with names which properties to explicitly include.
-
 * **SplunkEvent**
   * **name** - Required. The name of the JSON-key
   * **layout** - The [layout](Layouts) for the JSON-value (Can be a nested JsonLayout)
