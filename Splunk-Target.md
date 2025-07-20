@@ -10,7 +10,7 @@ This target inherits from the [Network Target](Network-target), and so it has al
   <target xsi:type="Splunk"
           name="String"
           address="Layout">
-    <splunkEvent name="String" layout="Layout" /><!-- repeated -->
+    <splunkField name="String" layout="Layout" /><!-- repeated -->
   </target>
 </targets>
 ```
