@@ -5,7 +5,7 @@ A specialized layout that renders to Splunk JSON-format.
 ```xml
 <target name="jsonFile" xsi:type="File" fileName="splunk-file.json" >
       <layout xsi:type="SplunkLayout" includeEventProperties="Boolean" excludeProperties="Comma-separated list (string)">
-              <SplunkEvent name="threadid" layout="${threadid}" />
+              <SplunkField name="threadid" layout="${threadid}" />
        </layout>
 </target>
 ```
@@ -26,6 +26,6 @@ A specialized layout that renders to Splunk JSON-format.
 
 * **ExcludeProperties** - Comma separated string with names which properties to exclude.
 
-* **SplunkEvent**
+* **SplunkField**
   * **name** - Required. The name of the JSON-key
   * **layout** - The [layout](Layouts) for the JSON-value (Can be a nested JsonLayout)
