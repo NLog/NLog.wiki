@@ -121,6 +121,7 @@ static void Main(string[] args)
 
    Console.WriteLine("Press ANY key to exit");
    Console.ReadKey();
+}
 ```
 
 ### 4 Example output
