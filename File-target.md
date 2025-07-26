@@ -174,8 +174,7 @@ Possible values:
 
 * **openFileCacheTimeout** - Maximum number of seconds that files are kept open. Configures Timer that automatically closes file-handles, that have been open for more than specified number of seconds. [Integer](Data-types#integer) Default: -1
 
-* **openFileCacheSize** - Maximum number of files to be kept open. Increasing the value can improve performance, when single file target is writing to many files (such as splitting by loglevel or by logger-name). But having too many file-handles open can also hurt performance. [Integer](Data-types#integer) Default: 5
-  > NLog v6 changes from closing least recently used file to closing the oldest file handles first. This was a performance optimization to avoid keeping track of last-used timestamp for each file.
+* **openFileCacheSize** - Maximum number of files to be kept open. Closes files that have not been used for the longest period of time should the cache become full. Increasing the value can improve performance, when single file target is writing to many files (such as splitting by loglevel or by logger-name). But having too many file-handles open can also hurt performance. [Integer](Data-types#integer) Default: 5
 
 * **networkWrites** - Indicates whether concurrent writes to the log file by multiple processes on different network hosts. This effectively prevents files from being kept open, so behaves just like `KeepFileOpen="false"`. [Boolean](Data-types) Default: False
   > NLog v6 removed `networkWrites`-option. Instead use `KeepFileOpen=false`.
