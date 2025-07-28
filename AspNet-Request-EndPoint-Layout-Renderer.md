@@ -12,4 +12,4 @@ ${aspnet-request-endpoint}
 
 ## Notes
 
-See also [${aspnet-request-endpoint-group}](AspNet-Request-EndPoint-Group-Layout-Renderer)
+See also [${aspnet-request-endpoint-group}](AspNet-Request-EndPoint-Group-Layout-Renderer) and [${aspnet-request-endpoint-name}](AspNet-Request-EndPoint-Name-Layout-Renderer)
