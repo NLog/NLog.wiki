@@ -11,4 +11,4 @@ ${aspnet-request-endpoint-group}
 
 ## Notes
 
-See also [${aspnet-request-endpoint}](AspNet-Request-EndPoint-Layout-Renderer)
+See also [${aspnet-request-endpoint}](AspNet-Request-EndPoint-Layout-Renderer) and [${aspnet-request-endpoint-name}](AspNet-Request-EndPoint-Name-Layout-Renderer)
