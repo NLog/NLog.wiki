@@ -8,3 +8,8 @@ ASP.NET Http Request [EndPoint](https://learn.microsoft.com/en-us/dotnet/api/mic
 ```
 ${aspnet-request-endpoint}
 ```
+
+
+## Notes
+
+See also [${aspnet-request-endpoint-group}](AspNet-Request-EndPoint-Group-Layout-Renderer)
