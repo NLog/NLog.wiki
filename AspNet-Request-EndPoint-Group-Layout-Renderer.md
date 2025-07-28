@@ -8,3 +8,7 @@ ASP.NET Http Request [EndPoint](https://learn.microsoft.com/dotnet/api/microsoft
 ```
 ${aspnet-request-endpoint-group}
 ```
+
+## Notes
+
+See also [${aspnet-request-endpoint}](AspNet-Request-EndPoint-Layout-Renderer)
