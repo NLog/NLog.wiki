@@ -1,7 +1,7 @@
 ## Deploy NLog configuration file
 NLog scans for its configuration file at [multiple file locations](Configuration-file#configuration-file-locations). By making sure the installer-process deploys the environment specific NLog configuration-file to the install-folder, then NLog will load it automatically.
 
-There also exists XML transformation tools, that can take a single XML-file and transform it to an environment-specific result-file.
+There also exists XML transformation tools, that can take a single XML-file and transform it to an environment-specific result-file (As part of application installation).
 
 Alternative approach is having a basic NLog.config file, and use the [include-feature](https://github.com/NLog/NLog/wiki/XML-config-include-example) to apply environment-specific-overrides like this:
 
