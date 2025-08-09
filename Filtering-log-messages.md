@@ -132,7 +132,9 @@ It is possible to disable logging output completely by using `minLevel="Off"` fo
 
 Possible use-case could be to activate special debug-mode, that changes the loglevel-variable as shown above, and then schedules a timer to restore default-level to "Warn" after 5 mins. 
 
-This can also be used for [[Environment specific NLog Logging Configuration]] so Production- and Development-environment has different output-levels and destination targets.
+## Environment Specific Filtering
+
+There is a dedicated wiki-page for how to setup [[Environment specific NLog Logging Configuration]] so Production- and Development-environment can have different output-levels and destination targets.
 
 ## Fully Dynamic Filtering
 The Semi Dynamic Routing Rules improves the combination of NLog configuration loaded from config-file, and adjusting NLog configuration at runtime.
