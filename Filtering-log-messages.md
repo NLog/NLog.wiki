@@ -112,7 +112,7 @@ _logger.Debug("DEBUG build only output");
 ```
 
 ## Semi Dynamic Routing Rules
-Routing rules are more efficient than using dynamic filters, and the performance comes from static nature of the rules. NLog 4.6.7 introduced the ability to use Layout-logic for controlling LogLevel in the logging-rules, that can be explictly refreshed.
+Routing rules are more efficient than using dynamic filters, and the performance comes from static nature of the rules. NLog 4.6.7 introduced the ability to use Layout-logic for controlling LogLevel in the logging-rules, that can be explicitly refreshed.
 ```xml
 <nlog>
    <variable name="myLevel" value="Warn" />
@@ -131,6 +131,8 @@ LogManager.ReconfigExistingLoggers(); // Explicit refresh of Layouts and updates
 It is possible to disable logging output completely by using `minLevel="Off"` for the logging-rule.
 
 Possible use-case could be to activate special debug-mode, that changes the loglevel-variable as shown above, and then schedules a timer to restore default-level to "Warn" after 5 mins. 
+
+This can also be used for [[Environment specific NLog Logging Configuration]] so Production- and Development-environment has different output-levels and destination targets.
 
 ## Fully Dynamic Filtering
 The Semi Dynamic Routing Rules improves the combination of NLog configuration loaded from config-file, and adjusting NLog configuration at runtime.
