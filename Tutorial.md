@@ -106,7 +106,7 @@ The [log levels](Configuration-file#log-levels) ordered by severity:
 
 The logger is not tied to a specific target. The messages written to one logger can reach multiple targets based on the [[logging-rules configuration|Configuration-file#rules]]. Maintaining this separation lets you keep logging statements in your code and easily change how and where the logs are written, just by updating the configuration in one place. See also [Filtering log messages](Filtering-log-messages).
 
-NLog is also supported by many logging abstractions like [Microsoft Extension Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki) and [LibLog](https://github.com/damianh/LibLog).
+Instead of using NLog Logger directly, then NLog also supports logging abstractions like [Microsoft Extension Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki) or [LibLog](https://github.com/damianh/LibLog).
 
 ### Layouts and LayoutRenderers
 NLog allows you to customize how log messages are written to a NLog target. This shows the default `SimpleLayout` used by most NLog targets:
