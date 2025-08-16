@@ -44,7 +44,7 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
   > Introduced in NLog 4.6.3
 
 * **ForceWriteLine** - Call `Console.WriteLine` instead of writing directly to buffer using `Console.Write`. Available if doing console-redirection that requires `Console.WriteLine`. Default: `False`.
-  > Introduced with NLog v6.0 (Renamed `WriteBuffer` that was introduced in v4.6.8)
+  > Before NLog v6.0 the property was named `WriteBuffer` and was introduced in v4.6.8.
 
 ### Example
 ```xml
