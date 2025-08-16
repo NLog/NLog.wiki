@@ -131,7 +131,7 @@ One can also use a more complex Layout instead of `SimpleLayout`:
 See full list here: [[Layouts]]
 
 ### Target Wrappers
-NLog supports special kinds of targets which do not do any logging by themselves, but which modify the behavior of other loggers. Those targets are called wrappers. The most commonly used ones are:
+NLog supports special kinds of targets which do not do any logging by themselves, but extends the behavior of destination target. Those targets are called wrappers. The most commonly used ones are:
 * [AsyncWrapper](AsyncWrapper-target) - Improves [[Performance]] by providing asynchronous, buffered execution of target writes.
 * [BufferingWrapper](BufferingWrapper-target) - Simple batching of log messages. Maybe only send batch when certain log event occurs (Ex. Exception).
 * [FallbackGroup](FallbackGroup-target) - Provides fallback-on-error.
