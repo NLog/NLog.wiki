@@ -162,7 +162,7 @@ Possible values:
 * **enableArchiveFileCompression** - Indicates whether to compress the archive files into the zip files. [Boolean](Data-types) Default: False
   > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40 and only works with [static filename](#dynamic-vs-static-archive-logic)
   > Before NLog ver. 5.0 then the filename inside the zip-file would be original filename, instead of archive-filename.
-  > NLog v6 removed `enableArchiveFileCompression`-option. Instead use [[GZip-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile) or setup cron-job / scheduled-task for nightly compression.
+  > NLog v6 removed `enableArchiveFileCompression`-option. Instead use NTFS-compression or setup cron-job / scheduled-task for nightly compression or  [[GZip-File-Target]] or legacy [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
 
 * **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
 
