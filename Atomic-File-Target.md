@@ -1,6 +1,6 @@
 Writes LogEvents to file using operating system API for atomic file appending (`O_APPEND`), so multiple processes can write concurrently to the same file, by extending the standard NLog [[File Target]].
 
-> Platforms Supported: **All** - Requires nuget-package [NLog.Targets.AtomicFile](https://www.nuget.org/packages/NLog.Targets.AtomicFile)
+> Platforms Supported: **NET8 or .NET Framework** - Requires nuget-package [NLog.Targets.AtomicFile](https://www.nuget.org/packages/NLog.Targets.AtomicFile)
 
 ## Configuration Syntax
 ```xml
