@@ -170,7 +170,7 @@ Possible values:
 * **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. When set to `false` it will allow other applications to "take over" the filehandle, and NLog will fail logging to file. When set to `false` then it will give a major performance hit because it is expensive to open/close file-handle. If the `FileName` points to a network-path, then it is recommended to use `keepFileOpen="false"` in combination with `<targets async="true">`. [Boolean](Data-types) Default: True (Before NLog 5.0 the default was `false`)
 
 * **concurrentWrites** - Enables support for optimized concurrent writes to [same log file from multiple processes](#multi-processes-writing-same-file) on the same machine-host, when using _keepFileOpen_ = true. By using a special synchronization techniques that lets it keep the files open from multiple processes. The special synchronization cost performance and not compatible with platforms like UWP / Xamarin. Default: False (Before NLog 5.0 the default was `true`)
-  > NLog v6 removed `concurrentWrites`-option. Instead use [[Atomic-File-Target]] or [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
+  > NLog v6 removed `concurrentWrites`-option. Instead use [[Atomic-File-Target]] or legacy [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
 
 * **openFileCacheTimeout** - Maximum number of seconds that files are kept open. Configures Timer that automatically closes file-handles, that have been open for more than specified number of seconds. [Integer](Data-types#integer) Default: -1
 
