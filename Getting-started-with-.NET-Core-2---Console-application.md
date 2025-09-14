@@ -112,7 +112,7 @@ static void Main(string[] args)
       {
          // Setup NLog for logging
          loggingBuilder.ClearProviders();
-         loggingBuilder.AddNLog(config);
+         loggingBuilder.AddNLog();
       }).BuildServiceProvider();
 
    var runner = servicesProvider.GetRequiredService<Runner>();
