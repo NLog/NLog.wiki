@@ -68,9 +68,9 @@ Possible values:
 ```
 
 ## Performance
-NLog 4.6 introduces some performance optimizations for the CsvLayout. Reducing memory allocation by better buffer reuse. It is also possible to reduce the overhead of the automatic quoting logic for individual columns:
+NLog 4.6 introduces the ability to override `quoting` from automatic to the faster `Nothing` or `All`. This will skip the overhead of the automatic quoting logic for individual columns.
 
-This is example will greatly reduce the overhead of default Auto-quoting, because of the override for the individual columns:
+This example shows how to override `quoting` for individual columns for better performance:
 
 ```xml
     <layout xsi:type="CsvLayout" delimiter="Tab" withHeader="false">
