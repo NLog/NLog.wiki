@@ -116,9 +116,9 @@ Possible values:
   > Introduced with NLog v6 to replace `archiveNumbering` and `archiveDateFormat`.
 
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
-It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.  
-   - **Warning**: Before NLog 4.5 then it would lead to very aggressive cleanup if having configured `maxArchiveFiles` without having specified the special placeholder {###}, as cleanup-wildcard would become any files in the archive folder (not just log files). 
+It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.
    > NLog v6 replaces the special placeholder {###} with new `ArchiveSuffixFormat`
+   - **Warning**: Before NLog 4.5 then it would lead to very aggressive cleanup if having configured `maxArchiveFiles` without having specified the special placeholder {###}, as cleanup-wildcard would become any files in the archive folder (not just log files). 
 
 * **archiveNumbering** - Way file archives are numbered. See also [Archive Numbering Examples](FileTarget-Archive-Examples#archive-numbering-examples)   
 Possible values:
