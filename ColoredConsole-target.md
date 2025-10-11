@@ -86,7 +86,7 @@ Each collection item is represented by \<highlight-word /> element with the foll
   * **backgroundColor** - Background color. [Color Enum](#Colors) Default: NoChange  
   * **foregroundColor** - Foreground color. [Color Enum](#Colors) Default: NoChange
   * **text** - Text to be matched. You must specify either text or regex.
-  * **words** - Comma-separated list of words to be matched
+  * **words** - Comma-separated list of words to be matched (Make sure to remove leading/trailing spaces)
     > Introduced with NLog v6.0.3
   * **ignoreCase** - Indicates whether to ignore case when comparing texts. [Boolean](Data-types)  Default: `false` 
   * **wholeWords** - Indicates whether to match whole words only. [Boolean](Data-types) Default: `false`  
