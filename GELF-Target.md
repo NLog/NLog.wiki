@@ -123,6 +123,10 @@ The network address can be:
 <?xml version="1.0" encoding="utf-8"?>
 <nlog throwConfigExceptions="true">
 
+  <extensions>
+    <add assembly="NLog.Targets.Network"/>
+  </extensions>
+
   <targets>
     <target name="graylog" xsi:type="gelf" address="http://localhost:12201/gelf" />
   </targets>
