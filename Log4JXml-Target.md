@@ -144,8 +144,12 @@ For SOAP-based webservice support over HTTP use WebService target.
 <?xml version="1.0" encoding="utf-8"?>
 <nlog throwConfigExceptions="true">
 
+  <extensions>
+    <add assembly="NLog.Targets.Network"/>
+  </extensions>
+
   <targets>
-    <target name="log4j" xsi:type="Chainsaw" address="udp://127.0.0.1:5001" />
+    <target name="log4j" xsi:type="Log4JXml" address="udp://127.0.0.1:5001" />
   </targets>
 
   <rules>
