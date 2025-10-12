@@ -171,6 +171,10 @@ Notice that most Log4J-XML viewers will drop messages and stall when NLog sends 
 <?xml version="1.0" encoding="utf-8"?>
 <nlog throwConfigExceptions="true">
 
+  <extensions>
+    <add assembly="NLog.Targets.Network"/>
+  </extensions>
+
   <targets>
     <target name="throttle_log4j" type="AsyncWrapper" timeToSleepBetweenBatches="100" batchSize="1" overflowAction="Block">
       <target name="log4j" type="Log4JXml" address="tcp://127.0.0.1:5001" newline="true" />
