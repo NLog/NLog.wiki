@@ -129,6 +129,10 @@ The network address can be:
 <?xml version="1.0" encoding="utf-8"?>
 <nlog throwConfigExceptions="true">
 
+  <extensions>
+    <add assembly="NLog.Targets.Network"/>
+  </extensions>
+
   <targets>
     <target xsi:type="SysLog" name="SyslogTcp" address="tcp://localhost:514">
       <Rfc3164>false</Rfc3164>
