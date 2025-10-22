@@ -89,7 +89,7 @@ _logger.ForInfoEvent()
 
 ### Fallback to default value
 
-When LogEvent Property cannot be found (or has blank value), then one use [whenEmpty](WhenEmpty-Layout-Renderer) to specify fallback value:
+When LogEvent Property cannot be found (or has blank value), then one can use [whenEmpty](WhenEmpty-Layout-Renderer) to specify fallback value:
 ```xml
 ${event-properties:EventId:whenEmpty=42}
 ```
