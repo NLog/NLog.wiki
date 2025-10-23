@@ -32,14 +32,14 @@ Truncate after token, search for `,` and replace everything after with empty str
 
 ```xml
 <variable name="truncateAfterComma"
-  value="${replace:inner=${aspnet-request-ip}:searchFor=,.*:replaceWith=:regex=true}" />
+  value="${regex-replace:inner=${aspnet-request-ip}:searchFor=,.*:replaceWith=:regex=true}" />
 ```
 
 With Regular Expressions keep in mind the [content escaping rules](https://github.com/nlog/nlog/wiki/Configuration-file#content-escaping) to escape special characters in Regex. Specifically `}` and `\`. So for example the regular expression `(\d{3})+` would need to be escaped like so in your configuration
 
 ```xml
 <variable name="messageNoDigits" 
-  value="${replace:inner=${message}:searchFor=(\\d{3\})+:replaceWith=:regex=true}" />
+  value="${regex-replace:inner=${message}:searchFor=(\\d{3\})+:replaceWith=:regex=true}" />
 ```
 
 There is a dedicated layout [${replace-newlines}](https://github.com/NLog/NLog/wiki/Replace-NewLines-Layout-Renderer) for replacing / removing newlines (handles both Unix and Windows newlines)
