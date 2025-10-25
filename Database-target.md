@@ -70,7 +70,7 @@ Read more about using the [[Configuration File]].
 
 * **keepConnection** - Indicates whether to keep the database connection open between the log events. [Boolean](Data-types) Default: `false`
 
-* **isolationLevel** - Activates transactions when doing batching. This will improve performance as it will write multiple rows in a single transaction. Recommended to use [ReadCommitted](https://docs.microsoft.com/en-us/dotnet/api/system.data.isolationlevel) to enable. Consider adding `;ENLIST=FALSE` to ConnectionString to disable auto-enlist. Default: Not set
+* **isolationLevel** - Activates transactions when doing batching (Ex. `<targets async="true">`). This will improve performance as it will write multiple rows in a single transaction. Recommended to assign [ReadCommitted](https://docs.microsoft.com/en-us/dotnet/api/system.data.isolationlevel) to enable transactions. Consider adding `;ENLIST=FALSE` to ConnectionString to disable auto-enlist. Default: Not set
   > Introduced with NLog 4.7
 
 * **dbDatabase** - Database name. If the ConnectionString is not provided this value will be used to construct the "Database=" part of the connection string. [Layout](Layouts)
