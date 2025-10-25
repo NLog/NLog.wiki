@@ -413,7 +413,14 @@ databaseTarget.Parameters.Add(databaseParameter);
 
 ### DbProvider Examples
 
-#### MySql and .NET Core
+#### Microsoft.Data.SqlClient
+Install package: https://www.nuget.org/packages/Microsoft.Data.SqlClient/
+
+```xml
+dbProvider="Microsoft.Data.SqlClient.SqlConnection, Microsoft.Data.SqlClient"
+```
+
+#### MySql
 Install package: https://www.nuget.org/packages/MySql.Data/
 ```xml
 dbProvider="MySql.Data.MySqlClient.MySqlConnection, MySql.Data"
@@ -423,20 +430,13 @@ or if using packages: https://www.nuget.org/packages/MySqlConnector/ and https:/
 dbProvider="MySqlConnector.MySqlConnection, MySqlConnector"
 ```
 
-#### System.Data.SQLite and .NET Core
+#### System.Data.SQLite
 Install package: https://www.nuget.org/packages/System.Data.SQLite
 ```xml
 dbProvider="System.Data.SQLite.SQLiteConnection, System.Data.SQLite"
 ```
 
-#### Microsoft.Data.SqlClient and .NET Core
-Install package: https://www.nuget.org/packages/Microsoft.Data.SqlClient/
-
-```xml
-dbProvider="Microsoft.Data.SqlClient.SqlConnection, Microsoft.Data.SqlClient"
-```
-
-#### Microsoft.Data.Sqlite and .NET Core
+#### Microsoft.Data.Sqlite
 Install package: https://www.nuget.org/packages/Microsoft.Data.SQLite/
 
 ```xml
@@ -450,7 +450,7 @@ Install package: https://www.nuget.org/packages/Npgsql/
 dbProvider="Npgsql.NpgsqlConnection, Npgsql"
 ```
 
-#### Oracle.ManagedDataAccess and .NET
+#### Oracle.ManagedDataAccess
 
 ```xml
 dbProvider="Oracle.ManagedDataAccess.Client.OracleConnection, Oracle.ManagedDataAccess"
