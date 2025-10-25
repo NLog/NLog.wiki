@@ -183,6 +183,13 @@ The DbType works as follows
 - If that fails, NLog will render the layout render to string and then parse it (with usage of the optional format option).   Then it will also use the `IPropertyTypeConverter ` for converting to the desired dbType.
 - [[NoRawValue layout renderer]] could be use for forcing to use the string value.
 
+## About `allowDbNull` example
+Where null and empty string-value is converted to DbNull-value:
+
+```xml
+<parameter name="@activityid" layout="${activityid}" dbType="DbType.Guid" allowDbNull="true" />
+```
+
 ## Example Configurations
 
 ### NLog and SQL Server Example Configuration
@@ -301,69 +308,8 @@ BEGIN
 END
 ```
 
-### Example: simple logs to database target
-
-Logger call:
-```c#
-logger.Info("my info message");
-```
-
-config:
-
-```xml
-<target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
-    <commandText>
-        INSERT INTO Table
-        (message, machinename)
-        VALUES
-        (@message, @machinenameParam)
-    </commandText>
-    <parameter name="@messageParam" layout="${message}" /> <!-- this will be "my info message"-->
-    <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
-    </target>
-</targets>
-```
-
-This will create a log record in the database with "my info message" and the machine name.
-
-### Example: log with custom properties:
-Structured logging is used here. See [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
-
-
-Logger call:
-```c#
-logger.Info("my info message with {Property1}", "value1");
-```
-
-config:
-
-```xml
-<target name="apiUsageLog" xsi:type="Database" connectionStringName="connStringName">
-    <commandText>
-        INSERT INTO Table
-        (message, machinename, property1)
-        VALUES
-        (@message, @machinenameParam, @propertyParam1)
-    </commandText>
-    <parameter name="@messageParam" layout="${message}" /> <!-- this will be: my info message with "Value1" -->
-    <parameter name="@machinenameParam" layout="${machinename}" /> <!-- defined in NLog, see https://nlog-project.org/config/?tab=layout-renderers-->
-    <parameter name="@propertyParam1" layout="${event-properties:Property1}" /> <!-- this will be "value1" -->
-    </target>
-</targets>
-```
-
-This will create a log record in the database with "my info message" , the machine name and the custom property with "value1".
-
-
-### Example `allowDbNull`:
-
-```xml
-<parameter name="@activityid" layout="${activityid}" dbType="DbType.Guid" allowDbNull="true" />
-```
-
 ### Example: log with custom properties, not all in the message
 This combines structured logging and `WithProperty`. You need at least NLog 4.6.3 for this.
-
 
 Logger call:
 
