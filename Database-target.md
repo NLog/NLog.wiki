@@ -2,7 +2,7 @@ Writes log messages to the database using an ADO.NET provider. The database oper
 
 > Platforms Supported: **All** - Requires nuget-package [NLog.Database](https://www.nuget.org/packages/NLog.Database) since NLog 5.0
 
-You can use this target with various DB providers, e.g. System.Data, Microsoft.Data, Oracle, MySql, SqlLite etc. 
+You can use this target with various DB providers, e.g. System.Data, Microsoft.Data, PostgreSQL, Oracle, MySql, SqlLite etc. 
 see [Providers examples](https://github.com/NLog/NLog/wiki/Database-target#dbprovider-examples)
 
 ℹ️ Don't forget to install the needed nuget-package for your DB provider!
