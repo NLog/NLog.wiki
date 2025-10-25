@@ -47,7 +47,15 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 {
    _logger.LogDebug("Start process {ProccessName}", "Main");
 }
+```
 
+NLog.Extensions.Logging v5.3.7 adds support for using ValueTuple for single scope-property:
+```c#
+//note: render userId via ${scopeproperty:userid}
+using (_logger.BeginScope(("userid", request.UserId))
+{
+   _logger.LogDebug("Start process {ProccessName}", "Main");
+}
 ```
 
 ### Fallback to default value
