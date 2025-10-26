@@ -232,7 +232,28 @@ NLog.LogManager.Shutdown(); // Flush and close down internal threads and timers
 
 NET Application running on Mono/Linux are required to stop threads/timers before entering application shutdown phase. Failing to do this will cause unhandled exceptions and segmentation faults, and other unpredictable behavior.
 
-#### 6. Environment specific target options
+#### 6. Capture unhandled exeption
+When non-background threads dies because of unhandled Exception, then the entire application will die. For better diagnostics, then one can listen for unhandled exceptions and forward to NLog at application startup:
+```csharp
+AppDomain.CurrentAppDomain.UnhandledException += (s, e) => {
+   NLog.LogManager.GetLogger("Application").Error(e.ExceptionObject as Exception, "Unhandled Application Excception");
+};
+```
+When async Tasks dies because of unobserved Exception, then the application will continue without making any noise. For better diagnostics, then one can listen for unobserved exceptions and forward to NLog at application startup:
+```csharp
+System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (s, e) => {
+   if (e.Exception is System.OperationCanceledException)
+      NLog.LogManager.GetLogger("Application").Info(e.Exception, "Unobserved Task Cancellation");
+   else
+      NLog.LogManager.GetLogger("Application").Warn(e.Exception, "Unobserved Task Exception");
+   e.SetObserved();
+};
+```
+Notice that `TaskScheduler.UnobservedTaskException` cannot be used with partial-trust .NET Framework applications, where registration will throw `MethodAccessException`.
+
+Notice there is also `AppDomain.CurrentDomain.FirstChanceException` but one should avoid doing logging in this event-handler, since it will result in recursive-loop when NLog Target experience any Exception.
+
+#### 7. Environment specific target options
 Most NLog-Target options supports [NLog Layout](Layouts), which means the NLog-Target options can be assigned from [environment-variables](https://github.com/NLog/NLog/wiki/Environment-Layout-Renderer), [configuration-files](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) or [global diagnotic values](https://github.com/NLog/NLog/wiki/Gdc-Layout-Renderer).
 
 Thus one only have to maintain a single NLog-configuration, and all environment-specific options can be extracted to a dedicated location. See also [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
