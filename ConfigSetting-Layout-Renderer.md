@@ -1,6 +1,6 @@
 Lookup value from the appsettings.json or appsettings.Production.json and other configuration sources/overrides.
 
-> Introduced with NLog.Extensions.Logging 1.4.0 and NLog.Web.AspNetCore 4.8.0
+> Introduced with [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging) 1.4.0 and [NLog.Web.AspNetCore](https://www.nuget.org/packages/nlog.web.aspnetcore) 4.8.0
 
 ## Configuration Syntax
 ```
@@ -20,14 +20,14 @@ The `${configsetting}` needs
 ## Setup ConfigSetting
 `${configsetting}` depends on Microsoft.Extensions.Configuration being loaded first, so if loading NLog `LoggingConfiguration` very early then `${configsetting}` will not resolve the expected values. If needing to setup NLog before calling `UseNLog()` / `AddNLog()` on the `HostBuilder`, then are these options available:
 
-NLog Fluent Setup using `LoadConfigurationFromAppSettings()` from NLog.Web.AspNetCore:
+NLog Fluent Setup using `LoadConfigurationFromAppSettings()` from NLog.Web.AspNetCore-nuget-package:
 ```c#
 var logger = LogManager.Setup()
                        .LoadConfigurationFromAppSettings()
                        .GetCurrentClassLogger();
 ```
 
-NLog Fluent Setup using `LoadConfigurationFromSection(()` from NLog.Extensions.Logging:
+NLog Fluent Setup using `LoadConfigurationFromSection(()` from NLog.Extensions.Logging-nuget-package:
 ```c#
 IConfigurationRoot config = new ConfigurationBuilder()
     .AddJsonFile(path: "AppSettings.json").Build();
