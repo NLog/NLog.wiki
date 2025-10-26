@@ -240,7 +240,7 @@ AppDomain.CurrentAppDomain.UnhandledException += (s, e) => {
    NLog.LogManager.Flush();  // Ensure logs are written before application dies
 };
 ```
-When async Tasks dies because of unobserved Exception, then the application will continue without making any noise. For better diagnostics, then one can listen for unobserved exceptions and forward to NLog at application startup:
+When async Tasks dies because of unobserved Exception and finalized, then the application will continue without making any noise. For better diagnostics, then one can listen for unobserved exceptions and forward to NLog at application startup:
 ```csharp
 System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (s, e) => {
    if (e.Exception is System.OperationCanceledException)
