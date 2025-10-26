@@ -14,9 +14,6 @@ ${configsetting:item=String:default=String}
 * **item** - Key in the config. Required. Use `.` for nested objects.
 * **Default** - Default value if not present. Optional.
 
-## Register ConfigSetting Lookup
-The `${configsetting}` needs 
-
 ## Setup ConfigSetting
 `${configsetting}` depends on Microsoft.Extensions.Configuration being loaded first, so if loading NLog `LoggingConfiguration` very early then `${configsetting}` will not resolve the expected values. If needing to setup NLog before calling `UseNLog()` / `AddNLog()` on the `HostBuilder`, then are these options available:
 
