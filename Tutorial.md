@@ -237,6 +237,7 @@ When non-background threads dies because of unhandled Exception, then the entire
 ```csharp
 AppDomain.CurrentAppDomain.UnhandledException += (s, e) => {
    NLog.LogManager.GetLogger("Application").Error(e.ExceptionObject as Exception, "Unhandled Application Excception");
+   NLog.LogManager.Flush();
 };
 ```
 When async Tasks dies because of unobserved Exception, then the application will continue without making any noise. For better diagnostics, then one can listen for unobserved exceptions and forward to NLog at application startup:
