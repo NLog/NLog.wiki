@@ -2,7 +2,7 @@ ScopeContext Nested States are stored in the thread execution context. Similar t
 
 > Platforms Supported: **All** (AsyncLocal is used for NetStandard and Net46, but older platforms uses `Remoting.Messaging.CallContext`)
 
-> Introduced with NLog 5.0 that merges [MDC](MDC-Layout-Renderer) + [MDLC](MDLC-Layout-Renderer) + [NDC](NDC-Layout-Renderer) + [NDLC](NDLC-Layout-Renderer) into an unified ScopeContext.
+> Introduced with NLog 5.0 that merges [${MDC}](MDC-Layout-Renderer) + [${MDLC}](MDLC-Layout-Renderer) + [${NDC}](NDC-Layout-Renderer) + [${NDLC}](NDLC-Layout-Renderer) into an unified ScopeContext.
 
 It enables one to assign a scope-name to the active scope (Ex. a request method-name). Then all logger-events created within the scoped logical context, can automatically capture the scope-name without needing to specify it with each LogEvent. The specified scope states will automatically flow together with async Tasks.
 
