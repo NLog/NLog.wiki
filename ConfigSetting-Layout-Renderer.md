@@ -19,14 +19,14 @@ ${configsetting:item=String:default=String}
 
 But if needing to load NLog configuration early before HostBuilder is ready, then `${configsetting}` will not resolve the expected values, which might cause NLog Targets not using the expected configuration values. It is possible to setup `${configsetting}` manually for these situations.
 
-NLog Fluent Setup using `LoadConfigurationFromAppSettings()` from NLog.Web.AspNetCore-nuget-package:
+NLog Fluent Setup using `LoadConfigurationFromAppSettings()` from [NLog.Web.AspNetCore](https://www.nuget.org/packages/nlog.web.aspnetcore) nuget-package:
 ```c#
 var logger = LogManager.Setup()
                        .LoadConfigurationFromAppSettings()
                        .GetCurrentClassLogger();
 ```
 
-NLog Fluent Setup using `LoadConfigurationFromSection(()` from NLog.Extensions.Logging-nuget-package:
+NLog Fluent Setup using `LoadConfigurationFromSection(()` from [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging) nuget-package:
 ```c#
 IConfigurationRoot config = new ConfigurationBuilder()
     .AddJsonFile(path: "AppSettings.json").Build();
@@ -35,7 +35,7 @@ var logger = LogManager.Setup()
                        .GetCurrentClassLogger();
 ```
 
-NLog v4 can perform manual registration like this with NLog.Extensions.Logging:
+NLog v4 can perform manual registration like this with [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging) nuget-package:
 ```c#
 IConfigurationRoot config = new ConfigurationBuilder()
     .AddJsonFile(path: "AppSettings.json").Build();
