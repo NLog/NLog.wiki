@@ -232,7 +232,7 @@ NLog.LogManager.Shutdown(); // Flush and close down internal threads and timers
 
 NET Application running on Mono/Linux are required to stop threads/timers before entering application shutdown phase. Failing to do this will cause unhandled exceptions and segmentation faults, and other unpredictable behavior.
 
-#### 6. Capture unhandled exeption
+#### 6. Unhandled exeptions
 When non-background threads dies because of unhandled Exception, then the entire application will die. For better diagnostics, then one can listen for unhandled exceptions and forward to NLog at application startup:
 ```csharp
 AppDomain.CurrentAppDomain.UnhandledException += (s, e) => {
