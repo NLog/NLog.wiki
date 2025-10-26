@@ -247,7 +247,6 @@ System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (s, e) => {
       NLog.LogManager.GetLogger("Application").Info(e.Exception, "Unobserved Task Cancellation");
    else
       NLog.LogManager.GetLogger("Application").Warn(e.Exception, "Unobserved Task Exception");
-   e.SetObserved();
 };
 ```
 Notice that `TaskScheduler.UnobservedTaskException` cannot be used with partial-trust .NET Framework applications, where registration will throw `MethodAccessException`.
