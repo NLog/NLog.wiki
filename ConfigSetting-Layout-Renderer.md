@@ -1,35 +1,6 @@
-Value from the appsettings.json or other configuration in .NET Core
+Lookup value from the appsettings.json or appsettings.Production.json and other configuration sources/overrides.
 
 > Introduced with NLog.Extensions.Logging 1.4.0 and NLog.Web.AspNetCore 4.8.0
-
-## Register Configuration
-When calling `UseNLog()` from `NLog.Web.AspNetCore` or `NLog.Extensions.Hosting` then it will automatically register hosting environment configuration with `ConfigSettingLayoutRenderer`.
-
-But to make `${configsetting}` work during startup, before Host has been built, then [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) makes it easier to load `appsettings.json` (Since ver. 4.9.3):
-
-```c#
-// Loads appsetting.json and enables ${configsetting}
-var logger = LogManager.Setup()
-                       .LoadConfigurationFromAppSettings()
-                       .GetCurrentClassLogger();
-```
-
-Manual loading of appsettings.json with fluent API (Available with NLog v5):
-```c#
-IConfigurationRoot config = new ConfigurationBuilder()
-    .AddJsonFile(path: "AppSettings.json").Build();
-var logger = LogManager.Setup()
-                       .LoadConfigurationFromSection(config)
-                       .GetCurrentClassLogger();
-```
-
-To manual register the Microsoft Extension `IConfiguration` with `${configsetting}` for NLog v4:
-
-```c#
-IConfigurationRoot config = new ConfigurationBuilder()
-    .AddJsonFile(path: "AppSettings.json").Build();
-NLog.Extensions.Logging.ConfigSettingLayoutRenderer.DefaultConfiguration = config;
-```
 
 ## Configuration Syntax
 ```
@@ -43,7 +14,36 @@ ${configsetting:item=String:default=String}
 * **item** - Key in the config. Required. Use `.` for nested objects.
 * **Default** - Default value if not present. Optional.
 
-## Example
+## Register ConfigSetting Lookup
+The `${configsetting}` needs 
+
+## Setup ConfigSetting
+`${configsetting}` depends on Microsoft.Extensions.Configuration being loaded first, so if loading NLog `LoggingConfiguration` very early then `${configsetting}` will not resolve the expected values. If needing to setup NLog before calling `UseNLog()` / `AddNLog()` on the `HostBuilder`, then are these options available:
+
+NLog Fluent Setup using `LoadConfigurationFromAppSettings()` from NLog.Web.AspNetCore:
+```c#
+var logger = LogManager.Setup()
+                       .LoadConfigurationFromAppSettings()
+                       .GetCurrentClassLogger();
+```
+
+NLog Fluent Setup using `LoadConfigurationFromSection(()` from NLog.Extensions.Logging:
+```c#
+IConfigurationRoot config = new ConfigurationBuilder()
+    .AddJsonFile(path: "AppSettings.json").Build();
+var logger = LogManager.Setup()
+                       .LoadConfigurationFromSection(config)
+                       .GetCurrentClassLogger();
+```
+
+NLog v4 can perform manual registration like this with NLog.Extensions.Logging:
+```c#
+IConfigurationRoot config = new ConfigurationBuilder()
+    .AddJsonFile(path: "AppSettings.json").Build();
+NLog.Extensions.Logging.ConfigSettingLayoutRenderer.DefaultConfiguration = config;
+```
+
+## Examples
 
 Example: appsettings.json:
 
@@ -55,7 +55,6 @@ Example: appsettings.json:
     }
 }
 ```
-
 
 Config Setting Lookup:
 
