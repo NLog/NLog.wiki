@@ -236,7 +236,7 @@ NET Application running on Mono/Linux are required to stop threads/timers before
 When non-background threads dies because of unhandled Exception, then the entire application will die. For better diagnostics, then one can listen for unhandled exceptions and forward to NLog at application startup:
 ```csharp
 AppDomain.CurrentAppDomain.UnhandledException += (s, e) => {
-   NLog.LogManager.GetLogger("Application").Error(e.ExceptionObject as Exception, "Unhandled Application Excception");
+   NLog.LogManager.GetLogger("Application").Error(e.ExceptionObject as Exception, "Unhandled Application Exception");
    NLog.LogManager.Flush();  // Ensure logs are written before application dies
 };
 ```
