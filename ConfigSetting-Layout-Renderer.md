@@ -15,7 +15,9 @@ ${configsetting:item=String:default=String}
 * **Default** - Default value if not present. Optional.
 
 ## Setup ConfigSetting
-`${configsetting}` depends on Microsoft.Extensions.Configuration being loaded first, so if loading NLog `LoggingConfiguration` very early then `${configsetting}` will not resolve the expected values. If needing to setup NLog before calling `UseNLog()` / `AddNLog()` on the `HostBuilder`, then are these options available:
+`${configsetting}` depends on Microsoft.Extensions.Configuration being loaded and available, so if using `UseNLog()` or `AddNLog()` on HostBuilder then everything will work out-of-the-box.
+
+But if needing to load NLog configuration early before HostBuilder is ready, then `${configsetting}` will not resolve the expected values, which might cause NLog Targets not using the expected configuration values. It is possible to setup `${configsetting}` manually for these situations.
 
 NLog Fluent Setup using `LoadConfigurationFromAppSettings()` from NLog.Web.AspNetCore-nuget-package:
 ```c#
