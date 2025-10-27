@@ -16,7 +16,7 @@ ${gdc:item=String}
 * **item** - Name of the item. Required. **Note** Before NLog 5.0 it was case-sensitive.
 * **culture** - The culture used for rendering. Introduced in NLog 5.0. Default value is `CultureInfo.InvariantCulture`
 * **format** - Format for conversion from object to string. Introduced in NLog 4.5. 
-  * `@` means serialize object properties into Json-format.
+  * `format=@` means serialize object properties into Json-format.
 
 ## Example
 ### Simple Properties
