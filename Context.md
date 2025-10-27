@@ -4,6 +4,7 @@ Besides the information included with the log message, then there are several op
 - [${level}](Level-Layout-Renderer) - LogEvent Level of importance / severity.
 - [${exception}](Exception-layout-renderer) - Exception object included with the LogEvent.
 - [${event-properties}](EventProperties-Layout-Renderer) - LogEvent Properties - From [Structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging) or explicity added to `LogEventInfo.Properties`.
+- [${gdc}](Gdc-Layout-Renderer) - Global Diagnostic Context for application-wide static context assigned at startup.
 - [${scopeproperty}](ScopeProperty-Layout-Renderer) - Provide context properties for the current thread with async Task-support
   > Replaces the legacy [${mdlc}](MDLC-Layout-Renderer) and [${mdc}](MDC-Layout-Renderer) from before NLog 5.0
 - [${scopenested}](ScopeNested-Layout-Renderer) - Provide nested scope details for the current thread with async Task-support 
