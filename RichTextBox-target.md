@@ -98,3 +98,7 @@ Each collection item is represented by \<row-coloring /> element with the follow
 When application logging-thread writes to the RichTextBox, then it must post a message to the application message-pump, so the GUI-thread can update the RichTextBox. If the application logger-thread is very busy then it will fill up the application message-pump, and the entire application will hang or become unresponsive.
 
 NLog.Windows.Forms ver 6.0.3 adds support for batch-writing, so instead of posting a message to application message-pump for each LogEvent, then it will post a batch of LogEvents. This requires that RichTextBox-Target is wrapped in [[AsyncWrapper-Target]] (Ex. `<targets async="true">`).
+
+If the application logger-thread is so busy that batch-writing is not enough, then one can also use these options to throttle the [[AsyncWrapper-Target]]:
+- `FullBatchSizeWriteLimit`= 1 (Ensure the background-writer-thread must reschedule before writing next batch)
+- `TimeToSleepBetweenBatches` = 50 (How many milliseconds before background-writer-thread can reschedule)
