@@ -1,1 +1,1 @@
-Page moved to [NLog.Windows.Forms - RichTextBoxTarget](https://github.com/NLog/NLog.Windows.Forms/wiki/RichTextBoxTarget)
+Page moved to [RichTextBoxTarget - NLog.Windows.Forms](https://github.com/NLog/NLog.Windows.Forms/wiki/RichTextBoxTarget)
