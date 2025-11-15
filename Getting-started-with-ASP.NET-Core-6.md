@@ -70,7 +70,7 @@ We use this example:
     <!-- Keep output from Microsoft.Hosting.Lifetime to console for fast startup detection -->
     <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" writeTo="lifetimeConsole" />
 
-    <logger name="*" minLevel="Trace" writeTo="ownFile-web" />
+    <logger name="*" minlevel="Trace" writeTo="ownFile-web" />
   </rules>
 </nlog>
 ```
