@@ -201,7 +201,7 @@ public class HomeController : Controller
 
 When starting the ASP.NET Core website, we get two files:
 
-#### nlog-own-2021-12-01.log (partial)
+#### nlog-own-2025-11-15.log (partial)
 
 ```
 2025-11-15 22:33:24.7160|0|DEBUG|NLog_Web_Example.Program|init main |url: |action: 
@@ -224,7 +224,7 @@ When starting the ASP.NET Core website, we get two files:
 2025-11-15 22:33:27.9868|2|INFO|Microsoft.AspNetCore.Hosting.Diagnostics|Request finished HTTP/2 GET https://localhost:7080/ - 200 - text/html;+charset=utf-8 231.7421ms |url: https://localhost/|action: Index
 ```
 
-#### nlog-all-2021-12-01.log
+#### nlog-all-2021-11-15.log
 
 ```
 2025-11-15 22:33:24.7160|0|DEBUG|NLog_Web_Example.Program|init main 
