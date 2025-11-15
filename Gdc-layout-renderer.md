@@ -2,9 +2,9 @@ Global Diagnostic Context (GDC) - Dictionary structure for global settings for t
 
 > Platforms Supported: **All** (NLog 4.1 allows storing any `Object` type, not just `String`)
 
-GDC properties should be assigned at application-startup and remain static and immutable during the lifetime of the application/process. Do NOT modify the GDC as part of the logging operations, as it will have unwanted side-effects. If needing to include additional context information for a specific logevent, then consider using `Logger.WithProperty()` or `Logger.PushScopeProperty()`.
+GDC properties should be assigned at application-startup and remain static and immutable during the lifetime of the application/process. Do NOT modify the GDC as part of the logging operations, as it will have unwanted side-effects. If needing to include additional context information for a specific logevent, then consider using `Logger.WithProperty()` or `Logger.PushScopeProperty()`. See also [NLog Context](Context).
 
-NLog also supports alternative locations for global state like [Environment Variables](https://github.com/NLog/NLog/wiki/Environment-layout-renderer), [AppSettings.json](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer), etc. See also [NLog Context](Context).
+NLog also supports alternative locations for global state like [Environment Variables](https://github.com/NLog/NLog/wiki/Environment-layout-renderer), [AppSettings.json](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer), etc.
 
 ## Configuration Syntax
 ```
