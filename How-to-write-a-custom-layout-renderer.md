@@ -43,11 +43,14 @@ Include the [NLog.Web](https://www.nuget.org/packages/NLog.Web/) (ASP.NET Classi
 And usage:
 
 ```c#
-using NLog.Web.LayoutRenderers; 
+using NLog;
 
-AspNetLayoutRendererBase.Register("SessionItem1", 
-      (logEventInfo, httpContext, loggingConfiguration)
-           => httpContext.Session["SessionItem"]); // usage ${SessionItem1}
+LogManager.Setup().SetupExtensions(builder =>
+{
+    builder.RegisterAspNetLayoutRenderer("SessionItem1",
+        (logEventInfo, httpContext, loggingConfiguration)
+            => httpContext.Session.GetString("SessionItem")); // usage ${SessionItem1}
+});
 ```
 
 ## Class
