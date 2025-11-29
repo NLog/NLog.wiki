@@ -257,16 +257,6 @@ When starting the ASP.NET Core website, we get two files:
 2021-12-01 12:14:49.5951|1|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Connections|Connection id "0HNHF721G7VDL" started. 
 2021-12-01 12:14:49.6058|6|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets|Connection id "0HNHF721G7VDL" received FIN. 
 2021-12-01 12:14:49.6058|6|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets|Connection id "0HNHF721G7VDM" received FIN. 
-2021-12-01 12:14:49.6058|1|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware|Failed to authenticate HTTPS connection. System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
-   at System.Net.Security.SslStream.<FillHandshakeBufferAsync>g__InternalFillHandshakeBufferAsync|189_0[TIOAdapter](TIOAdapter adap, ValueTask`1 task, Int32 minSize)
-   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](TIOAdapter adapter)
-   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](TIOAdapter adapter, Boolean receiveFirst, Byte[] reAuthenticationData, Boolean isApm)
-   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
-2021-12-01 12:14:49.6058|1|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware|Failed to authenticate HTTPS connection. System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
-   at System.Net.Security.SslStream.<FillHandshakeBufferAsync>g__InternalFillHandshakeBufferAsync|189_0[TIOAdapter](TIOAdapter adap, ValueTask`1 task, Int32 minSize)
-   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](TIOAdapter adapter)
-   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](TIOAdapter adapter, Boolean receiveFirst, Byte[] reAuthenticationData, Boolean isApm)
-   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
 2021-12-01 12:14:49.6058|2|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Connections|Connection id "0HNHF721G7VDL" stopped. 
 2021-12-01 12:14:49.6058|2|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Connections|Connection id "0HNHF721G7VDM" stopped. 
 2021-12-01 12:14:49.6058|7|DEBUG|Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets|Connection id "0HNHF721G7VDL" sending FIN because: "The Socket transport's send loop completed gracefully." 
