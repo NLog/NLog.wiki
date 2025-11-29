@@ -61,12 +61,12 @@ We use this example:
 
   <!-- rules to map from logger name to target -->
   <rules>
+    <!-- All logs, including from Microsoft -->
+    <logger name="*" minlevel="Trace" writeTo="allfile" />
+
     <!-- Suppress output from Microsoft framework when non-critical -->
     <logger name="System.*" finalMinLevel="Warn" />
     <logger name="Microsoft.*" finalMinLevel="Warn" />
-
-    <!-- All logs, including from Microsoft -->
-    <logger name="*" minlevel="Trace" writeTo="allfile" />
 
     <!-- Keep output from Microsoft.Hosting.Lifetime to console for fast startup detection -->
     <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" writeTo="lifetimeConsole" />
