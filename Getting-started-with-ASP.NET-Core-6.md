@@ -86,15 +86,8 @@ Notice that one might have to pay special attention to the [Hosting Lifetime Sta
 Update the program.cs to include `UseNLog()`
 
 ```c#
-using NLog;
-using NLog.Web;
-
 // Early init of NLog to allow startup and exception logging, before host is built
-var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
-logger.Debug("init main");
-
-try
-{
+NLogStart.Wrap((logger) => {
     var builder = WebApplication.CreateBuilder(args);
 
     // Add services to the container.
@@ -116,27 +109,44 @@ try
 
     app.UseHttpsRedirection();
     app.UseStaticFiles();
-
     app.UseRouting();
-
     app.UseAuthorization();
-
     app.MapControllerRoute(
         name: "default",
         pattern: "{controller=Home}/{action=Index}/{id?}");
 
     app.Run();
-}
-catch (Exception exception)
+});
+```
+Add a new file with the class `NLogStart.cs`:
+```c#
+using NLog;
+
+public static class NLogStart
 {
-    // NLog: catch setup errors
-    logger.Error(exception, "Stopped program because of exception");
-    throw;
-}
-finally
-{
-    // Ensure to flush and stop internal timers/threads before application-exit (Avoid segmentation fault on Linux)
-    NLog.LogManager.Shutdown();
+    public static void Wrap(Action<Logger> action)
+    {
+        var logger = NLog.LogManager.Setup()
+            .LoadConfigurationFromFile("nlog.config")
+            // Or use ".LoadConfigurationFromAppSettings()" instead if you want to define the nlog config in "appsettings.json"
+            .GetCurrentClassLogger();
+        try
+        {
+            logger.Debug("init main");
+            action.Invoke(logger);
+        }
+        catch (Exception exception)
+        {
+            //NLog: catch setup errors
+            logger.Error(exception, "Stopped program because of exception");
+            throw;
+        }
+        finally
+        {
+            // Ensure to flush and stop internal timers/threads before application-exit (Avoid segmentation fault on Linux)
+            NLog.LogManager.Shutdown();
+        }
+    }
 }
 ```
 
