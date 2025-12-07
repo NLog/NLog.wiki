@@ -8,7 +8,7 @@ Render a NLog variable. The variable value can be set from the XML config and/or
 
 > Performance is better when using NLog variables directly in config file (Ex. `${myvar}`), instead of using this layout renderer that always performs dynamic lookup (Ex. `${var:myvar}`). But this layout renderer reacts to NLog variables being modified at runtime.
 
-> Modifying NLog variables at runtime together with NLog configuration changes/reload can cause unexpected changes to NLog variables and produce unexpected output. Consider using [[GDC layout renderer]] for simple values, that doesn't make use of NLog Layout logic for better performance.
+> Modifying NLog variables at runtime together with NLog configuration changes/reload can cause unexpected changes to NLog variables and produce unexpected output. Consider using [[GDC layout renderer]] as optimized for simple values, that doesn't make use of NLog Layout logic.
 
 ## Configuration Syntax
 ```
