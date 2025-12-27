@@ -39,7 +39,7 @@ Read more about using the [[Configuration File]].
 
 * **SyslogMessageId** - EventId to recognize the Syslog Message Type.
 
-* **SyslogLevel** - Syslog Level Mapping.
+* **SyslogLevel** - [Syslog Level Mapping](https://nlog-project.org/documentation/v6.0.0/html/T_NLog_Layouts_SyslogLevel.htm). Default automatically converts from NLog LogLevel.
 
 * **SyslogFacility** - [Syslog Device Facility](https://nlog-project.org/documentation/v6.0.0/html/T_NLog_Layouts_SyslogFacility.htm). Default = User
 
