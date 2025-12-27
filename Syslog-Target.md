@@ -41,7 +41,7 @@ Read more about using the [[Configuration File]].
 
 * **SyslogLevel** - Syslog Level Mapping.
 
-* **SyslogFacility** - [Syslog Device Facility](https://github.com/NLog/NLog.Targets.Network/blob/master/src/NLog.Targets.Network/Layouts/SyslogFacility.cs). Default = User
+* **SyslogFacility** - [Syslog Device Facility](https://nlog-project.org/documentation/v6.0.0/html/T_NLog_Layouts_SyslogFacility.htm). Default = User
 
 * **SyslogTimestamp** - Syslog DateTime Format when Rfc5424. Default = `${date:format=o}`
 
