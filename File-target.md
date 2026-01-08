@@ -117,8 +117,6 @@ Possible values:
 
 * **archiveOldFileOnStartup** - Archive old log file on startup. Default: False
 
-* **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
-
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
 It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.
    > NLog v6 replaces the special placeholder {###} with new `ArchiveSuffixFormat`
@@ -166,6 +164,8 @@ Possible values:
   > Introduced in NLog ver. 4.0. Not supported for .Net35 + .Net40 and only works with [static filename](#dynamic-vs-static-archive-logic)
   > Before NLog ver. 5.0 then the filename inside the zip-file would be original filename, instead of archive-filename.
   > NLog v6 removed `enableArchiveFileCompression`-option. Instead use NTFS-compression or setup cron-job / scheduled-task for nightly compression or  [[GZip-File-Target]] or legacy [NLog.Targets.ConcurrentFile](https://www.nuget.org/packages/NLog.Targets.ConcurrentFile)
+
+* **writeFooterOnArchivingOnly** - Indicates whether the footer should be written only when the file is archived. If `False`, the footer will also be written when starting to write to a different file and when the target is closed [Boolean](Data-types) Default: False
 
 ### Performance Tuning Options
 * **keepFileOpen** - Indicates whether to keep log file open instead of opening and closing it on each logging event. When set to `false` it will allow other applications to "take over" the filehandle, and NLog will fail logging to file. When set to `false` then it will give a major performance hit because it is expensive to open/close file-handle. If the `FileName` points to a network-path, then it is recommended to use `keepFileOpen="false"` in combination with `<targets async="true">`. [Boolean](Data-types) Default: True (Before NLog 5.0 the default was `false`)
