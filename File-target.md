@@ -100,8 +100,6 @@ Possible values:
   * WriteThrough - The system writes through any intermediate cache and goes directly to disk.
 
 ### Archival Options
-* **deleteOldFileOnStartup** - Indicates whether to delete old log file on startup. [Boolean](Data-types) Default: False. This option works only when the "FileName" parameter denotes a single file.
-
 * **archiveAboveSize** - Size in bytes above which log files will be automatically archived. [Long](Data-types#long)  
   > Before NLog ver. 4.5.7  then this would not work together with `archiveNumbering=Date`. Newer version will correctly merge into the existing file on archive.
 
@@ -116,6 +114,8 @@ Possible values:
   > Introduced with NLog v6 to replace `archiveNumbering` and `archiveDateFormat`.
 
 * **archiveOldFileOnStartup** - Archive old log file on startup. Default: False
+
+* **deleteOldFileOnStartup** - Indicates whether to delete old log file on startup. [Boolean](Data-types) Default: False. This option works only when the "FileName" parameter denotes a single file.
 
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
 It may contain a special placeholder {###} that will be replaced with a sequence of numbers depending on the archiving strategy. The number of hash characters used determines the number of numerical digits to be used for numbering files.
