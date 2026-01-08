@@ -112,7 +112,7 @@ Possible values:
 
   > NLog 5.0 added support for `archiveNumbering="Sequence"` with custom `archiveFileName`-path
 
-* **archiveSuffixFormat** - Filename-suffix to append, when the archive-logic is rolling to the next file. Works like `string.Format` where `{0}` outputs archive-sequence-number and `{1}` outputs the `archiveFileName`-timestamp. If specifying `archiveFileName` to activate `File.Move`-logic, then suffix will apply to `archiveFileName`. Example: `archiveSuffixFormat="_{0:000}"`.
+* **archiveSuffixFormat** - Filename-suffix to append, when the archive-logic is rolling to the next file. Works like `string.Format` where `{0}` outputs archive-sequence-number and `{1}` outputs the `archiveFileName`-timestamp. Default: `_{0:00}`.
   > Introduced with NLog v6 to replace `archiveNumbering` and `archiveDateFormat`.
 
 * **archiveFileName** - Name of the file to be used for an archive. [Layout](Layouts)  
