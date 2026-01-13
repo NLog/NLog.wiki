@@ -80,5 +80,5 @@ The Event Log has a limit in the number of bytes in a message. From [MSDN](https
 ```
 
 ```c#
-NLog.LogManager.GetLogger("ApplicationEventLog").WithProperty("EventdId", 42).Error("Kilroy was here");
+NLog.LogManager.GetLogger("ApplicationEventLog").WithProperty("EventId", 42).Error("Kilroy was here");
 ```
