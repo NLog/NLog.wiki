@@ -119,7 +119,7 @@ the type via XML.
 
 Your custom time source can be loaded by NLog just like any other NLog
 extension. See [how to use the custom target / layout
-renderer](<Extending%20NLog>).
+renderer]((Extending%20NLog)).
 
 The Runtime Configuration would look like this:
 
