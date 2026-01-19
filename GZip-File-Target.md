@@ -30,3 +30,13 @@ Writes LogEvents to file using GZip compression, by extending the standard NLog 
 - **archiveOldFileOnStartup** - Disables GZip compression when configured to `false`. Default: `true`
 
 Also inherits all parameters from the standard [[File-Target]].
+
+## Tools
+Linux has the [zutils](https://www.nongnu.org/zutils/zutils.html) to make it easier to view / tail GZip compressed log-files:
+| Tool | Description | Example |
+|-------|--------------|----------|
+| **zcat** | Decompresses and copies files to standard output. | `zcat <path_to_gzipped_log_file>` |
+| **zgrep** | Decompresses and searches files for a regular expression. | `zgrep -i <path_to_gzipped_log_file>` |
+| **zless** | Decompresses and view in pages. | `zless <path_to_gzipped_log_file>` |
+| **zmore** | Decompresses and view in pages. | `zmore <path_to_gzipped_log_file>` |
+| **ztest** | Tests integrity of compressed files. | `zcat <path_to_gzipped_log_file>` |
