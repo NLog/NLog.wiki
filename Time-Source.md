@@ -39,7 +39,7 @@ NLog.Time.TimeSource.Current = new NLog.Time.AccurateUtcTimeSource();
 
 ### Provided Time Sources
 
-The time source implementations that are included with NLog, either provides local-time or UTC-time. Where NLog uses `FastLocal` by default with low accuracy, but high performance:
+The time source implementations that are included with NLog, either provides local-time or UTC-time. Where NLog uses `FastLocal` by default with low accuracy, but high performance. For monotonic timestamp then consider using `AccurateUTC`:
 
 | **XML Configuration** | **Is Default?** | **Runtime Configuration** | **Time** | **Accuracy** | **Speed** |
 |-----------------------|-----------------|---------------------------|----------|--------------|-----------|
@@ -47,6 +47,8 @@ The time source implementations that are included with NLog, either provides loc
 | FastUTC               | No              | FastUtcTimeSource         | UTC      | 16ms         | very fast |
 | AccurateLocal         | No              | AccurateLocalTimeSource   | local    | 1ms          | slow      |
 | AccurateUTC           | No              | AccurateUtcTimeSource     | UTC      | 1ms          | fast      |
+
+
 
 Performance benchmarks for time source implementations (used [BenchmarkDotNet](https://github.com/PerfDotNet/BenchmarkDotNet)):
 
