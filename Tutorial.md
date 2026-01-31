@@ -256,7 +256,7 @@ Notice that `TaskScheduler.UnobservedTaskException` cannot be used with partial-
 Notice there is also `AppDomain.CurrentDomain.FirstChanceException` but one should avoid doing logging in this event-handler, since it will result in recursive-loop when NLog Target experience any Exception.
 
 #### 7. Environment specific target options
-Most NLog-Target options supports [NLog Layout](Layouts), which means the NLog-Target options can be assigned from [environment-variables](https://github.com/NLog/NLog/wiki/Environment-Layout-Renderer), [configuration-files](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) or [global diagnotic values](https://github.com/NLog/NLog/wiki/Gdc-Layout-Renderer).
+Most NLog-Target options supports [NLog Layout](Layouts), which means the NLog-Target options can be assigned from [environment-variables](https://github.com/NLog/NLog/wiki/Environment-Layout-Renderer), [configuration-files](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer) or [global diagnotic context (GDC)](https://github.com/NLog/NLog/wiki/Gdc-Layout-Renderer).
 
 Thus one only have to maintain a single NLog-configuration, and all environment-specific options can be extracted to a dedicated location. See also [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
 
