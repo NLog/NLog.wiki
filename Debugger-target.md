@@ -15,13 +15,19 @@ Writes log messages to the attached managed debugger (Ex. Visual Studio Output W
 Read more about using the [[Configuration File]].
 
 ## Parameters
-### General Options
 * **name** - Name of the target.
-
-### Layout Options
 * **layout** - Text to be rendered. [Layout](Data-types) Required. Default: `${longdate}|${level:uppercase=true}|${logger}|${message:withexception=true}`
-* **header** - Layout used to format header-output when initializing. Layout
-* **footer** - Layout used to format footer-output when closing. Layout
+* **header** - Layout used to format header-output when initializing.
+* **footer** - Layout used to format footer-output when closing. 
+* **Category** - Layout used to format the category. Default: `${logger}`
+  > Introduced with NLog v6.1
+* **MaxMessageSize** - Max message length in characters before applying `OnOverflow`-action (0 means unlimited) . Default: `0`.
+  > Introduced with NLog v6.1
+* **OnOverflow** - Action to perform when max message size is exceeded. Default: `Split`
+  > Introduced with NLog v6.1
+  - `Truncate` - Truncate the message to fit.
+  - `Split` - Split the message into multiple logevents.
+  - `Discard` - Discard the entire message.
 
 ### Examples
 From [stackoverflow](https://stackoverflow.com/a/260576/767425) 
