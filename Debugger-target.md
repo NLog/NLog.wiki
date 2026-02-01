@@ -26,7 +26,7 @@ Read more about using the [[Configuration File]].
 * **OnOverflow** - Action to perform when max message size is exceeded. Default: `Split`
   > Introduced with NLog v6.1
   - `Truncate` - Truncate the message to fit.
-  - `Split` - Split the message into multiple logevents.
+  - `Split` - Split the big message into multiple log messages.
   - `Discard` - Discard the entire message.
 
 ### Examples
