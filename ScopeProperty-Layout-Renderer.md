@@ -52,7 +52,7 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 NLog.Extensions.Logging v5.3.7 adds support for using ValueTuple for single scope-property (better performance):
 ```c#
 //note: render userId via ${scopeproperty:userid}
-using (_logger.BeginScope(("userid", request.UserId))
+using (_logger.BeginScope(("userid", request.UserId)))
 {
    _logger.LogDebug("Start process {ProccessName}", "Main");
 }
