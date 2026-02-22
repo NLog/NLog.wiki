@@ -28,6 +28,7 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
 
 ```xml
 <attribute name="Details" layout="${event-properties:item=CustomJsonDoc}" encode="false" />
+<attribute name="Details" layout="${event-properties:item=IntegerOrderId}" encode="false" />
 ```
 
 ## Parameters
