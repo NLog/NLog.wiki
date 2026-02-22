@@ -51,7 +51,7 @@ You can disable JSON encoding by setting **encode="false"**. This will let you t
    > Introduced in NLog 4.3.7
 * **IncludeGdc** - Indicates whether to include contents of the [[GlobalDiagnosticsContext|GDC-Layout-Renderer]] (GDC) dictionary.  Default = `false`.
   > Introduced in NLog 4.4.10
-* **IncludeEventProperties**  - Include all events properties of a logevent? Default = `false`.
+* **IncludeEventProperties**  - Include LogeEvent Properties dictionary? Default = `false`.
   > Before NLog 5.0 option was named **IncludeAllProperties**
 * **IncludeScopeProperties** - Indicates whether to include [[ScopeContext Properties|ScopeProperty-Layout-Renderer]] dictionary. Default = `false`.
   > Before NLog 5.0 option was named **IncludeMdlc** or **IncludeMdc** 
