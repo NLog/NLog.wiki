@@ -68,10 +68,6 @@ When a name contains a comma, single quote the value. E.g. `'value,withquote',va
 * **DottedRecursion** - Flatten object-property-names when using `IncludeEventProperties` for compact Json-documents. Default = `false`.
   > Introduced in NLog 6.1
 
-## Notes
-* Currently the layout will always create a non-nested object with properties.
-* The JSON will be written on one line, so no newlines. 
-
 ## Advanced examples
 
 ### From the API:
