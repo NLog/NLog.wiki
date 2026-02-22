@@ -65,7 +65,7 @@ When a name contains a comma, single quote the value. E.g. `'value,withquote',va
   > Introduced in NLog 4.5. Before NLog 5.0 the default was `0`(No object reflection)
 * **EscapeForwardSlash** - Should forward slashes be escaped? If true, `/` will be converted to `\/`. Default = `false`.
   > Introduced in NLog 4.6.8. Before NLog 5.0 the default was `true`
-* **DottedRecursion** - Flatten object-property-names when using `IncludeEventProperties` for simpler Json-document. Default = `false`.
+* **DottedRecursion** - Flatten object-property-names when using `IncludeEventProperties` for compact Json-documents. Default = `false`.
   > Introduced in NLog 6.1
 
 ## Notes
