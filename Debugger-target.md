@@ -5,11 +5,7 @@ Writes log messages to the attached managed debugger (Ex. Visual Studio Output W
 ## Configuration Syntax
 ```xml
 <targets>
-  <target xsi:type="Debugger"
-          name="String"
-          footer="Layout"
-          layout="Layout"
-          header="Layout" />
+  <target xsi:type="Debugger" name="String" layout="Layout" />
 </targets>
 ```
 Read more about using the [[Configuration File]].
