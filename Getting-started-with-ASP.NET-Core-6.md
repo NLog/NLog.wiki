@@ -100,7 +100,7 @@ try
     // Add services to the container.
     builder.Services.AddControllersWithViews();
 
-    // NLog: Setup NLog for Dependency injection
+    // NLog: Register as Logging Provider
     builder.Logging.ClearProviders();
     builder.Host.UseNLog();
 
