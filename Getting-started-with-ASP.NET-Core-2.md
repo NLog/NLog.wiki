@@ -127,7 +127,7 @@ public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
             logging.ClearProviders();
             logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
         })
-        .UseNLog();  // NLog: setup NLog for Dependency injection
+        .UseNLog();  // NLog: Register as Logging Provider
 ```
 
 ### 5. Configure appsettings.json
