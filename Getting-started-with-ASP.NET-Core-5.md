@@ -130,7 +130,7 @@ namespace ASP.NET_Core_5_NLog_Example
                     logging.ClearProviders();
                     logging.SetMinimumLevel(LogLevel.Trace);
                 })
-                .UseNLog();  // NLog: Setup NLog for Dependency injection
+                .UseNLog();  // NLog: Register as Logging Provider
     }
 }
 ```
