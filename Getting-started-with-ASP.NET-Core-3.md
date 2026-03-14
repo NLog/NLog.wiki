@@ -139,7 +139,7 @@ public static IHostBuilder CreateHostBuilder(string[] args) =>
             logging.ClearProviders();
             logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
         })
-        .UseNLog();  // NLog: Setup NLog for Dependency injection
+        .UseNLog();  // NLog: Register as Logging Provider
 ```
 
 ### 5. Configure appsettings.json
