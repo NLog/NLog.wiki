@@ -11,7 +11,7 @@ NLog.LogManager.Setup().SetupExtensions(ext => {
 });
 ```
 
-This will improve application startup-time, as one can skip assembly-loading and assembly-scanning for NLog-extension-types. It is also required if wanting to perform application trimming (linker-tree-shake).
+This will improve application startup-time, as one can skip assembly-loading and assembly-scanning for NLog-extension-types. It also ensures that build-trimming for the application will work (linker-tree-shake).
 
 Note registrations must be performed before `LogManager.Configuration` is loaded, which happens automatically on calling `LogManager.GetLogger("..")` or `LogManager.GetCurrentClassLogger()`
 
