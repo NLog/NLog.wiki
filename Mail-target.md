@@ -66,7 +66,7 @@ Read more about using the [[Configuration File]].
 ### Message Options
 * **subject** - Mail subject. [Layout](Data-types) Required. Default: Message from NLog on ${machinename}
 
-* **to** - Recipients' email addresses separated by semicolons (e.g. john@domain.com;jane@domain.com). [Layout](Data-types). Starting in NLog 4.0 this field is no longer required, but To, BCC or CC should be defined otherwise an exception is thrown. 
+* **to** - Recipients' email addresses separated by semicolons (e.g. john@domain.com;jane@domain.com). [Layout](Data-types).
 
 * **bcc** - BCC email addresses separated by semicolons (e.g. john@domain.com;jane@domain.com). [Layout](Data-types)
 
