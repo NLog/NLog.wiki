@@ -76,11 +76,8 @@ Read more about using the [[Configuration File]].
 
 * **body** - Same as _Layout_ property. Mail message body (repeated for each log message send in one mail). [Layout](Data-types) Default: `${message}${newline}` 
 
-* **priority** - The mail message priority.
-  - When using NLog without NLog.MailKit package, use System.Net.Mail.MailPriority.`Low`, `Normal`, `High`. 
-  - When using Nlog + NLog.MailKit versions up to v3.1, the valid values are MimeKit.MessagePriority.`NonUrgent`, `Normal`, `Urgent`
-  - NLog.MailKit v3.2 and above accepts `NonUrgent / Low` , `Normal` , `Urgent / High` for backward compatibility 
-
+* **priority** - The mail message priority. `Low` / `Normal` / `High`
+  - NLog.MailKit v3.2 (and newer) accepts `NonUrgent / Low` , `Normal` , `Urgent / High` (Supports `MimeKit.MessagePriority`)
 
 ### SMTP Options
 * **smtpUserName** - Username used to connect to SMTP server (used when SmtpAuthentication is set to "basic"). [Layout](Data-types)
