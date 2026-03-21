@@ -52,7 +52,7 @@ Possible values:
 
 * **MethodName** - Web service method name for soap:Envelope (Soap11 + Soap12)
 
-* **encoding** - Encoding. Encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx)
+* **encoding** - Encoding. Encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx). Default: `UTF-8`
 
 * **includeBOM** - Skip or add Byte-order-mark (BOM) for UTF-8. Only used if encoding is set to UTF-8, because a BOM is optional in UTF-8.  default: `false`. For more info on BOM, check [Wikipedia](https://en.wikipedia.org/wiki/Byte_order_mark).
 Possible options: 
