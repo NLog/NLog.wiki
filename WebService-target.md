@@ -69,6 +69,9 @@ Possible values:
 
 * **MethodName** - Web service method name for soap:Envelope (Soap11 + Soap12)
 
+* **Expect100Continue** - Indicates whether to use http 100-Continue behavior, where the client sends headers and expects a 100-Continue response from the server before sending the request body. This feature is enabled by default for .NET Framework and can cause delays especially when http-server does not support the protocol. Setting this to `false` can improve performance in such cases.
+  > Introduced with NLog.Targets.WebService ver. 6.1.1
+
 * **PreAuthenticate** - Indicates whether to pre-authenticate the HttpWebRequest (Requires 'Authorization' in **Headers** parameters)
 
 * **ProxyType** - Configuration of HttpWebRequest.Proxy. Default: DefaultWebProxy (Introduced with NLog 4.5)  
