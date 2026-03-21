@@ -9,12 +9,9 @@ Calls the specified web service using HTTP/HTTPS-request for each log message.
           name="String"
           url="System.Uri"
           encoding="Encoding"
-          includeBOM="Nullable boolean"
           protocol="Enum"
           namespace="String"
-          methodName="String"
-          preAuthenticate="Boolean"
-          userAgent="Layout">
+          methodName="String">
     <parameter name="String" layout="Layout" parametertype="System.Type"/><!-- repeated -->
     <header name="String" layout="Layout"/><!-- repeated -->
   </target>
