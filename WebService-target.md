@@ -39,19 +39,6 @@ Calls the specified web service using HTTP/HTTPS-request for each log message.
 * **url** - Web service URI. Layout Required.
   > NLog 5.0 changed property-type from string to NLog [[Layout]].
 
-* **encoding** - Encoding. Encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx)
-
-* **includeBOM** - Skip or add Byte-order-mark (BOM) for UTF-8. Only used if encoding is set to UTF-8, because a BOM is optional in UTF-8.  default: `false`. For more info on BOM, check [Wikipedia](https://en.wikipedia.org/wiki/Byte_order_mark).
-Possible options: 
-  - `null`: doesn’t change BOM. 
-  - `true`: always include UTF-8 BOM UTF-8 encodings. 
-  - `false`: default, always skip BOM on UTF-8 encodings.
-
-* **escapeDataRfc3986** - NLog will by default encode parameters as UTF8 and escape special characters according to Rfc2396. To escape data according to standard Rc3986, set this option to 'true' (Available from NLog 4.4)
-
-* **escapeDataNLogLegacy** - NLog will by default encode parameters as UTF8 and escape special characters according to Rfc2396. To escape data according to the old non-standard NLog style, set this option to 'true' (Available from NLog 4.4)
-  > NLog v6 no longer supports this encoding, and marked option obsolete.
-
 * **Protocol** - Protocol to be used when calling web service. Default: Soap11  
 Possible values:  
   * JsonPost - JSON POST  - introduced in NLog 4.4 - ContentType "application/json"
@@ -64,6 +51,19 @@ Possible values:
 * **Namespace** - Web service namespace for soap:Envelope (Soap11 + Soap12)
 
 * **MethodName** - Web service method name for soap:Envelope (Soap11 + Soap12)
+
+* **encoding** - Encoding. Encoding name like "utf-8", "ascii" or "utf-16". See [Encoding class on MSDN](http://msdn.microsoft.com/en-us/library/system.text.encoding%28v=vs.110%29.aspx)
+
+* **includeBOM** - Skip or add Byte-order-mark (BOM) for UTF-8. Only used if encoding is set to UTF-8, because a BOM is optional in UTF-8.  default: `false`. For more info on BOM, check [Wikipedia](https://en.wikipedia.org/wiki/Byte_order_mark).
+Possible options: 
+  - `null`: doesn’t change BOM. 
+  - `true`: always include UTF-8 BOM UTF-8 encodings. 
+  - `false`: default, always skip BOM on UTF-8 encodings.
+
+* **escapeDataRfc3986** - NLog will by default encode parameters as UTF8 and escape special characters according to Rfc2396. To escape data according to standard Rc3986, set this option to 'true' (Available from NLog 4.4)
+
+* **escapeDataNLogLegacy** - NLog will by default encode parameters as UTF8 and escape special characters according to Rfc2396. To escape data according to the old non-standard NLog style, set this option to 'true' (Available from NLog 4.4)
+  > NLog v6 no longer supports this encoding, and marked option obsolete.
 
 * **Expect100Continue** - Indicates whether to use http 100-Continue behavior, where the client sends headers and expects a 100-Continue response from the server before sending the request body. This feature is enabled by default for .NET Framework and can cause delays especially when http-server does not support the protocol. Setting this to `false` can improve performance in such cases.
   > Introduced with NLog.Targets.WebService ver. 6.1.1
