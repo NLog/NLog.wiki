@@ -8,7 +8,6 @@ Calls the specified web service using HTTP/HTTPS-request for each log message.
   <target xsi:type="WebService"
           name="String"
           url="System.Uri"
-          encoding="Encoding"
           protocol="Enum"
           namespace="String"
           methodName="String">
