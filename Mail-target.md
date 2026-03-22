@@ -225,7 +225,7 @@ Example configuration that buffers LogEvents and sends entire batch on error Log
 ```
 
 ## Using Mail-Target with GMail
-`smtpAuthentication="Basic"` enables use of `smtpUserName` and `smtpPassword` as NetworkCredentials, which can be used for sending OAuth ClientId (username) and OAuth ClientSecret (password).
+`smtpAuthentication="Basic"` enables use of NetworkCredentials, which can be used for sending OAuth ClientId (`smtpUserName`) and OAuth ClientSecret (`smtpPassword`).
 
 ```xml
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
