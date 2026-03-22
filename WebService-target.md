@@ -1,4 +1,4 @@
-Calls the specified web service using HTTP/HTTPS-request for each log message. 
+Calls the specified REST web service using HTTP/HTTPS-request for each log message. 
 
 > Platforms Supported: **All** - Requires nuget-package [NLog.Targets.WebService](https://www.nuget.org/packages/NLog.Targets.WebService) since NLog v6
 
