@@ -80,24 +80,25 @@ Read more about using the [[Configuration File]].
   - NLog.MailKit v3.2 (and newer) accepts `NonUrgent / Low` , `Normal` , `Urgent / High` (Supports `MimeKit.MessagePriority`)
 
 ### SMTP Options
-* **smtpUserName** - Username used to connect to SMTP server (used when SmtpAuthentication is set to "basic"). [Layout](Data-types)
+* **smtpServer** - SMTP Server to be used for sending. [Layout](Data-types) Required.
 
-* **enableSsl** - Indicates whether SSL (secure sockets layer) should be used when communicating with SMTP server. [Boolean](Data-types) Default: False.
-  > Notice SMTP/SSL, SMTP over SSL, or SMTPS with port 465 is only supported by [NLog.MailKit](https://www.nuget.org/packages/NLog.MailKit). See [issue 1226](https://github.com/NLog/NLog/issues/1226)  
-
-* **secureSocketOption** - Only in NLog.Mailkit 2.1+. Provides a way of specifying the SSL and/or TLS encryption. Default StartTlsWhenAvailable. Options: None, Auto, SslOnConnect, StartTls & StartTlsWhenAvailable. If **enableSsl** is set to `true`, SslOnConnect will be used
-
-* **smtpPassword** - Password used to authenticate against SMTP server (used when SmtpAuthentication is set to "basic"). [Layout](Data-types)
+* **smtpPort** - Port number that SMTP Server is listening on. [Integer](Data-types) Default: 25. Note: port 465 isn't working with SSL. See [issue 1226](https://github.com/NLog/NLog/issues/1226)
 
 * **smtpAuthentication** - SMTP Authentication mode. Default: None  
 Possible values:
   * _Basic_ - Basic - username and password.
   * _None_ - No authentication.
   * _Ntlm_ - NTLM Authentication using network credentials of user currently logged on (Same as `SmtpClient.UseDefaultCredentials = true`)
+  * _OAuth2_ - MailKit OAuth2 authentication where `SmtpUserName` provides clientid, and `SmtpPassword` provides clientSecret/accessToken.
 
-* **smtpServer** - SMTP Server to be used for sending. [Layout](Data-types) Required.
+* **smtpUserName** - Username used to connect to SMTP server (used when SmtpAuthentication is set to "basic"). [Layout](Data-types)
 
-* **smtpPort** - Port number that SMTP Server is listening on. [Integer](Data-types) Default: 25. Note: port 465 isn't working with SSL. See [issue 1226](https://github.com/NLog/NLog/issues/1226)
+* **smtpPassword** - Password used to authenticate against SMTP server (used when SmtpAuthentication is set to "basic"). [Layout](Data-types)
+
+* **enableSsl** - Indicates whether SSL (secure sockets layer) should be used when communicating with SMTP server. [Boolean](Data-types) Default: False.
+  > Notice SMTP/SSL, SMTP over SSL, or SMTPS with port 465 is only supported by [NLog.MailKit](https://www.nuget.org/packages/NLog.MailKit). See [issue 1226](https://github.com/NLog/NLog/issues/1226)  
+
+* **secureSocketOption** - Only in NLog.Mailkit 2.1+. Provides a way of specifying the SSL and/or TLS encryption. Default StartTlsWhenAvailable. Options: None, Auto, SslOnConnect, StartTls & StartTlsWhenAvailable. If **enableSsl** is set to `true`, SslOnConnect will be used
 
 * **useSystemNetMailSettings** - Force using smtp configuration from system.net/mailSettings. [Boolean](Data-types) Default: False
 
