@@ -30,7 +30,7 @@ Here is an example of a configuration file which enables internal logging to a f
 </nlog>
 ```
 
-If not getting internal logger output, then make sure the `NLog.config` file has `Build Action` set. See also [[Logging-troubleshooting]]. Alternative try to activate Internal Logging programmatically.
+If not getting internal logger output, then make sure the `NLog.config` file has `Build Action` set to `Copy if newer`. See also [[Logging-troubleshooting]]. Alternative try to activate Internal Logging programmatically.
 
 ## Enabling internal logging programmatically
 Internal logging can be configured through code by setting the following properties on InternalLogger class:
