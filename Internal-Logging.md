@@ -41,8 +41,8 @@ Internal logging can be configured through code by setting the following propert
 * **NLog.Common.InternalLogger.LogWriter** - specifies a `TextWriter` object to use for logging.
 * **NLog.Common.InternalLogger.IncludeTimestamp** - enables or disables whether timestamps should be included in the internal log output
   > Introduced with NLog 4.3
-* **NLog.Common.InternalLogger.LogMessageReceived** - Raises an [event](https://nlog-project.org/documentation/v4.7.0/html/T_NLog_Common_InternalLoggerMessageEventArgs.htm) for every message received by InternalLogger
-  > Introduced with NLog 4.7
+* **NLog.Common.InternalLogger.InternalEventOccurred** - event-callback for every internal logger event.
+  > Introduced with NLog 6.0 and replaces the now obsolete [LogMessageReceived](https://nlog-project.org/documentation/v4.7.0/html/E_NLog_Common_InternalLogger_LogMessageReceived.htm)
 
 For best diagnostic output then make sure to enable NLog InternalLogger, before creating the first NLog Logger-object.
 
