@@ -58,10 +58,10 @@ class Program
     NLog.Common.InternalLogger.LogToConsole = true;
  
     // enable internal logging to a file
-    NLog.Common.InternalLogger.LogFile = "c:\\nlog-internal.txt"; // On Linux one can use "/home/nlog-internal.txt"
+    NLog.Common.InternalLogger.LogFile = "c:\\nlog-internal.txt"; // On Linux "/home/nlog-internal.txt"
 
-    // enable internal logging to a custom TextWriter
-    NLog.Common.InternalLogger.LogWriter = new StringWriter(); //e.g. TextWriter writer = File.CreateText("C:\\perl.txt")
+    // enable internal logging to a custom TextWriter. Ex. TextWriter writer = File.CreateText("C:\\perl.txt")
+    NLog.Common.InternalLogger.LogWriter = new StringWriter();
 
     // set internal log level
     NLog.Common.InternalLogger.LogLevel = NLog.LogLevel.Debug;
