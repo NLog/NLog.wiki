@@ -55,6 +55,7 @@ class Program
     {
         NLog.Common.InternalLogger.LogLevel = NLog.LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
+        // Perform test output, ensure first NLog Logger is created after InternalLogger is enabled.
         NLog.Common.InternalLogger.LogFile = @"c:\temp\nlog-internal.txt"; // On Linux "/home/nlog-internal.txt"
         Logger logger = LogManager.GetLogger("foo");
         logger.Info("Program started");
