@@ -86,6 +86,7 @@ class Program
     static void Main()
     {
         NLog.LogManager.ThrowExceptions = true; // TODO Remove this when done trouble-shooting
+
         NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
         NLog.Common.InternalLogger.LogFile = "c:\temp\nlog-internal.txt"; // On Linux "/home/nlog-internal.txt"
