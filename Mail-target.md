@@ -98,7 +98,13 @@ Possible values:
 * **enableSsl** - Indicates whether SSL (secure sockets layer) should be used when communicating with SMTP server. [Boolean](Data-types) Default: False.
   > Notice SMTP/SSL, SMTP over SSL, or SMTPS with port 465 is only supported by [NLog.MailKit](https://www.nuget.org/packages/NLog.MailKit). See [issue 1226](https://github.com/NLog/NLog/issues/1226)  
 
-* **secureSocketOption** - Only in NLog.Mailkit 2.1+. Provides a way of specifying the SSL and/or TLS encryption. Default StartTlsWhenAvailable. Options: None, Auto, SslOnConnect, StartTls & StartTlsWhenAvailable. If **enableSsl** is set to `true`, SslOnConnect will be used
+* **secureSocketOption** - NLog.Mailkit ver. 2.1 (and newer) supports both SSL / TLS encryption. Default: StartTlsWhenAvailable.
+Possible values:
+  * _None_ - No SSL or TLS encryption should be used.
+  * _Auto_ - Allow the MailKit.IMailService to decide which SSL or TLS options to use. If the server does not support SSL or TLS, then no encryption.
+  * _SslOnConnect_ - The connection should use SSL or TLS encryption immediately.
+  * _StartTls_ - The connection should use TLS encryption immediately.
+  * _StartTlsWhenAvailable_ - Elevates the connection to use TLS encryption immediately, when supported by server.
 
 * **useSystemNetMailSettings** - Force using smtp configuration from system.net/mailSettings. [Boolean](Data-types) Default: False
 
