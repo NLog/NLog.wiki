@@ -89,7 +89,7 @@ Possible values:
   * _Basic_ - Basic - username and password.
   * _None_ - No authentication.
   * _Ntlm_ - NTLM Authentication using network credentials of user currently logged on (Same as `SmtpClient.UseDefaultCredentials = true`)
-  * _OAuth2_ - NLog.Mailkit ver. 6.0.5 (and newer) supports OAuth2 authentication where `SmtpUserName` provides clientid, and `SmtpPassword` provides clientSecret/accessToken.
+  * _OAuth2_ - NLog.Mailkit ver. 6.1.3 (and newer) supports OAuth2 authentication where `SmtpUserName` provides clientid, and `SmtpPassword` provides clientSecret/accessToken.
 
 * **smtpUserName** - Username used to connect to SMTP server (used when SmtpAuthentication is set to "basic"). [Layout](Data-types)
 
