@@ -118,7 +118,7 @@ Possible values:
   * _PickupDirectoryFromIis_ - Email is copied to the pickup directory used by a local Internet Information Services (IIS) for delivery.
   * _SpecifiedPickupDirectory_ - Email is copied to the directory specified by the PickupDirectoryLocation property for delivery by an external application.
 
-* **skipCertificateValidation** - Only for NLog.MailKit. Introduced in NLog.MailKit 1.1 - skip SSL certification check
+* **skipCertificateValidation** - NLog.Mailkit ver. 1.1 (and newer) can skip SSL certificate validation check. Maybe useful for self-signed certificates, but not recommended for production.
 
 * **mailheader** - Specify one or more email-message-headers (Ex. `Message-Id`)
   > Introduced with NLog v5.1.3 and NLog.MailKit v5.1
