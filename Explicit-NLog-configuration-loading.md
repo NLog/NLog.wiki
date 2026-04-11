@@ -11,9 +11,7 @@ NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration("nlog.co
 The configuration can also come from standard string like this:
 
 ```c#
-var xmlStream = new System.IO.StringReader(xmlString);
-var xmlReader = System.Xml.XmlReader.Create(xmlStream);
-NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(xmlReader, null);
+NLog.LogManager.Configuration = NLog.Config.XmlLoggingConfiguration.CreateFromXmlString(xmlString);
 ```
 
 NLog v5 introduces this fluent extension-method:
