@@ -8,7 +8,7 @@ NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration("nlog.co
 ```
 
 ## Loading NLog configuration from string
-The configuration can also come from standard string like this:
+The configuration can also come from standard string like this with NLog v4.6:
 
 ```c#
 NLog.LogManager.Configuration = NLog.Config.XmlLoggingConfiguration.CreateFromXmlString(xmlString);
