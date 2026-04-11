@@ -35,10 +35,10 @@ public static Stream GetEmbeddedResourceStream(Assembly assembly, string resourc
   return null;
 }
 
-var nlogConfigFile = GetEmbeddedResourceStream(myAssembly, "NLog.config");
-if (nlogConfigFile != null)
+var nlogConfigStream = GetEmbeddedResourceStream(myAssembly, "NLog.config");
+if (nlogConfigStream != null)
 {
-    var xmlString = new System.IO.StreamReader(nlogConfigFile).ReadToEnd();
+    var xmlString = new System.IO.StreamReader(nlogConfigStream).ReadToEnd();
     NLog.LogManager.Configuration = NLog.Config.XmlLoggingConfiguration.CreateFromXmlString(xmlString);
 }
 ```
@@ -66,6 +66,6 @@ To explicly read file from [Android Assets](https://learn.microsoft.com/en-us/xa
 ```c#
 AssetManager assets = this.Assets;
 var assetStream = assets.Open("NLog.config");
-var xmlReader = System.Xml.XmlReader.Create(assetStream);
-NLog.LogManager.Configuration = new XmlLoggingConfiguration(xmlReader, null);
+var xmlString = new System.IO.StreamReader(assetStream).ReadToEnd();
+NLog.LogManager.Configuration = NLog.Config.XmlLoggingConfiguration.CreateFromXmlString(xmlString);
 ```
