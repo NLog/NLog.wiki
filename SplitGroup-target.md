@@ -2,6 +2,8 @@ Writes log events to all targets.
 
 > Platforms Supported: **All**
 
+ ℹ️ Better to specify multiple targets directly in the logging rule, than to use SplitGroup target since it has performance overhead.
+
 ## Configuration Syntax
 ```xml
 <targets>
