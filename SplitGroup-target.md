@@ -1,4 +1,4 @@
-Writes log events to all targets. 
+Writes log events to all wrapped targets. 
 
 > Platforms Supported: **All**
 
