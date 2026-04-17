@@ -26,7 +26,7 @@ NLog can be configured using XML by adding a `NLog.config` file to your applicat
       xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd NLog.xsd">
 
     <targets>
-        <target name="logfile" xsi:type="File" fileName="file.txt" />
+        <target name="logfile" xsi:type="File" fileName="logfile.txt" />
         <target name="logconsole" xsi:type="Console" />
     </targets>
 
