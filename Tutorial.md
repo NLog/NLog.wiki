@@ -58,7 +58,7 @@ NLog 5.0 introduces a [[Fluent-Configuration-API]] so you can do this instead:
 ```csharp
 NLog.LogManager.Setup().LoadConfiguration(builder => {
    builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToConsole();
-   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "file.txt");
+   builder.ForLogger().FilterMinLevel(LogLevel.Debug).WriteToFile(fileName: "logfile.txt");
 });
 ```
 
