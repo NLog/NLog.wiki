@@ -43,7 +43,7 @@ Alternative one can configure programmatically by doing this in code:
 var config = new NLog.Config.LoggingConfiguration();
 
 // Targets where to log to: File and Console
-var logfile = new NLog.Targets.FileTarget("logfile") { FileName = "file.txt" };
+var logfile = new NLog.Targets.FileTarget("logfile") { FileName = "logfile.txt" };
 var logconsole = new NLog.Targets.ConsoleTarget("logconsole");
             
 // Rules for mapping loggers to targets            
