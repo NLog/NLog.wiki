@@ -29,7 +29,7 @@ Read more about using the [[Configuration File]].
 From [stackoverflow](https://stackoverflow.com/a/260576/767425) 
 ```xml
 <targets>
-  <target name="debugger" xsi:type="Debugger" layout="${logger}::${message}"/>
+  <target name="debugger" xsi:type="Debugger" layout="${level}|${message:withException=true}"/>
 </targets>
 
 <rules>
