@@ -1,6 +1,6 @@
 Render the application domain name.
 
-> Platforms Supported: **All** (Fake AppDomain used for NetStandard)
+> Platforms Supported: **All**
 
 ## Configuration Syntax
 ```
