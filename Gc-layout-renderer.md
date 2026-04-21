@@ -16,4 +16,4 @@ ${gc:property=Enum}
   * CollectionCount2 - The number of Gen2 collections.
   * MaxGeneration - Maximum generation number supported by GC.
   * TotalMemory - Current heap size in bytes excluding fragmentation.
-  * TotalMemoryForceCollection - Current heap size in bytes excluding fragmentation (after having performed full garbage collection)
+  * TotalMemoryForceCollection - Current heap size in bytes excluding fragmentation (after having forced full garbage collection)
