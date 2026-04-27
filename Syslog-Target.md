@@ -142,7 +142,7 @@ The network address can be:
   </targets>
 
   <rules>
-    <logger name="*" minlevel="Trace" writeTo="syslog" />
+    <logger name="*" minlevel="Trace" writeTo="SyslogTcp" />
   </rules>
 </nlog>
 ```
