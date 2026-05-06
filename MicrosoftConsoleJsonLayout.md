@@ -6,7 +6,7 @@ A custom [NLog JsonLayout](Jsonlayout)  that renders to JSON to simulate Microso
 
 ```xml
 <target name="jsonFile" xsi:type="File" fileName="${logFileNamePrefix}.json" >
-      <layout xsi:type="MicrosoftConsoleJsonLayout" includeScopes="Boolean">
+      <layout xsi:type="MicrosoftConsoleJsonLayout" includeScopes="Boolean" includeActivityIds="Boolean">
          <attribute name="extraPropertyName" layout="extraPropertyValue" />
          <state name="extraStateName" layout="extraStateValue" />
       </layout>
