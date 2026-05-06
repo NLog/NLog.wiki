@@ -1,6 +1,6 @@
 A specialized layout that renders like default Microsoft Console Logger with Microsoft AddConsole Formatter.
 
-> Platforms Supported: **All**
+> Platforms Supported: **All** - Requires nuget-package [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging)
 
 > Introduced with NLog.Extensions.Logging ver. 1.7.2
 
