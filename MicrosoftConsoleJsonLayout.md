@@ -28,6 +28,10 @@ This would write:
 
 - **IncludeActivityIds** - Includes TraceId + SpanId + ParentId from System.Diagnostics.Activity.Current
   > Introduced with NLog.Extensions.Logging ver. 6.1.3 - Simulates `ActivityTrackingOptions.TraceId | ActivityTrackingOptions.SpanId | ActivityTrackingOptions.ParentId`
-  > 
 
 - **TimestampFormat** - Override the format of the UTC Timestamp. Default = "O"
+
+- **IndentJson** - Enables indent for JSON pretty format with newlines (From [[JsonLayout]]). Default = false
+
+- **DottedRecursion** - Flatten object-property-names (From [[JsonLayout]]). Default = false
+  > Introduced with NLog.Extensions.Logging ver. 6.1.1
