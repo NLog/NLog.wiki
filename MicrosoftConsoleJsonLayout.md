@@ -1,6 +1,6 @@
 A custom [NLog JsonLayout](Jsonlayout)  that renders to JSON to simulate Microsoft Logging `AddJsonConsole`.
 
-> Platforms Supported: **All**
+> Platforms Supported: **All** - Requires nuget-package [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging)
 
 > Introduced with NLog.Extensions.Logging ver. 5.0
 
