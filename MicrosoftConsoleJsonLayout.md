@@ -26,4 +26,8 @@ This would write:
 
 - **IncludeScopes** - Include ScopeContext Nested states as additional Scopes-attribute.
 
+- **IncludeActivityIds** - Includes TraceId + SpanId + ParentId from System.Diagnostics.Activity.Current
+  > Introduced with NLog.Extensions.Logging ver. 6.1.3 - Simulates `ActivityTrackingOptions.TraceId | ActivityTrackingOptions.SpanId | ActivityTrackingOptions.ParentId`
+  > 
+
 - **TimestampFormat** - Override the format of the UTC Timestamp. Default = "O"
