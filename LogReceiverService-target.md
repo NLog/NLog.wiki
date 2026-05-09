@@ -18,7 +18,7 @@ Sends log messages to a NLog Receiver Service (using WCF or Web Services).
 ```
 Read more about using the [Configuration File](Configuration-file).
 
-Note it is recommended to also apply [[BufferingWrapper-target]] with a FlushTimeout of 200ms (or higher), as LogReceiverService-target will by default create/open connection for each LogEvent.
+Note it is recommended to also apply [[BufferingWrapper-target]] with a FlushTimeout of 200ms (or higher), as LogReceiverService-target will by default create/open new connection for each batch of LogEvents.
 
 ## Parameters
 ### General Options
