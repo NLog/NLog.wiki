@@ -44,7 +44,7 @@ When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `Beg
 ```c#
 using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
 {
-   _logger.Info("Hello World"); // Render userId via ${scopeproperty:userid} in target output
+   _logger.LogDebug("Hello {World}", "Earth"); // Render userId via ${scopeproperty:userid} in target output
 }
 ```
 
@@ -52,7 +52,7 @@ NLog.Extensions.Logging v5.3.7 adds support for using ValueTuple for single scop
 ```c#
 using (_logger.BeginScope(("userid", request.UserId)))
 {
-   _logger.Info("Hello World"); // Render userId via ${scopeproperty:userid} in target output
+   _logger.LogDebug("Hello {World}", "Earth"); // Render userId via ${scopeproperty:userid} in target output
 }
 ```
 
