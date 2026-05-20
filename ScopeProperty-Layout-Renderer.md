@@ -42,19 +42,17 @@ using (logger.PushScopeProperty("PropertyName", "PropertyValue"))
 When using NLog.Extensions.Logging or NLog.Web.AspNetCore, you can also use `BeginScope` and [more advanced options](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-properties-with-Microsoft-Extension-Logging):
 
 ```c#
-//note: render userId via ${scopeproperty:userid}
 using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
 {
-   _logger.LogDebug("Start process {ProccessName}", "Main");
+   _logger.Info("Hello World"); // Render userId via ${scopeproperty:userid} in target output
 }
 ```
 
 NLog.Extensions.Logging v5.3.7 adds support for using ValueTuple for single scope-property (better performance):
 ```c#
-//note: render userId via ${scopeproperty:userid}
 using (_logger.BeginScope(("userid", request.UserId)))
 {
-   _logger.LogDebug("Start process {ProccessName}", "Main");
+   _logger.Info("Hello World"); // Render userId via ${scopeproperty:userid} in target output
 }
 ```
 
