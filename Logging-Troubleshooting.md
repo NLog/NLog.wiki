@@ -23,15 +23,15 @@ These steps help isolate the problem area:
 
 ### 1. Verify configuration file loading
 
-Ensure `NLog.config` xml-file is located in the application’s base directory, as the primary location of the [multiple file location](https://github.com/NLog/NLog/wiki/Configuration-file#configuration-file-locations) scanned by NLog at runtime.
+Ensure `NLog.config` xml-file is located in the application’s base directory, as the primary location of the [multiple file location](https://github.com/NLog/NLog/wiki/Configuration-file#configuration-file-locations) scanned by NLog at startup.
 
 * Ensure `NLog.config` has:
   * Build Action = Content
   * Copy to Output Directory = Copy if newer
-* On Linux, file name must be `nlog.config` (case-sensitive)
+* On Linux, file name must be `nlog.config` (all lowercase as case-sensitive)
 * Some NuGet packages may modify `Web.config` or `App.config` and override logging configuration
-* Avoid the deprecated [NLog.Config](https://www.nuget.org/packages/NLog.Config/) NuGet package, which may overwrite or reset configuration during deployment
-* Verify that the deployed configuration matches the expected version
+* Do NOT use the deprecated [NLog.Config](https://www.nuget.org/packages/NLog.Config/) NuGet-package, which may overwrite or reset configuration during deployment.
+* Verify that the deployed configuration matches the expected version.
 
 ---
 
@@ -78,7 +78,7 @@ It can also reveal permission issues, file access errors, and target initializat
 
 If no InternalLogger output appears, then logging configuration may be initialized at different location in the application (or not at all).
 
-Logging configuration is initially loaded when first Logger is created. Try to enable [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) from code at application startup **before any logger usage**.
+Try to enable [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) from code at application startup. Ensure it happens before before any logger usage (like static Logger objects), as configuration is initially loaded when first Logger is created. 
 
 ```csharp
 class Program
@@ -104,7 +104,7 @@ class Program
 
 ### 5. Simplify logging rules
 
-Reduce logging rule complexity to eliminate matching issues. And avoid relative file-paths so file-location is predictable:
+Reduce logging rule complexity to eliminate matching issues, by adding rule which matches all loggers and all levels at the beginning of your `<rules>` section:
 
 ```xml
 <nlog throwConfigExceptions="true">
@@ -119,7 +119,9 @@ Reduce logging rule complexity to eliminate matching issues. And avoid relative 
 </nlog>
 ```
 
-If no logs appear, verify that the logging call is actually executed, and logs are flushed before exit via `LogManager.Shutdown()`.
+If no logs appear, verify that the logging call is actually executed. If using file-target make sure to use absolute file-path as more predictable.
+
+Also ensure that an explicit flush is made before application shutdown, in case NLog target is having delays in network communication. Ex. by calling NLog.LogManager.Shutdown().
 
 ---
 
