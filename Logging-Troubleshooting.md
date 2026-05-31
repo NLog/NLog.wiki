@@ -1,24 +1,34 @@
 ## Possible causes
 
-When you get no log output from NLog, then you should check these normal pitfalls:
- 1. NLog cannot find the configuration file. Ensure NLog.config is has `Build Action = Content` and `Copy to Output Directory = Copy if newer` in Visual Studio.
- 2. Is your configuration file valid XML? 
- 3. Logging rules are incorrect or no rules are defined
- 4. Forgetting to call `NLog.LogManager.Shutdown()` before application exits, so targets are not [flushed correctly](https://github.com/nlog/nlog/wiki/Tutorial#Best-practices-for-using-NLog).
- 4. Application tracing code is incorrect (Ex. LogLevel too low, or never reached)
- 5. There is a runtime problem with the target (such as missing permissions for user-account)
- 6. Log-output is written to a different location.
- 7. Application deployment includes a different `NLog.config` (Or `Application.exe.nlog`) that takes priority.
+When you get no log output, the issue may be in NLog, the application, or the runtime environment. Common causes include:
+
+- NLog cannot find the configuration file. Ensure NLog.config is has `Build Action = Content` and `Copy to Output Directory = Copy` if newer in Visual Studio.
+- The configuration file contains invalid XML or configuration errors.
+- Logging rules do not match the logger name or log level.
+- The application never reaches the logging code.
+- The application exits before targets are flushed. By forgetting to call `NLog.LogManager.Shutdown()` to [flush correctly](https://github.com/nlog/nlog/wiki/Tutorial#Best-practices-for-using-NLog).
+- There is a runtime problem with the target (for example missing user permissions).
+- Log output is written to a different location than expected.
+- Application deployment includes a different NLog configuration that takes precedence.
+- Environment, hosting, container, or filesystem configuration differs from local development.
 
 ## Troubleshooting steps
-When the checkpoints listed above doesn't resolve the issue, then one can try these troubleshooting steps:
 
- 1. The first step is to make sure that NLog finds your config file. It is recommended to use NLog.config located in the same directory as your application, but NLog does scan multiple file locations (See also [NLog Configuration](Configuration-file)). Once you've made sure that the configuration file is there, proceed to the next step.
-    - If `nlog.config` file is configured with `Build Action = None` or `Copy to Output Directory = Do not copy` in Visual Studio. Then fix it and set `Build Action = Content` and `Copy to Output Directory = Copy if newer`.
-    - If running on Linux, then make sure to use `nlog.config` in all lowercase, because of case-sensitive filenames.
-    - There are nuget-packages that automatically update `Web.config`/`App.config`/etc. which can overwrite the custom NLog-configuration.
-    - Do NOT use the [NLog.Config](https://www.nuget.org/packages/NLog.Config/)-nuget-package, as it can reset `nlog.config` on application-deployment.
- 2. If not having issues with finding `NLog.config`, then include the xml-attribute `throwConfigExceptions="true"` for the `NLog.config`. This will ensure NLog will "explode" when something is wrong with loading the NLog.config (Also invalid XML):
+The goal of the following steps is to narrow down where the failure occurs: configuration loading, logger initialization, log routing, target writing, or application execution.
+
+1. **Verify that NLog finds the configuration file**
+
+It is recommended to use `NLog.config` file located in the same directory as the application. Before investigating targets or logging rules, first confirm that the intended configuration file is being loaded.
+
+- Ensure NLog.config has `Build Action = Content` and `Copy to Output Directory = Copy if newer`.
+- On Linux, ensure the filename is `nlog.config` in lowercase. 
+- Some NuGet packages automatically modify Web.config, App.config, or similar files and may overwrite custom NLog configuration.
+- Do NOT use the deprecated [NLog.Config](https://www.nuget.org/packages/NLog.Config/)-NuGet-package which can overwrite or reset `NLog.config` file during deployment.
+- Verify the deployed configuration matches the expected version.
+
+2. **Enable NLog configuration exceptions**
+
+If the configuration file is found, enable `throwConfigExceptions="true"` to surface configuration-loading errors instead of silently ignoring them.
 ```xml
 <nlog throwConfigExceptions="true">
     <targets>
@@ -29,8 +39,12 @@ When the checkpoints listed above doesn't resolve the issue, then one can try th
     </rules>
 </nlog>
 ```
- 3. If the problem is not loading an invalid NLog.config, then activate the [NLog InternalLogger](Internal-Logging) and check for issues when loading the NLog.config and writing to the targets. This will output all events happening while loading the `NLog.config`:
-     * NLog InternalLogger can tell you if you have permissions issues so it cannot write to the wanted location.
+
+3. **Enable NLog InternalLogger**
+
+If configuration loading succeeds, enable the [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging). This helps determine whether the issue occurs during configuration loading, log routing, or target writing.
+
+The InternalLogger can also reveal permission issues, file access failures, and target initialization problems.
 ```xml
 <nlog internalLogLevel="Debug"
       internalLogFile="c:\temp\nlog-internal.txt"
@@ -44,29 +58,40 @@ When the checkpoints listed above doesn't resolve the issue, then one can try th
     </rules>
 </nlog>
 ```
- 4. If the [NLog InternalLogger](Internal-Logging) is not producing any output, then you are most likely having issues with loading the NLog.config. Instead you can activate the NLog InternalLogger within the application to see any errors when loading NLog.config. The Configuration is read when you create your first Logger, so make sure to enable the InternalLogger before having initialized any static Logger objects:
+
+4. **Enable NLog InternalLogger before logger initialization**
+
+If [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) produces no output, a common cause is that the configuration never loads or loads before InternalLogger is enabled.
+
+Configuration is loaded when the first logger is created. Enable InternalLogger before any static logger initialization.
+
 ```csharp
 class Program
 {
-    // Make sure to comment out static Logger-objects, or else InternalLogger will not work
+    // Temporarily disable static logger initialization
     // readonly static Logger = LogManager.GetCurrentClassLogger();
 
     static void Main()
     {
         NLog.Common.InternalLogger.LogLevel = NLog.LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
-        // Perform test output, ensure first NLog Logger is created after InternalLogger is enabled.
-        NLog.Common.InternalLogger.LogFile = @"c:\temp\nlog-internal.txt"; // On Linux "/home/nlog-internal.txt"
+        NLog.Common.InternalLogger.LogFile = @"c:\temp\nlog-internal.txt";
+
         Logger logger = LogManager.GetLogger("foo");
         logger.Info("Program started");
-        LogManager.Shutdown();  // Remember to flush
+
+        LogManager.Shutdown();
     }
 }
 ```
- 5. To eliminate the possibility that your logging rules are incorrect, add the rule which matches all loggers and all levels at the beginning of your `<rules>` section.
-     * Also ensure that an explicit flush is made before application shutdown, in case NLog target is having delays in network communication. Ex. by calling `NLog.LogManager.Shutdown()`.
+
+5. **Simplify logging rules**
+
+To eliminate rule-matching issues, temporarily use a rule that matches all logger names and all log levels.
+
+Also ensure logs are flushed before application shutdown. Ex. by calling `NLog.LogManager.Shutdown()`.
 ```xml
-<nlog throwExceptions="true">
+<nlog throwConfigExceptions="true">
   <targets>
     <target name="file" type="File" fileName="${basedir}/log.txt" />
   </targets>
@@ -75,43 +100,56 @@ class Program
   </rules>
 </nlog>
 ```
- 6. Last resort when all other steps fail then you can try to enable `LogManager.ThrowExceptions`. It is only intended for unit-testing, and it can have unwanted side-effects like unwanted application crashes. So make sure to turn it off again when done with troubleshooting:
-    > ⚠️ If having `throwExceptions="true"` enabled already, then it can be the cause of NLog is not working. The `throwExceptions="true"` is intended for unit-testing of NLog itself, and will prevent NLog from doing self-recovery after failure, and should never be used in production environment.
+If logs still do not appear, verify that the logging call is actually executed by the application.
+
+6. **Enable ThrowExceptions as a last resort**
+
+If previous steps do not identify the issue, temporarily enable `LogManager.ThrowExceptions = true`.
+
+This setting is intended for diagnostics and unit testing. It disables some of NLog's recovery behavior and should NOT be used in Production as it can cause application crashes.
+
+⚠️ `throwConfigExceptions="true"` and `throwExceptions="true"` are different settings. The former reports configuration-loading problems, while the latter causes runtime exceptions to be surfaced.
+
 ```csharp
 class Program
 {
-    // Make sure to comment out static Logger-objects, or else InternalLogger will not work
-    // readonly static Logger = LogManager.GetCurrentClassLogger();
-
     static void Main()
     {
-        NLog.LogManager.ThrowExceptions = true; // TODO Remove this when done trouble-shooting
+        NLog.LogManager.ThrowExceptions = true; // Remove after troubleshooting
 
         NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
-        NLog.Common.InternalLogger.LogFile = "c:\temp\nlog-internal.txt"; // On Linux "/home/nlog-internal.txt"
-        // Perform test output, ensure first NLog Logger is created after InternalLogger is enabled.
+        NLog.Common.InternalLogger.LogFile = @"c:\temp\nlog-internal.txt";
+
         Logger logger = LogManager.GetLogger("foo");
         logger.Info("Program started");
-        LogManager.Shutdown();  // Remember to flush
+
+        LogManager.Shutdown();
     }
 }
 ```
- 7. If after following steps 1..6 you still don't see your log messages - there is another possibility: your log files may be written to a different location. If you don't use a fully qualified name of the file (such as c:\logs\log.txt, or `${basedir}\log.txt` your logs may be written to the working directory, which is not necessarily the same directory as where the application resides.
 
+7. **Verify the output location**
 
-## Internal Logging
+If NLog reports successful writes but no log file is found, verify the target path.
 
-NLog has its own [internal logging](Internal-logging) system which can be used to troubleshoot problems with log routing and configuration. The simplest way to enable is to add the following attributes to your configuration file:
+Relative paths are resolved against the application's working directory, which may differ from the application's installation directory.
 
-* `internalLogFile="c:\path\to\nlog-internal.txt"` - specifies the location of the internal log file
-* `internalLogLevel="Trace"` specifies the level of detail of information written to the internal log file
-* `internalLogToConsole="true"` writes internal log to the console output
-
-More ways to enable internal logging are explained [here](Internal-logging).
+Prefer fully qualified paths (Ex. `c:\logs\log.txt`) or `${basedir}` (Ex. `${basedir}\log.txt`) when troubleshooting.
 
 ## Other troubleshooting tools and techniques
 
-You may use a tracing application such as [Process Monitor](http://technet.microsoft.com/en-us/sysinternals/bb896645.aspx) from SysInternals to monitor file activity in your system. This should give you an idea of what files are being read and written and their exact locations.
+External tools can help determine whether the issue is inside NLog or elsewhere in the application environment.
 
-[Process Explorer](http://technet.microsoft.com/en-us/sysinternals/bb896653.aspx) is another indispensable utility which can help with investigation of various system-level issues, such as permissions, threading, deadlocks, performance, etc.
+- [Process Monitor](http://technet.microsoft.com/en-us/sysinternals/bb896645.aspx) can show which files are being read, written, or denied access.
+- [Process Explorer](http://technet.microsoft.com/en-us/sysinternals/bb896653.aspx) can help investigate permissions, handles, threading, deadlocks, and other system-level issues.
+
+When troubleshooting, focus on observed evidence:
+
+- Is the configuration loaded?
+- Is the logger initialized?
+- Is the logging call executed?
+- Is the log event routed?
+- Is the target writing successfully?
+
+Answering those questions usually identifies the failing component quickly.
