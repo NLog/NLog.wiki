@@ -55,7 +55,7 @@ Enable configuration error visibility:
 
 ### 3. Enable InternalLogger
 
-Enable the [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) to diagnose configuration loading, routing, and target issues.
+Enable the [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) and use the output to help diagnose configuration loading, routing, and target issues.
 
 It can also reveal permission issues, file access errors, and target initialization failures.
 
