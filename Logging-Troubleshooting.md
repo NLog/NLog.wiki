@@ -2,11 +2,11 @@
 
 When you get no log output, the issue may be in NLog, the application, or the runtime environment. Common causes include:
 
-- NLog cannot find the configuration file. Ensure NLog.config is has `Build Action = Content` and `Copy to Output Directory = Copy` if newer in Visual Studio.
+- NLog cannot find the configuration file. Ensure `NLog.config` in Visual Studio has `Build Action = Content` and `Copy to Output Directory = Copy if newer`
 - The configuration file contains invalid XML or configuration errors.
 - Logging rules do not match the logger name or log level.
 - The application never reaches the logging code.
-- The application exits before targets are flushed. By forgetting to call `NLog.LogManager.Shutdown()` to [flush correctly](https://github.com/nlog/nlog/wiki/Tutorial#Best-practices-for-using-NLog).
+- The application exits before targets are flushed. Call `NLog.LogManager.Shutdown()` during application shutdown to [flush pending events](https://github.com/nlog/nlog/wiki/Tutorial#Best-practices-for-using-NLog).
 - There is a runtime problem with the target (for example missing user permissions).
 - Log output is written to a different location than expected.
 - Application deployment includes a different NLog configuration that takes precedence.
