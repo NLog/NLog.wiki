@@ -77,9 +77,9 @@ It can also reveal permission issues, file access errors, and target initializat
 
 ### 4. Enable InternalLogger early in startup
 
-If no InternalLogger output appears, then logging configuration may be initialized at different location in the application.
+If no InternalLogger output appears, then logging configuration may be initialized at different location in the application (or not at all).
 
-Configuration is loaded when the first logger is created. Ensure [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) is configured **before any logger usage**.
+Configuration loading attempt is performed when the first Logger is created. Try to enable [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) from code at application startup **before any logger usage**.
 
 ```csharp
 class Program
