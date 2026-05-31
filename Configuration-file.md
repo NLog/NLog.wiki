@@ -539,11 +539,12 @@ Examples:
 <a name="troubleshooting-logging" />
 
 # Troubleshooting logging
-Sometimes our application doesn’t write anything to the log files, even though we have supposedly configured logging properly. There can be many reasons for logs not being written. The most common problems are permissions issues, usually in an ASP.NET process, where the `aspnet_wp.exe` or `w3wp.exe` process may not have write access to the directory where we want to store logs.
+If log output is missing, the issue may be related to configuration loading, logging rules, target initialization, filesystem permissions, deployment configuration, or application execution.
 
-NLog is designed to swallow run-time exceptions that may result from logging. The following settings can change this behavior and/or redirect these messages.
-* `<nlog throwExceptions="true" />` - adding the `throwExceptions` attribute in the config file causes NLog to stop masking exceptions and pass them to the calling application instead. This attribute is useful at deployment time to quickly locate any problems. It is critical that one configure `throwExceptions` to `"false"` as soon as the application is properly configured to run, so accidental logging problems will not cause application to hang or crash. 
-* `<nlog throwConfigExceptions="true" />`  - Similar to `throwExceptions` but isolated to configuration exceptions only. Unlike `throwExceptions` then it is not dangerous to have enabled, and is recommended for production environments where it is critical that initial setup of logging configuration succeeds. Introduced in NLog 4.3. Default `null` (Means not configured and instead use value of `throwExceptions`)
-* `<nlog internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal" />` – determines the internal log level. The higher the level, the less verbose the internal log output. The output is usually very helpful when needing to diagnose logging issues. See [[Internal-logging]] for options to setup output to File or Console.
+NLog provides several settings that can help diagnose logging issues:
 
-See also [[Logging-troubleshooting]]
+- `<nlog internalLogLevel="Trace|Debug|Info|Warn|Error|Fatal" />` — Enables [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) output. Internal logging is often the most useful diagnostic tool when troubleshooting configuration loading, log routing, and target-writing issues.
+- `<nlog throwConfigExceptions="true" />` — Causes configuration-loading errors to be surfaced as exceptions instead of being silently ignored. This setting is recommended during troubleshooting and is often appropriate in production environments where successful loading of the logging configuration is required.
+- `<nlog throwExceptions="true" />` — Causes runtime logging exceptions to be propagated to the calling application instead of being handled internally. This setting is intended only for troubleshooting and unit testing. Do not enable it in production environments because logging failures may cause application errors or crashes.
+
+For systematic troubleshooting steps, examples, and common causes of missing log output, see [[Logging-troubleshooting]].
