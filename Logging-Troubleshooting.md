@@ -94,9 +94,10 @@ Also ensure logs are flushed before application shutdown. Ex. by calling `NLog.L
 <nlog throwConfigExceptions="true">
   <targets>
     <target name="file" type="File" fileName="${basedir}/log.txt" />
+    <target name="console" type="Console" />
   </targets>
   <rules>
-    <logger name="*" minLevel="Trace" writeTo="{all target names separated by comma}" />
+    <logger name="*" minLevel="Trace" writeTo="file,console" />
   </rules>
 </nlog>
 ```
