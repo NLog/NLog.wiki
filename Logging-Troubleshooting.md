@@ -77,7 +77,7 @@ It can also reveal permission issues, file access errors, and target initializat
 
 ### 4. Enable InternalLogger early in startup
 
-If no InternalLogger output appears, logging may be initialized before diagnostics are enabled.
+If no InternalLogger output appears, then logging configuration may be initialized at different location in the application.
 
 Configuration is loaded when the first logger is created. Ensure [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) is configured **before any logger usage**.
 
