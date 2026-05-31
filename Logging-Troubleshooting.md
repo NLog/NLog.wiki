@@ -37,7 +37,7 @@ Ensure `NLog.config` xml-file is located in the application’s base directory, 
 
 ### 2. Enable configuration exception reporting
 
-Enable configuration error visibility:
+Enabling `throwConfigExceptions` will make NLog throw exceptions to report any issues found with the NLog Configuration at startup:
 
 ```xml
 <nlog throwConfigExceptions="true">
