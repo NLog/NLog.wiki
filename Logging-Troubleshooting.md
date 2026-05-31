@@ -55,7 +55,7 @@ Enable configuration error visibility:
 
 ### 3. Enable InternalLogger
 
-Enable the [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) and use the output to help diagnose configuration loading, routing, and target issues.
+Enable the [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) and use the output to help diagnose issues with configuration loading, routing, target-initialization and target-writing.
 
 It can also reveal permission issues, file access errors, and target initialization failures.
 
@@ -79,7 +79,7 @@ It can also reveal permission issues, file access errors, and target initializat
 
 If no InternalLogger output appears, then logging configuration may be initialized at different location in the application (or not at all).
 
-Configuration loading attempt is performed when the first Logger is created. Try to enable [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) from code at application startup **before any logger usage**.
+Logging configuration is initially loaded when first Logger is created. Try to enable [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) from code at application startup **before any logger usage**.
 
 ```csharp
 class Program
@@ -105,14 +105,12 @@ class Program
 
 ### 5. Simplify logging rules
 
-Remove rule complexity to eliminate matching issues.
-
-Also ensure logs are flushed before exit via `LogManager.Shutdown()`.
+Reduce logging rule complexity to eliminate matching issues. And avoid relative file-paths so file-location is predictable:
 
 ```xml
 <nlog throwConfigExceptions="true">
   <targets>
-    <target name="file" type="File" fileName="${basedir}/log.txt" />
+    <target name="file" type="File" fileName="C:/Logs/log.txt" />
     <target name="console" type="Console" />
   </targets>
 
@@ -122,7 +120,7 @@ Also ensure logs are flushed before exit via `LogManager.Shutdown()`.
 </nlog>
 ```
 
-If no logs appear, verify that the logging call is actually executed.
+If no logs appear, verify that the logging call is actually executed, and logs are flushed before exit via `LogManager.Shutdown()`.
 
 ---
 
@@ -156,21 +154,6 @@ class Program
     }
 }
 ```
-
----
-
-### 7. Verify output location
-
-If logs are written successfully but not found:
-
-* Check the resolved file path
-* Remember that relative paths depend on the working directory, not the installation directory
-* Prefer:
-
-  * Absolute paths (e.g., `c:\logs\log.txt`)
-  * `${basedir}\log.txt`
-
----
 
 ## Other tools and techniques
 
