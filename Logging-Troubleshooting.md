@@ -23,10 +23,9 @@ These steps help isolate the problem area:
 
 ### 1. Verify configuration file loading
 
-Ensure `NLog.config` is located in the application’s base directory and is actually loaded at runtime.
+Ensure `NLog.config` xml-file is located in the application’s base directory, as primary location of the [multiple file location](https://github.com/NLog/NLog/wiki/Configuration-file#configuration-file-locations) scanned by NLog at runtime.
 
 * Ensure `NLog.config` has:
-
   * Build Action = Content
   * Copy to Output Directory = Copy if newer
 * On Linux, file name must be `nlog.config` (case-sensitive)
