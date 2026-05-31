@@ -84,6 +84,9 @@ Configuration is loaded when the first logger is created. Ensure [NLog InternalL
 ```csharp
 class Program
 {
+    // Temporarily disable static logger initialization
+    // readonly static Logger = LogManager.GetCurrentClassLogger();
+
     static void Main()
     {
         NLog.Common.InternalLogger.LogLevel = NLog.LogLevel.Debug;
