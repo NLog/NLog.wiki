@@ -109,14 +109,14 @@ If previous steps do not identify the issue, temporarily enable `LogManager.Thro
 
 This setting is intended for diagnostics and unit testing. It disables some of NLog's recovery behavior and should NOT be used in Production as it can cause application crashes.
 
-⚠️ `throwConfigExceptions="true"` and `throwExceptions="true"` are different settings. The former reports configuration-loading problems, while the latter causes runtime exceptions to be surfaced.
+⚠️ `throwConfigExceptions="true"` and `throwExceptions="true"` are different settings. The former reports configuration-loading problems, while the latter causes runtime exceptions to be surfaced and cause application crashes.
 
 ```csharp
 class Program
 {
     static void Main()
     {
-        NLog.LogManager.ThrowExceptions = true; // Remove after troubleshooting
+        NLog.LogManager.ThrowExceptions = true; // TODO Remove after troubleshooting
 
         NLog.Common.InternalLogger.LogLevel = LogLevel.Debug;
         NLog.Common.InternalLogger.LogToConsole = true;
