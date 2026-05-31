@@ -37,7 +37,9 @@ Ensure `NLog.config` xml-file is located in the application’s base directory, 
 
 ### 2. Enable configuration exception reporting
 
-Enabling `throwConfigExceptions` will make NLog throw exceptions for reporting any issues detected in the NLog Configuration at startup:
+NLog will by default suppress any configuration errors, instead of causing the application to fail. But this also means that application will not produce any logging output.
+
+Enabling `throwConfigExceptions` will make NLog throw exceptions to report any issues detected in the NLog Configuration at startup:
 
 ```xml
 <nlog throwConfigExceptions="true">
@@ -54,9 +56,12 @@ Enabling `throwConfigExceptions` will make NLog throw exceptions for reporting a
 
 ### 3. Enable InternalLogger
 
-Enable the [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) and use the output to help diagnose issues with configuration loading, routing, target-initialization and target-writing.
-
-It can also reveal permission issues, file access errors, and target initialization failures.
+Enable the [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) and use the output to help diagnose:
+- Configuration loading issues
+- Logger rules decisions
+- Target initialization failures
+- Target writing failures (File permission problems, File path issues, Ex.)
+- Etc.
 
 ```xml
 <nlog internalLogLevel="Debug"
@@ -76,9 +81,9 @@ It can also reveal permission issues, file access errors, and target initializat
 
 ### 4. Enable InternalLogger early in startup
 
-If no InternalLogger output appears, then logging configuration may be initialized at different location in the application (or not at all).
+If no InternalLogger output appears, then it either `NLog.config` could not be found or failed to load. It can also be that the InternalLogger was enabled after initial attempt to load the NLog logging configuration.
 
-Try to enable [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) from code at application startup. Ensure it happens before before any logger usage (like static Logger objects), as configuration is initially loaded when first Logger is created. 
+Try to enable [NLog InternalLogger](https://github.com/NLog/NLog/wiki/Internal-logging) from code at application startup. Ensure it happens before any logger usage (like static Logger objects), as configuration is initially loaded when first Logger is created. 
 
 ```csharp
 class Program
@@ -104,7 +109,7 @@ class Program
 
 ### 5. Simplify logging rules
 
-Reduce logging rule complexity to eliminate matching issues, by adding rule which matches all loggers and all levels at the beginning of your `<rules>` section:
+Reduce logging rule complexity to eliminate matching issues, by adding catch-all rule that matches all loggers and all levels at the beginning of your `<rules>` section:
 
 ```xml
 <nlog throwConfigExceptions="true">
@@ -119,9 +124,11 @@ Reduce logging rule complexity to eliminate matching issues, by adding rule whic
 </nlog>
 ```
 
-If no logs appear, verify that the logging call is actually executed. If using file-target make sure to use absolute file-path as more predictable.
+If still no logs appear:
 
-Also ensure that an explicit flush is made before application shutdown, in case NLog target is having delays in network communication. Ex. by calling NLog.LogManager.Shutdown().
+- Verify that the logging call is actually executed in the application code.
+- Ensure explicit flush is made before application shutdown, in case NLog target is having delays in network communication. Ex. by calling `NLog.LogManager.Shutdown()`.
+- If using file-target then make sure to use absolute file-path as more predictable.
 
 ---
 
@@ -133,9 +140,7 @@ Enable runtime exception propagation only for diagnostics:
 NLog.LogManager.ThrowExceptions = true;
 ```
 
-This disables internal error handling and may cause application crashes. Do not use in production.
-
-> ⚠️ `throwConfigExceptions="true"` applies to configuration errors only at startup. While `ThrowExceptions = true` applies to runtime logging errors and may crash the application .
+⚠️ Use only `ThrowExceptions = true` for troubleshooting and unit-testing. Should never be kept enabled in production, as it can cause application runtime crashes. Different from `throwConfigExceptions="true"` that only enables configuration verification at startup.
 
 ```csharp
 class Program
@@ -162,6 +167,8 @@ External tools can help determine whether the issue is inside NLog or the enviro
 
 * [Process Monitor](http://technet.microsoft.com/en-us/sysinternals/bb896645.aspx) — file access, permission, and I/O tracing
 * [Process Explorer](http://technet.microsoft.com/en-us/sysinternals/bb896653.aspx) — handles, threads, and runtime diagnostics
+
+These help distinguish between "NLog not writing" vs "Operating System prevented writing".
 
 ---
 
