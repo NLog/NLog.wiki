@@ -1,4 +1,4 @@
-The process lifetime in format HH:mm:ss.ffff.
+The process lifetime in format HH:mm:ss.fff.
 
 > Platforms Supported: **All**
 
