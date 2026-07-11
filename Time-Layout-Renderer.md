@@ -1,4 +1,4 @@
-The time in a 24-hour, short sortable format `HH:mm:ss.ffff`. 
+The time in a 24-hour, sortable format `HH:mm:ss.ffff`. 
 
 > Platforms Supported: **All** 
 
