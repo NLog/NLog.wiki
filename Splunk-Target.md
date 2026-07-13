@@ -1,4 +1,4 @@
-Sends log messages to the remote instance of Splunk Server using Splunk JSON-format
+Sends log messages to the remote instance of Splunk Server using Splunk JSON-format using TCP / UDP.
 
 > Platforms Supported: **All** - Requires nuget-package [NLog.Targets.Network](https://www.nuget.org/packages/NLog.Targets.Network)
 
