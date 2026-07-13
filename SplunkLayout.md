@@ -8,7 +8,7 @@ A specialized layout that renders each log event as the Splunk JSON format expec
 <target name="jsonFile" xsi:type="File" fileName="splunk-file.json" >
       <layout xsi:type="SplunkLayout" includeEventProperties="Boolean" excludeProperties="Comma-separated list (string)">
             <SplunkField name="threadid" layout="${threadid}" />
-            <SplunkField name="messageTemplate" layout="${message:raw=true}" />  
+            <SplunkField name="messagetemplate" layout="${message:raw=true}" />  
        </layout>
 </target>
 ```
