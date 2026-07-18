@@ -47,6 +47,76 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 });
 ```
 
+### Example with SetupExtensions
+To register a custom LayoutRenderer:
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext =>
+   ext.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
+);
+```
+To register a custom Target:
+```c#
+NLog.LogManager.Setup().SetupExtensions(ext =>
+   ext.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
+);
+```
+
+## Examples with SetupLogFactory
+Explicit configure the global NLog TimeSource:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetTimeSourcAccurateUtc()
+);
+```
+Explicit activate exceptions on configuration errors:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetThrowConfigExceptions(true)
+);
+```
+Explicit configure the global LogLevel threshold:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetGlobalThreshold(LogLevel.Info)
+);
+```
+
+### Example with SetupSerialization
+Override the default object reflection for `System.Net.WebException`:
+```c#
+NLog.LogManager.Setup().SetupSerialization(s =>
+   s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
+      Type = ex.GetType().ToString(),
+      Message = ex.Message,
+      StackTrace = ex.StackTrace,
+      Source = ex.Source,
+      InnerException = ex.InnerException,
+      Status = ex.Status,
+      Response = ex.Response.ToString(),  // Call your custom method to render stream as string
+   })
+);
+```
+Skip default object reflection for `ReadOnlyMemory<byte>`:
+```c#
+NLog.LogManager.Setup().SetupSerialization(s =>
+   s.RegisterObjectTransformation<ReadOnlyMemory<byte>>(obj => obj.Length)
+);
+```
+
+### Example with SetupInternalLogger
+Write internal warnings and errors to console output:
+```c#
+NLog.LogManager.Setup().SetupExtensions(intern =>
+   intern.SetMinimumLogLevel(LogLevel.Warn).LogToConsole(true)
+);
+```
+Register event handler to be called on warnings and errors:
+```c#
+NLog.LogManager.Setup().SetupExtensions(intern =>
+   intern.SetMinimumLogLevel(LogLevel.Warn).AddLogSubscription((sender, evt) => ReportEvent(evt.Message))
+);
+```
+
 ### Example with LoadConfigurationFromAppSettings
 Loads NLog config from appsettings.json (with fallback to NLog.confg) and requires [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore):
 
@@ -85,74 +155,4 @@ Load NLog config from custom location (like assembly resource):
 ```c#
 var fileXmlContent = File.ReadAllText(xmlFilePath);
 NLog.LogManager.Setup().LoadConfigurationFromXml(fileXmlContent);
-```
-
-### Example with SetupExtensions
-To register a custom LayoutRenderer:
-```c#
-NLog.LogManager.Setup().SetupExtensions(ext =>
-   ext.RegisterLayoutRenderer("trace_id", (logevent) => CorrelationIdentifier.TraceId.ToString())
-);
-```
-To register a custom Target:
-```c#
-NLog.LogManager.Setup().SetupExtensions(ext =>
-   ext.RegisterTarget<MyNamespace.MyFirstTarget>("MyFirst")
-);
-```
-
-## Examples with SetupLogFactory
-Explicit configure the global NLog TimeSource:
-```c#
-NLog.LogManager.Setup().SetupLogFactory(fac =>
-   fac.SetTimeSourcAccurateUtc()
-);
-```
-Explicit activate exceptions on configuration errors:
-```c#
-NLog.LogManager.Setup().SetupLogFactory(fac =>
-   fac.SetThrowConfigExceptions(true)
-);
-```
-Explicit configure the global LogLevel threshold:
-```c#
-NLog.LogManager.Setup().SetupLogFactory(fac =>
-   fac.SetGlobalThreshold(LogLevel.Info)
-);
-```
-
-### Example with SetupInternalLogger
-Write internal warnings and errors to console output:
-```c#
-NLog.LogManager.Setup().SetupExtensions(intern =>
-   intern.SetMinimumLogLevel(LogLevel.Warn).LogToConsole(true)
-);
-```
-Register event handler to be called on warnings and errors:
-```c#
-NLog.LogManager.Setup().SetupExtensions(intern =>
-   intern.SetMinimumLogLevel(LogLevel.Warn).AddLogSubscription((sender, evt) => ReportEvent(evt.Message))
-);
-```
-
-### Example with SetupSerialization
-Override the default object reflection for `System.Net.WebException`:
-```c#
-NLog.LogManager.Setup().SetupSerialization(s =>
-   s.RegisterObjectTransformation<System.Net.WebException>(ex => new {
-      Type = ex.GetType().ToString(),
-      Message = ex.Message,
-      StackTrace = ex.StackTrace,
-      Source = ex.Source,
-      InnerException = ex.InnerException,
-      Status = ex.Status,
-      Response = ex.Response.ToString(),  // Call your custom method to render stream as string
-   })
-);
-```
-Skip default object reflection for `ReadOnlyMemory<byte>`:
-```c#
-NLog.LogManager.Setup().SetupSerialization(s =>
-   s.RegisterObjectTransformation<ReadOnlyMemory<byte>>(obj => obj.Length)
-);
 ```
