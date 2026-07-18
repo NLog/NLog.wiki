@@ -7,13 +7,13 @@ The NLog Fluent Configuration API allows you to configure NLog directly in C# in
 - Allow building reusable components or libraries
 
 The NLog LogFactory has support for fluent setup of the initial NLog configuration:
-- `SetupLogFactory` - LogFactory specific options. Introduced with NLog 5.0
-- `SetupInternalLogger` - InternalLogger specific options. Introduced with NLog 4.7
+- `LoadConfiguration` - Explicit build/adjust NLog config. Introduced with NLog 4.7 but heavily improved with NLog 5.0
 - `SetupExtensions` - Registration of NLog extensions before loading configuration. Introduced with NLog 4.7
 - `SetupSerialization` - Override default log output for specific object types. Introduced with NLog 4.7
+- `SetupLogFactory` - LogFactory specific options. Introduced with NLog 5.0
+- `SetupInternalLogger` - InternalLogger specific options. Introduced with NLog 4.7
 - `LoadConfigurationFromFile` - Explicit load NLog config from xml file. Introduced with NLog 4.7
 - `LoadConfigurationFromXml` - Explicit load NLog config from xml content. Introduced with NLog 4.7
-- `LoadConfiguration` - Explicit build/adjust NLog config. Introduced with NLog 4.7 but heavily improved with NLog 5.0
 
 ### Example with LoadConfiguration
 
