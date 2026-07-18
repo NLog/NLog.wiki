@@ -1,6 +1,6 @@
 The NLog Fluent Configuration API allows you to configure NLog directly in C# instead of XML.
 
-- No separate configuration file
+- No XML required. No separate configuration file required.
 - Explicit setup logging as part of application startup
 - Compile-time checking
 - Full access to NLog features
