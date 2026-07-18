@@ -61,26 +61,6 @@ NLog.LogManager.Setup().SetupExtensions(ext =>
 );
 ```
 
-## Examples with SetupLogFactory
-Explicit configure the global NLog TimeSource:
-```c#
-NLog.LogManager.Setup().SetupLogFactory(fac =>
-   fac.SetTimeSourcAccurateUtc()
-);
-```
-Explicit activate exceptions on configuration errors:
-```c#
-NLog.LogManager.Setup().SetupLogFactory(fac =>
-   fac.SetThrowConfigExceptions(true)
-);
-```
-Explicit configure the global LogLevel threshold:
-```c#
-NLog.LogManager.Setup().SetupLogFactory(fac =>
-   fac.SetGlobalThreshold(LogLevel.Info)
-);
-```
-
 ### Example with SetupSerialization
 Override the default object reflection for `System.Net.WebException`:
 ```c#
@@ -100,6 +80,26 @@ Skip default object reflection for `ReadOnlyMemory<byte>`:
 ```c#
 NLog.LogManager.Setup().SetupSerialization(s =>
    s.RegisterObjectTransformation<ReadOnlyMemory<byte>>(obj => obj.Length)
+);
+```
+
+## Examples with SetupLogFactory
+Explicit configure the global NLog TimeSource:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetTimeSourcAccurateUtc()
+);
+```
+Explicit activate exceptions on configuration errors:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetThrowConfigExceptions(true)
+);
+```
+Explicit configure the global LogLevel threshold:
+```c#
+NLog.LogManager.Setup().SetupLogFactory(fac =>
+   fac.SetGlobalThreshold(LogLevel.Info)
 );
 ```
 
