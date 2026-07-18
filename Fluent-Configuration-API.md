@@ -12,8 +12,8 @@ The NLog LogFactory has support for fluent setup of the initial NLog configurati
 - `SetupSerialization` - Override default log output for specific object types. Introduced with NLog 4.7
 - `SetupLogFactory` - LogFactory specific options. Introduced with NLog 5.0
 - `SetupInternalLogger` - InternalLogger specific options. Introduced with NLog 4.7
-- `LoadConfigurationFromFile` - Explicit load NLog config from xml file. Introduced with NLog 4.7
-- `LoadConfigurationFromXml` - Explicit load NLog config from xml content. Introduced with NLog 4.7
+- `LoadConfigurationFromFile` - For loading NLog config from specific xml file. Introduced with NLog 4.7
+- `LoadConfigurationFromXml` - For loading NLog config from xml content. Introduced with NLog 4.7
 
 ### Example with LoadConfiguration
 
