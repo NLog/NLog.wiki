@@ -2,10 +2,10 @@ Sends log messages by email using SMTP protocol.
 
 > Platforms Supported: **All**  - Requires nuget-package [NLog.Targets.Mail](https://www.nuget.org/packages/NLog.Targets.Mail) since NLog v6, or alternative [MailKit](https://www.nuget.org/packages/NLog.MailKit)
 
-- Can also be combined with [FallbackGroup](FallbackGroup-target) to fallback to alternative SMTP-server on error. See example [here](#mail-target-wrapped-by-fallbackgroup-target).
-- Can also be combined with [BufferingWrapper](BufferingWrapper-target) and [AutoFlushWrapper](AutoFlushWrapper-target) to group multiple logevents into a single email.
-- Can also be combined with [LimitingWrapper](LimitingWrapper-target) to throttle the number of emails.
-- Can also be combined with [FilteringWrapper](FilteringWrapper-target) to avoid repeating identical emails.
+- Combine with [FallbackGroup](FallbackGroup-target) to fallback to alternative SMTP-server on error. See example [here](#mail-target-wrapped-by-fallbackgroup-target).
+- Combine with [BufferingWrapper](BufferingWrapper-target) and [AutoFlushWrapper](AutoFlushWrapper-target) to group multiple logevents into a single email.
+- Combine with [LimitingWrapper](LimitingWrapper-target) to throttle the number of emails.
+- Combine with [FilteringWrapper](FilteringWrapper-target) to avoid repeating identical emails.
 
 ## Configuration Syntax
 ```xml
