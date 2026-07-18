@@ -4,7 +4,7 @@ The NLog Fluent Configuration API allows you to configure NLog directly in C# in
 - Explicit setup logging as part of application startup
 - Compile-time checking
 - Full access to NLog features
-- Allow building reusable components or libraries
+- Allow building reusable components or libraries with addtional [NLog extensions](Extending-NLog).
 
 The NLog LogFactory has support for fluent setup of the initial NLog configuration:
 - `LoadConfiguration` - Explicit build/adjust NLog config. Introduced with NLog 4.7 but heavily improved with NLog 5.0
