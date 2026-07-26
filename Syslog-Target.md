@@ -25,9 +25,9 @@ Read more about using the [[Configuration File]].
 ### Payload Options
 * **layout** - Instance of SyslogLayout that is used to format log messages. [Layout](Data-types) Default: [[SyslogLayout]]
 
-* **Rfc3164** - [Rfc3164](https://datatracker.ietf.org/doc/html/rfc3164) as Syslog Format. Default = true.
+* **Rfc5424** - [Rfc5424](https://datatracker.ietf.org/doc/html/rfc5424) as Syslog Format. Default = true.
 
-* **Rfc5424** - [Rfc5424](https://datatracker.ietf.org/doc/html/rfc5424) as Syslog Format. Default = false.
+* **Rfc3164** - [Rfc3164](https://datatracker.ietf.org/doc/html/rfc3164) as Syslog Format. Default = false.
 
 * **SyslogHostName** - Hostname of the sender machine. Default = `${hostname}`
 
