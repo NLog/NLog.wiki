@@ -17,7 +17,7 @@ A specialized layout that renders each log event as the Splunk JSON format expec
 
 * **SplunkSourceName** - Splunk Message Source-field. Default = `${processname}`
 
-* **SplunkSourceType** - Splunk Message SourceType-field. Use `_json` to enable automatic extraction of fields from the JSON `event` object. Default = `null`
+* **SplunkSourceType** - Splunk Message SourceType-field. Use `_json` to enable automatic extraction of fields from the JSON `event` object. Default = `_json`
 
 * **SplunkIndex** - Splunk Message Index-field. The HEC token must have write-access to this index. No value means using HEC token's default index. Default = `null`
 
