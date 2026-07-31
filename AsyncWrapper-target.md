@@ -1,4 +1,4 @@
-Enables asynchronous logging, so the application-thread will only have the overhead of NLog automatically capturing thread-context (Ex. `${threadid}`). Activates batch-writing of log events for even better performance.
+Enables asynchronous logging, so the application-thread will have minimal logging overhead, and only needs to capture thread-context if needed (Ex. `${threadid}`). Activates batch-writing of log events for even better performance.
 
 > Platforms Supported: **All**
 
