@@ -1,4 +1,4 @@
-Enables asynchronous logging, so the application-thread will only have the overhead of NLog automatically capturing thread-context (Ex. `${threadid}`) and pushing to a concurrent-queue. Background timer-event using Dotnet-ThreadPool for writing pending LogEvents from the concurrent-queue to the wrapped target. It also activates batch-writing of LogEvents for even better performance.
+Enables asynchronous logging, so the application-thread will only have the overhead of NLog automatically capturing thread-context (Ex. `${threadid}`). Activates batch-writing of log events for even better performance.
 
 > Platforms Supported: **All**
 
