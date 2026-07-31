@@ -1,4 +1,4 @@
-A target that buffers log events and sends them in batches to the wrapped target. For high-performance logging use [[AsyncWrapper-target]], since this wrapper is mostly to help throttle and filter log events
+A target that buffers log events and sends them in batches to the wrapped target. This wrapper is mostly to help throttle and filter log events. For high-performance logging use [[AsyncWrapper-target]].
 
 > Platforms Supported: **All**
 
