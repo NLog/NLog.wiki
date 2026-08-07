@@ -35,7 +35,7 @@ NLog supports multiple configuration approaches:
 
 - [NLog.config](Configuration-file) - Classic NLog configuration style.
 - [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) - `UseNLog()` automatically loads NLog configuration from the `"NLog"` section if present, along with environment overrides.
-- [[Fluent-Configuration-API]]  - Configure NLog directly using C# during application startup.
+- [[Fluent-Configuration-API]]  - Configure NLog directly using C# at application startup.
 
 This guide uses an `NLog.config` XML file as the configuration example. It is not a requirement. Create a file named `NLog.config` in the application project root directory and add the following content:
 ```xml
