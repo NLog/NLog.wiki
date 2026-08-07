@@ -3,7 +3,7 @@
 * Getting started
   * [NLog Introduction](Tutorial)
   * [Example - ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
-  * [Example - .NET Core Console](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application)
+  * [Example - .NET Core Console](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-Console-application)
 * [How to use structured logging](How-to-use-structured-logging)
 * [Troubleshooting](Logging-troubleshooting)
   * [Internal Log](Internal-logging)
