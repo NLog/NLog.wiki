@@ -1,7 +1,3 @@
----
- ℹ️  See also [example in GitHub](https://github.com/NLog/NLog.Web/tree/master/examples/ASP.NET%20Core%206)
----
-
 The NLog Logging Provider integrates with the built-in ASP.NET Core logging infrastructure, so log messages written through Microsoft.Extensions.Logging (MEL) are processed by NLog.
 
 Application code can continue using `ILogger<T>` while NLog handles log routing, formatting, and writing logs to configured targets.
@@ -81,3 +77,7 @@ See also:
 The application is now using NLog as the logging provider. Existing `ILogger<T>` logging calls will now be processed by NLog and written to the configured targets.
 
 If NLog is not working as expected, see the NLog [[Logging troubleshooting]] guide to identify configuration issues.
+
+---
+ ℹ️  See also [example in GitHub](https://github.com/NLog/NLog.Web/tree/master/examples/ASP.NET%20Core%206)
+---
