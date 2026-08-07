@@ -95,4 +95,4 @@ If NLog is not working as expected, see the NLog [[Logging troubleshooting]] gui
 
 If the console application uses the .NET Generic Host, NLog can be registered directly with the host using `UseNLog()`.
 
-See [NLog.Extensions.Hosting](https://github.com/NLog/NLog.Extensions.Hosting) for information about integrating NLog with the .NET Generic Host.
+See [NLog.Extensions.Hosting](https://www.nuget.org/packages/NLog.Extensions.Hosting) NuGet package for information about integrating NLog with the .NET Generic Host.
