@@ -134,30 +134,6 @@ In file:
 2017/10/16 23:08:46.479|DEBUG|Doing hard work! Action1 |ConsoleExample.Runner|Action=Action1, EventId_Id=20, EventId_Name=, EventId=20
 ```
 
-## A minimal example
-
-If you need a minimal solution, e.g. for a simple console application, and there is no need to use dependency injection, you can create a Microsoft Extensions Logging compatible logger with a single line of code. For example, this is useful in cases where you call existing libraries that take such a logger as a parameter, and you still want to use the power of NLog.
-
-```c#
-using Microsoft.Extensions.Logging;
-using NLog.Extensions.Logging;
-
-namespace ConsoleExample
-{
-    internal static class Program
-    {
-        private static void Main()
-        {
-            var logger = LoggerFactory.Create(builder => builder.AddNLog()).CreateLogger<Program>();
-            logger.LogInformation("Program has started.");
-            Console.ReadKey();
-        }
-    }
-}
-```
-
-See also: [NLog GetCurrentClassLogger and Microsoft ILogger](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
-
-## Configure NLog Targets for output
-
-Next step, see [Configure NLog with nlog.config](https://github.com/NLog/NLog/wiki/Configuration-file)
+---
+ ℹ️  For more up to date example see [Getting started with .NET Core](Getting-started-with-.NET-Core-Console-application)
+---
