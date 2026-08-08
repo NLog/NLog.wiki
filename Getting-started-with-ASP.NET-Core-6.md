@@ -77,5 +77,5 @@ The application is now using NLog as the logging provider. Existing `ILogger<T>`
 If NLog is not working as expected, see the NLog [[Logging troubleshooting]] guide to identify configuration issues.
 
 ---
- ℹ️  See also [example in GitHub](https://github.com/NLog/NLog.Web/tree/master/examples/ASP.NET%20Core%206)
+ ℹ️  See also [examples in GitHub](https://github.com/NLog/NLog.Web/tree/master/examples)
 ---
