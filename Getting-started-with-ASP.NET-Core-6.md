@@ -1,6 +1,4 @@
-The NLog Logging Provider integrates with the built-in ASP.NET Core logging infrastructure, so log messages written through Microsoft.Extensions.Logging (MEL) are processed by NLog.
-
-Application code can continue using `ILogger<T>` while NLog handles log routing, formatting, and writing logs to configured targets.
+NLog integrates with the built-in ASP.NET Core logging infrastructure. Application code continues using `ILogger<T>`, while NLog handles log routing, formatting, and writing to configured targets.
 
 This guide shows how to configure NLog for a new or existing ASP.NET Core application.
 
@@ -31,7 +29,7 @@ app.Run();
 `UseNLog()` registers NLog as the logging provider for the ASP.NET Core host. From this point log messages will now reach NLog.
 
 ## 3. Configure NLog
-NLog supports multiple configuration approaches:
+NLog supports several configuration approaches:
 
 - [NLog.config](Configuration-file) - Classic NLog configuration style.
 - [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) - `UseNLog()` automatically loads NLog configuration from the `"NLog"` section if present, along with environment overrides.
@@ -72,7 +70,7 @@ The [[Console-target]] ensures that ASP.NET Core [hosting lifetime startup messa
 Ensure that the `NLog.config` file is copied to the output directory when building or publishing the application. In Visual Studio, set the `Copy to Output Directory` property to `Copy if newer`.
 
 ## 4. Start logging
-The application is now using NLog as the logging provider. Existing `ILogger<T>` logging calls will now be processed by NLog and written to the configured targets.
+The application is now using NLog as the logging provider. Start the application and existing `ILogger<T>` logging calls will now be processed by NLog and written to the configured targets.
 
 If NLog is not working as expected, see the NLog [[Logging troubleshooting]] guide to identify configuration issues.
 
