@@ -50,25 +50,18 @@ This guide uses an `NLog.config` XML file as the configuration example. It is no
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       throwConfigExceptions="true"
       autoReload="true">
-  <targets>
-    <target xsi:type="Console"
-            name="console"
-            layout="${MicrosoftConsoleLayout}" />
+  <targets async="true">
+    <target xsi:type="Console" name="console" layout="${MicrosoftConsoleLayout}" />
 
-    <target xsi:type="File"
-            name="file"
-            fileName="logs/app-${shortdate}.log"
-            maxArchiveFiles="7">
-      <layout xsi:type="MicrosoftConsoleJsonLayout"
-              includeScopes="true"
-              includeActivityIds="true" />
+    <target xsi:type="File" name="file" fileName="logs/app-${shortdate}.log" maxArchiveFiles="7">
+      <layout xsi:type="MicrosoftConsoleJsonLayout" includeScopes="true" includeActivityIds="true" />
     </target>
   </targets>
-
   <rules>
-    <!-- Reduce noise from .NET framework -->
+    <!-- Reduce noise from .NET framework, and route relevant logging to output targets -->
     <logger name="System.*" finalMinLevel="Warning" />
     <logger name="Microsoft.*" finalMinLevel="Warning" />
+    <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" />
     <logger name="*" minLevel="Info" writeTo="console,file" />
   </rules>
 </nlog>
