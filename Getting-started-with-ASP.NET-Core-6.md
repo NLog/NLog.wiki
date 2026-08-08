@@ -50,7 +50,7 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
       </target>
    </targets>
    <rules>
-       <!-- Reduce noise from ASP.NET framework, and route relevant logging to console and file -->
+       <!-- Reduce noise from ASP.NET framework, and route relevant logging to output targets -->
        <logger name="System.*" finalMinLevel="Warning" />
        <logger name="Microsoft.*" finalMinLevel="Warning" />
        <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" /> 
