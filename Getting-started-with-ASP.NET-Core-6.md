@@ -65,7 +65,7 @@ This configuration defines:
 - **Layout** — Define how log messages are formatted. See [NLog Layouts](https://nlog-project.org/config/?tab=layouts)
 - **Layout Renderers** - Provide additional details to include in log output. See [NLog Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers)
 
-The [[Console-target]] ensures that ASP.NET Core [hosting lifetime startup messages](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages) are available on the console. The [[file-target]] writes newline-delimited JSON log events that capture [structured logging](How-to-use-structured-logging) properties and provide trace context (`TraceId` and `SpanId`) for correlating logs with traces in distributed systems.
+The [[Console-target]] ensures that ASP.NET Core [hosting lifetime startup messages](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages) are available on the console. The [[file-target]] writes newline-delimited JSON log events that capture [structured logging](How-to-use-structured-logging) properties and trace context (`TraceId` and `SpanId`) for correlating logs with traces in distributed systems.
 
 Ensure that the `NLog.config` file is copied to the output directory when building or publishing the application. In Visual Studio, set the `Copy to Output Directory` property to `Copy if newer`.
 
