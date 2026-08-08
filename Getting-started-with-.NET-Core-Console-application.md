@@ -55,7 +55,7 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
     </target>
   </targets>
   <rules>
-    <!-- Reduce noise from .NET framework, and route relevant logging to output targets -->
+    <!-- Reduce noise from .NET Core Host, and route relevant logging to output targets -->
     <logger name="System.*" finalMinLevel="Warning" />
     <logger name="Microsoft.*" finalMinLevel="Warning" />
     <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" />
