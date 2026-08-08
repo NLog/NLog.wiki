@@ -1,6 +1,6 @@
 
 - ℹ️  For updated tutorial see [Getting started with .NET Core](Getting-started-with-.NET-Core-Console-application)
-- ℹ️  ASP.NET Core users should use the [ASP.NET Core tutorial](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
+- ℹ️  For ASP.NET Core use [ASP.NET Core tutorial](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
 
 ----
 
