@@ -1,14 +1,11 @@
 
-⚠️ ASP.NET Core users should use the [ASP.NET Core tutorial](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
+ ℹ️  For updated tutorial see [Getting started with .NET Core](Getting-started-with-.NET-Core-Console-application)
+ ℹ️  ASP.NET Core users should use the [ASP.NET Core tutorial](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
 
 ----
 
 ## Description
 Explains how to setup NLog as logging provider for .NET Core and Microsoft Extension Logging (MEL).
-
----
- ℹ️  See also [example in GitHub](https://github.com/NLog/NLog.Extensions.Logging/tree/master/examples/NetCore2)
----
 
 Notice that NLog can be used on .NET Core without help from Microsoft Extension Logging and NLog.Extension.Hosting. See standard [NLog Tutorial](https://github.com/NLog/NLog/wiki/Tutorial).
 
@@ -135,5 +132,5 @@ In file:
 ```
 
 ---
- ℹ️  For more up to date example see [Getting started with .NET Core](Getting-started-with-.NET-Core-Console-application)
+ ℹ️  See also [example in GitHub](https://github.com/NLog/NLog.Extensions.Logging/tree/master/examples/NetCore2)
 ---
