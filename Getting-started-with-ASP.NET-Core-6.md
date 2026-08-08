@@ -70,7 +70,7 @@ The [[Console-target]] ensures that ASP.NET Core [hosting lifetime startup messa
 Ensure that the `NLog.config` file is copied to the output directory when building or publishing the application. In Visual Studio, set the `Copy to Output Directory` property to `Copy if newer`.
 
 ## 4. Start logging
-The application is now using NLog as the logging provider. Start the application and existing `ILogger<T>` logging calls will now be processed by NLog and written to the configured targets.
+NLog is now installed and configured in the application. Start the application, and existing `ILogger<T>` calls will be processed by NLog and written to the configured targets.
 
 If NLog is not working as expected, see the NLog [[Logging troubleshooting]] guide to identify configuration issues.
 
