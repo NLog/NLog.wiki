@@ -42,7 +42,7 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          throwConfigExceptions="true"
          autoReload="true">
-   <targets>
+   <targets async="true">
       <target xsi:type="Console" name="console" layout="${MicrosoftConsoleLayout}" />
 
       <target xsi:type="File" name="file" fileName="logs/app-${shortdate}.log" maxArchiveFiles="7">
