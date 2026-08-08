@@ -1,6 +1,6 @@
 NLog integrates with the built-in ASP.NET Core logging infrastructure. Application code continues to use `ILogger<T>`, while NLog handles log routing, formatting, and writing to configured targets.
 
-This guide shows how to configure NLog for a new or existing ASP.NET Core application.
+This guide shows how to configure NLog for a new or existing ASP.NET Core applications.
 
 ## 1. Install NLog
 
