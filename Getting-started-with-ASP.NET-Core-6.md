@@ -26,7 +26,7 @@ var app = builder.Build();
 app.Run();
 ```
 
-`UseNLog()` registers NLog as the logging provider for the ASP.NET Core host. From this point log messages will now reach NLog.
+`UseNLog()` registers NLog as the logging provider for the ASP.NET Core host. From this point log messages will be processed by NLog.
 
 ## 3. Configure NLog
 NLog supports several configuration approaches:
@@ -61,9 +61,9 @@ This guide uses an `NLog.config` XML file as the configuration example. It is no
 This configuration defines:
 
 - **Targets** — Output destinations where log messages are written. See [NLog Targets](https://nlog-project.org/config/?tab=targets)
-- **Rules** — Defines routing of log messages from loggers to output targets.
-- **Layout** — Defines how log messages are formatted. See [NLog Layouts](https://nlog-project.org/config/?tab=layouts)
-- **Layout Renderers** - Provides additional details to include in log output. See [NLog Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers)
+- **Rules** — Define routing of log messages from loggers to output targets.
+- **Layout** — Define how log messages are formatted. See [NLog Layouts](https://nlog-project.org/config/?tab=layouts)
+- **Layout Renderers** - Provide additional details to include in log output. See [NLog Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers)
 
 The [[Console-target]] ensures that ASP.NET Core [hosting lifetime startup messages](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages) are available on the console. The [[file-target]] writes newline-delimited JSON log events that capture [structured logging](How-to-use-structured-logging) properties and provide trace correlation identifiers (`TraceId` and `SpanId`) to correlate logs with traces in distributed systems.
 
