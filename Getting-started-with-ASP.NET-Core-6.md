@@ -61,7 +61,7 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
 This configuration defines:
 
 - **Targets** — Output destinations where log messages are written. See [NLog Targets](https://nlog-project.org/config/?tab=targets)
-- **Rules** — Define routing of log messages from loggers to output targets.
+- **Rules** — Define how log messages are routed from loggers to output targets.
 - **Layout** — Define how log messages are formatted. See [NLog Layouts](https://nlog-project.org/config/?tab=layouts)
 - **Layout Renderers** - Provide additional details to include in log output. See [NLog Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers)
 
