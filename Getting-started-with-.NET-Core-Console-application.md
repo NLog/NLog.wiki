@@ -1,6 +1,4 @@
-The NLog Logging Provider integrates with the Microsoft.Extensions.Logging (MEL) infrastructure, so log messages written through `Microsoft.Extensions.Logging` are processed by NLog.
-
-Application code can continue using `ILogger<T>` while NLog handles log routing, formatting, and writing logs to configured targets.
+NLog integrates with the built-in Microsoft.Extensions.Logging (MEL) infrastructure. Application code continues to use `ILogger<T>`, while NLog handles log routing, formatting, and writing to configured targets.
 
 This guide shows how to configure NLog as a logging provider for a .NET console application.
 
@@ -30,19 +28,18 @@ var logger = loggerFactory.CreateLogger<Program>();
 logger.LogInformation("Application started.");
 ```
 
-`AddNLog()` registers NLog as the logging provider for the `Microsoft.Extensions.Logging` logger factory. From this point, log messages will reach NLog.
-
-Application code continues using `ILogger<T>` without using any NLog specific logging API.
+`AddNLog()` registers NLog as the logging provider for the `Microsoft.Extensions.Logging` LoggerFactory. From this point log messages will be processed by NLog.
 
 ## 3. Configure NLog
 
-NLog supports multiple configuration approaches:
+NLog supports several configuration approaches:
 
 * [NLog.config](Configuration-file) - Classic NLog configuration style.
-* [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) - Configure NLog using JSON with environment overides.
+* [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) - `AddNLog()` automatically loads the  `"NLog"` section if present, with environment overrides.
 * [Fluent Configuration API](Fluent-Configuration-API) - Configure NLog directly using C#.
 
-This guide uses an `NLog.config` XML file as the configuration example. It is not a requirement. Create a file named `NLog.config` in the application project root directory and add the following content:
+
+This guide uses an `NLog.config` XML file as the configuration example, but the alternatives above also work. Create a file named `NLog.config` in the application project root directory and add the following content:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -66,21 +63,21 @@ This guide uses an `NLog.config` XML file as the configuration example. It is no
   </rules>
 </nlog>
 ```
+This configuration includes:
 
-This configuration defines:
+- **Targets** — Define output destinations for writing log messages. See [NLog Targets](https://nlog-project.org/config/?tab=targets)
+- **Rules** — Define how log messages are routed from loggers to output targets.
+- **Layout** — Define how log messages are formatted. See [NLog Layouts](https://nlog-project.org/config/?tab=layouts)
+- **Layout Renderers** - Provide additional details to include in log output. See [NLog Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers)
 
-* **Targets** — Output destinations where log messages are written. See [NLog Targets](https://nlog-project.org/config/?tab=targets)
-* **Rules** — Defines routing of log messages from loggers to output targets.
-* **Layout** — Defines how log messages are formatted. See [NLog Layouts](https://nlog-project.org/config/?tab=layouts)
-* **Layout Renderers** — Provides additional details to include in log output. See [NLog Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers)
-
-The [[Console-target]] writes log output to the console. The [[File-target]] writes newline-delimited JSON log events that capture [structured logging](How-to-use-structured-logging) properties and provide trace correlation identifiers (`TraceId` and `SpanId`) to correlate logs with traces in distributed systems.
+The [[Console-target]] ensures that .NET Core [hosting lifetime startup messages](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages) are available on the console. The [[file-target]] writes newline-delimited JSON log events that capture [structured logging](How-to-use-structured-logging) properties and trace context (`TraceId` and `SpanId`) for correlating logs with traces in distributed systems.
 
 Ensure that the `NLog.config` file is copied to the output directory when building or publishing the application. In Visual Studio, set the `Copy to Output Directory` property to `Copy if newer`.
 
 ## 4. Start logging
+NLog is now configured in the application. Start the application, and existing `ILogger<T>` calls will be processed by NLog and written to the configured targets.
 
-The application is now using NLog as the logging provider. Existing `ILogger<T>` logging calls will be processed by NLog and written to the configured targets.
+You are not required to use the `ILogger<T>`, if you prefer using `NLog.LogManager.GetCurrentClassLogger()` in the console application.
 
 If NLog is not working as expected, see the NLog [[Logging troubleshooting]] guide to identify configuration issues.
 
@@ -88,4 +85,4 @@ If NLog is not working as expected, see the NLog [[Logging troubleshooting]] gui
 
 If the console application uses the .NET Generic Host, NLog can be registered directly with the host using `UseNLog()`.
 
-See [NLog.Extensions.Hosting](https://www.nuget.org/packages/NLog.Extensions.Hosting) NuGet package for information about integrating NLog with the .NET Generic Host.
+See the [NLog.Extensions.Hosting](https://www.nuget.org/packages/NLog.Extensions.Hosting) NuGet package for information about integrating NLog with the .NET Generic Host.
