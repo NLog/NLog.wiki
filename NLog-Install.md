@@ -1,6 +1,7 @@
 ## Installing NLog
 
-> ASP.NET Core users should follow [Getting started with ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2) first.
+> When using .NET Core Console: [Getting started with .NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-Console-application)
+> When using ASP.NET Core: [Getting started with ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
 
 **Standard install**
 
