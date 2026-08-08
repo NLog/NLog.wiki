@@ -39,7 +39,7 @@ Application code continues using `ILogger<T>` without using any NLog specific lo
 NLog supports multiple configuration approaches:
 
 * [NLog.config](Configuration-file) - Classic NLog configuration style.
-* [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) - Configure NLog using the .NET configuration system.
+* [appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json) - Configure NLog using JSON with environment overides.
 * [Fluent Configuration API](Fluent-Configuration-API) - Configure NLog directly using C#.
 
 This guide uses an `NLog.config` XML file as the configuration example. It is not a requirement. Create a file named `NLog.config` in the application project root directory and add the following content:
