@@ -35,6 +35,7 @@
 * [LibLog](https://dhickey.ie/2015/04/14/introducing-liblog/) (**Marked as [deprecated](https://github.com/damianh/LibLog)**)
 * [Common Logging](https://github.com/net-commons/common-logging?tab=readme-ov-file#nlog-quickstart) (**Seems abandoned**)
 * [Caliburn.Micro](http://buksbaum.us/2010/08/08/how-to-do-logging-with-caliburn.micro/) (**Seems [abandoned](https://github.com/dbuksbaum/Caliburn.Micro.Logging)**)
+* [Growl with NLog on Windows](http://ryanfarley.com/blog/archive/2010/05/06/announcing-the-growl-for-windows-target-for-nlog.aspx) by [Ryan Farley](http://ryanfarley.com/blog/articles/about.aspx)
 
 ## NLog Extensions
 
