@@ -27,6 +27,7 @@
 * [How to NLog (4.2) with Visual Studio 2015](https://www.codeproject.com/Tips/1052902/How-to-NLog-with-Visual-Studio) By Noctis on CodeProject
 * [NLog vs log4net performance comparison](https://medium.com/@imanushin/net-logging-performance-comparison-20c83aa84333) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/456488/))
 * [Typical logging mistakes](https://medium.com/@imanushin/typical-logging-mistakes-4771fdf0f2d8) by [@imanushin](https://github.com/imanushin) ([Russian translation is here](https://habr.com/en/post/458436/)). Article is about he most common logging errors (which lead to application performance degradation).
+* [Growl with NLog on Windows](http://ryanfarley.com/blog/archive/2010/05/06/announcing-the-growl-for-windows-target-for-nlog.aspx) by [Ryan Farley](http://ryanfarley.com/blog/articles/about.aspx)
 
 ### Logging Facades
 * [Microsoft Extensions Logging](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
@@ -35,7 +36,6 @@
 * [LibLog](https://dhickey.ie/2015/04/14/introducing-liblog/) (**Marked as [deprecated](https://github.com/damianh/LibLog)**)
 * [Common Logging](https://github.com/net-commons/common-logging?tab=readme-ov-file#nlog-quickstart) (**Seems abandoned**)
 * [Caliburn.Micro](http://buksbaum.us/2010/08/08/how-to-do-logging-with-caliburn.micro/) (**Seems [abandoned](https://github.com/dbuksbaum/Caliburn.Micro.Logging)**)
-* [Growl with NLog on Windows](http://ryanfarley.com/blog/archive/2010/05/06/announcing-the-growl-for-windows-target-for-nlog.aspx) by [Ryan Farley](http://ryanfarley.com/blog/articles/about.aspx)
 
 ## NLog Extensions
 
