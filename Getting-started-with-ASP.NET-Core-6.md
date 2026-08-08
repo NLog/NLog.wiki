@@ -46,7 +46,11 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
       <target xsi:type="Console" name="console" layout="${MicrosoftConsoleLayout}" />
 
       <target xsi:type="File" name="file" fileName="logs/app-${shortdate}.log" maxArchiveFiles="7">
-         <layout xsi:type="MicrosoftConsoleJsonLayout" includeScopes="true" includeActivityIds="true" />
+         <layout xsi:type="MicrosoftConsoleJsonLayout" includeScopes="true" includeActivityIds="true">
+           <state name="url" layout="${aspnet-request-url}" />
+           <state name="method" layout="${aspnet-request-method}" />
+           <state name="statusCode" layout="${aspnet-response-statuscode}" />
+         </layout>
       </target>
    </targets>
    <rules>
