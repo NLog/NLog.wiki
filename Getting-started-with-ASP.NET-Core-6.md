@@ -58,7 +58,7 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
    </rules>
 </nlog>
 ```
-This configuration defines:
+This configuration includes:
 
 - **Targets** — Define output destinations for writing log messages. See [NLog Targets](https://nlog-project.org/config/?tab=targets)
 - **Rules** — Define how log messages are routed from loggers to output targets.
