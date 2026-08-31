@@ -21,5 +21,5 @@ ${gc:property=Enum}
   * WorkingSet - Physical memory used by the process both managed and unmanaged/native memory.
     > Introduced with NLog v6.2
 
-* **Format** - The `ToString(...)` format-specifier. Ex. `"N0"` to output 1000-delimiter for easier on the eye.
+* **Format** - The `ToString(...)` format-specifier. Ex. `"N0"` to output 1000-delimiter to be easier on the eye.
     > Introduced with NLog v6.2
