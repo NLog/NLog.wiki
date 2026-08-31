@@ -2,7 +2,7 @@ The information about the running process returned by [Process.GetCurrentProcess
 
 > Platforms Supported: **All**
 
-> ⚠️ NLog v6.2 has marked this as obsolete, because the `Process`-object has lots of dependencies. Instead use alternatives [${processid}](ProcessId-Layout-Renderer) or [${processname}](ProcessName-Layout-Renderer) or [${processstart}](ProcessStart-Layout-Renderer) or [${processtime}](ProcessTime-Layout-Renderer) or [${gc:WorkingSet}](GC-Layout-Renderer)
+> ⚠️ NLog v6.2 has marked this as obsolete, because the `Process`-object has lots of dependencies when AOT. Instead use alternatives [${processid}](ProcessId-Layout-Renderer) or [${processname}](ProcessName-Layout-Renderer) or [${processstart}](ProcessStart-Layout-Renderer) or [${processtime}](ProcessTime-Layout-Renderer) or [${gc:WorkingSet}](GC-Layout-Renderer)
 
 ## Configuration Syntax
 ```
