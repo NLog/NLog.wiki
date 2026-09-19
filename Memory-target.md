@@ -33,9 +33,9 @@ LogManager.Configuration = config;
 Logger logger = LogManager.GetLogger("Example");
 logger.Debug("log message");
 
-foreach (string s in memoryTarget.Logs)
+foreach (string logMsg in memoryTarget.Logs)
 {
-    Console.Write("logged: {0}", s);
+    Console.Write("logged: {0}", logMsg);
 }
 ```
 
