@@ -51,7 +51,7 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
     <target xsi:type="Console" name="console" layout="${MicrosoftConsoleLayout}" />
 
     <target xsi:type="File" name="file" fileName="logs/app-${shortdate}.log" maxArchiveFiles="7">
-      <layout>${longdate}|${level}|${message}|${all-event-properties}|${exception:format=tostring}</layout>
+      <layout>${longdate}|${level}|${message}|${all-event-properties} ${exception:format=tostring}</layout>
     </target>
   </targets>
   <rules>
