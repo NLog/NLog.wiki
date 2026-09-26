@@ -51,7 +51,7 @@ This guide uses an `NLog.config` XML file as the configuration example, but the 
     <target xsi:type="Console" name="console" layout="${MicrosoftConsoleLayout}" />
 
     <target xsi:type="File" name="file" fileName="logs/app-${shortdate}.log" maxArchiveFiles="7">
-      <layout xsi:type="MicrosoftConsoleJsonLayout" includeScopes="true" includeActivityIds="true" />
+      <layout>${longdate}|${level}|${message}|${all-event-properties}|${exception:format=tostring}</layout>
     </target>
   </targets>
   <rules>
@@ -70,7 +70,7 @@ This configuration includes:
 - **Layout** — Define how log messages are formatted. See [NLog Layouts](https://nlog-project.org/config/?tab=layouts)
 - **Layout Renderers** - Provide additional details to include in log output. See [NLog Layout Renderers](https://nlog-project.org/config/?tab=layout-renderers)
 
-The [[Console-target]] ensures that .NET Core [hosting lifetime startup messages](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages) are available on the console. The [[file-target]] writes newline-delimited JSON log events that capture [structured logging](How-to-use-structured-logging) properties and trace context (`TraceId` and `SpanId`) for correlating logs with traces in distributed systems.
+The [[Console-target]] ensures that .NET Core [hosting lifetime startup messages](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages) are available on the console. The [[file-target]] uses a simple layout, but the layout can be changed to [JSON](https://nlog-project.org/config/?tab=layouts) to capture [structured logging](How-to-use-structured-logging) properties and trace context (`TraceId` and `SpanId`) to correlate logs with traces in distributed systems.
 
 Ensure that the `NLog.config` file is copied to the output directory when building or publishing the application. In Visual Studio, set the `Copy to Output Directory` property to `Copy if newer`.
 
