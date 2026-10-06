@@ -2,7 +2,7 @@ Calls the specified REST web service using HTTP/HTTPS-request for each log messa
 
 > Platforms Supported: **All** - Requires nuget-package [NLog.Targets.WebService](https://www.nuget.org/packages/NLog.Targets.WebService) since NLog v6
 
-Notice if batching of multiple LogEvents in a single HTTP payload is needed, then checkout [NLog.Targets.HttpClient](https://www.nuget.org/packages/NLog.Targets.HttpClient).
+Checkout [NLog.Targets.HttpClient](https://www.nuget.org/packages/NLog.Targets.HttpClient) if needing batching of multiple LogEvents in a single HTTP payload.
 
 ## Configuration Syntax
 ```xml
