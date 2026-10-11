@@ -37,6 +37,12 @@ A specialized layout that renders to Syslog Server Format.
 
 * **IncludeEventProperties** - Include all properties from the log events when Rfc5424. Default = `true`.
 
+* **ExcludeEmptyProperties** - Exclude event properties with value null or empty when Rfc5424. Default = `false`.
+  > Introduced with NLog.Targets.Network v6.1.6
+
+* **ExcludeProperties** - Comma separated string with names which properties to exclude when Rfc5424. Case insensitive. Default empty.
+  > Introduced with NLog.Targets.Network v6.1.6
+
 * **StructuredDataParam**
   * **name** - Structured property-name when Rfc5424
   * **layout** - Structured property-value [layout](Layouts)
