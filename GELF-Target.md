@@ -117,6 +117,9 @@ The network address can be:
 
 * **SslCertificatePassword** - When password is needed for loading SSL certificate from local file using **SslCertificateFile**
 
+* **SslCertificateThumbprint** - Enables loading SSL certificate using thumbprint from operating system store (First CurrentUser, then LocalMachine)
+  > Introduced in NLog.Targets.Network v6.1.6
+
 ## Example
 
 ```xml
