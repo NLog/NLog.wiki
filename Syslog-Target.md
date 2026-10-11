@@ -45,8 +45,6 @@ Read more about using the [[Configuration File]].
 
 * **SyslogTimestamp** - Syslog DateTime Format when Rfc5424. Default = `${date:format=o}`
 
-* **StructuredDataId** - Prefix for StructuredData when Rfc5424. Default = meta
-
 * **IncludeEventProperties** - Include all properties from the log events when Rfc5424. Default = `true`.
 
 * **ExcludeEmptyProperties** - Exclude event properties with value null or empty when Rfc5424. Default = `false`.
@@ -54,6 +52,8 @@ Read more about using the [[Configuration File]].
 
 * **ExcludeProperties** - Comma separated string with names which properties to exclude when Rfc5424. Case insensitive. Default empty.
   > Introduced with NLog.Targets.Network v6.1.6
+
+* **StructuredDataId** - Prefix for StructuredData when Rfc5424. Default = meta
 
 * **StructuredDataParam**
   * **name** - Structured property-name when Rfc5424
