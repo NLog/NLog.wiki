@@ -125,7 +125,10 @@ The network address can be:
   * *Tls12* -  TLS 1.2
 
 * **SslCertificateFile** - Enables loading SSL certificate from local file, instead of injecting into operating system cache (Blank value means disable SSL certificate validation)
-  > Introduced in NLog 6.0
+  > Introduced in NLog.Targets.Network v6.0
 
 * **SslCertificatePassword** - When password is needed for loading SSL certificate from local file using **SslCertificateFile**
-  > Introduced in NLog 6.0
+  > Introduced in NLog.Targets.Network v6.0
+
+* **SslCertificateThumbprint** - Enables loading SSL certificate using thumbprint from operating system store (First CurrentUser, then LocalMachine)
+  > Introduced in NLog.Targets.Network v6.1.6
