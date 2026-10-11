@@ -35,7 +35,7 @@ Read more about using the [[Configuration File]].
 
 * **SyslogProcessId** - Process Id or Process Name or Logger Name. Default = `${processid}`
 
-* **SyslogMessage** - Syslog Message Payload. Default = `${message}${onexception:|}${exception:format=shortType,message}`.
+* **SyslogMessage** - Syslog Message Payload. Default = `${message}${onexception:|${exception:format=shortType,message}`.
 
 * **SyslogMessageId** - EventId to recognize the Syslog Message Type.
 
