@@ -10,8 +10,8 @@ This target inherits from the [Network Target](Network-target), and so it has al
   <target xsi:type="Syslog"
           name="String"
           address="Layout">
-            <Rfc3164>false</Rfc3164>
             <Rfc5424>true</Rfc5424>
+            <Rfc3164>false</Rfc3164>
             <StructuredDataParam name="String" layout="Layout" /><!-- repeated -->
   </target>
 </targets>
@@ -141,8 +141,8 @@ The network address can be:
 
   <targets>
     <target xsi:type="SysLog" name="SyslogTcp" address="tcp://localhost:514">
-      <Rfc3164>false</Rfc3164>
       <Rfc5424>true</Rfc5424>
+      <Rfc3164>false</Rfc3164>
       <StructuredDataParam name="ThreadId" layout="${ThreadId}" />
     </target>
   </targets>
