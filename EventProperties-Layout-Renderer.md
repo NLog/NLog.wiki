@@ -47,8 +47,7 @@ Logger logger = LogManager.GetCurrentClassLogger();
 LogEventInfo theEvent = new LogEventInfo(LogLevel.Debug, null, "Pass my custom value");
 theEvent.Properties["MyValue"] = "My custom string";
 theEvent.Properties["MyDateTimeValue"] = new DateTime(2015, 08, 30, 11, 26, 50);
-theEvent.Properties["MyDateTimeValueWithCulture"] = new DateTime(2015, 08, 30, 11, 26, 50);
-theEvent.Properties["MyDateTimeValueWithCultureAndFormat"] = new DateTime(2015, 08, 30, 11, 26, 50);
+theEvent.Properties["MyInteger"] = 42;
 logger.Log(theEvent);
 ...
 ```
@@ -58,8 +57,8 @@ and in your NLog.config file:
 ```
 ${event-properties:item=MyValue} -- renders "My custom string"
 ${event-properties:MyDateTimeValue:format=yyyy-M-dd}"; -- renders "2015-8-30"
-${event-properties:MyDateTimeValueWithCulture:culture=en-US} -- renders "8/30/2015 11:26:50 AM"
-${event-properties:MyDateTimeValueWithCultureAndFormat:format=yyyy-M-dd HH:mm:ss:culture=en-US} -- renders "2015-8-30 11:26:50"
+${event-properties:MyDateTimeValue:culture=en-US} -- renders "8/30/2015 11:26:50 AM"
+${event-properties:MyDateTimeValue:format=yyyy-M-dd HH:mm:ss:culture=en-US} -- renders "2015-8-30 11:26:50"
 ```
 
 ### Logger WithProperty
