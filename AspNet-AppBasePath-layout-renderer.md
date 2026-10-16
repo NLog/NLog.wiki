@@ -4,7 +4,7 @@ ASP.NET AppBasePath (Content Root)
 
 > Introduced with NLog.Web.AspNetCore v4.5.0 and NLog.Web v4.5.2
 
-> See also [${processdir}](https://github.com/NLog/NLog/wiki/ProcessDir-Layout-Renderer) , [${basedir}](https://github.com/NLog/NLog/wiki/Basedir-Layout-Renderer) , [${currentdir}](https://github.com/NLog/NLog/wiki/CurrentDir-Layout-Renderer) , [${tempdir}](https://github.com/NLog/NLog/wiki/TempDir-Layout-Renderer), [${aspnet-webrootpath}](AspNet-WebRootPath-layout-renderer)
+> See also [${processdir}](https://github.com/NLog/NLog/wiki/ProcessDir-Layout-Renderer) , [${basedir}](https://github.com/NLog/NLog/wiki/Basedir-Layout-Renderer) , [${aspnet-webrootpath}](AspNet-WebRootPath-layout-renderer)
 
 ## Configuration Syntax
 ```
