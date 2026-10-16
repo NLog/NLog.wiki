@@ -4,6 +4,8 @@ ASP.NET AppBasePath (Content Root)
 
 > Introduced with NLog.Web.AspNetCore v4.5.0 and NLog.Web v4.5.2
 
+> See also [${processdir}](https://github.com/NLog/NLog/wiki/ProcessDir-Layout-Renderer) , [${basedir}](https://github.com/NLog/NLog/wiki/Basedir-Layout-Renderer) , [${currentdir}](https://github.com/NLog/NLog/wiki/CurrentDir-Layout-Renderer) , [${tempdir}](https://github.com/NLog/NLog/wiki/TempDir-Layout-Renderer), [${aspnet-webrootpath}](AspNet-WebRootPath-layout-renderer)
+
 ## Configuration Syntax
 ```
 ${aspnet-appbasepath}
@@ -11,5 +13,3 @@ ${aspnet-appbasepath}
 
 ## Remarks
 Application base path is also known as the content root, while [wwwroot](https://github.com/NLog/NLog/wiki/AspNet-WebRootPath-layout-renderer)-path is root directory for static content.
-
-NLog also provides [${aspnet-webrootpath}](AspNet-WebRootPath-layout-renderer) for getting the web root (wwwroot).
