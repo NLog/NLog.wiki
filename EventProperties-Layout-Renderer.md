@@ -44,7 +44,7 @@ In C# class, create an event and add an element to the Properties dictionary (or
 ```csharp
 ...
 Logger logger = LogManager.GetCurrentClassLogger();
-LogEventInfo theEvent = new LogEventInfo(LogLevel.Debug, null, "My log message");
+LogEventInfo theEvent = new LogEventInfo(LogLevel.Info, null, "My log message");
 theEvent.Properties["MyValue"] = "My custom string";
 theEvent.Properties["MyDateTimeValue"] = new DateTime(2015, 08, 30, 11, 26, 50);
 theEvent.Properties["MyInteger"] = 42;
