@@ -57,7 +57,7 @@ NLog 4.0 automatically scans for assemblies that contains extensions for NLog at
 
 NLog 5.0 no longer scans for assemblies at startup because of the startup overhead, and also because it doesn't work with the new csproj `<packagereference>`.
 
-To skip the NLog assembly scan, then execute this statement before loading NLog Config or creating NLog Logger:
+To skip the assembly scan for NLog v4, then execute this statement before loading NLog Config or creating NLog Logger:
 ```c#
 NLog.Config.ConfigurationItemFactory.Default = new NLog.Config.ConfigurationItemFactory(typeof(NLog.ILogger).GetTypeInfo().Assembly);
 ```
