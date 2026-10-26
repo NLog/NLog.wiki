@@ -14,7 +14,7 @@ NLog.LogManager.Setup().LoadConfiguration(builder => {
 });
 ```
 
-## Simple Example
+## Old Style Example
 ```csharp
 var config = new NLog.Config.LoggingConfiguration();
 
