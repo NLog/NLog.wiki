@@ -4,7 +4,7 @@ NLog v5 supports fluent API:
 
 ## Legacy Fluent API
 
-> ⚠️ The original Fluent-namespace introduced with NLog v3.2 became obsolete with NLog v5
+> ⚠️ The original `NLog.Fluent`-namespace introduced with NLog v3.2 became obsolete with NLog v5
 
 Writing info message via fluent API.
 
