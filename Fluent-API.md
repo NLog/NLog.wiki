@@ -1,6 +1,10 @@
-> ⚠️ Marked obsolete with NLog 5.0, that introduces [[Fluent-Logger-API]] with optimizations to reduce memory allocations.
+NLog v5 improves support for fluent API:
+- [[Fluent-Logger-API]]
+- [[Fluent-Configuration-API]]
 
-## Fluent API
+> ⚠️ The original Fluent-namespace introduced with NLog v3.2 became obsolete with NLog v5
+
+## Legacy Fluent API
 
 Writing info message via fluent API.
 
