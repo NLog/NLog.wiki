@@ -250,7 +250,7 @@ e.g. `Order {orderId}`
 Use `${message:raw=true}`
 
 
-### Disabling Structured Logging
+### Disabling Message Template Support
 NLog will by default attempt to parse log-events as structured log-events. This gives a minor overhead, that will not be noticable by most.
 
 It is possible to disable this behavior, telling NLog it should not attempt to parse log-events as structured log-events, with this xml-setting:
