@@ -1,6 +1,6 @@
 NLog v5 has support for fluent API:
-- [[Fluent-Logger-API]]
-- [[Fluent-Configuration-API]]
+- [[Fluent-Logger-API]] - Build LogEvents using a fluent C# API.
+- [[Fluent-Configuration-API]] - Build Configuration using a fluent C# API.
 
 ## Legacy Fluent API
 
