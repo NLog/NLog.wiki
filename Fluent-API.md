@@ -1,4 +1,4 @@
-NLog v5 has support for fluent API:
+NLog v5 supports fluent API:
 - [[Fluent-Logger-API]] - Build LogEvents using a fluent C# API.
 - [[Fluent-Configuration-API]] - Build Configuration using a fluent C# API.
 
