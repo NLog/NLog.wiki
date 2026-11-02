@@ -1,4 +1,4 @@
-NLog v5 improves support for fluent API:
+NLog v5 has support for fluent API:
 - [[Fluent-Logger-API]]
 - [[Fluent-Configuration-API]]
 
