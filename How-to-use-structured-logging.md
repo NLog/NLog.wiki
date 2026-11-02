@@ -1,5 +1,4 @@
-NLog 4.5 introduces structured logging - also called semantic logging. This document describes how to use structural logging. The implementation in NLog supports the message templates syntax, so it is recommended to check: https://messagetemplates.org/
-
+NLog has always supported structured logging using LogEventInfo Properties with key-value pairs. NLog 4.5 extended this by supporting message-templates and extracting named properties together with destructuring support. The implementation in NLog supports the message templates syntax, so it is recommended to check: https://messagetemplates.org/
 
 # Why structured logging
 Structured logging makes it easier to store and query log-events, as the logevent message-template and message-parameters are preserved, instead of just transforming them into a formatted message.
