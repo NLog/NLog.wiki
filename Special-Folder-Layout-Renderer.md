@@ -13,6 +13,7 @@ Example using `CommonApplicationData` which is good when running as Windows Serv
 
 - `fileName="${specialfolder:folder=CommonApplicationData:cached=true}/AppName/logfile.txt"`
   - Windows-Path - `C:/ProgramData/AppName/logfile.txt`
+  - Linux-Path - `/usr/share/AppName/logfile.txt` (Not writable for unprivileged services by default, making it unsuitable for log files so consider alternative like `LocalApplicationData`)
 
 ## Parameters
 
