@@ -4,7 +4,7 @@ Sends log messages to the remote instance of Splunk Server using Splunk JSON-for
 
 This target inherits from the [Network Target](Network-target), and so it has also all the properties of the Network Target available. Using the [[SplunkLayout]] to produce Splunk JSON-format.
 
-For Splunk HTTP Event Collector (HEC) then instead consider using [NLog.Targets.HttpClient](https://www.nuget.org/packages/NLog.Targets.HttpClient) together with [[SplunkLayout]] for batching over HTTP.
+For Splunk HTTP Event Collector (HEC) then instead consider using [NLog.Targets.HttpClient](https://www.nuget.org/packages/NLog.Targets.HttpClient) together with [[SplunkLayout]] for NDJSON batching over HTTP.
 
 ## Configuration Syntax
 ```xml
