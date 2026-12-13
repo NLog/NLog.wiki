@@ -23,7 +23,7 @@ Read more about using the [[Configuration File]].
 * **name** - Name of the target.
 
 ### Payload Options
-* **layout** - Instance of GelfLayout that is used to format log messages. [Layout](Data-types) Default: [[GelfLayout]]
+* **layout** - Instance of SplunkLayout that is used to format log messages. [Layout](Data-types) Default: [[SplunkLayout]]
 
 * **SplunkHostName** - Splunk Message Host-field. Default = `${hostname}`
 
@@ -131,7 +131,7 @@ The network address can be:
   </extensions>
 
   <targets>
-    <target name="splunk" xsi:type="splunk" address="http://localhost:12201/gelf" />
+    <target name="splunk" xsi:type="splunk" address="tcp://localhost:5140" />
   </targets>
 
   <rules>
