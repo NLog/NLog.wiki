@@ -47,9 +47,9 @@ Read more about using the [[Configuration File]].
 
 * **encoding** - Encoding to be used. [Encoding](Data-types) Default: utf-8
 
-* **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: False
+* **newLine** - Indicates whether to append newline at the end of log message. [Boolean](Data-types) Default: True
 
-* **lineEnding** - Line Ending to be used if _newLine_ is set to true. `LineEndingMode` Default: `CRLF`. Not used if _newLine_ is `false`.
+* **lineEnding** - Line Ending to be used if _newLine_ is set to true. `LineEndingMode` Default: `NULL`
 Possible values:
   * _CRLF_ - Carriage Return and Line Feed (ASCII 13, ASCII 10). (default)
   * _CR_ - Carriage Return (ASCII 13).
