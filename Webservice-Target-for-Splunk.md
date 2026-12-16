@@ -45,7 +45,7 @@ Setup NLog Network Target:
 </target>
 ```
 
-Splunk HTTP EndPoint Collector (HEC) can also be reached by using [NLog.Targets.HttpClient](https://www.nuget.org/packages/NLog.Targets.HttpClient/) together with the [[Splunk Layout]]
+Splunk HTTP EndPoint Collector (HEC) can also be reached by using [NLog.Targets.HttpClient](https://www.nuget.org/packages/NLog.Targets.HttpClient/) together with the [[SplunkLayout]] (Supports batching and compression)
 
 Splunk also supports SYSLOG format for TCP/UDP, so maybe try out [[Syslog Target]]
 
