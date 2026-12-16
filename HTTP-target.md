@@ -1,5 +1,9 @@
 # NLog.Targets.HTTP
 
+> ⚠️ This project will be heading towards becoming an archive.
+
+> ℹ️ Alternative [NLog.Targets.HttpClient](https://www.nuget.org/packages/NLog.Targets.HttpClient/) for sending log messages to HTTP or HTTPS endpoint, with support for batching and compression.
+
 [![Nuget (with prereleases)](https://img.shields.io/nuget/vpre/NLog.Targets.HTTP)](https://www.nuget.org/packages/NLog.Targets.HTTP)
 
 NLog.Targets.HTTP is a HTTP POST target for NLog. 
