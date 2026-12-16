@@ -21,15 +21,13 @@ ${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
 
 
 ## RegEx not supported
-NLog v6 does not support Regular Expressions (RegEx), and have removed these options:
+NLog v6 extracted Regular Expressions (RegEx) into ${regex-replace}](RegEx-Replace-Layout-Renderer) provided by [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx)-nuget-package, and have removed these options:
 
 * **regex** - Indicates whether regular expressions should be used when searching. `Boolean` Default: `False`
 * **replaceGroupName** - Specifies group name for [Matched Subexpressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions), where it will perform replace of all matches with that group name. Ex. `(?<groupname>subexpression)`
   > Introduced with NLog 3.1
 * **compileRegex** - Compiles the Regex. Setting this to `true` can improve regex performance, but costs memory. `Boolean` Default: `False`
   > Introduced with NLog 4.7
-
-If needing Regular Expressions, then one can use [${regex-replace}](RegEx-Replace-Layout-Renderer) from [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx)-nuget-package.
 
 ### RegEx Examples
 Replace sensitive data, that starts with `password=` or `password:`
