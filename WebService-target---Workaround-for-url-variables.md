@@ -1,7 +1,7 @@
 > ℹ️ NLog 5.0 now supports Layout for the `Url`-parameter, so this work-around is no longer needed.
 
 # Given config
-*a target configured as in: https://github.com/NLog/NLog/wiki/Webservice-Target-for-Splunk
+* Target configured as in: https://github.com/NLog/NLog/wiki/Webservice-Target-for-Splunk
 # Workaround
 ## Tool driven
 * Create a transformation from nlog.config using the slow-cheetah plugin:
