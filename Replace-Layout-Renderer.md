@@ -21,7 +21,7 @@ ${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
 
 
 ## RegEx not supported
-NLog v6 extracted Regular Expressions (RegEx) into [${regex-replace}](RegEx-Replace-Layout-Renderer) provided by [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx)-nuget-package, and have removed these options:
+NLog v6 extracted Regular Expressions (RegEx) into [${regex-replace}](RegEx-Replace-Layout-Renderer) provided by [NLog.RegEx](https://www.nuget.org/packages/NLog.RegEx)-nuget-package, together with these options:
 
 * **regex** - Indicates whether regular expressions should be used when searching. `Boolean` Default: `False`
 * **replaceGroupName** - Specifies group name for [Matched Subexpressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions), where it will perform replace of all matches with that group name. Ex. `(?<groupname>subexpression)`
