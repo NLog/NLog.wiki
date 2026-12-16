@@ -4,8 +4,11 @@ Replaces a string in the output of another layout with another string.
 
 ## Configuration Syntax
 ```
-${replace:searchFor=String:wholeWords=Boolean:replaceWith=String
-         :ignoreCase=Boolean:inner=Layout}
+${replace:searchFor=String
+         :replaceWith=String
+         :wholeWords=Boolean
+         :ignoreCase=Boolean
+         :inner=Layout}
 ```
 
 ## Parameters
